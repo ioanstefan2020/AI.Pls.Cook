@@ -1,0 +1,133 @@
+{
+  "_notes": "agy_profile selects Antigravity tool names: 'google' = names from Google's docs and third-party sources, NOT seen on any machine here (use it only if kit-doctor shows your tool list matches): view_file, list_dir, grep_search, replace_file_content, write_to_file, run_command, invoke_subagent, search_web, read_url_content); 'apikey' = read_file, write_file, edit_file, run_command, invoke_subagent, search_web: MEASURED; no grep tool was ever seen, agents search with run_command grep on agy 1.5.3 (Gemini 3.8 Flash) in the Part A report (A12) and in the v1.4 transcripts; it is the default. Names can differ between agy builds and routes, and a wrong name in a subagent tools list can hang it: kit-doctor and tailoring Phase 0 make the agent list its real tool names and compare. Set agy_profile to null to use the custom 'agy' block instead. agy_tier maps flash/pro to Antigravity model tiers; inherit is safe on every plan. opencode.model maps tiers to provider/model ids (null = inherit the session model). bash_safe = read-only commands allowed without asking; bash_allow = project build/test/lint commands (filled during tailoring). opencode.mcp_layout: 'auto' (default) detects OpenCode 1.x (mcp.<name> with enabled, the default install today) or 2.x (mcp.servers.<name> with disabled) from `opencode --version`; use 'v1' or 'v2' to force. opencode.default_agent must be a primary agent. DECISION (human): every role runs on the one session model, so all tiers stay inherit/null; do not set a pro tier. claude: Claude Code output of tools/gen.py (.claude/agents, .claude/skills mirrors, .claude/settings.json, .mcp.json, CLAUDE.md). claude.tools overrides the perm -> tool-name map; claude.model maps tiers to aliases (null = inherit); allow/ask/deny are permission rules added to the generated ones (every tools/*.py, bash_safe, bash_allow and enabled MCP servers are allowed automatically); default_mode is permissions.defaultMode (hackathon: acceptEdits). Personal Claude Code settings go in .claude/settings.local.json (gitignored), never in the generated settings.json.",
+  "agy": {
+    "read": [
+      "view_file"
+    ],
+    "search": [
+      "grep_search"
+    ],
+    "edit": [
+      "replace_file_content"
+    ],
+    "run": [
+      "run_command"
+    ],
+    "task": [
+      "invoke_subagent"
+    ],
+    "web": [],
+    "create": []
+  },
+  "agy_tier": {
+    "flash": "inherit",
+    "pro": "inherit",
+    "inherit": "inherit"
+  },
+  "opencode": {
+    "mcp_layout": "auto",
+    "default_agent": "orchestrator",
+    "model": {
+      "flash": null,
+      "pro": null
+    },
+    "bash_safe": [
+      "ls*",
+      "cat *",
+      "head *",
+      "tail *",
+      "wc *",
+      "grep *",
+      "rg *",
+      "git status*",
+      "git diff*",
+      "git log*",
+      "git show*",
+      "git branch",
+      "git branch --list*",
+      "pwd"
+    ],
+    "bash_allow": []
+  },
+  "agy_profile": "apikey",
+  "agy_profiles": {
+    "google": {
+      "read": [
+        "view_file",
+        "list_dir"
+      ],
+      "search": [
+        "grep_search"
+      ],
+      "edit": [
+        "replace_file_content"
+      ],
+      "create": [
+        "write_to_file"
+      ],
+      "run": [
+        "run_command"
+      ],
+      "task": [
+        "invoke_subagent"
+      ],
+      "web": [
+        "search_web",
+        "read_url_content"
+      ]
+    },
+    "apikey": {
+      "read": [
+        "read_file"
+      ],
+      "search": [],
+      "edit": [
+        "edit_file"
+      ],
+      "create": [
+        "write_file"
+      ],
+      "run": [
+        "run_command"
+      ],
+      "task": [
+        "invoke_subagent"
+      ],
+      "web": [
+        "search_web"
+      ]
+    }
+  },
+  "claude": {
+    "enabled": true,
+    "model": {
+      "flash": null,
+      "pro": null
+    },
+    "tools": {},
+    "default_mode": "acceptEdits",
+    "allow": [
+      "Bash(git:*)",
+      "Bash(find:*)",
+      "Bash(ls:*)",
+      "Bash(mkdir:*)",
+      "Bash(python3 -m pytest:*)",
+      "WebSearch",
+      "WebFetch"
+    ],
+    "ask": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)",
+      "Bash(rm -rf:*)",
+      "Bash(git branch -D:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)"
+    ]
+  }
+}

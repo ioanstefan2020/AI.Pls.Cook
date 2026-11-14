@@ -1,0 +1,3 @@
+# Risks
+| risk | trigger | mitigation |
+|------|---------|------------|

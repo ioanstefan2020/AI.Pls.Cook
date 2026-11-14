@@ -1,0 +1,42 @@
+{
+  "kit": "agent-kit",
+  "version": "2.0.0",
+  "profile": "hackathon",
+  "max_parallel": 3,
+  "evolve": "auto",
+  "targets": {},
+  "commands": {
+    "lint": "",
+    "test": "",
+    "e2e": ""
+  },
+  "globs": {
+    "tests": [],
+    "exclude": []
+  },
+  "rules": {},
+  "gate": {
+    "min_test_ratio": 0.15,
+    "timeout": 1800
+  },
+  "smoke": {
+    "prepare": "",
+    "cmd": "",
+    "stop": "",
+    "ready_urls": [],
+    "checks": [],
+    "timeout": 180
+  },
+  "wiring": {
+    "ignore": [],
+    "entrypoints": []
+  },
+  "session": {
+    "max_context_tokens": 0
+  },
+  "hackathon": {
+    "deadline": "",
+    "freeze_before_min": 120,
+    "demo_prep_min": 60
+  }
+}

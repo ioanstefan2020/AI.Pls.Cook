@@ -1,0 +1,22 @@
+{
+  "context7": {
+    "enabled": true,
+    "remote": "https://mcp.context7.com/mcp"
+  },
+  "playwright": {
+    "enabled": false,
+    "command": [
+      "npx",
+      "-y",
+      "@playwright/mcp@latest"
+    ]
+  },
+  "chrome-devtools": {
+    "enabled": false,
+    "command": [
+      "npx",
+      "-y",
+      "chrome-devtools-mcp@latest"
+    ]
+  }
+}

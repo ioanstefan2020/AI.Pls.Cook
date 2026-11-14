@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(python3 tools/agy_allow.py:*)",
+      "Bash(python3 tools/alert.py:*)",
+      "Bash(python3 tools/check.py:*)",
+      "Bash(python3 tools/claude_hook.py:*)",
+      "Bash(python3 tools/gate.py:*)",
+      "Bash(python3 tools/gen.py:*)",
+      "Bash(python3 tools/keepalive.py:*)",
+      "Bash(python3 tools/ledger.py:*)",
+      "Bash(python3 tools/lib.py:*)",
+      "Bash(python3 tools/note.py:*)",
+      "Bash(python3 tools/smoke.py:*)",
+      "Bash(python3 tools/team.py:*)",
+      "Bash(python3 tools/usage.py:*)",
+      "Bash(python3 tools/wiring_audit.py:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(grep:*)",
+      "Bash(rg:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git branch)",
+      "Bash(git branch --list:*)",
+      "Bash(pwd)",
+      "Bash(git:*)",
+      "Bash(find:*)",
+      "Bash(mkdir:*)",
+      "Bash(python3 -m pytest:*)",
+      "WebSearch",
+      "WebFetch",
+      "mcp__context7"
+    ],
+    "ask": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)",
+      "Bash(rm -rf:*)",
+      "Bash(git branch -D:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)"
+    ],
+    "defaultMode": "acceptEdits"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/claude_hook.py\" session-start",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/claude_hook.py\" stop",
+            "timeout": 90
+          }
+        ]
+      }
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "context7"
+  ]
+}

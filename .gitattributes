@@ -1,0 +1,7 @@
+# append-only notes merge by keeping both sides, so teammates' additions never conflict
+docs/LOG.md merge=union
+docs/DECISIONS.md merge=union
+docs/skill-feedback.md merge=union
+docs/GATES.md merge=union
+docs/RISKS.md merge=union
+docs/QUIZ-LOG.md merge=union
