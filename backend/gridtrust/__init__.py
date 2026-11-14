@@ -1,1 +1,0 @@
-"""GridTrust: GIS trust sidecar."""
