@@ -41,6 +41,7 @@
 | D-37 | D-37 helpers | H2 uses Codex and Claude subagents as workers inside p2 paths only; amends "Codex not used" in D-07 and D-23; they are not team agents | 2026-11-14 | human |
 | D-38 | D-38 trust spec amendments | MASTER-PLAN section 8.1 overrides section 8: weight floor 0, red at <= 50, per-observation position_sigma_m, decision effects on the asset (approve raises trust), definitions for missing_in_gis prior, stale, coverage, strong disagreement, audit hash; Observation gains optional position_sigma_m and status | 2026-11-14 | human |
 | D-39 | D-39 hosting (open) | Lovable can host only the built frontend; demo stays make demo on a laptop; public URL only after MUST is green, p1 decides | 2026-11-14 | human |
+| D-40 | D-28 real sample go/no-go | real sample + fixture overlay: real KMZ ingested with ids N-S-*/E-S-* next to the fixture town in one NetworkModel; scripted demo case stays on fixture E-0451; DATA_MODE=fixture fallback | 2026-11-14 | T-01 p1 (p2 profile of Retea_JT_PTAB_7812.kmz) |
 
 ## Kit changes
 

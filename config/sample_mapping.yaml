@@ -1,0 +1,45 @@
+# PPC sample (KMZ) -> network contract mapping. Proposed in T-01, used by ingest (T-10).
+# Field and folder names come from p2's profile of Retea_JT_PTAB_7812.kmz on H2's machine (2026-11-14);
+# not yet re-run on H1's machine: UNVERIFIED until `python -m gridtrust.ingest.profile` runs on the real file.
+format: kml
+crs: EPSG:4326            # KML is always WGS84; distances computed in EPSG:3844
+id_prefix: S              # node ids N-S-..., edge ids E-S-...: never clash with fixture ids (overlay, D-28)
+synthetic_enrichment: true  # gis_last_update, clients, TechSpec are generated and flagged synthetic
+
+# Placemark folder path (regex, first match wins) -> contract kind
+nodes:
+  - match: '^PTAB|^PT\b'
+    kind: transformer_post
+    voltage: MV
+    attrs_from: {Tip: subtype, Putere: power}
+  - match: 'serie 7$'
+    kind: service_point          # 148 leaf nodes in the sample: likely service points (p2)
+    voltage: LV
+  - match: 'serie 6$'
+    kind: pole                   # 112 junctions (p2): poles or joints; refine if the attributes say so
+    voltage: LV
+  - match: 'serie 5$'
+    kind: pole                   # UNVERIFIED: few nodes; keep as pole with attrs.serie = 5
+    voltage: LV
+
+# Line placemarks: kind from the description field Tip, else from the folder name
+edges:
+  kind_from_field: Tip
+  kinds:
+    LEA: overhead_line
+    LES: underground_cable
+    Bransament: service_drop
+  kinds_by_folder:
+    'LES$': underground_cable
+    'LEA$': overhead_line
+  voltage: LV
+  attrs_from: {Sectiune: section_raw, Lungime: length_doc_m, Tip: type_raw}
+  section_mm2_regex: '^\d+x(\d+(?:\.\d+)?)'   # "3x70+54.6" -> 70 (phase conductor)
+  multigeometry: endpoints   # LES drawn as many short dash pieces: rebuild from first and last piece
+
+feeder:
+  from_folder: '^(Plecare [A-Z])'   # top folder -> attrs.feeder
+
+topology:                 # the sample has no from/to: snap (T-11)
+  endpoint_snap_m: 2.0      # line endpoint -> nearest node within this distance
+  pt_to_feeder_origin_m: 20 # PT is 8-16 m from the 4 feeder origins with no edge: add a synthetic link

@@ -97,14 +97,18 @@
         "crs"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "FAKE-ONLY",
+        "check": "cd backend && uv run pytest tests/ingest/test_profile.py",
+        "probe": "profiler run on a synthetic KMZ shaped like the PPC sample (folders, HTML tables, MultiGeometry LES); real-file run pending, so FAKE-ONLY",
+        "verified_at": "2026-11-14T18:09:17+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.2,
+        "commit": "837a76e",
+        "output_sha": "1c0e8b37f2"
       },
       "history": [
         {
@@ -112,6 +116,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T18:09:17+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "FAKE-ONLY: cd backend && uv run pytest tests/ingest/test_profile.py"
         }
       ]
     },
