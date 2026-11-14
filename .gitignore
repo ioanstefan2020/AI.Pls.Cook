@@ -26,3 +26,6 @@ data/lake/
 frontend/dist/
 .venv/
 !.env.example
+
+# browser check artifacts (Playwright MCP)
+.playwright-mcp/

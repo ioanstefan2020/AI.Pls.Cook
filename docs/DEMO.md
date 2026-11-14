@@ -33,4 +33,9 @@ Presenter: H1 drives the laptop; H3 holds the phone for step 5. Browser at `http
 Fallback if something breaks: switch `DATA_MODE=fixture` (mini town), `LLM_MODE=replay` is always on, recorded video (I-4).
 
 ## Known gaps (updated at each wave end)
-- Wave 0: skeleton, contracts and mocks landed; no real data in the API yet (T-10..T-12); DB lands with T-20.
+- Wave 0: skeleton, contracts and mocks landed.
+- Wave 1 (I-2, 2026-11-14 18:26, checked in a browser on `make demo`): map, zones, search -> asset panel run on the REAL API (fixture town). `main` promoted at 0f3556b after test + lint + clean-clone smoke.
+  - Trust is still the constant fake (70 / amber) until TrustEngine is wired into the server (engine from T-22 exists; wiring + T-23 pending). Every zone shows amber.
+  - /api/discrepancies is 404 (T-23): the review queue shows mock data.
+  - The real PPC KMZ is not on H1's machine: ingest is proven only on a synthetic KMZ of the same shape (R-003, R-004 FAKE-ONLY).
+  - `make demo-data` runs network -> scenario -> evidence -> Postgres; the engine step waits for gridtrust.engine.run_all; reruns skip the lake step until gridtrust.db.reset_demo() exists.

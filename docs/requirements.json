@@ -296,14 +296,18 @@
         "search"
       ],
       "umbrella": false,
-      "status": "claimed",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/api_network/test_network_api.py -k r008 && bash tests/api_network/smoke_network.sh",
+        "probe": "search API on the running server; orchestrator also typed 'PT 1236' in the UI on make demo: /api/search 200, result click -> /api/assets/N-PT-0014 200, panel opened",
+        "verified_at": "2026-11-14T18:26:45+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 5.9,
+        "commit": "7618eb5",
+        "output_sha": "e106fa9cb4"
       },
       "history": [
         {
@@ -317,6 +321,12 @@
           "status": "claimed",
           "by": "agent",
           "note": "backend /api/search done (T-12); map fly-to is p3 UI, verify in I-2"
+        },
+        {
+          "ts": "2026-11-14T18:26:45+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/api_network/test_network_api.py -k r008 && bash tests/api_network/smoke_network.sh"
         }
       ]
     },
