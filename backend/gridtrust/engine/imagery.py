@@ -61,7 +61,10 @@ def build_imagery_observations(
             assets.append(item)
         elif isinstance(item, dict):
             # Parse dict
-            assets.append(DetectedAsset(**item))
+            d = dict(item)
+            if "geom" not in d and "geometry" in d:
+                d["geom"] = d["geometry"]
+            assets.append(DetectedAsset(**d))
 
     # Resolve images
     imgs = images if images is not None else load_imagery_images()

@@ -494,7 +494,7 @@ def generate_triangulation_report(assets: list[DetectedAsset], out_path: str | P
     return content
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     """CLI runner: python -m gridtrust.detection.triangulate."""
     import argparse
 
@@ -524,7 +524,7 @@ def main() -> None:
         default="docs/research/triangulation-report.md",
         help="Path to output markdown report",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     img_p = Path(args.images)
     if not img_p.is_absolute():

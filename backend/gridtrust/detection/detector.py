@@ -405,7 +405,13 @@ def load_detected_assets(path_or_db: str | None = None) -> list[dict[str, Any]]:
         with open(target_path, encoding="utf-8") as f:
             data = json.load(f)
             if isinstance(data, dict) and data.get("type") == "FeatureCollection":
-                return [feat.get("properties", {}) for feat in data.get("features", [])]
+                out = []
+                for feat in data.get("features", []):
+                    p = dict(feat.get("properties", {}))
+                    if "geom" not in p and feat.get("geometry"):
+                        p["geom"] = feat["geometry"]
+                    out.append(p)
+                return out
             if isinstance(data, list):
                 return data
     # Fallback to database if available
