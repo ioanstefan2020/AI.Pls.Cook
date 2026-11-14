@@ -1992,14 +1992,18 @@
         "gis_upload"
       ],
       "umbrella": false,
-      "status": "claimed",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && TEST_DB=gridtrust_test_p1 uv run pytest -o addopts='' -q -p no:warnings tests/gis/test_r_p1_002_gis_upload.py tests/gis/test_qa_t51_e2e.py",
+        "probe": "test_qa_t51_e2e starts a real uvicorn, uploads over real multipart HTTP, activates against real Postgres, checks stored discrepancies, restarts and restores; real PPC KMZ round-trip 269/276 with raw attrs",
+        "verified_at": "2026-11-14T22:17:13+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 3.6,
+        "commit": "859c67e",
+        "output_sha": "c504d150d0"
       },
       "history": [
         {
@@ -2013,6 +2017,12 @@
           "status": "claimed",
           "by": "agent",
           "note": "gisio/parse.py+datasets.py, api/gis; tests/gis/test_r_p1_002_gis_upload.py (8); live check on :3902"
+        },
+        {
+          "ts": "2026-11-14T22:17:13+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && TEST_DB=gridtrust_test_p1 uv run pytest -o addopts='' -q -p no:warnings tests/gis/test_r_p1_002_gis_upload.py tests/gis/test_qa_t51_e2e.py"
         }
       ]
     },
