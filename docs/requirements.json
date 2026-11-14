@@ -2336,14 +2336,18 @@
         "legacy"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
+        "class": "REAL",
+        "check": "npm --prefix frontend test -- --run src/upload/UploadComparePanel.test.tsx src/upload/DiffLayer.test.ts -t R-p1-012",
         "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "verified_at": "2026-11-14T22:45:45+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.8,
+        "commit": "fa0db50",
+        "output_sha": "59faf231fa"
       },
       "history": [
         {
@@ -2351,6 +2355,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T22:45:45+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: npm --prefix frontend test -- --run src/upload/UploadComparePanel.test.tsx src/upload/DiffLayer.test.ts -t R-p1-012"
         }
       ]
     },

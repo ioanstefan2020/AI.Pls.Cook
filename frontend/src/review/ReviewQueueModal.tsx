@@ -9,6 +9,8 @@ interface ReviewQueueModalProps {
   onHighlightGhostDiff: (feature: ProposedChangeFeature | null) => void;
   onDecisionApplied?: (res: any) => void;
   language?: Language;
+  /** Restrict "Toate" to these kinds (e.g. from the upload & compare view). */
+  initialKindFilter?: string[];
 }
 
 function formatProposalSummary(d: Discrepancy): string {
@@ -40,6 +42,7 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
   onClose,
   onHighlightGhostDiff,
   onDecisionApplied,
+  initialKindFilter,
 }) => {
   const [discrepancies, setDiscrepancies] = useState<Discrepancy[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -57,9 +60,12 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
     try {
       const res = await getDiscrepancies();
       setDiscrepancies(res.items);
-      if (res.items.length > 0 && !selectedId) {
-        setSelectedId(res.items[0].id);
-        onHighlightGhostDiff(res.items[0].proposed_change);
+      const first = initialKindFilter?.length
+        ? res.items.find((d) => initialKindFilter.includes(d.kind))
+        : res.items[0];
+      if (first && !selectedId) {
+        setSelectedId(first.id);
+        onHighlightGhostDiff(first.proposed_change);
       }
     } catch (err) {
       console.error("Failed to load discrepancies", err);
@@ -70,6 +76,9 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
 
   const filteredItems = discrepancies.filter((d) => {
     if (kindFilter !== "all" && d.kind !== kindFilter) return false;
+    if (kindFilter === "all" && initialKindFilter?.length && !initialKindFilter.includes(d.kind)) {
+      return false;
+    }
     return true;
   });
 
@@ -151,6 +160,8 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
               <option value="all">Toate</option>
               <option value="moved">Mutate pe teren</option>
               <option value="missing_in_gis">Lipsă pe hartă</option>
+              <option value="ghost_in_gis">Fantomă în GIS</option>
+              <option value="attribute_mismatch">Atribute diferite</option>
             </select>
           </div>
           <span className="text-sm font-medium text-[#6E6E73]">

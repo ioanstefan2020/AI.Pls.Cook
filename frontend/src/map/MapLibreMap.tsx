@@ -13,6 +13,7 @@ import { setupZoneHeatmapLayer, toggleZoneHeatmap } from "./heatmap/ZoneHeatmap"
 import { setupGhostDiffLayer, updateGhostDiffFeature } from "../review/GhostDiffLayer";
 import { setupTraceLayer, updateTracePath } from "./trace/TraceLayer";
 import { setupRouteLayer, updateRouteLayer } from "./route/RouteLayer";
+import { setupDiffLayer, updateDiffLayer, COMPARE_KINDS } from "../upload/DiffLayer";
 import type {
   NetworkResponse,
   ZonesResponse,
@@ -20,7 +21,10 @@ import type {
   TraceResponse,
   DetectionsResponse,
   RouteResponse,
+  Discrepancy,
 } from "../api/types";
+
+const NO_DIFFS: Discrepancy[] = [];
 
 interface MapLibreMapProps {
   basemap: BasemapMode;
@@ -32,6 +36,8 @@ interface MapLibreMapProps {
   ghostDiffFeature?: ProposedChangeFeature | null;
   activeTrace?: TraceResponse | null;
   activeRoute?: RouteResponse | null;
+  diffDiscrepancies?: Discrepancy[];
+  diffVisibleKinds?: string[];
   onSelectAsset?: (id: string, type?: "node" | "edge" | "client" | "zone" | "detected") => void;
   selectedAssetId?: string | null;
   center?: [number, number];
@@ -48,6 +54,8 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
   ghostDiffFeature = null,
   activeTrace = null,
   activeRoute = null,
+  diffDiscrepancies = NO_DIFFS,
+  diffVisibleKinds = COMPARE_KINDS,
   onSelectAsset,
   selectedAssetId,
   center = [26.06455, 44.28055],
@@ -58,6 +66,8 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
   const centerMarkerRef = useRef<maplibregl.Marker | null>(null);
   const onSelectAssetRef = useRef(onSelectAsset);
   onSelectAssetRef.current = onSelectAsset;
+  const diffRef = useRef({ items: diffDiscrepancies, kinds: diffVisibleKinds });
+  diffRef.current = { items: diffDiscrepancies, kinds: diffVisibleKinds };
 
   // Initialize Map
   useEffect(() => {
@@ -116,6 +126,8 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
         setupGhostDiffLayer(map);
         setupTraceLayer(map);
         setupRouteLayer(map);
+        setupDiffLayer(map);
+        updateDiffLayer(map, diffRef.current.items, diffRef.current.kinds);
         if (ghostDiffFeature) {
           updateGhostDiffFeature(map, ghostDiffFeature);
         }
@@ -142,6 +154,9 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
       "gt-edges-drop",
       "gt-ghost-diff-line",
       "gt-trace-line",
+      "gt-diff-point",
+      "gt-diff-line",
+      "gt-diff-line-ghost",
     ];
 
     map.on("click", (e) => {
@@ -166,8 +181,9 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
 
         const feat = sorted[0];
         const props = feat.properties || {};
-        const id = props.id || props.code;
         const layerId = feat.layer.id;
+        const isDiff = layerId.startsWith("gt-diff");
+        const id = isDiff ? props.asset_id : props.id || props.code;
 
         let type: "node" | "edge" | "client" | "zone" | "detected" = "node";
         if (layerId.includes("detections")) {
@@ -176,6 +192,8 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
           type = "edge";
         } else if (layerId.includes("clients")) {
           type = "client";
+        } else if (isDiff && feat.geometry.type !== "Point") {
+          type = "edge";
         }
 
         if (id) {
@@ -233,6 +251,8 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
         setupGhostDiffLayer(map);
         setupTraceLayer(map);
         setupRouteLayer(map);
+        setupDiffLayer(map);
+        updateDiffLayer(map, diffRef.current.items, diffRef.current.kinds);
         if (ghostDiffFeature) {
           updateGhostDiffFeature(map, ghostDiffFeature);
         }
@@ -296,6 +316,14 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
 
     updateRouteLayer(map, activeRoute);
   }, [activeRoute]);
+
+  // Update GIS vs detections diff layer
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !map.isStyleLoaded()) return;
+
+    updateDiffLayer(map, diffDiscrepancies, diffVisibleKinds);
+  }, [diffDiscrepancies, diffVisibleKinds]);
 
   // Update center and zoom when search location changes
   useEffect(() => {

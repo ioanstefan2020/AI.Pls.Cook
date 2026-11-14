@@ -6,6 +6,8 @@ import { SearchBar } from "../panels/SearchBar";
 import { AssetDetailPanel } from "../panels/AssetDetailPanel";
 import { ReviewQueueModal } from "../review/ReviewQueueModal";
 import { DashboardModal } from "../dashboard/DashboardModal";
+import { UploadComparePanel } from "../upload/UploadComparePanel";
+import { COMPARE_KINDS } from "../upload/DiffLayer";
 import { TracePanel } from "../map/trace/TracePanel";
 import { LegendLayerControl } from "../map/LegendLayerControl";
 import { DEFAULT_LAYER_VISIBILITY, LayerVisibilityState } from "../map/layers";
@@ -29,6 +31,7 @@ import type {
   ProposedChangeFeature,
   TraceResponse,
   RouteResponse,
+  Discrepancy,
 } from "../api/types";
 
 const GridTrustLogo: React.FC<{ size?: "sm" | "lg" }> = ({ size = "sm" }) => {
@@ -162,6 +165,10 @@ export const App: React.FC = () => {
   const [activeTrace, setActiveTrace] = useState<TraceResponse | null>(null);
   const [activeRoute, setActiveRoute] = useState<RouteResponse | null>(null);
   const [ghostDiffFeature, setGhostDiffFeature] = useState<ProposedChangeFeature | null>(null);
+  const [isUploadOpen, setIsUploadOpen] = useState(false);
+  const [diffDiscrepancies, setDiffDiscrepancies] = useState<Discrepancy[]>([]);
+  const [diffVisibleKinds, setDiffVisibleKinds] = useState<string[]>(COMPARE_KINDS);
+  const [reviewKindFilter, setReviewKindFilter] = useState<string[] | undefined>(undefined);
 
   const [appConfig, setAppConfig] = useState<AppConfigResponse | null>(null);
   const [hasSearched, setHasSearched] = useState<boolean>(false);
@@ -557,6 +564,13 @@ export const App: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <button
+              onClick={() => setIsUploadOpen(true)}
+              className="px-4 py-2 rounded-full text-sm font-medium bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] border border-[#D2D2D7] transition-all"
+            >
+              Încarcă GIS
+            </button>
+
+            <button
               onClick={() => setIsDashboardOpen(true)}
               className="px-4 py-2 rounded-full text-sm font-medium bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] border border-[#D2D2D7] transition-all"
             >
@@ -564,7 +578,10 @@ export const App: React.FC = () => {
             </button>
 
             <button
-              onClick={() => setIsReviewQueueOpen(true)}
+              onClick={() => {
+                setReviewKindFilter(undefined);
+                setIsReviewQueueOpen(true);
+              }}
               className="px-4 py-2 rounded-full text-sm font-medium bg-[#1D1D1F] hover:bg-[#333336] text-white flex items-center gap-2 transition-all"
             >
               <span>Propuneri</span>
@@ -715,6 +732,8 @@ export const App: React.FC = () => {
                       ghostDiffFeature={ghostDiffFeature}
                       activeTrace={activeTrace}
                       activeRoute={activeRoute}
+                      diffDiscrepancies={diffDiscrepancies}
+                      diffVisibleKinds={diffVisibleKinds}
                       onSelectAsset={handleSelectAsset}
                       selectedAssetId={selectedAssetId}
                       center={mapCenter}
@@ -831,6 +850,24 @@ export const App: React.FC = () => {
         onHighlightGhostDiff={setGhostDiffFeature}
         onDecisionApplied={handleDecisionApplied}
         language="ro"
+        initialKindFilter={reviewKindFilter}
+      />
+
+      <UploadComparePanel
+        isOpen={isUploadOpen}
+        onClose={() => setIsUploadOpen(false)}
+        visibleKinds={diffVisibleKinds}
+        onToggleKind={(kind) =>
+          setDiffVisibleKinds((prev) =>
+            prev.includes(kind) ? prev.filter((k) => k !== kind) : [...prev, kind]
+          )
+        }
+        onDiscrepanciesChange={setDiffDiscrepancies}
+        onOpenReview={(kinds) => {
+          setReviewKindFilter(kinds);
+          setIsUploadOpen(false);
+          setIsReviewQueueOpen(true);
+        }}
       />
 
       <DashboardModal
