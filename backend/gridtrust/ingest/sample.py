@@ -33,10 +33,9 @@ _D0, _D1 = date(2012, 1, 1), date(2025, 12, 31)
 
 
 def _num(v: str | None) -> float | None:
-    try:
-        return float(v.replace(",", ".")) if v and v.strip() else None
-    except ValueError:
-        return None
+    """First number in the text: "22.7 m" -> 22.7, "96,4" -> 96.4, "" -> None."""
+    hit = re.search(r"-?\d+(?:[.,]\d+)?", v or "")
+    return float(hit.group(0).replace(",", ".")) if hit else None
 
 
 def _dist(a: list[float], b: list[float]) -> float:

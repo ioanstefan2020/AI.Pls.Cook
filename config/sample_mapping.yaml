@@ -1,31 +1,39 @@
-# PPC sample (KMZ) -> network contract mapping. Proposed in T-01, used by ingest (T-10).
-# Field and folder names come from p2's profile of Retea_JT_PTAB_7812.kmz on H2's machine (2026-11-14);
-# not yet re-run on H1's machine: UNVERIFIED until `python -m gridtrust.ingest.profile` runs on the real file.
+# PPC sample (KMZ) -> network contract mapping (T-01, used by ingest T-10).
+# Verified against Retea_JT_PTAB_7812.kmz on H1's machine on 2026-11-14 (profile: docs/research/sample-profile.md).
+# Patterns also match the synthetic test KMZ (backend/tests/ingest/sample_like.kmz), which uses p2's first description.
 format: kml
 crs: EPSG:4326            # KML is always WGS84; distances computed in EPSG:3844
 id_prefix: S              # node ids N-S-..., edge ids E-S-...: never clash with fixture ids (overlay, D-28)
 synthetic_enrichment: true  # gis_last_update, clients, TechSpec are generated and flagged synthetic
 
-# Placemark folder path (regex, first match wins) -> contract kind
+# Placemark folder path (regex search, first match wins) -> contract kind
 nodes:
-  - match: '^PTAB|^PT\b'
+  - match: 'Post de transformare|^PTAB|^PT\b'
     kind: transformer_post
     voltage: MV
-    attrs_from: {Tip: subtype, Putere: power}
-  - match: 'serie 7$'
-    kind: service_point          # 148 leaf nodes in the sample: likely service points (p2)
+    attrs_from: {Tip: subtype, Putere: power, "Putere instalată": power, "Cod post": pt_code, Denumire: pt_name}
+  - match: 'origine plecare'
+    kind: switch                 # LV feeder origin at the PT board (4 in the sample, "Plecare JT" A-D)
+    voltage: LV
+    attrs: {role: feeder_origin}
+    attrs_from: {"Plecare JT": feeder, "Cod nod": node_code}
+  - match: 'serie 7'
+    kind: service_point          # 148 leaf nodes: service points (branch ends at the houses)
     voltage: LV
     attrs: {serie: 7}
-  - match: 'serie 6$'
-    kind: pole                   # 112 junctions (p2): poles or joints; refine if the attributes say so
+    attrs_from: {"Cod nod": node_code}
+  - match: 'serie 6'
+    kind: pole                   # 112 junction nodes on the overhead/underground runs
     voltage: LV
     attrs: {serie: 6}
-  - match: 'serie 5$'
-    kind: pole                   # UNVERIFIED: few nodes; keep as pole with attrs.serie = 5
+    attrs_from: {"Cod nod": node_code}
+  - match: 'serie 5'
+    kind: pole                   # 1 node in the sample; UNVERIFIED what serie 5 means, kept as pole
     voltage: LV
     attrs: {serie: 5}
+    attrs_from: {"Cod nod": node_code}
 
-# Line placemarks: kind from the description field Tip, else from the folder name
+# Line placemarks: kind from the description field Tip (exact value), else from the folder name
 edges:
   kind_from_field: Tip
   kinds:
@@ -33,17 +41,17 @@ edges:
     LES: underground_cable
     Bransament: service_drop
   kinds_by_folder:
-    'LES$': underground_cable
-    'LEA$': overhead_line
+    'subteran|LES$': underground_cable
+    'aerian|LEA$': overhead_line
   voltage: LV
-  attrs_from: {Sectiune: section_raw, Lungime: length_doc_m, Tip: type_raw}
-  section_mm2_regex: '^\d+x(\d+(?:\.\d+)?)'   # "3x70+54.6" -> 70 (phase conductor)
-  multigeometry: endpoints   # LES drawn as many short dash pieces: rebuild from first and last piece (or: chain)
-  multigeometry_gap_snap_max_m: 15  # the last dash may stop one gap short of the pole: snap within the dash gap
+  attrs_from: {Sectiune: section_raw, "Secțiune": section_raw, Lungime: length_doc_m, Tip: type_raw, Tronson: tronson}
+  section_mm2_regex: '\d+x(\d+(?:\.\d+)?)'   # "TYIR 3x70+54,6 OL-Al" -> 70 (phase conductor)
+  multigeometry: endpoints   # LES drawn as many short dash pieces: rebuild from first and last piece
+  multigeometry_gap_snap_max_m: 15  # the last dash may stop one gap short of the node: snap within the dash gap
   default_kind: overhead_line       # UNVERIFIED: Tip and folder both unknown
 
 feeder:
-  from_folder: '^(Plecare [A-Z])'   # top folder -> attrs.feeder
+  from_folder: '(Plecare [A-Z])'    # test KMZ: folder per feeder; real KMZ: origin node attr "Plecare JT"
 
 topology:                 # the sample has no from/to: snap (T-11)
   endpoint_snap_m: 2.0      # line endpoint -> nearest node within this distance
