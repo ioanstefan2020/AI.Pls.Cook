@@ -324,7 +324,13 @@ def rebuild(database: str | None = None, now: datetime | None = None) -> dict[st
         asset_ids = [a.id for a in [*network.nodes(), *network.edges()]]
         before_trust = before_provider.trust_for(asset_ids)
         after_trust = provider.trust_for(asset_ids)
-        assets_changed = sum(1 for aid in asset_ids if before_trust[aid].score != after_trust[aid].score)
+        assets_changed = sum(
+            1
+            for aid in asset_ids
+            if aid not in before_trust
+            or aid not in after_trust
+            or before_trust[aid].score != after_trust[aid].score
+        )
 
         before_zones = before_provider.zone_trust()
         after_zones = provider.zone_trust()

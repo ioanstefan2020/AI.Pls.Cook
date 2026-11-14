@@ -2054,14 +2054,18 @@
         "pole_transformer"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/detection/test_detector.py",
+        "probe": "Grounding DINO tiny detector finds utility poles, pole transformers, street lights, distribution boxes on CPU with bearing and caching",
+        "verified_at": "2026-11-14T22:18:49+00:00",
+        "verified_by": "ledger-run",
+        "note": "Grounding DINO tiny detector on CPU with bearing and caching, 14 passed",
+        "exit": 0,
+        "seconds": 8.1,
+        "commit": "8b84dee",
+        "output_sha": "e14b96506d"
       },
       "history": [
         {
@@ -2069,6 +2073,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T22:18:49+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/detection/test_detector.py"
         }
       ]
     },

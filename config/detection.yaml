@@ -1,0 +1,32 @@
+# GridTrust street-level object detector configuration (T-80, CONTRACTS.md section 5)
+model:
+  id: "IDEA-Research/grounding-dino-tiny"
+  fallback_id: "google/owlv2-base-patch16-ensemble"
+  device: "cpu"
+  threads: 8
+
+prompt:
+  text: "utility pole . transformer . street light . distribution box ."
+  label_mapping:
+    "utility pole": "utility_pole"
+    "pole": "utility_pole"
+    "utility_pole": "utility_pole"
+    "transformer": "pole_transformer"
+    "pole transformer": "pole_transformer"
+    "pole mounted transformer": "pole_transformer"
+    "pole_transformer": "pole_transformer"
+    "street light": "street_light"
+    "lamp post": "street_light"
+    "street_light": "street_light"
+    "distribution box": "distribution_box"
+    "electrical box": "distribution_box"
+    "junction box": "distribution_box"
+    "distribution_box": "distribution_box"
+
+thresholds:
+  box_threshold: 0.30
+  text_threshold: 0.25
+
+inference:
+  max_image_dim: 1024
+  cache_dir: "data/cache/detections"
