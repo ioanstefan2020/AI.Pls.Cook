@@ -1,0 +1,1 @@
+{"id": "p1-001", "ts": "2026-11-14T17:28:21+00:00", "from": "p1", "to": "all", "type": "start", "task": "T-00", "files": [], "unlocks": [], "text": "starting T-00: Skeleton with every dependency: make dev (API + Vite), make test, make lint, make demo on $PORT, /api/health, network contracts + NetworkModel protocol with fixture impl, .env.example"}
