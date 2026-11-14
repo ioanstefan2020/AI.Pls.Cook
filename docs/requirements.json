@@ -938,14 +938,18 @@
         "mini"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/scenarios/test_fixture.py",
+        "probe": "loads mini town fixture via load_network and asserts contract hierarchy, techspecs, and documents",
+        "verified_at": "2026-11-14T17:43:32+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.5,
+        "commit": "fb91f06",
+        "output_sha": "3d9bb5af6d"
       },
       "history": [
         {
@@ -953,6 +957,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T17:43:32+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/scenarios/test_fixture.py"
         }
       ]
     },

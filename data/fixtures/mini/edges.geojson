@@ -1,0 +1,3732 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1,
+            44.428
+          ],
+          [
+            26.1021,
+            44.4305
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-0100",
+        "kind": "overhead_line",
+        "voltage": "MV",
+        "from_node": "N-SS-0001",
+        "to_node": "N-PT-0012",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-20101",
+        "gis_last_update": "2018-06-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1021,
+            44.4305
+          ],
+          [
+            26.104,
+            44.4311
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-0101",
+        "kind": "underground_cable",
+        "voltage": "MV",
+        "from_node": "N-PT-0012",
+        "to_node": "N-PT-0013",
+        "attrs": {
+          "section_mm2": 150,
+          "material": "Al",
+          "conductor_type": "NA2XSY"
+        },
+        "spec_code": "TS-20102",
+        "gis_last_update": "2019-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.104,
+            44.4311
+          ],
+          [
+            26.107,
+            44.4335
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-0102",
+        "kind": "overhead_line",
+        "voltage": "MV",
+        "from_node": "N-PT-0013",
+        "to_node": "N-PT-0014",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-20101",
+        "gis_last_update": "2020-08-14"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1021,
+            44.4305
+          ],
+          [
+            26.1025,
+            44.430800000000005
+          ],
+          [
+            26.1026,
+            44.431
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-0451",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-PT-0012",
+        "to_node": "N-CD-0031",
+        "attrs": {
+          "section_mm2": 150,
+          "material": "Al",
+          "conductor_type": "NA2XBY",
+          "install_year": 2008
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2019-03-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1026,
+            44.431
+          ],
+          [
+            26.1026,
+            44.4307
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1001",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-CD-0031",
+        "to_node": "N-CR-0101",
+        "attrs": {
+          "section_mm2": 150,
+          "material": "Al",
+          "conductor_type": "NA2XBY"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2019-03-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1026,
+            44.4307
+          ],
+          [
+            26.1029,
+            44.4312
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1002",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-CR-0101",
+        "to_node": "N-CD-0102",
+        "attrs": {
+          "section_mm2": 150,
+          "material": "Al",
+          "conductor_type": "NA2XBY"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2019-03-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1029,
+            44.4312
+          ],
+          [
+            26.1032,
+            44.4314
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1003",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-CD-0102",
+        "to_node": "N-CD-0103",
+        "attrs": {
+          "section_mm2": 150,
+          "material": "Al",
+          "conductor_type": "NA2XBY"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2019-03-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1032,
+            44.4314
+          ],
+          [
+            26.103,
+            44.431
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1004",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-CD-0103",
+        "to_node": "N-CR-0102",
+        "attrs": {
+          "section_mm2": 150,
+          "material": "Al",
+          "conductor_type": "NA2XBY"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2019-03-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.103,
+            44.431
+          ],
+          [
+            26.1035,
+            44.4316
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1005",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-CR-0102",
+        "to_node": "N-CD-0104",
+        "attrs": {
+          "section_mm2": 150,
+          "material": "Al",
+          "conductor_type": "NA2XBY"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2019-03-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1021,
+            44.4305
+          ],
+          [
+            26.10228,
+            44.43062
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1006",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0012",
+        "to_node": "N-P-0101",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10228,
+            44.43062
+          ],
+          [
+            26.10246,
+            44.43074
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1007",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0101",
+        "to_node": "N-P-0102",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10246,
+            44.43074
+          ],
+          [
+            26.10264,
+            44.43086
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1008",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0102",
+        "to_node": "N-P-0103",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10264,
+            44.43086
+          ],
+          [
+            26.10282,
+            44.43098
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1009",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0103",
+        "to_node": "N-P-0104",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10282,
+            44.43098
+          ],
+          [
+            26.103,
+            44.4311
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1010",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0104",
+        "to_node": "N-P-0105",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.103,
+            44.4311
+          ],
+          [
+            26.10318,
+            44.43122
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1011",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0105",
+        "to_node": "N-P-0106",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10318,
+            44.43122
+          ],
+          [
+            26.10336,
+            44.43134
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1012",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0106",
+        "to_node": "N-P-0107",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10336,
+            44.43134
+          ],
+          [
+            26.10354,
+            44.43146
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1013",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0107",
+        "to_node": "N-P-0108",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10354,
+            44.43146
+          ],
+          [
+            26.10372,
+            44.43158
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1014",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0108",
+        "to_node": "N-P-0109",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10372,
+            44.43158
+          ],
+          [
+            26.1039,
+            44.4317
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1015",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0109",
+        "to_node": "N-P-0110",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1021,
+            44.4305
+          ],
+          [
+            26.10195,
+            44.43064
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1016",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0012",
+        "to_node": "N-P-0111",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10195,
+            44.43064
+          ],
+          [
+            26.1018,
+            44.43078
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1017",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0111",
+        "to_node": "N-P-0112",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1018,
+            44.43078
+          ],
+          [
+            26.10165,
+            44.43092
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1018",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0112",
+        "to_node": "N-P-0113",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10165,
+            44.43092
+          ],
+          [
+            26.1015,
+            44.43106
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1019",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0113",
+        "to_node": "N-P-0114",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1015,
+            44.43106
+          ],
+          [
+            26.10135,
+            44.4312
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1020",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0114",
+        "to_node": "N-P-0115",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10135,
+            44.4312
+          ],
+          [
+            26.1012,
+            44.43134
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1021",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0115",
+        "to_node": "N-P-0116",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1012,
+            44.43134
+          ],
+          [
+            26.10105,
+            44.43148
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1022",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0116",
+        "to_node": "N-P-0117",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10105,
+            44.43148
+          ],
+          [
+            26.1009,
+            44.43162
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1023",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0117",
+        "to_node": "N-P-0118",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1009,
+            44.43162
+          ],
+          [
+            26.10075,
+            44.43176
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1024",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0118",
+        "to_node": "N-P-0119",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10075,
+            44.43176
+          ],
+          [
+            26.1006,
+            44.4319
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1025",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0119",
+        "to_node": "N-P-0120",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10282,
+            44.43098
+          ],
+          [
+            26.1029,
+            44.4312
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1026",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-0104",
+        "to_node": "N-CD-0102",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "conductor_type": "NA2XBY"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2019-03-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1026,
+            44.431
+          ],
+          [
+            26.10275,
+            44.4311
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-0901",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-0031",
+        "to_node": "N-SP-0123",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1029,
+            44.4312
+          ],
+          [
+            26.10305,
+            44.4313
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1027",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-0102",
+        "to_node": "N-SP-0102",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1032,
+            44.4314
+          ],
+          [
+            26.10335,
+            44.4315
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1028",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-0103",
+        "to_node": "N-SP-0103",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1035,
+            44.4316
+          ],
+          [
+            26.10365,
+            44.4317
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1029",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-0104",
+        "to_node": "N-SP-0104",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10246,
+            44.43074
+          ],
+          [
+            26.10261,
+            44.43084
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1030",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0102",
+        "to_node": "N-SP-0105",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10282,
+            44.43098
+          ],
+          [
+            26.10297,
+            44.43108
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1031",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0104",
+        "to_node": "N-SP-0106",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10318,
+            44.43122
+          ],
+          [
+            26.10333,
+            44.43132
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1032",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0106",
+        "to_node": "N-SP-0107",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10354,
+            44.43146
+          ],
+          [
+            26.10369,
+            44.43156
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1033",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0108",
+        "to_node": "N-SP-0108",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1039,
+            44.4317
+          ],
+          [
+            26.10405,
+            44.4318
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1034",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0110",
+        "to_node": "N-SP-0109",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1018,
+            44.43078
+          ],
+          [
+            26.10195,
+            44.43088
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1035",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0112",
+        "to_node": "N-SP-0110",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1015,
+            44.43106
+          ],
+          [
+            26.10165,
+            44.43116
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1036",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0114",
+        "to_node": "N-SP-0111",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1012,
+            44.43134
+          ],
+          [
+            26.10135,
+            44.43144
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1037",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0116",
+        "to_node": "N-SP-0112",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1009,
+            44.43162
+          ],
+          [
+            26.10105,
+            44.43172
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1038",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0118",
+        "to_node": "N-SP-0113",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1006,
+            44.4319
+          ],
+          [
+            26.10075,
+            44.432
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1039",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0120",
+        "to_node": "N-SP-0114",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.104,
+            44.4311
+          ],
+          [
+            26.1045,
+            44.4316
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1040",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-PT-0013",
+        "to_node": "N-CD-0201",
+        "attrs": {
+          "section_mm2": 150,
+          "material": "Al",
+          "conductor_type": "NA2XBY",
+          "install_year": 2012
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2019-03-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1045,
+            44.4316
+          ],
+          [
+            26.1045,
+            44.4313
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1041",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-CD-0201",
+        "to_node": "N-CR-0201",
+        "attrs": {
+          "section_mm2": 150,
+          "material": "Al",
+          "conductor_type": "NA2XBY"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2019-03-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1045,
+            44.4313
+          ],
+          [
+            26.1048,
+            44.4318
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1042",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-CR-0201",
+        "to_node": "N-CD-0202",
+        "attrs": {
+          "section_mm2": 150,
+          "material": "Al",
+          "conductor_type": "NA2XBY"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2019-03-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1048,
+            44.4318
+          ],
+          [
+            26.1051,
+            44.432
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1043",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-CD-0202",
+        "to_node": "N-CD-0203",
+        "attrs": {
+          "section_mm2": 150,
+          "material": "Al",
+          "conductor_type": "NA2XBY"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2019-03-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1051,
+            44.432
+          ],
+          [
+            26.1049,
+            44.4316
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1044",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-CD-0203",
+        "to_node": "N-CR-0202",
+        "attrs": {
+          "section_mm2": 150,
+          "material": "Al",
+          "conductor_type": "NA2XBY"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2019-03-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1049,
+            44.4316
+          ],
+          [
+            26.1054,
+            44.4322
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1045",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-CR-0202",
+        "to_node": "N-CD-0204",
+        "attrs": {
+          "section_mm2": 150,
+          "material": "Al",
+          "conductor_type": "NA2XBY"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2019-03-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.104,
+            44.4311
+          ],
+          [
+            26.10415,
+            44.43131
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1046",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0013",
+        "to_node": "N-P-0201",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10415,
+            44.43131
+          ],
+          [
+            26.1043,
+            44.43152
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1047",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0201",
+        "to_node": "N-P-0202",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1043,
+            44.43152
+          ],
+          [
+            26.10445,
+            44.43173
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1048",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0202",
+        "to_node": "N-P-0203",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10445,
+            44.43173
+          ],
+          [
+            26.1046,
+            44.43194
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1049",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0203",
+        "to_node": "N-P-0204",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1046,
+            44.43194
+          ],
+          [
+            26.10475,
+            44.43215
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1050",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0204",
+        "to_node": "N-P-0205",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10475,
+            44.43215
+          ],
+          [
+            26.1049,
+            44.43236
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1051",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0205",
+        "to_node": "N-P-0206",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1049,
+            44.43236
+          ],
+          [
+            26.10505,
+            44.43257
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1052",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0206",
+        "to_node": "N-P-0207",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10505,
+            44.43257
+          ],
+          [
+            26.1052,
+            44.43278
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1053",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0207",
+        "to_node": "N-P-0208",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1052,
+            44.43278
+          ],
+          [
+            26.10535,
+            44.43299
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1054",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0208",
+        "to_node": "N-P-0209",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10535,
+            44.43299
+          ],
+          [
+            26.1055,
+            44.4332
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1055",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0209",
+        "to_node": "N-P-0210",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.104,
+            44.4311
+          ],
+          [
+            26.103875,
+            44.431345
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1056",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0013",
+        "to_node": "N-P-0211",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.103875,
+            44.431345
+          ],
+          [
+            26.10375,
+            44.43159
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1057",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0211",
+        "to_node": "N-P-0212",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10375,
+            44.43159
+          ],
+          [
+            26.103625,
+            44.431835
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1058",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0212",
+        "to_node": "N-P-0213",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.103625,
+            44.431835
+          ],
+          [
+            26.1035,
+            44.43208
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1059",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0213",
+        "to_node": "N-P-0214",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1035,
+            44.43208
+          ],
+          [
+            26.103375,
+            44.432325
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1060",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0214",
+        "to_node": "N-P-0215",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.103375,
+            44.432325
+          ],
+          [
+            26.10325,
+            44.43257
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1061",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0215",
+        "to_node": "N-P-0216",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10325,
+            44.43257
+          ],
+          [
+            26.103125,
+            44.432815
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1062",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0216",
+        "to_node": "N-P-0217",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.103125,
+            44.432815
+          ],
+          [
+            26.103,
+            44.43306
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1063",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0217",
+        "to_node": "N-P-0218",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.103,
+            44.43306
+          ],
+          [
+            26.102875,
+            44.433305
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1064",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0218",
+        "to_node": "N-P-0219",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.102875,
+            44.433305
+          ],
+          [
+            26.10275,
+            44.43355
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1065",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0219",
+        "to_node": "N-P-0220",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1046,
+            44.43194
+          ],
+          [
+            26.1048,
+            44.4318
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1066",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-0204",
+        "to_node": "N-CD-0202",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "conductor_type": "NA2XBY"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2019-03-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1045,
+            44.4316
+          ],
+          [
+            26.10465,
+            44.4317
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1067",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-0201",
+        "to_node": "N-SP-0201",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1048,
+            44.4318
+          ],
+          [
+            26.10495,
+            44.4319
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1068",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-0202",
+        "to_node": "N-SP-0202",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1051,
+            44.432
+          ],
+          [
+            26.10525,
+            44.4321
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1069",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-0203",
+        "to_node": "N-SP-0203",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1054,
+            44.4322
+          ],
+          [
+            26.10555,
+            44.4323
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1070",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-0204",
+        "to_node": "N-SP-0204",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1043,
+            44.43152
+          ],
+          [
+            26.10445,
+            44.43162
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1071",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0202",
+        "to_node": "N-SP-0205",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1046,
+            44.43194
+          ],
+          [
+            26.10475,
+            44.43204
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1072",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0204",
+        "to_node": "N-SP-0206",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1049,
+            44.43236
+          ],
+          [
+            26.10505,
+            44.43246
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1073",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0206",
+        "to_node": "N-SP-0207",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1052,
+            44.43278
+          ],
+          [
+            26.10535,
+            44.43288
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1074",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0208",
+        "to_node": "N-SP-0208",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1055,
+            44.4332
+          ],
+          [
+            26.10565,
+            44.4333
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1075",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0210",
+        "to_node": "N-SP-0209",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10375,
+            44.43159
+          ],
+          [
+            26.1039,
+            44.43169
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1076",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0212",
+        "to_node": "N-SP-0210",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1035,
+            44.43208
+          ],
+          [
+            26.10365,
+            44.43218
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1077",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0214",
+        "to_node": "N-SP-0211",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10325,
+            44.43257
+          ],
+          [
+            26.1034,
+            44.43267
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1078",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0216",
+        "to_node": "N-SP-0212",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.103,
+            44.43306
+          ],
+          [
+            26.10315,
+            44.43316
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1079",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0218",
+        "to_node": "N-SP-0213",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.107,
+            44.4335
+          ],
+          [
+            26.1075,
+            44.434
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1080",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-PT-0014",
+        "to_node": "N-CD-0301",
+        "attrs": {
+          "section_mm2": 150,
+          "material": "Al",
+          "conductor_type": "NA2XBY",
+          "install_year": 2012
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2019-03-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1075,
+            44.434
+          ],
+          [
+            26.1075,
+            44.4337
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1081",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-CD-0301",
+        "to_node": "N-CR-0301",
+        "attrs": {
+          "section_mm2": 150,
+          "material": "Al",
+          "conductor_type": "NA2XBY"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2019-03-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1075,
+            44.4337
+          ],
+          [
+            26.1078,
+            44.4342
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1082",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-CR-0301",
+        "to_node": "N-CD-0302",
+        "attrs": {
+          "section_mm2": 150,
+          "material": "Al",
+          "conductor_type": "NA2XBY"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2019-03-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1078,
+            44.4342
+          ],
+          [
+            26.1081,
+            44.4344
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1083",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-CD-0302",
+        "to_node": "N-CD-0303",
+        "attrs": {
+          "section_mm2": 150,
+          "material": "Al",
+          "conductor_type": "NA2XBY"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2019-03-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1081,
+            44.4344
+          ],
+          [
+            26.1079,
+            44.434
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1084",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-CD-0303",
+        "to_node": "N-CR-0302",
+        "attrs": {
+          "section_mm2": 150,
+          "material": "Al",
+          "conductor_type": "NA2XBY"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2019-03-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1079,
+            44.434
+          ],
+          [
+            26.1084,
+            44.4346
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1085",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-CR-0302",
+        "to_node": "N-CD-0304",
+        "attrs": {
+          "section_mm2": 150,
+          "material": "Al",
+          "conductor_type": "NA2XBY"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2019-03-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.107,
+            44.4335
+          ],
+          [
+            26.10721,
+            44.43365
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1086",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0014",
+        "to_node": "N-P-0301",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10721,
+            44.43365
+          ],
+          [
+            26.10742,
+            44.4338
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1087",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0301",
+        "to_node": "N-P-0302",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10742,
+            44.4338
+          ],
+          [
+            26.10763,
+            44.43395
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1088",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0302",
+        "to_node": "N-P-0303",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10763,
+            44.43395
+          ],
+          [
+            26.10784,
+            44.4341
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1089",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0303",
+        "to_node": "N-P-0304",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10784,
+            44.4341
+          ],
+          [
+            26.10805,
+            44.43425
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1090",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0304",
+        "to_node": "N-P-0305",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10805,
+            44.43425
+          ],
+          [
+            26.10826,
+            44.4344
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1091",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0305",
+        "to_node": "N-P-0306",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10826,
+            44.4344
+          ],
+          [
+            26.10847,
+            44.43455
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1092",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0306",
+        "to_node": "N-P-0307",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10847,
+            44.43455
+          ],
+          [
+            26.10868,
+            44.4347
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1093",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0307",
+        "to_node": "N-P-0308",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10868,
+            44.4347
+          ],
+          [
+            26.10889,
+            44.43485
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1094",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0308",
+        "to_node": "N-P-0309",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10889,
+            44.43485
+          ],
+          [
+            26.1091,
+            44.435
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1095",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0309",
+        "to_node": "N-P-0310",
+        "attrs": {
+          "section_mm2": 50,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50001",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.107,
+            44.4335
+          ],
+          [
+            26.106825,
+            44.433675
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1096",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0014",
+        "to_node": "N-P-0311",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.106825,
+            44.433675
+          ],
+          [
+            26.10665,
+            44.43385
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1097",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0311",
+        "to_node": "N-P-0312",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10665,
+            44.43385
+          ],
+          [
+            26.106475,
+            44.434025
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1098",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0312",
+        "to_node": "N-P-0313",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.106475,
+            44.434025
+          ],
+          [
+            26.1063,
+            44.4342
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1099",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0313",
+        "to_node": "N-P-0314",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1063,
+            44.4342
+          ],
+          [
+            26.106125,
+            44.434375
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1100",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0314",
+        "to_node": "N-P-0315",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.106125,
+            44.434375
+          ],
+          [
+            26.10595,
+            44.43455
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1101",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0315",
+        "to_node": "N-P-0316",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10595,
+            44.43455
+          ],
+          [
+            26.105775,
+            44.434725
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1102",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0316",
+        "to_node": "N-P-0317",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.105775,
+            44.434725
+          ],
+          [
+            26.1056,
+            44.4349
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1103",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0317",
+        "to_node": "N-P-0318",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1056,
+            44.4349
+          ],
+          [
+            26.105425,
+            44.435075
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1104",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0318",
+        "to_node": "N-P-0319",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.105425,
+            44.435075
+          ],
+          [
+            26.10525,
+            44.43525
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1105",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-0319",
+        "to_node": "N-P-0320",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "conductor_type": "Ol-Al"
+        },
+        "spec_code": "TS-50002",
+        "gis_last_update": "2018-09-01"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10784,
+            44.4341
+          ],
+          [
+            26.1078,
+            44.4342
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1106",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-0304",
+        "to_node": "N-CD-0302",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "conductor_type": "NA2XBY"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2019-03-11"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1075,
+            44.434
+          ],
+          [
+            26.10765,
+            44.4341
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1107",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-0301",
+        "to_node": "N-SP-0301",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1078,
+            44.4342
+          ],
+          [
+            26.10795,
+            44.4343
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1108",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-0302",
+        "to_node": "N-SP-0302",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1081,
+            44.4344
+          ],
+          [
+            26.10825,
+            44.4345
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1109",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-0303",
+        "to_node": "N-SP-0303",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1084,
+            44.4346
+          ],
+          [
+            26.10855,
+            44.4347
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1110",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-0304",
+        "to_node": "N-SP-0304",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10742,
+            44.4338
+          ],
+          [
+            26.10757,
+            44.4339
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1111",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0302",
+        "to_node": "N-SP-0305",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10784,
+            44.4341
+          ],
+          [
+            26.10799,
+            44.4342
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1112",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0304",
+        "to_node": "N-SP-0306",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10826,
+            44.4344
+          ],
+          [
+            26.10841,
+            44.4345
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1113",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0306",
+        "to_node": "N-SP-0307",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10868,
+            44.4347
+          ],
+          [
+            26.10883,
+            44.4348
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1114",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0308",
+        "to_node": "N-SP-0308",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1091,
+            44.435
+          ],
+          [
+            26.10925,
+            44.4351
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1115",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0310",
+        "to_node": "N-SP-0309",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10665,
+            44.43385
+          ],
+          [
+            26.1068,
+            44.43395
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1116",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0312",
+        "to_node": "N-SP-0310",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1063,
+            44.4342
+          ],
+          [
+            26.10645,
+            44.4343
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1117",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0314",
+        "to_node": "N-SP-0311",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.10595,
+            44.43455
+          ],
+          [
+            26.1061,
+            44.43465
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1118",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0316",
+        "to_node": "N-SP-0312",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            26.1056,
+            44.4349
+          ],
+          [
+            26.10575,
+            44.435
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-1119",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-P-0318",
+        "to_node": "N-SP-0313",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "conductor_type": "TYIR"
+        },
+        "spec_code": "TS-44101",
+        "gis_last_update": "2022-04-10"
+      }
+    }
+  ]
+}

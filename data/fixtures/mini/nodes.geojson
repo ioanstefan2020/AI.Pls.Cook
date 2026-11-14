@@ -1,0 +1,2771 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1,
+          44.428
+        ]
+      },
+      "properties": {
+        "id": "N-SS-0001",
+        "kind": "substation",
+        "voltage": "HV",
+        "code": "SS-01",
+        "name": "Statie 110/20kV Obor",
+        "attrs": {
+          "subtype": "110/20kV",
+          "power_mva": 40
+        },
+        "gis_last_update": "2020-01-15",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1021,
+          44.4305
+        ]
+      },
+      "properties": {
+        "id": "N-PT-0012",
+        "kind": "transformer_post",
+        "voltage": "MV",
+        "code": "41-1234",
+        "name": "PT 1234 Str. Florilor",
+        "attrs": {
+          "subtype": "PTAB",
+          "power_kva": 400
+        },
+        "gis_last_update": "2019-03-11",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.104,
+          44.4311
+        ]
+      },
+      "properties": {
+        "id": "N-PT-0013",
+        "kind": "transformer_post",
+        "voltage": "MV",
+        "code": "41-1235",
+        "name": "PT 1235 Str. Teilor",
+        "attrs": {
+          "subtype": "PTAB",
+          "power_kva": 630
+        },
+        "gis_last_update": "2021-05-19",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.107,
+          44.4335
+        ]
+      },
+      "properties": {
+        "id": "N-PT-0014",
+        "kind": "transformer_post",
+        "voltage": "MV",
+        "code": "41-1236",
+        "name": "PT 1236 Str. Morii",
+        "attrs": {
+          "subtype": "PTS",
+          "power_kva": 250
+        },
+        "gis_last_update": "2020-08-14",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1026,
+          44.431
+        ]
+      },
+      "properties": {
+        "id": "N-CD-0031",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-0101",
+        "name": "CD 0101 Str. Florilor",
+        "attrs": {
+          "subtype": "FD-4",
+          "material": "polyester"
+        },
+        "gis_last_update": "2019-03-11",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1029,
+          44.4312
+        ]
+      },
+      "properties": {
+        "id": "N-CD-0102",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-0102",
+        "name": "CD 0102 Str. Florilor",
+        "attrs": {
+          "subtype": "FD-4",
+          "material": "polyester"
+        },
+        "gis_last_update": "2019-03-11",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1032,
+          44.4314
+        ]
+      },
+      "properties": {
+        "id": "N-CD-0103",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-0103",
+        "name": "CD 0103 Str. Florilor",
+        "attrs": {
+          "subtype": "FD-4",
+          "material": "polyester"
+        },
+        "gis_last_update": "2019-03-11",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1035,
+          44.4316
+        ]
+      },
+      "properties": {
+        "id": "N-CD-0104",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-0104",
+        "name": "CD 0104 Str. Florilor",
+        "attrs": {
+          "subtype": "FD-4",
+          "material": "polyester"
+        },
+        "gis_last_update": "2019-03-11",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1026,
+          44.4307
+        ]
+      },
+      "properties": {
+        "id": "N-CR-0101",
+        "kind": "branch_box",
+        "voltage": "LV",
+        "code": "CR-0101",
+        "name": "Cutie ramificatie 0101",
+        "attrs": {
+          "subtype": "CR-3",
+          "material": "metal"
+        },
+        "gis_last_update": "2019-03-11",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.103,
+          44.431
+        ]
+      },
+      "properties": {
+        "id": "N-CR-0102",
+        "kind": "branch_box",
+        "voltage": "LV",
+        "code": "CR-0102",
+        "name": "Cutie ramificatie 0102",
+        "attrs": {
+          "subtype": "CR-3",
+          "material": "metal"
+        },
+        "gis_last_update": "2019-03-11",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10228,
+          44.43062
+        ]
+      },
+      "properties": {
+        "id": "N-P-0101",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0101",
+        "name": "Stalp 0101 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10246,
+          44.43074
+        ]
+      },
+      "properties": {
+        "id": "N-P-0102",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0102",
+        "name": "Stalp 0102 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10264,
+          44.43086
+        ]
+      },
+      "properties": {
+        "id": "N-P-0103",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0103",
+        "name": "Stalp 0103 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10282,
+          44.43098
+        ]
+      },
+      "properties": {
+        "id": "N-P-0104",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0104",
+        "name": "Stalp 0104 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.103,
+          44.4311
+        ]
+      },
+      "properties": {
+        "id": "N-P-0105",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0105",
+        "name": "Stalp 0105 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10318,
+          44.43122
+        ]
+      },
+      "properties": {
+        "id": "N-P-0106",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0106",
+        "name": "Stalp 0106 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10336,
+          44.43134
+        ]
+      },
+      "properties": {
+        "id": "N-P-0107",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0107",
+        "name": "Stalp 0107 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10354,
+          44.43146
+        ]
+      },
+      "properties": {
+        "id": "N-P-0108",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0108",
+        "name": "Stalp 0108 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10372,
+          44.43158
+        ]
+      },
+      "properties": {
+        "id": "N-P-0109",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0109",
+        "name": "Stalp 0109 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1039,
+          44.4317
+        ]
+      },
+      "properties": {
+        "id": "N-P-0110",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0110",
+        "name": "Stalp 0110 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10195,
+          44.43064
+        ]
+      },
+      "properties": {
+        "id": "N-P-0111",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0111",
+        "name": "Stalp 0111 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1018,
+          44.43078
+        ]
+      },
+      "properties": {
+        "id": "N-P-0112",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0112",
+        "name": "Stalp 0112 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10165,
+          44.43092
+        ]
+      },
+      "properties": {
+        "id": "N-P-0113",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0113",
+        "name": "Stalp 0113 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1015,
+          44.43106
+        ]
+      },
+      "properties": {
+        "id": "N-P-0114",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0114",
+        "name": "Stalp 0114 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10135,
+          44.4312
+        ]
+      },
+      "properties": {
+        "id": "N-P-0115",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0115",
+        "name": "Stalp 0115 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1012,
+          44.43134
+        ]
+      },
+      "properties": {
+        "id": "N-P-0116",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0116",
+        "name": "Stalp 0116 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10105,
+          44.43148
+        ]
+      },
+      "properties": {
+        "id": "N-P-0117",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0117",
+        "name": "Stalp 0117 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1009,
+          44.43162
+        ]
+      },
+      "properties": {
+        "id": "N-P-0118",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0118",
+        "name": "Stalp 0118 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10075,
+          44.43176
+        ]
+      },
+      "properties": {
+        "id": "N-P-0119",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0119",
+        "name": "Stalp 0119 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1006,
+          44.4319
+        ]
+      },
+      "properties": {
+        "id": "N-P-0120",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0120",
+        "name": "Stalp 0120 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10275,
+          44.4311
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0123",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-123",
+        "name": "Bransament Str. Florilor 12",
+        "attrs": {
+          "monophase": true
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10305,
+          44.4313
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0102",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0102",
+        "name": "Bransament Str. Florilor 4",
+        "attrs": {
+          "monophase": false
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10335,
+          44.4315
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0103",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0103",
+        "name": "Bransament Str. Florilor 6",
+        "attrs": {
+          "monophase": true
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10365,
+          44.4317
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0104",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0104",
+        "name": "Bransament Str. Florilor 8",
+        "attrs": {
+          "monophase": false
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10261,
+          44.43084
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0105",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0105",
+        "name": "Bransament Str. Florilor 10",
+        "attrs": {
+          "monophase": true
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10297,
+          44.43108
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0106",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0106",
+        "name": "Bransament Str. Florilor 12",
+        "attrs": {
+          "monophase": false
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10333,
+          44.43132
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0107",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0107",
+        "name": "Bransament Str. Florilor 14",
+        "attrs": {
+          "monophase": true
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10369,
+          44.43156
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0108",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0108",
+        "name": "Bransament Str. Florilor 16",
+        "attrs": {
+          "monophase": false
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10405,
+          44.4318
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0109",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0109",
+        "name": "Bransament Str. Florilor 18",
+        "attrs": {
+          "monophase": true
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10195,
+          44.43088
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0110",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0110",
+        "name": "Bransament Str. Florilor 20",
+        "attrs": {
+          "monophase": false
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10165,
+          44.43116
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0111",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0111",
+        "name": "Bransament Str. Florilor 22",
+        "attrs": {
+          "monophase": true
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10135,
+          44.43144
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0112",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0112",
+        "name": "Bransament Str. Florilor 24",
+        "attrs": {
+          "monophase": false
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10105,
+          44.43172
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0113",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0113",
+        "name": "Bransament Str. Florilor 26",
+        "attrs": {
+          "monophase": true
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10075,
+          44.432
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0114",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0114",
+        "name": "Bransament Str. Florilor 28",
+        "attrs": {
+          "monophase": false
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1045,
+          44.4316
+        ]
+      },
+      "properties": {
+        "id": "N-CD-0201",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-0201",
+        "name": "CD 0201 Str. Teilor",
+        "attrs": {
+          "subtype": "FD-4",
+          "material": "polyester"
+        },
+        "gis_last_update": "2019-03-11",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1048,
+          44.4318
+        ]
+      },
+      "properties": {
+        "id": "N-CD-0202",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-0202",
+        "name": "CD 0202 Str. Teilor",
+        "attrs": {
+          "subtype": "FD-4",
+          "material": "polyester"
+        },
+        "gis_last_update": "2019-03-11",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1051,
+          44.432
+        ]
+      },
+      "properties": {
+        "id": "N-CD-0203",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-0203",
+        "name": "CD 0203 Str. Teilor",
+        "attrs": {
+          "subtype": "FD-4",
+          "material": "polyester"
+        },
+        "gis_last_update": "2019-03-11",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1054,
+          44.4322
+        ]
+      },
+      "properties": {
+        "id": "N-CD-0204",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-0204",
+        "name": "CD 0204 Str. Teilor",
+        "attrs": {
+          "subtype": "FD-4",
+          "material": "polyester"
+        },
+        "gis_last_update": "2019-03-11",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1045,
+          44.4313
+        ]
+      },
+      "properties": {
+        "id": "N-CR-0201",
+        "kind": "branch_box",
+        "voltage": "LV",
+        "code": "CR-0201",
+        "name": "Cutie ramificatie 0201",
+        "attrs": {
+          "subtype": "CR-3",
+          "material": "metal"
+        },
+        "gis_last_update": "2019-03-11",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1049,
+          44.4316
+        ]
+      },
+      "properties": {
+        "id": "N-CR-0202",
+        "kind": "branch_box",
+        "voltage": "LV",
+        "code": "CR-0202",
+        "name": "Cutie ramificatie 0202",
+        "attrs": {
+          "subtype": "CR-3",
+          "material": "metal"
+        },
+        "gis_last_update": "2019-03-11",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10415,
+          44.43131
+        ]
+      },
+      "properties": {
+        "id": "N-P-0201",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0201",
+        "name": "Stalp 0201 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1043,
+          44.43152
+        ]
+      },
+      "properties": {
+        "id": "N-P-0202",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0202",
+        "name": "Stalp 0202 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10445,
+          44.43173
+        ]
+      },
+      "properties": {
+        "id": "N-P-0203",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0203",
+        "name": "Stalp 0203 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1046,
+          44.43194
+        ]
+      },
+      "properties": {
+        "id": "N-P-0204",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0204",
+        "name": "Stalp 0204 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10475,
+          44.43215
+        ]
+      },
+      "properties": {
+        "id": "N-P-0205",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0205",
+        "name": "Stalp 0205 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1049,
+          44.43236
+        ]
+      },
+      "properties": {
+        "id": "N-P-0206",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0206",
+        "name": "Stalp 0206 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10505,
+          44.43257
+        ]
+      },
+      "properties": {
+        "id": "N-P-0207",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0207",
+        "name": "Stalp 0207 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1052,
+          44.43278
+        ]
+      },
+      "properties": {
+        "id": "N-P-0208",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0208",
+        "name": "Stalp 0208 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10535,
+          44.43299
+        ]
+      },
+      "properties": {
+        "id": "N-P-0209",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0209",
+        "name": "Stalp 0209 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1055,
+          44.4332
+        ]
+      },
+      "properties": {
+        "id": "N-P-0210",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0210",
+        "name": "Stalp 0210 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.103875,
+          44.431345
+        ]
+      },
+      "properties": {
+        "id": "N-P-0211",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0211",
+        "name": "Stalp 0211 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10375,
+          44.43159
+        ]
+      },
+      "properties": {
+        "id": "N-P-0212",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0212",
+        "name": "Stalp 0212 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.103625,
+          44.431835
+        ]
+      },
+      "properties": {
+        "id": "N-P-0213",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0213",
+        "name": "Stalp 0213 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1035,
+          44.43208
+        ]
+      },
+      "properties": {
+        "id": "N-P-0214",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0214",
+        "name": "Stalp 0214 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.103375,
+          44.432325
+        ]
+      },
+      "properties": {
+        "id": "N-P-0215",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0215",
+        "name": "Stalp 0215 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10325,
+          44.43257
+        ]
+      },
+      "properties": {
+        "id": "N-P-0216",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0216",
+        "name": "Stalp 0216 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.103125,
+          44.432815
+        ]
+      },
+      "properties": {
+        "id": "N-P-0217",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0217",
+        "name": "Stalp 0217 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.103,
+          44.43306
+        ]
+      },
+      "properties": {
+        "id": "N-P-0218",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0218",
+        "name": "Stalp 0218 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.102875,
+          44.433305
+        ]
+      },
+      "properties": {
+        "id": "N-P-0219",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0219",
+        "name": "Stalp 0219 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10275,
+          44.43355
+        ]
+      },
+      "properties": {
+        "id": "N-P-0220",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0220",
+        "name": "Stalp 0220 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10465,
+          44.4317
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0201",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0201",
+        "name": "Bransament Str. Teilor 2",
+        "attrs": {
+          "monophase": true
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10495,
+          44.4319
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0202",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0202",
+        "name": "Bransament Str. Teilor 4",
+        "attrs": {
+          "monophase": false
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10525,
+          44.4321
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0203",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0203",
+        "name": "Bransament Str. Teilor 6",
+        "attrs": {
+          "monophase": true
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10555,
+          44.4323
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0204",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0204",
+        "name": "Bransament Str. Teilor 8",
+        "attrs": {
+          "monophase": false
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10445,
+          44.43162
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0205",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0205",
+        "name": "Bransament Str. Teilor 10",
+        "attrs": {
+          "monophase": true
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10475,
+          44.43204
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0206",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0206",
+        "name": "Bransament Str. Teilor 12",
+        "attrs": {
+          "monophase": false
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10505,
+          44.43246
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0207",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0207",
+        "name": "Bransament Str. Teilor 14",
+        "attrs": {
+          "monophase": true
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10535,
+          44.43288
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0208",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0208",
+        "name": "Bransament Str. Teilor 16",
+        "attrs": {
+          "monophase": false
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10565,
+          44.4333
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0209",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0209",
+        "name": "Bransament Str. Teilor 18",
+        "attrs": {
+          "monophase": true
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1039,
+          44.43169
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0210",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0210",
+        "name": "Bransament Str. Teilor 20",
+        "attrs": {
+          "monophase": false
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10365,
+          44.43218
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0211",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0211",
+        "name": "Bransament Str. Teilor 22",
+        "attrs": {
+          "monophase": true
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1034,
+          44.43267
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0212",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0212",
+        "name": "Bransament Str. Teilor 24",
+        "attrs": {
+          "monophase": false
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10315,
+          44.43316
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0213",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0213",
+        "name": "Bransament Str. Teilor 26",
+        "attrs": {
+          "monophase": true
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1075,
+          44.434
+        ]
+      },
+      "properties": {
+        "id": "N-CD-0301",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-0301",
+        "name": "CD 0301 Str. Morii",
+        "attrs": {
+          "subtype": "FD-4",
+          "material": "polyester"
+        },
+        "gis_last_update": "2019-03-11",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1078,
+          44.4342
+        ]
+      },
+      "properties": {
+        "id": "N-CD-0302",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-0302",
+        "name": "CD 0302 Str. Morii",
+        "attrs": {
+          "subtype": "FD-4",
+          "material": "polyester"
+        },
+        "gis_last_update": "2019-03-11",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1081,
+          44.4344
+        ]
+      },
+      "properties": {
+        "id": "N-CD-0303",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-0303",
+        "name": "CD 0303 Str. Morii",
+        "attrs": {
+          "subtype": "FD-4",
+          "material": "polyester"
+        },
+        "gis_last_update": "2019-03-11",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1084,
+          44.4346
+        ]
+      },
+      "properties": {
+        "id": "N-CD-0304",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-0304",
+        "name": "CD 0304 Str. Morii",
+        "attrs": {
+          "subtype": "FD-4",
+          "material": "polyester"
+        },
+        "gis_last_update": "2019-03-11",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1075,
+          44.4337
+        ]
+      },
+      "properties": {
+        "id": "N-CR-0301",
+        "kind": "branch_box",
+        "voltage": "LV",
+        "code": "CR-0301",
+        "name": "Cutie ramificatie 0301",
+        "attrs": {
+          "subtype": "CR-3",
+          "material": "metal"
+        },
+        "gis_last_update": "2019-03-11",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1079,
+          44.434
+        ]
+      },
+      "properties": {
+        "id": "N-CR-0302",
+        "kind": "branch_box",
+        "voltage": "LV",
+        "code": "CR-0302",
+        "name": "Cutie ramificatie 0302",
+        "attrs": {
+          "subtype": "CR-3",
+          "material": "metal"
+        },
+        "gis_last_update": "2019-03-11",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10721,
+          44.43365
+        ]
+      },
+      "properties": {
+        "id": "N-P-0301",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0301",
+        "name": "Stalp 0301 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10742,
+          44.4338
+        ]
+      },
+      "properties": {
+        "id": "N-P-0302",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0302",
+        "name": "Stalp 0302 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10763,
+          44.43395
+        ]
+      },
+      "properties": {
+        "id": "N-P-0303",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0303",
+        "name": "Stalp 0303 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10784,
+          44.4341
+        ]
+      },
+      "properties": {
+        "id": "N-P-0304",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0304",
+        "name": "Stalp 0304 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10805,
+          44.43425
+        ]
+      },
+      "properties": {
+        "id": "N-P-0305",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0305",
+        "name": "Stalp 0305 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10826,
+          44.4344
+        ]
+      },
+      "properties": {
+        "id": "N-P-0306",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0306",
+        "name": "Stalp 0306 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10847,
+          44.43455
+        ]
+      },
+      "properties": {
+        "id": "N-P-0307",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0307",
+        "name": "Stalp 0307 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10868,
+          44.4347
+        ]
+      },
+      "properties": {
+        "id": "N-P-0308",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0308",
+        "name": "Stalp 0308 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10889,
+          44.43485
+        ]
+      },
+      "properties": {
+        "id": "N-P-0309",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0309",
+        "name": "Stalp 0309 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1091,
+          44.435
+        ]
+      },
+      "properties": {
+        "id": "N-P-0310",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0310",
+        "name": "Stalp 0310 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.106825,
+          44.433675
+        ]
+      },
+      "properties": {
+        "id": "N-P-0311",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0311",
+        "name": "Stalp 0311 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10665,
+          44.43385
+        ]
+      },
+      "properties": {
+        "id": "N-P-0312",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0312",
+        "name": "Stalp 0312 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.106475,
+          44.434025
+        ]
+      },
+      "properties": {
+        "id": "N-P-0313",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0313",
+        "name": "Stalp 0313 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1063,
+          44.4342
+        ]
+      },
+      "properties": {
+        "id": "N-P-0314",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0314",
+        "name": "Stalp 0314 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.106125,
+          44.434375
+        ]
+      },
+      "properties": {
+        "id": "N-P-0315",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0315",
+        "name": "Stalp 0315 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10595,
+          44.43455
+        ]
+      },
+      "properties": {
+        "id": "N-P-0316",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0316",
+        "name": "Stalp 0316 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.105775,
+          44.434725
+        ]
+      },
+      "properties": {
+        "id": "N-P-0317",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0317",
+        "name": "Stalp 0317 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1056,
+          44.4349
+        ]
+      },
+      "properties": {
+        "id": "N-P-0318",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0318",
+        "name": "Stalp 0318 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.105425,
+          44.435075
+        ]
+      },
+      "properties": {
+        "id": "N-P-0319",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0319",
+        "name": "Stalp 0319 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10525,
+          44.43525
+        ]
+      },
+      "properties": {
+        "id": "N-P-0320",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-0320",
+        "name": "Stalp 0320 Beton",
+        "attrs": {
+          "material": "concrete",
+          "subtype": "SE-4"
+        },
+        "gis_last_update": "2018-09-01",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10765,
+          44.4341
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0301",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0301",
+        "name": "Bransament Str. Morii 2",
+        "attrs": {
+          "monophase": true
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10795,
+          44.4343
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0302",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0302",
+        "name": "Bransament Str. Morii 4",
+        "attrs": {
+          "monophase": false
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10825,
+          44.4345
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0303",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0303",
+        "name": "Bransament Str. Morii 6",
+        "attrs": {
+          "monophase": true
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10855,
+          44.4347
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0304",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0304",
+        "name": "Bransament Str. Morii 8",
+        "attrs": {
+          "monophase": false
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10757,
+          44.4339
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0305",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0305",
+        "name": "Bransament Str. Morii 10",
+        "attrs": {
+          "monophase": true
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10799,
+          44.4342
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0306",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0306",
+        "name": "Bransament Str. Morii 12",
+        "attrs": {
+          "monophase": false
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10841,
+          44.4345
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0307",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0307",
+        "name": "Bransament Str. Morii 14",
+        "attrs": {
+          "monophase": true
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10883,
+          44.4348
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0308",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0308",
+        "name": "Bransament Str. Morii 16",
+        "attrs": {
+          "monophase": false
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10925,
+          44.4351
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0309",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0309",
+        "name": "Bransament Str. Morii 18",
+        "attrs": {
+          "monophase": true
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1068,
+          44.43395
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0310",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0310",
+        "name": "Bransament Str. Morii 20",
+        "attrs": {
+          "monophase": false
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10645,
+          44.4343
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0311",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0311",
+        "name": "Bransament Str. Morii 22",
+        "attrs": {
+          "monophase": true
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1061,
+          44.43465
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0312",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0312",
+        "name": "Bransament Str. Morii 24",
+        "attrs": {
+          "monophase": false
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10575,
+          44.435
+        ]
+      },
+      "properties": {
+        "id": "N-SP-0313",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-0313",
+        "name": "Bransament Str. Morii 26",
+        "attrs": {
+          "monophase": true
+        },
+        "gis_last_update": "2022-04-10",
+        "source": "gis"
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+AVIZ TEHNIC DE RACORDARE (ATR)
+Nr. ATR-1044 din 15.01.2026
+Proiect: PRJ-1044
+Beneficiar: C-000123 (Str. Florilor 12)
+Solutie tehnica de racordare:
+Racordare prosumator casnic la reteaua de joasa tensiune a PT 1234 Str. Florilor (N-PT-0012).
+Punct de racordare: Firida N-CD-0031.
+Putere aprobata pentru consum: 7.0 kW.
+Putere aprobata pentru evacuare (generator fotovoltaic): 5.0 kW.
+Bransament trifazat subteran cablu LES 4x25 Cu, lungime proiectata 32 m (E-0901).
+Grup de masura amplasat la limita de proprietate (Punct de delimitare N-SP-0123).
+Valabilitate aviz: 12 luni.

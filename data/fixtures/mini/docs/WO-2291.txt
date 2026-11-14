@@ -1,0 +1,12 @@
+SOCIETATEA DE DISTRIBUTIE ENERGIE ELECTRICA
+ORDIN DE LUCRU NR. WO-2291
+Data emiterii: 2026-10-20
+Data finalizarii: 2026-10-25
+Echipa interventie: Formatia LES Sud / Ing. Popescu Ion
+Zona: PT 1234 Str. Florilor (Cod: 41-1234)
+Target Asset: E-0451
+Descriere lucrare: Deviatie cablu LES JT 0.4kV afectat de lucrarile edilitare.
+Tronson: de la PT 1234 la Firida CD 31 Florilor (N-CD-0031).
+Constatare in teren: cablu LES mutat pe partea dreapta a sensului giratoriu, traseu modificat cu 14.2 metri fata de amplasamentul initial din proiect.
+Material utilizat: NA2XBY 4x150 mm2 Al, lungime 96.4 metri.
+Lucrare receptionata si pusa sub tensiune conform normativelor fara obiectiuni.

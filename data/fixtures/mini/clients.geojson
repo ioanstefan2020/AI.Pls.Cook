@@ -1,0 +1,765 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10275,
+          44.4311
+        ]
+      },
+      "properties": {
+        "code": "C-000123",
+        "pod": "POD-RO-000123",
+        "node_id": "N-SP-0123",
+        "type": "prosumer",
+        "contracted_kw": 7.0,
+        "pv_kw": 5.0,
+        "address": "Str. Florilor 12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10305,
+          44.4313
+        ]
+      },
+      "properties": {
+        "code": "C-010002",
+        "pod": "POD-RO-010002",
+        "node_id": "N-SP-0102",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Florilor nr. 4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10335,
+          44.4315
+        ]
+      },
+      "properties": {
+        "code": "C-010003",
+        "pod": "POD-RO-010003",
+        "node_id": "N-SP-0103",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Florilor nr. 6"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10365,
+          44.4317
+        ]
+      },
+      "properties": {
+        "code": "C-010004",
+        "pod": "POD-RO-010004",
+        "node_id": "N-SP-0104",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Florilor nr. 8"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10261,
+          44.43084
+        ]
+      },
+      "properties": {
+        "code": "C-010005",
+        "pod": "POD-RO-010005",
+        "node_id": "N-SP-0105",
+        "type": "prosumer",
+        "contracted_kw": 7.0,
+        "pv_kw": 5.0,
+        "address": "Str. Florilor nr. 10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10297,
+          44.43108
+        ]
+      },
+      "properties": {
+        "code": "C-010006",
+        "pod": "POD-RO-010006",
+        "node_id": "N-SP-0106",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Florilor nr. 12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10333,
+          44.43132
+        ]
+      },
+      "properties": {
+        "code": "C-010007",
+        "pod": "POD-RO-010007",
+        "node_id": "N-SP-0107",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Florilor nr. 14"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10369,
+          44.43156
+        ]
+      },
+      "properties": {
+        "code": "C-010008",
+        "pod": "POD-RO-010008",
+        "node_id": "N-SP-0108",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Florilor nr. 16"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10405,
+          44.4318
+        ]
+      },
+      "properties": {
+        "code": "C-010009",
+        "pod": "POD-RO-010009",
+        "node_id": "N-SP-0109",
+        "type": "prosumer",
+        "contracted_kw": 7.0,
+        "pv_kw": 5.0,
+        "address": "Str. Florilor nr. 18"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10195,
+          44.43088
+        ]
+      },
+      "properties": {
+        "code": "C-010010",
+        "pod": "POD-RO-010010",
+        "node_id": "N-SP-0110",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Florilor nr. 20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10165,
+          44.43116
+        ]
+      },
+      "properties": {
+        "code": "C-010011",
+        "pod": "POD-RO-010011",
+        "node_id": "N-SP-0111",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Florilor nr. 22"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10135,
+          44.43144
+        ]
+      },
+      "properties": {
+        "code": "C-010012",
+        "pod": "POD-RO-010012",
+        "node_id": "N-SP-0112",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Florilor nr. 24"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10105,
+          44.43172
+        ]
+      },
+      "properties": {
+        "code": "C-010013",
+        "pod": "POD-RO-010013",
+        "node_id": "N-SP-0113",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Florilor nr. 26"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10075,
+          44.432
+        ]
+      },
+      "properties": {
+        "code": "C-010014",
+        "pod": "POD-RO-010014",
+        "node_id": "N-SP-0114",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Florilor nr. 28"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10465,
+          44.4317
+        ]
+      },
+      "properties": {
+        "code": "C-020001",
+        "pod": "POD-RO-020001",
+        "node_id": "N-SP-0201",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Teilor nr. 2"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10495,
+          44.4319
+        ]
+      },
+      "properties": {
+        "code": "C-020002",
+        "pod": "POD-RO-020002",
+        "node_id": "N-SP-0202",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Teilor nr. 4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10525,
+          44.4321
+        ]
+      },
+      "properties": {
+        "code": "C-020003",
+        "pod": "POD-RO-020003",
+        "node_id": "N-SP-0203",
+        "type": "prosumer",
+        "contracted_kw": 7.0,
+        "pv_kw": 5.0,
+        "address": "Str. Teilor nr. 6"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10555,
+          44.4323
+        ]
+      },
+      "properties": {
+        "code": "C-020004",
+        "pod": "POD-RO-020004",
+        "node_id": "N-SP-0204",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Teilor nr. 8"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10445,
+          44.43162
+        ]
+      },
+      "properties": {
+        "code": "C-020005",
+        "pod": "POD-RO-020005",
+        "node_id": "N-SP-0205",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Teilor nr. 10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10475,
+          44.43204
+        ]
+      },
+      "properties": {
+        "code": "C-020006",
+        "pod": "POD-RO-020006",
+        "node_id": "N-SP-0206",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Teilor nr. 12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10505,
+          44.43246
+        ]
+      },
+      "properties": {
+        "code": "C-020007",
+        "pod": "POD-RO-020007",
+        "node_id": "N-SP-0207",
+        "type": "prosumer",
+        "contracted_kw": 7.0,
+        "pv_kw": 5.0,
+        "address": "Str. Teilor nr. 14"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10535,
+          44.43288
+        ]
+      },
+      "properties": {
+        "code": "C-020008",
+        "pod": "POD-RO-020008",
+        "node_id": "N-SP-0208",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Teilor nr. 16"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10565,
+          44.4333
+        ]
+      },
+      "properties": {
+        "code": "C-020009",
+        "pod": "POD-RO-020009",
+        "node_id": "N-SP-0209",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Teilor nr. 18"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1039,
+          44.43169
+        ]
+      },
+      "properties": {
+        "code": "C-020010",
+        "pod": "POD-RO-020010",
+        "node_id": "N-SP-0210",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Teilor nr. 20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10365,
+          44.43218
+        ]
+      },
+      "properties": {
+        "code": "C-020011",
+        "pod": "POD-RO-020011",
+        "node_id": "N-SP-0211",
+        "type": "prosumer",
+        "contracted_kw": 7.0,
+        "pv_kw": 5.0,
+        "address": "Str. Teilor nr. 22"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1034,
+          44.43267
+        ]
+      },
+      "properties": {
+        "code": "C-020012",
+        "pod": "POD-RO-020012",
+        "node_id": "N-SP-0212",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Teilor nr. 24"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10315,
+          44.43316
+        ]
+      },
+      "properties": {
+        "code": "C-020013",
+        "pod": "POD-RO-020013",
+        "node_id": "N-SP-0213",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Teilor nr. 26"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10765,
+          44.4341
+        ]
+      },
+      "properties": {
+        "code": "C-030001",
+        "pod": "POD-RO-030001",
+        "node_id": "N-SP-0301",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Morii nr. 2"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10795,
+          44.4343
+        ]
+      },
+      "properties": {
+        "code": "C-030002",
+        "pod": "POD-RO-030002",
+        "node_id": "N-SP-0302",
+        "type": "prosumer",
+        "contracted_kw": 7.0,
+        "pv_kw": 5.0,
+        "address": "Str. Morii nr. 4"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10825,
+          44.4345
+        ]
+      },
+      "properties": {
+        "code": "C-030003",
+        "pod": "POD-RO-030003",
+        "node_id": "N-SP-0303",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Morii nr. 6"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10855,
+          44.4347
+        ]
+      },
+      "properties": {
+        "code": "C-030004",
+        "pod": "POD-RO-030004",
+        "node_id": "N-SP-0304",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Morii nr. 8"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10757,
+          44.4339
+        ]
+      },
+      "properties": {
+        "code": "C-030005",
+        "pod": "POD-RO-030005",
+        "node_id": "N-SP-0305",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Morii nr. 10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10799,
+          44.4342
+        ]
+      },
+      "properties": {
+        "code": "C-030006",
+        "pod": "POD-RO-030006",
+        "node_id": "N-SP-0306",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Morii nr. 12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10841,
+          44.4345
+        ]
+      },
+      "properties": {
+        "code": "C-030007",
+        "pod": "POD-RO-030007",
+        "node_id": "N-SP-0307",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Morii nr. 14"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10883,
+          44.4348
+        ]
+      },
+      "properties": {
+        "code": "C-030008",
+        "pod": "POD-RO-030008",
+        "node_id": "N-SP-0308",
+        "type": "prosumer",
+        "contracted_kw": 7.0,
+        "pv_kw": 5.0,
+        "address": "Str. Morii nr. 16"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10925,
+          44.4351
+        ]
+      },
+      "properties": {
+        "code": "C-030009",
+        "pod": "POD-RO-030009",
+        "node_id": "N-SP-0309",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Morii nr. 18"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1068,
+          44.43395
+        ]
+      },
+      "properties": {
+        "code": "C-030010",
+        "pod": "POD-RO-030010",
+        "node_id": "N-SP-0310",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Morii nr. 20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10645,
+          44.4343
+        ]
+      },
+      "properties": {
+        "code": "C-030011",
+        "pod": "POD-RO-030011",
+        "node_id": "N-SP-0311",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Morii nr. 22"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.1061,
+          44.43465
+        ]
+      },
+      "properties": {
+        "code": "C-030012",
+        "pod": "POD-RO-030012",
+        "node_id": "N-SP-0312",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Morii nr. 24"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.10575,
+          44.435
+        ]
+      },
+      "properties": {
+        "code": "C-030013",
+        "pod": "POD-RO-030013",
+        "node_id": "N-SP-0313",
+        "type": "consumer",
+        "contracted_kw": 5.0,
+        "pv_kw": null,
+        "address": "Str. Morii nr. 26"
+      }
+    }
+  ]
+}
