@@ -31,7 +31,7 @@ def run_all(database: str | None = None) -> dict[str, Any]:
         band = band_for(avg_score, cfg) if avg_score is not None else "grey"
         weakest = min(zt.values(), key=lambda t: t.score).asset_id if zt else None
         zones = {
-            "Z-PTAB-7812": {
+            _area_zone_id(): {
                 "trust": avg_score,
                 "coverage": cov,
                 "band": band,
@@ -45,3 +45,10 @@ def run_all(database: str | None = None) -> dict[str, Any]:
         "assets_changed": res["assets_changed"],
         "zones": zones,
     }
+
+
+def _area_zone_id() -> str:
+    """One zone for a network without transformer zones (e.g. a point-only legacy file): the demo area."""
+    from gridtrust.api.config import area
+
+    return "Z-" + str(area()["name"]).replace(" ", "-")

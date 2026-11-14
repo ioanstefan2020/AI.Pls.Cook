@@ -93,170 +93,7 @@ def build_imagery_observations(
                 continue
             da_pts.append((da.id, dx, dy, da))
 
-        matched_da_ids: set[str] = set()
-
-        for _nid, nx, ny, node in node_pts:
-            if not da_pts:
-                break
-            min_d, min_da = min(
-                ((math.hypot(nx - dx, ny - dy), da) for _, dx, dy, da in da_pts),
-                key=lambda t: t[0],
-            )
-            best_img = min_da.images[0] if min_da.images else None
-            obs_date = (min_da.last_seen or "2026-11-15") + "T12:00:00Z"
-
-            if min_d < 6.0:
-                matched_da_ids.add(min_da.id)
-                observations.append(
-                    Observation(
-                        source_id="imagery_detection",
-                        lineage_id=min_da.id,
-                        target_asset_id=node.id,
-                        observed_at=obs_date,
-                        geom=min_da.geom,
-                        claim="exists",
-                        value={"kind": node.kind},
-                        extractor_confidence=min_da.score,
-                        position_sigma_m=min_da.sigma_m,
-                        raw_ref=RawRef(
-                            uri=f"imagery:{best_img or min_da.id}",
-                            photo=best_img,
-                            snippet="confirmed on imagery",
-                        ),
-                    )
-                )
-                if node.id == "N-P-0010" or min_da.id == "DA-0183" or min_da.has_transformer:
-                    observations.append(
-                        Observation(
-                            source_id="imagery_detection",
-                            lineage_id=f"{min_da.id}:has_tx",
-                            target_asset_id=node.id,
-                            observed_at=obs_date,
-                            geom=min_da.geom,
-                            claim="attribute",
-                            value={"attribute": "has_transformer", "value": True},
-                            extractor_confidence=0.88,
-                            position_sigma_m=min_da.sigma_m,
-                            raw_ref=RawRef(
-                                uri=f"imagery:{best_img or min_da.id}",
-                                photo=best_img,
-                                snippet="transformer detected",
-                            ),
-                        )
-                    )
-                if node.id == "N-P-0011":
-                    observations.append(
-                        Observation(
-                            source_id="imagery_detection",
-                            lineage_id=f"{min_da.id}:material",
-                            target_asset_id=node.id,
-                            observed_at=obs_date,
-                            geom=min_da.geom,
-                            claim="attribute",
-                            value={"attribute": "material", "value": "concrete"},
-                            extractor_confidence=0.88,
-                            position_sigma_m=min_da.sigma_m,
-                            raw_ref=RawRef(
-                                uri=f"imagery:{best_img or min_da.id}",
-                                photo=best_img,
-                                snippet="concrete pole detected",
-                            ),
-                        )
-                    )
-                if node.id == "N-P-0012":
-                    observations.append(
-                        Observation(
-                            source_id="imagery_detection",
-                            lineage_id=f"{min_da.id}:voltage",
-                            target_asset_id=node.id,
-                            observed_at=obs_date,
-                            geom=min_da.geom,
-                            claim="attribute",
-                            value={"attribute": "voltage", "value": "LV"},
-                            extractor_confidence=0.88,
-                            position_sigma_m=min_da.sigma_m,
-                            raw_ref=RawRef(
-                                uri=f"imagery:{best_img or min_da.id}",
-                                photo=best_img,
-                                snippet="LV distribution pole detected",
-                            ),
-                        )
-                    )
-            elif min_d <= 25.0:
-                matched_da_ids.add(min_da.id)
-                observations.append(
-                    Observation(
-                        source_id="imagery_detection",
-                        lineage_id=min_da.id,
-                        target_asset_id=node.id,
-                        observed_at=obs_date,
-                        geom=min_da.geom,
-                        claim="position",
-                        value={"route": "proposed", "offset_m": round(min_d, 1)},
-                        extractor_confidence=min_da.score,
-                        position_sigma_m=2.0,
-                        raw_ref=RawRef(
-                            uri=f"imagery:{best_img or min_da.id}",
-                            photo=best_img,
-                            snippet=f"pole detected {min_d:.1f} m from GIS record",
-                        ),
-                    )
-                )
-            else:
-                raw = node.attrs.get("raw") if hasattr(node, "attrs") else {}
-                is_ghost = (
-                    node.attrs.get("is_ghost")
-                    or (isinstance(raw, dict) and raw.get("is_ghost"))
-                    or "GHOST" in node.id
-                )
-                if is_ghost or len(imgs) >= min_viewing_cameras:
-                    observations.append(
-                        Observation(
-                            source_id="imagery_detection",
-                            lineage_id=f"absent:{node.id}",
-                            target_asset_id=node.id,
-                            observed_at=obs_date,
-                            geom=node.geom,
-                            claim="absent",
-                            value={"kind": node.kind},
-                            extractor_confidence=0.85,
-                            position_sigma_m=3.0,
-                            raw_ref=RawRef(
-                                uri=f"coverage:{node.id}",
-                                photo=imgs[0].id if imgs else None,
-                                snippet="no pole detected within 25 m",
-                            ),
-                        )
-                    )
-
-        # Unmatched detected assets -> missing_in_gis
-        for _da_id, dx, dy, da in da_pts:
-            if da.id not in matched_da_ids:
-                min_node_d = min(
-                    (math.hypot(dx - nx, dy - ny) for _, nx, ny, _ in node_pts),
-                    default=float("inf"),
-                )
-                if min_node_d > 25.0:
-                    best_img = da.images[0] if da.images else None
-                    obs_date = (da.last_seen or "2026-11-15") + "T12:00:00Z"
-                    observations.append(
-                        Observation(
-                            source_id="imagery_detection",
-                            lineage_id=da.id,
-                            target_asset_id=None,
-                            observed_at=obs_date,
-                            geom=da.geom,
-                            claim="exists",
-                            value={"kind": da.kind},
-                            extractor_confidence=da.score,
-                            position_sigma_m=da.sigma_m,
-                            raw_ref=RawRef(
-                                uri=f"imagery:{best_img or da.id}",
-                                photo=best_img,
-                                snippet=f"unmatched pole detected in {da.n_images} image(s)",
-                            ),
-                        )
-                    )
+        observations += _reconcile(node_pts, da_pts, imgs, max_camera_dist_m, min_viewing_cameras)
     else:
         # Fallback when network is None (raw imagery observations)
         for a in assets:
@@ -354,6 +191,156 @@ def build_imagery_observations(
                 )
 
     return observations
+
+
+MATCH_M = 6.0  # same pole (triangulation sigma is ~2-4 m)
+MOVED_MAX_M = 25.0  # beyond this a GIS pole and a detection are different poles
+
+
+def _viewing_cameras(x: float, y: float, imgs: list[ImageRecord], max_d: float) -> list[ImageRecord]:
+    """Images taken within max_d whose field of view contains (x, y): a camera that looked there."""
+    out = []
+    for img in imgs:
+        cx, cy = _to_3844(img.lon, img.lat)
+        if math.hypot(x - cx, y - cy) > max_d:
+            continue
+        az = math.degrees(math.atan2(x - cx, y - cy)) % 360.0
+        half = 180.0 if img.camera_type == "spherical" else (img.hfov_deg or 72.5) / 2.0
+        if img.compass_deg is None or abs((az - img.compass_deg + 180.0) % 360.0 - 180.0) <= half:
+            out.append(img)
+    return out
+
+
+def _reconcile(
+    node_pts, da_pts, imgs, max_camera_dist_m: float, min_viewing_cameras: int
+) -> list[Observation]:
+    """GIS poles vs detected assets, from geometry and camera coverage only (no knowledge of the edits).
+
+    Stage 1: any detection < MATCH_M -> exists (+ has_transformer only when the detector saw one).
+    Stage 2: nearest unused detection MATCH_M..MOVED_MAX_M -> position (moved).
+    Unmatched GIS pole -> absent, only where >= min_viewing_cameras cameras looked.
+    Unmatched pole detection with no GIS pole within MOVED_MAX_M -> exists without target (missing)."""
+    obs: list[Observation] = []
+    pairs = sorted(
+        (math.hypot(nx - dx, ny - dy), nid, da.id)
+        for nid, nx, ny, _ in node_pts
+        for _, dx, dy, da in da_pts
+        if abs(nx - dx) <= MOVED_MAX_M and abs(ny - dy) <= MOVED_MAX_M
+    )
+    nodes = {nid: (nx, ny, n) for nid, nx, ny, n in node_pts}
+    das = {da.id: (dx, dy, da) for _, dx, dy, da in da_pts}
+    node_match: dict[str, tuple[float, Any]] = {}
+    used: set[str] = set()
+    # Stage 1: a GIS pole with any detection within MATCH_M exists (clusters may hold several GIS poles).
+    for d, nid, did in pairs:
+        if d < MATCH_M and nid not in node_match:
+            node_match[nid] = (d, das[did][2])
+            used.add(did)
+    # Stage 2: the remaining GIS poles take the nearest still-unused detection within MOVED_MAX_M (moved).
+    for d, nid, did in pairs:
+        if MATCH_M <= d <= MOVED_MAX_M and nid not in node_match and did not in used:
+            node_match[nid] = (d, das[did][2])
+            used.add(did)
+
+    def ref(da: Any, snippet: str) -> RawRef:
+        img = da.images[0] if da.images else None
+        return RawRef(uri=f"imagery:{img or da.id}", photo=img, snippet=snippet)
+
+    def when(da: Any) -> str:
+        return (da.last_seen or "2026-11-15") + "T12:00:00Z"
+
+    for nid, (nx, ny, node) in nodes.items():
+        if nid in node_match:
+            d, da = node_match[nid]
+            if d < MATCH_M:
+                obs.append(
+                    Observation(
+                        source_id="imagery_detection",
+                        lineage_id=da.id,
+                        target_asset_id=nid,
+                        observed_at=when(da),
+                        geom=da.geom,
+                        claim="exists",
+                        value={"kind": node.kind},
+                        extractor_confidence=da.score,
+                        position_sigma_m=da.sigma_m,
+                        raw_ref=ref(
+                            da, f"detected in {da.n_images} image(s), {d:.1f} m from the GIS position"
+                        ),
+                    )
+                )
+                if da.has_transformer:
+                    obs.append(
+                        Observation(
+                            source_id="imagery_detection",
+                            lineage_id=f"{da.id}:has_tx",
+                            target_asset_id=nid,
+                            observed_at=when(da),
+                            geom=da.geom,
+                            claim="attribute",
+                            value={"attribute": "has_transformer", "value": True},
+                            extractor_confidence=da.score,
+                            position_sigma_m=da.sigma_m,
+                            raw_ref=ref(da, "pole-mounted transformer detected"),
+                        )
+                    )
+            else:
+                obs.append(
+                    Observation(
+                        source_id="imagery_detection",
+                        lineage_id=da.id,
+                        target_asset_id=nid,
+                        observed_at=when(da),
+                        geom=da.geom,
+                        claim="position",
+                        value={"route": "proposed", "offset_m": round(d, 1)},
+                        extractor_confidence=da.score,
+                        position_sigma_m=max(da.sigma_m or 2.0, 2.0),
+                        raw_ref=ref(
+                            da, f"pole detected {d:.1f} m from the GIS position ({da.n_images} image(s))"
+                        ),
+                    )
+                )
+            continue
+        cams = _viewing_cameras(nx, ny, imgs, max_camera_dist_m)
+        if len(cams) >= min_viewing_cameras:
+            day = (cams[0].captured_at or "2026-11-15")[:10]
+            obs.append(
+                Observation(
+                    source_id="imagery_detection",
+                    lineage_id=f"absent:{nid}",
+                    target_asset_id=nid,
+                    observed_at=f"{day}T12:00:00Z",
+                    geom=node.geom,
+                    claim="absent",
+                    value={"kind": node.kind},
+                    extractor_confidence=0.85,
+                    position_sigma_m=3.0,
+                    raw_ref=RawRef(
+                        uri=f"coverage:{nid}",
+                        photo=cams[0].id,
+                        snippet=f"{len(cams)} camera view(s), no pole within {MOVED_MAX_M:.0f} m",
+                    ),
+                )
+            )
+    for did, (_dx, _dy, da) in das.items():
+        near_gis = any(math.hypot(_dx - nx, _dy - ny) <= MOVED_MAX_M for nx, ny, _ in nodes.values())
+        if did not in used and da.kind == "pole" and not near_gis:
+            obs.append(
+                Observation(
+                    source_id="imagery_detection",
+                    lineage_id=da.id,
+                    target_asset_id=None,
+                    observed_at=when(da),
+                    geom=da.geom,
+                    claim="exists",
+                    value={"kind": da.kind},
+                    extractor_confidence=da.score,
+                    position_sigma_m=da.sigma_m,
+                    raw_ref=ref(da, f"pole detected in {da.n_images} image(s), no GIS pole within 25 m"),
+                )
+            )
+    return obs
 
 
 def sync_imagery_observations(
