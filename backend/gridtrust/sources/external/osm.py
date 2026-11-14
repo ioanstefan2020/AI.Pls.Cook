@@ -23,14 +23,14 @@ class OSMAdapter:
     def __init__(self) -> None:
         self.source = Source(
             id="osm",
-            kind="external",
-            label="OpenStreetMap power features",
+            kind="osm",
+            label="OpenStreetMap power feature",
             synthetic=False,
-            prior=0.50,
-            alpha=5.0,
-            beta=5.0,
-            half_life_days=365,
-            position_sigma_m=15.0,
+            prior=0.55,
+            alpha=5.5,
+            beta=4.5,
+            half_life_days=1825,
+            position_sigma_m=10.0,
         )
 
     def parse_overpass_json(
@@ -67,7 +67,7 @@ class OSMAdapter:
                 claim="exists",
                 value={"osm_id": el_id, "power": power_tag, "tags": tags, "licence": OSM_LICENCE},
                 extractor_confidence=0.85,
-                position_sigma_m=15.0,
+                position_sigma_m=10.0,
                 status="active",
                 raw_ref=RawRef(
                     uri=f"https://www.openstreetmap.org/{el_type}/{el_id}",
@@ -85,3 +85,10 @@ class OSMAdapter:
             return []
         data = json.loads(p.read_text(encoding="utf-8"))
         return self.parse_overpass_json(data, cache_uri=str(p))
+
+    def ingest_to_lake(self, bronze_path: str, database: str | None = None) -> dict[str, Any]:
+        """Ingests bronze observations into the PostgreSQL evidence lake via add_observations()."""
+        from gridtrust.lake import add_observations
+
+        obs = self.read(bronze_path)
+        return add_observations(obs, database=database)

@@ -22,13 +22,13 @@ class MapillaryAdapter:
     def __init__(self) -> None:
         self.source = Source(
             id="mapillary",
-            kind="external",
-            label="Mapillary point detections",
-            synthetic=False,
+            kind="mapillary",
+            label="Mapillary detection",
+            synthetic=True,
             prior=0.60,
             alpha=6.0,
             beta=4.0,
-            half_life_days=180,
+            half_life_days=1095,
             position_sigma_m=8.0,
         )
 
@@ -81,3 +81,10 @@ class MapillaryAdapter:
             return []
         data = json.loads(p.read_text(encoding="utf-8"))
         return self.parse_detections_geojson(data, source_uri=str(p))
+
+    def ingest_to_lake(self, bronze_path: str, database: str | None = None) -> dict[str, Any]:
+        """Ingests bronze observations into the PostgreSQL evidence lake via add_observations()."""
+        from gridtrust.lake import add_observations
+
+        obs = self.read(bronze_path)
+        return add_observations(obs, database=database)

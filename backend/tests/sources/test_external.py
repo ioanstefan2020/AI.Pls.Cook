@@ -13,6 +13,8 @@ def test_r041_osm_power_features_adapter():
     adapter = OSMAdapter()
     assert adapter.source.id == "osm"
     assert adapter.source.synthetic is False
+    assert adapter.source.prior == 0.55
+    assert adapter.source.position_sigma_m == 10.0
 
     overpass_mock = {
         "elements": [
@@ -49,7 +51,9 @@ def test_r041_osm_power_features_adapter():
 def test_r041_mapillary_detections_adapter():
     adapter = MapillaryAdapter()
     assert adapter.source.id == "mapillary"
-    assert adapter.source.synthetic is False
+    assert adapter.source.synthetic is True
+    assert adapter.source.prior == 0.60
+    assert adapter.source.position_sigma_m == 8.0
 
     geojson_mock = {
         "type": "FeatureCollection",
