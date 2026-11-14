@@ -455,14 +455,18 @@
         "spatial"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "uv run --project backend pytest -q -p no:warnings backend/tests/engine/test_r012_match.py",
+        "probe": "engine maths on the committed mini-town fixture network with hand-computed expectations",
+        "verified_at": "2026-11-14T18:23:22+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 1.1,
+        "commit": "06847e6",
+        "output_sha": "61fdc13b2d"
       },
       "history": [
         {
@@ -470,6 +474,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T18:23:22+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: uv run --project backend pytest -q -p no:warnings backend/tests/engine/test_r012_match.py"
         }
       ]
     },
@@ -486,14 +496,18 @@
         "ghost"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "uv run --project backend pytest -q -p no:warnings backend/tests/engine/test_r013_discrepancy.py",
+        "probe": "engine maths on the committed mini-town fixture network with hand-computed expectations",
+        "verified_at": "2026-11-14T18:23:23+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 1.2,
+        "commit": "06847e6",
+        "output_sha": "3ce2c3c479"
       },
       "history": [
         {
@@ -501,6 +515,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T18:23:23+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: uv run --project backend pytest -q -p no:warnings backend/tests/engine/test_r013_discrepancy.py"
         }
       ]
     },
@@ -517,14 +537,18 @@
         "logodds"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "uv run --project backend pytest -q -p no:warnings backend/tests/engine/test_r014_trust.py",
+        "probe": "engine maths on the committed mini-town fixture network with hand-computed expectations",
+        "verified_at": "2026-11-14T18:23:24+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.8,
+        "commit": "06847e6",
+        "output_sha": "30ad745d85"
       },
       "history": [
         {
@@ -532,6 +556,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T18:23:24+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: uv run --project backend pytest -q -p no:warnings backend/tests/engine/test_r014_trust.py"
         }
       ]
     },
@@ -548,14 +578,18 @@
         "coverage"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "uv run --project backend pytest -q -p no:warnings backend/tests/engine/test_r015_zone_trust.py",
+        "probe": "engine maths on the committed mini-town fixture network with hand-computed expectations",
+        "verified_at": "2026-11-14T18:23:25+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.9,
+        "commit": "06847e6",
+        "output_sha": "985bfb1aab"
       },
       "history": [
         {
@@ -563,6 +597,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T18:23:25+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: uv run --project backend pytest -q -p no:warnings backend/tests/engine/test_r015_zone_trust.py"
         }
       ]
     },
