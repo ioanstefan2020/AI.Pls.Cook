@@ -9,7 +9,7 @@ export interface HeatmapConfig {
 export function setupZoneHeatmapLayer(
   map: MapLibreMap,
   zonesData: ZonesResponse,
-  config: HeatmapConfig = { enabled: true, opacity: 0.6 }
+  config: HeatmapConfig = { enabled: true, opacity: 0.14 }
 ) {
   if (!map.getSource("gt-zones-heatmap-source")) {
     map.addSource("gt-zones-heatmap-source", {
@@ -32,11 +32,11 @@ export function setupZoneHeatmapLayer(
       },
       paint: {
         "fill-pattern": "gt-hatch-grey",
-        "fill-opacity": 0.85,
+        "fill-opacity": 0.45,
       },
     });
 
-    // 2. Heatmap colored choropleth for zones with trust scores
+    // 2. Subtle translucent zone fill for the searched area
     map.addLayer({
       id: "gt-zones-heatmap-fill",
       type: "fill",
@@ -51,45 +51,43 @@ export function setupZoneHeatmapLayer(
       },
       paint: {
         "fill-color": [
-          "interpolate",
-          ["linear"],
-          ["coalesce", ["get", "trust"], 50],
-          0,
-          "rgba(239, 68, 68, 0.65)", // Red risk
-          50,
-          "rgba(245, 158, 11, 0.55)", // Amber medium
-          80,
-          "rgba(34, 197, 94, 0.45)", // Green high
-          100,
-          "rgba(16, 185, 129, 0.50)",
+          "match",
+          ["get", "band"],
+          "green",
+          "#0071E3",
+          "amber",
+          "#F59E0B",
+          "red",
+          "#FF3B30",
+          "#0071E3",
         ],
-        "fill-opacity": config.opacity,
+        "fill-opacity": 0.14,
       },
     });
 
-    // 3. Heatmap border highlight
+    // 3. Crisp Apple-style perimeter border around the searched zone
     map.addLayer({
       id: "gt-zones-heatmap-glow",
       type: "line",
       source: "gt-zones-heatmap-source",
       layout: {
+        "line-cap": "round",
+        "line-join": "round",
         visibility: config.enabled ? "visible" : "none",
       },
       paint: {
         "line-color": [
           "match",
           ["get", "band"],
-          "green",
-          "#22c55e",
-          "amber",
-          "#f59e0b",
           "red",
-          "#ef4444",
-          "#94a3b8",
+          "#FF3B30",
+          "amber",
+          "#F59E0B",
+          "#0071E3",
         ],
         "line-width": 3,
-        "line-blur": 2,
-        "line-opacity": 0.8,
+        "line-dasharray": [3, 1.5],
+        "line-opacity": 0.95,
       },
     });
   } else {

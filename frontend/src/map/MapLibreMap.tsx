@@ -48,19 +48,48 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
 }) => {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreInstance | null>(null);
+  const centerMarkerRef = useRef<maplibregl.Marker | null>(null);
+  const onSelectAssetRef = useRef(onSelectAsset);
+  onSelectAssetRef.current = onSelectAsset;
 
   // Initialize Map
   useEffect(() => {
     if (!mapContainerRef.current) return;
+
+    const bounds: [[number, number], [number, number]] = [
+      [center[0] - 0.012, center[1] - 0.009],
+      [center[0] + 0.012, center[1] + 0.009],
+    ];
 
     const map = new maplibregl.Map({
       container: mapContainerRef.current,
       style: BASEMAP_STYLES[basemap],
       center,
       zoom,
+      minZoom: 13,
+      maxZoom: 19,
+      maxBounds: bounds,
+      fadeDuration: 0,
+      attributionControl: false,
+      pitchWithRotate: false,
+      dragRotate: false,
     });
 
-    map.addControl(new maplibregl.NavigationControl(), "top-right");
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+
+    // Apple Maps-style searched zone anchor marker at center
+    const markerEl = document.createElement("div");
+    markerEl.style.pointerEvents = "none";
+    markerEl.innerHTML = `
+      <div style="position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:36px;">
+        <span style="position:absolute;width:34px;height:34px;border-radius:9999px;background:rgba(0,113,227,0.18);border:1.5px solid rgba(0,113,227,0.45);"></span>
+        <span style="position:relative;width:12px;height:12px;border-radius:9999px;background:#0071E3;border:2.5px solid #FFFFFF;box-shadow:0 2px 6px rgba(0,113,227,0.45);"></span>
+      </div>
+    `;
+    const centerMarker = new maplibregl.Marker({ element: markerEl, anchor: "center" })
+      .setLngLat(center)
+      .addTo(map);
+    centerMarkerRef.current = centerMarker;
 
     map.on("load", () => {
       // Register custom programmatic icons
@@ -82,7 +111,7 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
 
       if (networkData && zonesData) {
         setupMapLayers(map, networkData, zonesData, layerVisibility);
-        setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.6 });
+        setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.14 });
         setupGhostDiffLayer(map);
         setupTraceLayer(map);
         if (ghostDiffFeature) {
@@ -94,31 +123,46 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
       }
     });
 
-    // Interaction handlers
+    // Interaction handlers (exclude zone polygon fills so they never intercept clicks on topology)
     const interactiveLayerIds = [
       "gt-nodes-substation",
       "gt-nodes-transformer-post",
       "gt-nodes-pole-transformer",
       "gt-nodes-pole",
       "gt-nodes-box",
+      "gt-clients-dot",
       "gt-edges-lea",
       "gt-edges-les",
       "gt-edges-drop",
-      "gt-clients-dot",
-      "gt-zones-fill",
-      "gt-zones-heatmap-fill",
-      "gt-zones-hatch-layer",
       "gt-ghost-diff-line",
       "gt-trace-line",
     ];
 
     map.on("click", (e) => {
-      const features = map.queryRenderedFeatures(e.point, {
+      const bbox: [maplibregl.PointLike, maplibregl.PointLike] = [
+        [e.point.x - 10, e.point.y - 10],
+        [e.point.x + 10, e.point.y + 10],
+      ];
+      const features = map.queryRenderedFeatures(bbox, {
         layers: interactiveLayerIds.filter((id) => map.getLayer(id)),
       });
 
-      if (features.length > 0 && onSelectAsset) {
-        const feat = features[0];
+      if (features.length > 0 && onSelectAssetRef.current) {
+        const sorted = [...features].sort((a, b) => {
+          const aPriority = a.layer.id.includes("nodes")
+            ? 0
+            : a.layer.id.includes("clients")
+            ? 1
+            : 2;
+          const bPriority = b.layer.id.includes("nodes")
+            ? 0
+            : b.layer.id.includes("clients")
+            ? 1
+            : 2;
+          return aPriority - bPriority;
+        });
+
+        const feat = sorted[0];
         const props = feat.properties || {};
         const id = props.id || props.code;
         const layerId = feat.layer.id;
@@ -128,19 +172,21 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
           type = "edge";
         } else if (layerId.includes("clients")) {
           type = "client";
-        } else if (layerId.includes("zones")) {
-          type = "zone";
         }
 
         if (id) {
-          onSelectAsset(id, type);
+          onSelectAssetRef.current(id, type);
         }
       }
     });
 
     // Pointer cursor on hover
     map.on("mousemove", (e) => {
-      const features = map.queryRenderedFeatures(e.point, {
+      const bbox: [maplibregl.PointLike, maplibregl.PointLike] = [
+        [e.point.x - 6, e.point.y - 6],
+        [e.point.x + 6, e.point.y + 6],
+      ];
+      const features = map.queryRenderedFeatures(bbox, {
         layers: interactiveLayerIds.filter((id) => map.getLayer(id)),
       });
       map.getCanvas().style.cursor = features.length > 0 ? "pointer" : "";
@@ -179,7 +225,7 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
 
       if (networkData && zonesData) {
         setupMapLayers(map, networkData, zonesData, layerVisibility);
-        setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.6 });
+        setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.14 });
         setupGhostDiffLayer(map);
         setupTraceLayer(map);
         if (ghostDiffFeature) {
@@ -199,7 +245,7 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
 
     if (networkData && zonesData) {
       setupMapLayers(map, networkData, zonesData, layerVisibility);
-      setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.6 });
+      setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.14 });
     }
   }, [networkData, zonesData]);
 
@@ -235,8 +281,24 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
     updateTracePath(map, activeTrace);
   }, [activeTrace]);
 
+  // Update center, zoom, and maxBounds when search location changes
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    const bounds: [[number, number], [number, number]] = [
+      [center[0] - 0.012, center[1] - 0.009],
+      [center[0] + 0.012, center[1] + 0.009],
+    ];
+    map.setMaxBounds(bounds);
+    map.easeTo({ center, zoom, duration: 300 });
+    if (centerMarkerRef.current) {
+      centerMarkerRef.current.setLngLat(center);
+    }
+  }, [center, zoom]);
+
   return (
-    <div className="relative w-full h-full min-h-[500px]">
+    <div className="relative w-full h-full">
       <div ref={mapContainerRef} className="w-full h-full absolute inset-0" />
     </div>
   );

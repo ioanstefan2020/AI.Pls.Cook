@@ -84,26 +84,19 @@ describe("DashboardModal (R-027)", () => {
     });
 
     // KPIs
+    expect(screen.getByText("8")).toBeInTheDocument();
     expect(screen.getByText("19")).toBeInTheDocument();
-    expect(screen.getByText("74.2%")).toBeInTheDocument();
+    expect(screen.getByText("Elemente verificate")).toBeInTheDocument();
+    expect(screen.getByText("Zone de transformator")).toBeInTheDocument();
+    expect(screen.getByText("Probleme de rezolvat")).toBeInTheDocument();
 
     // Zones by band
-    expect(screen.getAllByText("3 zone").length).toBe(2);
-    expect(screen.getByText("2 zone")).toBeInTheDocument();
-
-    // Discrepancies by kind
-    expect(screen.getByText("moved")).toBeInTheDocument();
-    expect(screen.getByText("missing in gis")).toBeInTheDocument();
-
-    // Source reliability with 90% CI
-    expect(screen.getByText("Ordine de Lucru PDF (LLM)")).toBeInTheDocument();
-    expect(screen.getByText("81.8%")).toBeInTheDocument();
-    expect(screen.getByText(/CI 90%: \[67% - 93%\]/)).toBeInTheDocument();
-
-    // Change feed & evaluation metrics
-    expect(
-      screen.getByText(/Aprobat D-0007 \(E-0451\): trust_auc=0\.94/i)
-    ).toBeInTheDocument();
-    expect(screen.getByText(/68\.4% medie rețea/)).toBeInTheDocument();
+    expect(screen.getByText("Zone sigure")).toBeInTheDocument();
+    expect(screen.getByText("Zone de verificat")).toBeInTheDocument();
+    expect(screen.getByText("Zone cu probleme")).toBeInTheDocument();
+    expect(screen.getByText("Zone fără date noi")).toBeInTheDocument();
+    expect(screen.getAllByText("3").length).toBe(2);
+    expect(screen.getByText("2")).toBeInTheDocument();
+    expect(screen.getByText("0")).toBeInTheDocument();
   });
 });

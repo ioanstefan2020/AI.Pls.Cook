@@ -7,9 +7,28 @@ interface SearchBarProps {
   placeholder?: string;
 }
 
+const FRIENDLY_KIND: Record<string, string> = {
+  underground_cable: "Cablu",
+  overhead_line: "Linie aeriană",
+  service_drop: "Branșament",
+  transformer_post: "Transformator",
+  pole_transformer: "Transformator",
+  substation: "Stație",
+  pole: "Stâlp",
+  distribution_box: "Cutie",
+  branch_box: "Cutie",
+  service_point: "Branșament",
+  client: "Client",
+  street: "Stradă",
+};
+
+function getFriendlyKind(kind: string): string {
+  return FRIENDLY_KIND[kind] || "Element";
+}
+
 export const SearchBar: React.FC<SearchBarProps> = ({
   onSelectResult,
-  placeholder = "Căutare după ID, POD, PT, adresă...",
+  placeholder = "Caută stradă sau cod (ex: Str. Florilor, E-0451)",
 }) => {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResultItem[]>([]);
@@ -52,38 +71,119 @@ export const SearchBar: React.FC<SearchBarProps> = ({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  const handleSubmit = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    const trimmed = query.trim();
+    if (!trimmed) return;
+
+    if (results.length > 0) {
+      const chosen = results[0];
+      onSelectResult(chosen);
+      setIsOpen(false);
+      setQuery(chosen.label);
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      const res = await searchAssets(trimmed);
+      const qLower = trimmed.toLowerCase();
+      const matched =
+        res.results.find(
+          (r) =>
+            r.label.toLowerCase().includes(qLower) ||
+            r.id.toLowerCase().includes(qLower)
+        ) || res.results[0];
+
+      if (matched) {
+        onSelectResult(matched);
+        setIsOpen(false);
+        setQuery(matched.label);
+        return;
+      }
+    } catch (err) {
+      console.error("Immediate search error", err);
+    } finally {
+      setIsLoading(false);
+    }
+
+    // Fallback to default street coordinate on Str. Florilor
+    const fallback: SearchResultItem = {
+      id: "STR-FLORILOR",
+      kind: "street",
+      label: trimmed,
+      geom: {
+        type: "Point",
+        coordinates: [26.1025, 44.4308],
+      },
+    };
+    onSelectResult(fallback);
+    setIsOpen(false);
+  };
+
   return (
-    <div ref={containerRef} className="relative w-72 md:w-96 text-slate-100">
-      <div className="relative flex items-center">
+    <div ref={containerRef} className="relative w-full max-w-2xl text-[#1D1D1F]">
+      <form
+        onSubmit={handleSubmit}
+        className="relative flex items-center bg-white text-[#1D1D1F] border border-[#D2D2D7] rounded-2xl shadow-[0_6px_24px_rgba(0,0,0,0.05)] focus-within:border-[#0071E3] focus-within:ring-4 focus-within:ring-[#0071E3]/15 transition-all"
+      >
+        <span className="pl-4 pr-2 text-[#86868B] flex items-center pointer-events-none">
+          <svg
+            className="w-5 h-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </span>
         <input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => results.length > 0 && setIsOpen(true)}
           placeholder={placeholder}
-          className="w-full bg-slate-950/80 border border-slate-700/80 text-sm rounded-lg pl-3 pr-8 py-1.5 focus:outline-none focus:border-indigo-500 text-slate-200 placeholder-slate-400 shadow-inner"
+          className="w-full bg-transparent text-base py-3.5 md:py-4 pl-2 pr-28 truncate focus:outline-none text-[#1D1D1F] placeholder-[#86868B]"
         />
         {query && (
           <button
+            type="button"
             onClick={() => {
               setQuery("");
               setResults([]);
               setIsOpen(false);
             }}
-            className="absolute right-2 text-slate-400 hover:text-white text-xs px-1"
+            className="absolute right-24 w-6 h-6 rounded-full bg-[#E5E5EA] hover:bg-[#D2D2D7] text-[#6E6E73] flex items-center justify-center text-sm transition-colors"
+            aria-label="Șterge căutarea"
           >
             &times;
           </button>
         )}
-      </div>
+        <button
+          type="submit"
+          className="absolute right-2.5 px-4 py-2 rounded-xl bg-[#1D1D1F] hover:bg-[#333336] text-white text-sm font-medium transition-colors flex items-center gap-1.5"
+        >
+          <span>Caută</span>
+          <span className="text-[#86868B] text-xs">↵</span>
+        </button>
+      </form>
 
       {/* DROPDOWN RESULTS */}
       {isOpen && (
-        <div className="absolute top-10 left-0 right-0 bg-slate-900 border border-slate-700/90 rounded-lg shadow-2xl overflow-hidden z-50 max-h-64 overflow-y-auto">
+        <div className="absolute top-16 left-0 right-0 bg-white/95 backdrop-blur-xl border border-[#E5E5EA] rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.08)] overflow-hidden z-50 max-h-72 overflow-y-auto">
           {isLoading ? (
-            <div className="p-3 text-center text-xs text-slate-400">Căutare în rețea...</div>
+            <div className="p-5 text-center text-sm text-[#6E6E73]">Se caută...</div>
           ) : results.length === 0 ? (
-            <div className="p-3 text-center text-xs text-slate-400">Niciun rezultat găsit.</div>
+            <div
+              onClick={() => handleSubmit()}
+              className="p-5 text-center text-sm text-[#1D1D1F] hover:bg-[#F5F5F7] cursor-pointer transition-colors"
+            >
+              Apasă Enter pentru a deschide zona „{query}”
+            </div>
           ) : (
             results.map((item) => (
               <div
@@ -93,14 +193,11 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                   setIsOpen(false);
                   setQuery(item.label);
                 }}
-                className="px-3 py-2 hover:bg-slate-800 cursor-pointer border-b border-slate-800/80 last:border-none flex items-center justify-between text-xs"
+                className="px-5 py-3.5 hover:bg-[#F5F5F7] cursor-pointer border-b border-[#E5E5EA]/70 last:border-none flex items-center justify-between text-sm transition-colors"
               >
-                <div className="flex flex-col">
-                  <span className="font-medium text-slate-200">{item.label}</span>
-                  <span className="text-[10px] text-slate-400 font-mono">ID: {item.id}</span>
-                </div>
-                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-950 text-indigo-300 border border-slate-800">
-                  {item.kind}
+                <span className="font-medium text-[#1D1D1F] truncate pr-3">{item.label}</span>
+                <span className="text-xs px-3 py-1 rounded-full bg-[#F5F5F7] border border-[#E5E5EA] text-[#6E6E73] shrink-0">
+                  {getFriendlyKind(item.kind)}
                 </span>
               </div>
             ))

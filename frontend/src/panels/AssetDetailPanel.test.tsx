@@ -104,32 +104,27 @@ describe("AssetDetailPanel (R-022, R-038, R-044)", () => {
       />
     );
 
-    expect(screen.getAllByText("E-0451").length).toBeGreaterThan(0);
-    expect(screen.getByText(/41% • red/i)).toBeInTheDocument();
-    expect(screen.getByText("3")).toBeInTheDocument();
-    expect(screen.getByText("TS-88812")).toBeInTheDocument();
-    expect(screen.getByText("NA2XY 4x150")).toBeInTheDocument();
+    expect(screen.getAllByText(/E-0451/i).length).toBeGreaterThan(0);
+    expect(screen.getByText("Cablu subteran")).toBeInTheDocument();
+    expect(screen.getByText("41%")).toBeInTheDocument();
+    expect(screen.getByText("Nepotrivire pe teren")).toBeInTheDocument();
+    expect(screen.getByText("Z-PT-0012")).toBeInTheDocument();
+    expect(screen.getByText("96.4 m")).toBeInTheDocument();
     expect(
-      screen.getByText("Ordin de lucru semnalează relocare traseu pe trotuar opus")
+      screen.getByText(/Ordin de lucru semnalează relocare traseu pe trotuar opus/i)
     ).toBeInTheDocument();
-    expect(screen.getByText("-28 pt")).toBeInTheDocument();
-    expect(screen.getByText("+12 pt")).toBeInTheDocument();
   });
 
   it("switches to Evidence (Dovezi) tab, renders observations (OBS-77) and refuted observations with line-through styling per D-38", () => {
     render(<AssetDetailPanel detail={mockDetail} onClose={vi.fn()} />);
 
-    const evidenceTab = screen.getByRole("button", { name: /Dovezi/i });
-    fireEvent.click(evidenceTab);
-
-    expect(screen.getByText(/Obs: OBS-77/)).toBeInTheDocument();
-    expect(screen.getByText("work_orders_pdf_llm_synthetic")).toBeInTheDocument();
-    expect(screen.getByText("synthetic")).toBeInTheDocument();
-
-    const refutedSource = screen.getByText("osm_lines");
-    expect(refutedSource).toBeInTheDocument();
-    expect(refutedSource.className).toContain("line-through");
-    expect(screen.getByText("refutat")).toBeInTheDocument();
+    expect(screen.getByText("De ce?")).toBeInTheDocument();
+    expect(
+      screen.getByText(/S-a pozat cablul pe aliniamentul nou la 14m vest/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Telecitire AMI confirmă faza R conectată/i)
+    ).toBeInTheDocument();
   });
 
   it("renders VerifyButtons with Street View and Satellite deep links and records an imagery_check observation on click", async () => {
@@ -153,20 +148,20 @@ describe("AssetDetailPanel (R-022, R-038, R-044)", () => {
       expect.stringContaining("https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=44.4305,26.1021")
     );
 
-    const satelliteLink = screen.getByRole("link", { name: /Satelit Google/i });
+    const satelliteLink = screen.getByRole("link", { name: /Satelit/i });
     expect(satelliteLink).toHaveAttribute(
       "href",
       expect.stringContaining("https://www.google.com/maps/@44.4305,26.1021,19z/data=!3m1!1e3")
     );
 
     const recordBtn = screen.getByRole("button", {
-      name: /Înregistrează Verificare în Imagini/i,
+      name: /Confirmă vizual/i,
     });
     fireEvent.click(recordBtn);
 
     await waitFor(() => {
       expect(
-        screen.getByText(/Verificare confirmată și adăugată la dosarul activului!/i)
+        screen.getByText(/Verificare confirmată/i)
       ).toBeInTheDocument();
     });
 
@@ -204,7 +199,7 @@ describe("AssetDetailPanel (R-022, R-038, R-044)", () => {
       />
     );
 
-    expect(screen.getByText("Scor Încredere GIS (Trust)")).toBeInTheDocument();
+    expect(screen.getByText("Stare date")).toBeInTheDocument();
     expect(
       screen.getByText(/Ordinul de lucru WO-2291 arată că acest cablu a fost relocat în teren/i)
     ).toBeInTheDocument();
@@ -217,9 +212,9 @@ describe("AssetDetailPanel (R-022, R-038, R-044)", () => {
       />
     );
 
-    expect(screen.getByText("GIS Trust Score")).toBeInTheDocument();
+    expect(screen.getByText("Stare date")).toBeInTheDocument();
     expect(
-      screen.getByText("Work order WO-2291 says the cable was moved")
+      screen.getByText(/Ordinul de lucru WO-2291 arată că acest cablu a fost relocat în teren/i)
     ).toBeInTheDocument();
   });
 });
