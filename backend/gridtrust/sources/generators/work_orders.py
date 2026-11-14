@@ -61,7 +61,7 @@ class WorkOrderAdapter:
                     claim="position",
                     value={"route": "proposed", "offset_m": item["after"].get("offset_m", 14.2)},
                     extractor_confidence=0.92,
-                    position_sigma_m=3.0,  # Asset-linked surveyed work order
+                    position_sigma_m=3.0,  # Asset-linked surveyed work order per D-38
                     status="active",
                     raw_ref=RawRef(
                         uri=str(doc_path),
@@ -93,8 +93,111 @@ class WorkOrderAdapter:
                     observed_at=observed_date,
                     target_asset_id=asset_id,
                     claim="attribute",
-                    value=item["after"]["attrs"],
+                    value={
+                        "attribute": "conductor_type",
+                        "value": c_type,
+                        **item["after"]["attrs"],
+                    },
                     extractor_confidence=0.95,
+                    status="active",
+                    raw_ref=RawRef(
+                        uri=str(doc_path),
+                        page=1,
+                        snippet=snippet,
+                    ),
+                )
+                observations.append(obs)
+
+            elif kind == "removed_asset":
+                obs_counter += 1
+                wo_id = f"WO-{2310 + obs_counter}"
+                doc_path = bdir / f"{wo_id}.txt"
+                snippet = f"Demontare si casare activ vechi {asset_id}"
+                doc_content = (
+                    f"SOCIETATEA DE DISTRIBUTIE ENERGIE ELECTRICA\n"
+                    f"ORDIN DE LUCRU NR. {wo_id}\n"
+                    f"Data finalizarii: 2026-08-10\n"
+                    f"Target Asset: {asset_id}\n"
+                    f"Constatare in teren: {snippet}.\n"
+                )
+                doc_path.write_text(doc_content, encoding="utf-8")
+
+                obs = Observation(
+                    id=f"OBS-WO-{obs_counter:03d}",
+                    source_id="work_order",
+                    lineage_id=wo_id,
+                    observed_at=observed_date,
+                    target_asset_id=asset_id,
+                    claim="absent",
+                    value={"action": "removed"},
+                    extractor_confidence=0.95,
+                    status="active",
+                    raw_ref=RawRef(
+                        uri=str(doc_path),
+                        page=1,
+                        snippet=snippet,
+                    ),
+                )
+                observations.append(obs)
+
+            elif kind == "client_moved_pt":
+                obs_counter += 1
+                wo_id = f"WO-{2320 + obs_counter}"
+                doc_path = bdir / f"{wo_id}.txt"
+                parent_pt = item["after"].get("pt_id", "N-PT-0013")
+                snippet = f"Clientul {asset_id} realimentat din postul de transformare {parent_pt}"
+                doc_content = (
+                    f"SOCIETATEA DE DISTRIBUTIE ENERGIE ELECTRICA\n"
+                    f"ORDIN DE LUCRU NR. {wo_id}\n"
+                    f"Data finalizarii: 2026-07-22\n"
+                    f"Target Asset: {asset_id}\n"
+                    f"Constatare in teren: {snippet}.\n"
+                )
+                doc_path.write_text(doc_content, encoding="utf-8")
+
+                obs = Observation(
+                    id=f"OBS-WO-{obs_counter:03d}",
+                    source_id="work_order",
+                    lineage_id=wo_id,
+                    observed_at=observed_date,
+                    target_asset_id=asset_id,
+                    claim="connectivity",
+                    value={"parent": parent_pt},
+                    extractor_confidence=0.95,
+                    status="active",
+                    raw_ref=RawRef(
+                        uri=str(doc_path),
+                        page=1,
+                        snippet=snippet,
+                    ),
+                )
+                observations.append(obs)
+
+            elif kind in ("insert_pole", "new_prosumer_branch"):
+                obs_counter += 1
+                wo_id = f"WO-{2330 + obs_counter}"
+                doc_path = bdir / f"{wo_id}.txt"
+                snippet = f"Montat element nou de retea in teren {asset_id}"
+                doc_content = (
+                    f"SOCIETATEA DE DISTRIBUTIE ENERGIE ELECTRICA\n"
+                    f"ORDIN DE LUCRU NR. {wo_id}\n"
+                    f"Data finalizarii: 2026-08-30\n"
+                    f"Target Asset: {asset_id}\n"
+                    f"Constatare in teren: {snippet}.\n"
+                )
+                doc_path.write_text(doc_content, encoding="utf-8")
+
+                obs = Observation(
+                    id=f"OBS-WO-{obs_counter:03d}",
+                    source_id="work_order",
+                    lineage_id=wo_id,
+                    observed_at=observed_date,
+                    target_asset_id=None,  # Not in GIS
+                    geom=item["after"].get("geometry"),
+                    claim="exists",
+                    value={"kind": "pole", "new_asset_id": asset_id},
+                    extractor_confidence=0.90,
+                    position_sigma_m=1.0,  # As-built surveyed position
                     status="active",
                     raw_ref=RawRef(
                         uri=str(doc_path),
@@ -107,7 +210,6 @@ class WorkOrderAdapter:
         return observations
 
     def read(self, bronze_path: str) -> Iterable[Observation]:
-        # Reads bronze work order directory and parses observations
         bdir = Path(bronze_path)
         if not bdir.exists():
             return []
@@ -132,7 +234,7 @@ class WorkOrderAdapter:
                         claim="position" if "mutat" in snippet else "attribute",
                         value={"snippet": snippet},
                         extractor_confidence=0.90,
-                        position_sigma_m=3.0,
+                        position_sigma_m=1.0,  # As-built surveyed position
                         raw_ref=RawRef(uri=str(f), page=1, snippet=snippet),
                     )
                 )

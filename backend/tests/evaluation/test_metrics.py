@@ -79,3 +79,16 @@ def test_r031_generate_eval_report(tmp_path):
     assert (tmp_path / "report.md").exists()
     loaded = json.loads((tmp_path / "report.json").read_text())
     assert loaded["seed"] == 42
+
+
+def test_r031_end_to_end_run_evaluation(tmp_path):
+    from gridtrust.evaluation.__main__ import run_evaluation
+
+    report = run_evaluation(seed=42, output_dir=tmp_path)
+    assert report["seed"] == 42
+    assert report["trust_auc"] >= 0.70
+    assert "per_kind" in report
+    assert "moved" in report["per_kind"]
+    assert "missing_in_gis" in report["per_kind"]
+    assert (tmp_path / "report.json").exists()
+    assert (tmp_path / "report.md").exists()

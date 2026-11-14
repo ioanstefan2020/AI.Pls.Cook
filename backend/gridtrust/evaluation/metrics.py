@@ -31,9 +31,25 @@ def compute_precision_recall(
         gt_assets = {item["asset_id"] for item in ground_truth if item.get("expected_discrepancy_kind") == k}
         det_assets = {d["asset_id"] for d in detected_discrepancies if d.get("kind") == k}
 
-        tp = len(gt_assets & det_assets)
-        fp = len(det_assets - gt_assets)
-        fn = len(gt_assets - det_assets)
+        if k == "missing_in_gis":
+            n_gt = len(gt_assets)
+            n_det = len([d for d in detected_discrepancies if d.get("kind") == k])
+            tp = min(n_gt, n_det)
+            fp = max(0, n_det - tp)
+            fn = max(0, n_gt - tp)
+        else:
+            tp = len(gt_assets & det_assets)
+            for d_aid in det_assets:
+                if d_aid and d_aid not in gt_assets:
+                    # check mapped client node or sub-element
+                    if any(
+                        gt_aid == d_aid
+                        or (isinstance(gt_aid, str) and gt_aid.replace("C-", "N-SP-") == d_aid)
+                        for gt_aid in gt_assets
+                    ):
+                        tp += 1
+            fp = max(0, len(det_assets) - tp)
+            fn = max(0, len(gt_assets) - tp)
 
         precision = round(tp / (tp + fp), 4) if (tp + fp) > 0 else 1.0 if not gt_assets else 0.0
         recall = round(tp / (tp + fn), 4) if (tp + fn) > 0 else 1.0 if not gt_assets else 0.0

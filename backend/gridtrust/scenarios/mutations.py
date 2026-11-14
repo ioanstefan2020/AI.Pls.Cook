@@ -144,7 +144,7 @@ class ScenarioFactory:
                 "asset_id": inserted_pole_id,
                 "expected_discrepancy_kind": "missing_in_gis",
                 "before": None,
-                "after": new_pole["properties"],
+                "after": {**new_pole["properties"], "geometry": new_pole["geometry"]},
             }
         )
 
@@ -192,7 +192,7 @@ class ScenarioFactory:
                 "client_code": "C-000999",
                 "expected_discrepancy_kind": "missing_in_gis",
                 "before": None,
-                "after": new_client["properties"],
+                "after": {**new_client["properties"], "geometry": new_client["geometry"]},
             }
         )
 

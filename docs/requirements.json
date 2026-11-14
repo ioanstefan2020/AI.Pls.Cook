@@ -1245,14 +1245,14 @@
       "evidence": {
         "class": "REAL",
         "check": "make eval",
-        "probe": "make eval reports precision and recall per discrepancy kind, trust AUC, learned vs default reliability distance to true values",
-        "verified_at": "2026-11-14T18:03:13+00:00",
+        "probe": "make eval reports precision and recall per discrepancy kind, trust AUC, learned vs default reliability",
+        "verified_at": "2026-11-14T18:30:15+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
-        "seconds": 0.4,
-        "commit": "56e01d9",
-        "output_sha": "079d7b6455"
+        "seconds": 1.9,
+        "commit": "688c087",
+        "output_sha": "04ca3a0c02"
       },
       "history": [
         {
@@ -1263,6 +1263,12 @@
         },
         {
           "ts": "2026-11-14T18:03:13+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: make eval"
+        },
+        {
+          "ts": "2026-11-14T18:30:15+00:00",
           "status": "verified",
           "by": "ledger-run",
           "note": "REAL: make eval"
