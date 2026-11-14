@@ -898,14 +898,18 @@
         "dashboard"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
+        "class": "MOCKED",
+        "check": "python3 frontend/src/dashboard/verify_R_027.py",
         "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "verified_at": "2026-11-14T17:40:00+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.0,
+        "commit": "3ba6505",
+        "output_sha": "d84eb4bc83"
       },
       "history": [
         {
@@ -913,6 +917,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T17:40:00+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "MOCKED: python3 frontend/src/dashboard/verify_R_027.py"
         }
       ]
     },

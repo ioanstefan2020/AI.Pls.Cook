@@ -6,6 +6,7 @@ import { SearchBar } from "../panels/SearchBar";
 import { AssetDetailPanel } from "../panels/AssetDetailPanel";
 import { HeatmapToggle } from "../map/heatmap/HeatmapToggle";
 import { ReviewQueueModal } from "../review/ReviewQueueModal";
+import { DashboardModal } from "../dashboard/DashboardModal";
 import {
   LayerVisibilityState,
   DEFAULT_LAYER_VISIBILITY,
@@ -23,6 +24,7 @@ export const App: React.FC = () => {
   const [basemap, setBasemap] = useState<BasemapMode>("streets");
   const [heatmapEnabled, setHeatmapEnabled] = useState(true);
   const [isReviewQueueOpen, setIsReviewQueueOpen] = useState(false);
+  const [isDashboardOpen, setIsDashboardOpen] = useState(false);
   const [ghostDiffFeature, setGhostDiffFeature] = useState<ProposedChangeFeature | null>(null);
   const [layerVisibility, setLayerVisibility] = useState<LayerVisibilityState>(
     DEFAULT_LAYER_VISIBILITY
@@ -82,8 +84,7 @@ export const App: React.FC = () => {
   };
 
   // Live recoloring after a decision is approved
-  const handleDecisionApplied = async (decisionResult: any) => {
-    // Reload updated network and zones to reflect live trust recoloring
+  const handleDecisionApplied = async (_decisionResult: any) => {
     try {
       const [updatedNet, updatedZones] = await Promise.all([getNetwork(), getZones()]);
       setNetworkData(updatedNet);
@@ -116,8 +117,18 @@ export const App: React.FC = () => {
         {/* SEARCH BAR COMPONENT */}
         <SearchBar onSelectResult={handleSelectSearchResult} />
 
-        {/* CONTROLS: REVIEW QUEUE, HEATMAP, BASEMAP */}
+        {/* CONTROLS: DASHBOARD, REVIEW QUEUE, HEATMAP, BASEMAP */}
         <div className="flex items-center space-x-2.5">
+          {/* DASHBOARD MODAL BUTTON */}
+          <button
+            onClick={() => setIsDashboardOpen(true)}
+            className="px-3 py-1 rounded-md text-xs font-semibold bg-slate-750 hover:bg-slate-700 text-slate-200 border border-slate-600 flex items-center gap-1.5 transition-colors shadow-sm"
+            title="Deschide Tabloul de Bord cu KPIs și fiabilitate surse"
+          >
+            <span>📊</span>
+            <span>Dashboard</span>
+          </button>
+
           {/* REVIEW QUEUE BUTTON */}
           <button
             onClick={() => setIsReviewQueueOpen(true)}
@@ -214,6 +225,12 @@ export const App: React.FC = () => {
           onClose={() => setIsReviewQueueOpen(false)}
           onHighlightGhostDiff={setGhostDiffFeature}
           onDecisionApplied={handleDecisionApplied}
+        />
+
+        {/* DASHBOARD MODAL COMPONENT */}
+        <DashboardModal
+          isOpen={isDashboardOpen}
+          onClose={() => setIsDashboardOpen(false)}
         />
       </div>
     </div>

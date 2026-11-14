@@ -1,0 +1,341 @@
+import React, { useState, useEffect } from "react";
+import { getKPIs, getSources } from "../api/client";
+import type { KPIResponse, Source } from "../api/types";
+
+interface DashboardModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+interface ChangeFeedItem {
+  ts: string;
+  type: string;
+  text: string;
+  assets_changed: number;
+}
+
+interface SnapshotItem {
+  ts: string;
+  avg_trust: number;
+  zones_by_band: Record<string, number>;
+}
+
+export const DashboardModal: React.FC<DashboardModalProps> = ({ isOpen, onClose }) => {
+  const [kpis, setKpis] = useState<KPIResponse | null>(null);
+  const [sources, setSources] = useState<Source[]>([]);
+  const [changeFeed, setChangeFeed] = useState<ChangeFeedItem[]>([]);
+  const [snapshots, setSnapshots] = useState<SnapshotItem[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (isOpen) {
+      loadDashboardData();
+    }
+  }, [isOpen]);
+
+  async function loadDashboardData() {
+    setLoading(true);
+    try {
+      const [kpiRes, sourcesRes, changesRes] = await Promise.all([
+        getKPIs(),
+        getSources(),
+        fetch("/mock/changes.json").then((r) => r.json()).catch(() => ({ feed: [], snapshots: [] })),
+      ]);
+      setKpis(kpiRes);
+      setSources(sourcesRes.items);
+      setChangeFeed(changesRes.feed || []);
+      setSnapshots(changesRes.snapshots || []);
+    } catch (err) {
+      console.error("Failed to load dashboard data", err);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 font-sans text-slate-100">
+      <div className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-5xl h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+        {/* HEADER */}
+        <div className="px-6 py-4 bg-slate-850 border-b border-slate-700/80 flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <span className="p-2 rounded-lg bg-indigo-500/20 text-indigo-300 text-base">
+              📊
+            </span>
+            <div>
+              <h2 className="text-lg font-bold text-white leading-none">
+                Tablou de Bord GridTrust (KPIs &amp; Fiabilitate Surse)
+              </h2>
+              <span className="text-xs text-slate-400">
+                Metrici de încredere topologică, convergență bayesiană a surselor și evoluție istorică.
+              </span>
+            </div>
+          </div>
+          <button
+            onClick={onClose}
+            className="text-slate-400 hover:text-white p-1 text-2xl leading-none"
+          >
+            &times;
+          </button>
+        </div>
+
+        {/* BODY */}
+        <div className="flex-1 p-6 overflow-y-auto space-y-6">
+          {loading || !kpis ? (
+            <div className="h-full flex items-center justify-center text-slate-400">
+              <span className="animate-pulse">Se calculează statisticile de rețea...</span>
+            </div>
+          ) : (
+            <>
+              {/* 1. TOP STATS CARDS */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    Active Monitorizate
+                  </span>
+                  <div className="text-2xl font-bold text-white font-mono">
+                    {kpis.n_assets.toLocaleString()}
+                  </div>
+                  <span className="text-[11px] text-slate-400">Linii, noduri, transformatoare</span>
+                </div>
+
+                <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    Zone Deservire PT
+                  </span>
+                  <div className="text-2xl font-bold text-indigo-300 font-mono">
+                    {kpis.n_zones}
+                  </div>
+                  <span className="text-[11px] text-slate-400">Agregare critică per PT</span>
+                </div>
+
+                <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    Discrepanțe Deschise
+                  </span>
+                  <div className="text-2xl font-bold text-amber-400 font-mono">
+                    {kpis.open_discrepancies}
+                  </div>
+                  <span className="text-[11px] text-slate-400">În curs de revizuire / desk</span>
+                </div>
+
+                <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                    Rată Verificare 365z
+                  </span>
+                  <div className="text-2xl font-bold text-emerald-400 font-mono">
+                    {(kpis.pct_verified_365d * 100).toFixed(1)}%
+                  </div>
+                  <span className="text-[11px] text-slate-400">Dovezi validate în ultimul an</span>
+                </div>
+              </div>
+
+              {/* 2. ZONES BY BAND & DISCREPANCIES BY KIND */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Zones by band */}
+                <div className="p-5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                    Distribuție Zone după Nivel Încredere
+                  </h3>
+                  <div className="space-y-2 text-xs">
+                    <div className="flex justify-between items-center">
+                      <span className="flex items-center gap-2">
+                        <span className="w-3 h-3 rounded-full bg-emerald-500"></span>
+                        <span>Verde (&ge; 80% încredere ridicată)</span>
+                      </span>
+                      <span className="font-mono font-bold text-white">
+                        {kpis.zones_by_band.green || 0} zone
+                      </span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="flex items-center gap-2">
+                        <span className="w-3 h-3 rounded-full bg-amber-500"></span>
+                        <span>Galben (50-79% verificare recomandată)</span>
+                      </span>
+                      <span className="font-mono font-bold text-white">
+                        {kpis.zones_by_band.amber || 0} zone
+                      </span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="flex items-center gap-2">
+                        <span className="w-3 h-3 rounded-full bg-red-500"></span>
+                        <span>Roșu (&lt; 50% discrepanțe active)</span>
+                      </span>
+                      <span className="font-mono font-bold text-white">
+                        {kpis.zones_by_band.red || 0} zone
+                      </span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="flex items-center gap-2">
+                        <span className="w-3 h-3 rounded-full bg-slate-500 border border-dashed border-slate-400"></span>
+                        <span>Gri (Fără dovezi / date insuficiente)</span>
+                      </span>
+                      <span className="font-mono font-bold text-white">
+                        {kpis.zones_by_band.grey || 0} zone
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Discrepancies by kind */}
+                <div className="p-5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                    Discrepanțe după Tipul Detectat
+                  </h3>
+                  <div className="space-y-2.5 text-xs">
+                    {Object.entries(kpis.by_kind).map(([k, v]) => (
+                      <div key={k} className="space-y-1">
+                        <div className="flex justify-between text-slate-300">
+                          <span className="capitalize">{k.replace(/_/g, " ")}</span>
+                          <span className="font-mono font-semibold text-white">{v}</span>
+                        </div>
+                        <div className="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                          <div
+                            className="bg-indigo-500 h-full rounded-full"
+                            style={{
+                              width: `${Math.min(100, (v / (kpis.open_discrepancies || 1)) * 100)}%`,
+                            }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* 3. SOURCE RELIABILITY WITH CREDIBLE INTERVALS */}
+              <div className="p-5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-4">
+                <div className="flex justify-between items-center">
+                  <div>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                      Învățare Fiabilitate Surse (Model Bayesian Beta &bull; CI 90%)
+                    </h3>
+                    <span className="text-[11px] text-slate-400">
+                      Ponderile surselor sunt învățate continuu din deciziile confirmate de operatori.
+                    </span>
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  {sources.map((s) => {
+                    const meanVal = (s.mean ?? s.prior) * 100;
+                    const ciLow = s.ci90 ? s.ci90[0] * 100 : Math.max(0, meanVal - 15);
+                    const ciHigh = s.ci90 ? s.ci90[1] * 100 : Math.min(100, meanVal + 15);
+
+                    return (
+                      <div
+                        key={s.id}
+                        className="p-3 bg-slate-900 rounded-lg border border-slate-800 text-xs space-y-2"
+                      >
+                        <div className="flex justify-between items-center">
+                          <div className="flex items-center gap-2">
+                            <span className="font-bold text-white">{s.label || s.id}</span>
+                            {s.synthetic && (
+                              <span className="text-[10px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                                synthetic
+                              </span>
+                            )}
+                          </div>
+                          <div className="font-mono text-slate-300">
+                            Scor învățat:{" "}
+                            <strong className="text-indigo-400">{meanVal.toFixed(1)}%</strong>
+                            <span className="text-slate-400 text-[11px] ml-2">
+                              CI 90%: [{ciLow.toFixed(0)}% - {ciHigh.toFixed(0)}%]
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* INTERVAL VISUALIZATION BAR */}
+                        <div className="relative w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                          {/* Range highlight */}
+                          <div
+                            className="absolute top-0 bottom-0 bg-indigo-500/30 rounded"
+                            style={{
+                              left: `${ciLow}%`,
+                              width: `${Math.max(2, ciHigh - ciLow)}%`,
+                            }}
+                          />
+                          {/* Mean dot */}
+                          <div
+                            className="absolute top-0 bottom-0 w-1.5 bg-indigo-400 shadow-sm"
+                            style={{ left: `calc(${meanVal}% - 3px)` }}
+                          />
+                        </div>
+
+                        <div className="text-[11px] text-slate-400 flex justify-between">
+                          <span>
+                            Parametri Beta: &alpha;={s.alpha.toFixed(1)}, &beta;={s.beta.toFixed(1)}
+                          </span>
+                          <span>
+                            Observații: {s.n_obs ?? 0} &bull; Decizii corelate: {s.n_decisions ?? 0}
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 4. CHANGE FEED & TRUST OVER TIME */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Change Feed */}
+                <div className="p-5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                    Jurnal Schimbări &amp; Audit (Change Feed)
+                  </h3>
+                  <div className="space-y-2 text-xs max-h-48 overflow-y-auto">
+                    {changeFeed.length === 0 ? (
+                      <div className="text-slate-400">Nicio modificare recentă înregistrată.</div>
+                    ) : (
+                      changeFeed.map((c, idx) => (
+                        <div
+                          key={idx}
+                          className="p-2 rounded bg-slate-900 border border-slate-800/80 text-[11px] space-y-0.5"
+                        >
+                          <div className="flex justify-between text-slate-300">
+                            <span className="font-semibold text-indigo-300 capitalize">{c.type}</span>
+                            <span className="text-[10px] text-slate-400">
+                              {c.ts ? c.ts.split("T")[0] : ""}
+                            </span>
+                          </div>
+                          <div className="text-slate-200">{c.text}</div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+
+                {/* Trust over time snapshots */}
+                <div className="p-5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                    Evoluție Scor Mediu Încredere
+                  </h3>
+                  <div className="space-y-2 text-xs">
+                    {snapshots.length === 0 ? (
+                      <div className="text-slate-400">Niciun snapshot disponibil.</div>
+                    ) : (
+                      snapshots.map((s, idx) => (
+                        <div
+                          key={idx}
+                          className="flex items-center justify-between p-2 rounded bg-slate-900 border border-slate-800 text-[11px]"
+                        >
+                          <span className="text-slate-300 font-mono">
+                            {s.ts ? s.ts.split("T")[0] : "Inițial"}
+                          </span>
+                          <span className="font-bold text-emerald-400 font-mono">
+                            {s.avg_trust.toFixed(1)}% medie rețea
+                          </span>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
