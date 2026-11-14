@@ -44,6 +44,13 @@
 | D-40 | D-28 real sample go/no-go | real sample + fixture overlay: real KMZ ingested with ids N-S-*/E-S-* next to the fixture town in one NetworkModel; scripted demo case stays on fixture E-0451; DATA_MODE=fixture fallback | 2026-11-14 | T-01 p1 (p2 profile of Retea_JT_PTAB_7812.kmz) |
 | D-41 | engine wiring and demo reset | p2 owns TrustEngine wiring in api/engine/__init__.py (built from network.store.get_network, then set_trust_provider + set_evidence_lookup); gridtrust.engine.run_all(database=None) and gridtrust.db.reset_demo() provided by p2 for make demo-data | 2026-11-14 | p2 -> p1 18:43 |
 | D-42 | I-4 timing / p1 parked | keep-open-park: MVP done; I-4 stays open until Monday demo prep; humans test everything first, then plan improvements before more building | 2026-11-14 | H1 answer 19:50 |
+| D-43 | D-42 imagery source (amends D8) | automated detection on Mapillary images (CC BY-SA) with our own pretrained detector plus Mapillary's detections, and our own geotagged photos; Google Street View only embedded for humans (Maps Embed API), never downloaded or analysed | 2026-11-14 | human |
+| D-44 | D-43 team round 2 | 4 agents p1-p4; p5 retired; H2 runs only p2; V-5 goes to p4 | 2026-11-14 | human |
+| D-45 | D-44 branches round 2 (amends D-35) | one branch per task feat/T-xx-name from latest dev; ship hook pushes the branch; PR to dev; p1 merges within 30 min after make test and make lint, else the owner merges after the same checks; main moved only by p1 | 2026-11-14 | human |
+| D-46 | D-45 keys | MAPILLARY_TOKEN and GOOGLE_MAPS_API_KEY in .env (empty until H1 pastes them); Mapillary token server-only; only the referrer-restricted Maps Embed key reaches the browser | 2026-11-14 | human |
+| D-47 | D-46 demo story | detections build an as-observed GIS map; a documented-edit legacy file is uploaded and compared; second proof: real PPC KMZ vs the same detections; demo area decided by T-50 coverage check | 2026-11-14 | human |
+| D-48 | D-47 real mode | DATA_MODE=real: no synthetic evidence; synthetic generators only for tests and the fixture fallback | 2026-11-14 | human |
+| D-49 | D-48 UI base | round 2 UI builds on feat/minimal-ui (merged in dev 4c9b159); round 1 saved as tag round1-final | 2026-11-14 | human |
 
 ## Kit changes
 

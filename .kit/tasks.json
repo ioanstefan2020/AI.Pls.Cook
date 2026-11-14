@@ -1,855 +1,1325 @@
 {
-  "tasks": [
-    {
-      "id": "T-00",
-      "title": "Skeleton with every dependency: make dev (API + Vite), make test, make lint, make demo on $PORT, /api/health, network contracts + NetworkModel protocol with fixture impl, .env.example",
-      "owner": "p1",
-      "deps": [],
-      "paths": [
-        ".env.example",
-        "backend/pyproject.toml",
-        "backend/uv.lock",
-        "backend/.python-version",
-        "frontend/package.json",
-        "frontend/package-lock.json",
-        "frontend/vite.config.ts",
-        "Makefile",
-        "backend/gridtrust/contracts/network.py",
-        "backend/gridtrust/api/__init__.py",
-        "backend/gridtrust/main.py"
-      ],
-      "size": "S",
-      "wave": 0,
-      "priority": "must",
-      "req": [
-        "R-001",
-        "R-002"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-01",
-      "title": "Profile the PPC sample (layers, CRS, fields, null rates, ID/date fields, counts per kind) -> sample-profile.md + proposed sample_mapping.yaml + go/no-go decision (real / overlay / fixture)",
-      "owner": "p1",
-      "deps": [
-        "T-00"
-      ],
-      "paths": [
-        "backend/gridtrust/ingest/profile.py",
-        "docs/research/sample-profile.md"
-      ],
-      "size": "S",
-      "wave": 0,
-      "priority": "must",
-      "req": [
-        "R-003"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-02",
-      "title": "Evidence contracts, source priors, trust config + TrustProvider protocol",
-      "owner": "p2",
-      "deps": [],
-      "paths": [
-        "backend/gridtrust/contracts/evidence.py",
-        "config/sources.yaml",
-        "config/trust.yaml"
-      ],
-      "size": "S",
-      "wave": 0,
-      "priority": "must",
-      "req": [
-        "R-010"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-03",
-      "title": "App shell, MapLibre map, streets/satellite basemap switch, renders mock GeoJSON ",
-      "owner": "p3",
-      "deps": [],
-      "paths": [
-        "frontend/src/app/**",
-        "frontend/src/map/**",
-        "frontend/public/mock/**"
-      ],
-      "size": "S",
-      "wave": 0,
-      "priority": "must",
-      "req": [
-        "R-020"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-04",
-      "title": "\"Mini town\" fixture in contract format: 1 MV feeder, 3 PTs, ~60 poles, boxes, LE",
-      "owner": "p4",
-      "deps": [],
-      "paths": [
-        "data/fixtures/mini/**",
-        "backend/gridtrust/scenarios/fixture.py"
-      ],
-      "size": "M",
-      "wave": 0,
-      "priority": "must",
-      "req": [
-        "R-028"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "V-1",
-      "title": "Playwright skeleton of the demo script against mocks",
-      "owner": "p5",
-      "deps": [],
-      "paths": [
-        "tests/e2e/**"
-      ],
-      "size": "S",
-      "wave": 0,
-      "priority": "must",
-      "req": [
-        "R-039"
-      ],
-      "skill": "verifier"
-    },
-    {
-      "id": "I-1",
-      "title": "README skeleton, demo script draft, pitch outline",
-      "owner": "p1",
-      "deps": [],
-      "paths": [
-        "README.md",
-        "docs/DEMO.md",
-        "docs/PITCH.md"
-      ],
-      "size": "S",
-      "wave": 0,
-      "priority": "must",
-      "req": [
-        "R-040"
-      ],
-      "skill": "integrator"
-    },
-    {
-      "id": "T-10",
-      "title": "Sample \u2192 network model (all kinds, CRS normalise, field mapping YAML; fixture lo",
-      "owner": "p1",
-      "deps": [
-        "T-01"
-      ],
-      "paths": [
-        "backend/gridtrust/ingest/**",
-        "config/sample_mapping.yaml"
-      ],
-      "size": "M",
-      "wave": 1,
-      "priority": "must",
-      "req": [
-        "R-003",
-        "R-004"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-11",
-      "title": "Topology graph (explicit or snapped), voltage hierarchy, zones = PT service area",
-      "owner": "p1",
-      "deps": [
-        "T-10"
-      ],
-      "paths": [
-        "backend/gridtrust/network/**"
-      ],
-      "size": "M",
-      "wave": 1,
-      "priority": "must",
-      "req": [
-        "R-005",
-        "R-006"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-12",
-      "title": "/api/network, /assets/{id}, /zones, /search; serve the frontend build",
-      "owner": "p1",
-      "deps": [
-        "T-11",
-        "T-02"
-      ],
-      "paths": [
-        "backend/gridtrust/api/network/**"
-      ],
-      "size": "M",
-      "wave": 1,
-      "priority": "must",
-      "req": [
-        "R-007",
-        "R-008"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-20",
-      "title": "PostgreSQL+PostGIS lake (schemas bronze/silver/gold), docker-compose db, source registry, observation store, POST /api/observations",
-      "owner": "p2",
-      "deps": [
-        "T-02"
-      ],
-      "paths": [
-        "backend/gridtrust/lake/**",
-        "backend/gridtrust/db/**",
-        "docker-compose.yml"
-      ],
-      "size": "M",
-      "wave": 1,
-      "priority": "must",
-      "req": [
-        "R-011"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-21",
-      "title": "Matcher (ID \u2192 spatial per \u03c3 \u2192 topological), the 6 discrepancy kinds, <1 m ignore",
-      "owner": "p2",
-      "deps": [
-        "T-20",
-        "T-04",
-        "T-00",
-        "T-02"
-      ],
-      "paths": [
-        "backend/gridtrust/engine/match.py",
-        "backend/gridtrust/engine/discrepancy.py"
-      ],
-      "size": "L",
-      "wave": 1,
-      "priority": "must",
-      "req": [
-        "R-012",
-        "R-013"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-22",
-      "title": "Trust fusion exactly as in section 8, bands, coverage, propagation, zone aggrega",
-      "owner": "p2",
-      "deps": [
-        "T-21",
-        "T-00",
-        "T-02"
-      ],
-      "paths": [
-        "backend/gridtrust/engine/trust.py"
-      ],
-      "size": "M",
-      "wave": 1,
-      "priority": "must",
-      "req": [
-        "R-014",
-        "R-015"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-30",
-      "title": "Layers and symbology: distinct icons per node kind, voltage colours, LEA solid /",
-      "owner": "p3",
-      "deps": [
-        "T-03"
-      ],
-      "paths": [
-        "frontend/src/map/**"
-      ],
-      "size": "M",
-      "wave": 1,
-      "priority": "must",
-      "req": [
-        "R-021"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-31",
-      "title": "Click \u2192 side panel (attributes, TechSpec, trust gauge + band + coverage, evidenc",
-      "owner": "p3",
-      "deps": [
-        "T-30"
-      ],
-      "paths": [
-        "frontend/src/panels/**",
-        "frontend/src/api/**"
-      ],
-      "size": "M",
-      "wave": 1,
-      "priority": "must",
-      "req": [
-        "R-022",
-        "R-023"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-32",
-      "title": "Zone trust heatmap with a grey hatch for no evidence; toggle",
-      "owner": "p3",
-      "deps": [
-        "T-30"
-      ],
-      "paths": [
-        "frontend/src/map/heatmap/**"
-      ],
-      "size": "S",
-      "wave": 1,
-      "priority": "must",
-      "req": [
-        "R-024"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-40",
-      "title": "Scenario factory: seeded mutations of 7 kinds (move 5\u201330 m, insert pole 145A, LE",
-      "owner": "p4",
-      "deps": [
-        "T-04",
-        "T-00",
-        "T-02"
-      ],
-      "paths": [
-        "backend/gridtrust/scenarios/**"
-      ],
-      "size": "L",
-      "wave": 1,
-      "priority": "must",
-      "req": [
-        "R-029"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-41",
-      "title": "Evidence from truth with per-source noise: work orders (Romanian text), ATR/PIF ",
-      "owner": "p4",
-      "deps": [
-        "T-40",
-        "T-02"
-      ],
-      "paths": [
-        "backend/gridtrust/sources/generators/**"
-      ],
-      "size": "M",
-      "wave": 1,
-      "priority": "must",
-      "req": [
-        "R-030"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-23",
-      "title": "Decisions (3 lanes, batch approve), hash-chained audit log, rescore, Beta update",
-      "owner": "p2",
-      "deps": [
-        "T-22"
-      ],
-      "paths": [
-        "backend/gridtrust/engine/review.py",
-        "backend/gridtrust/engine/reliability.py",
-        "backend/gridtrust/api/engine/**"
-      ],
-      "size": "M",
-      "wave": 2,
-      "priority": "must",
-      "req": [
-        "R-016",
-        "R-017",
-        "R-018"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-25",
-      "title": "/api/kpis, /api/changes, trust snapshots over time",
-      "owner": "p2",
-      "deps": [
-        "T-23"
-      ],
-      "paths": [
-        "backend/gridtrust/engine/kpis.py"
-      ],
-      "size": "S",
-      "wave": 2,
-      "priority": "must",
-      "req": [
-        "R-019"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-24",
-      "title": "Meters per PT vs GIS clients; reverse flow without a GIS prosumer; outage co-occ",
-      "owner": "p2",
-      "deps": [
-        "T-21",
-        "T-41"
-      ],
-      "paths": [
-        "backend/gridtrust/engine/meters.py"
-      ],
-      "size": "M",
-      "wave": 2,
-      "priority": "should",
-      "req": [
-        "R-032"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-13",
-      "title": "/api/trace: path to PT, length, path trust; low trust \u2192 top-3 candidate PTs (net",
-      "owner": "p1",
-      "deps": [
-        "T-11",
-        "T-22"
-      ],
-      "paths": [
-        "backend/gridtrust/network/trace.py",
-        "backend/gridtrust/api/network/trace.py"
-      ],
-      "size": "M",
-      "wave": 2,
-      "priority": "should",
-      "req": [
-        "R-033"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-14",
-      "title": "/api/fieldwork: field-check tasks grouped by PT, priority \u03a3(1\u2212trust)\u00b7impact, nea",
-      "owner": "p2",
-      "deps": [
-        "T-13",
-        "T-23"
-      ],
-      "paths": [
-        "backend/gridtrust/fieldwork/**"
-      ],
-      "size": "M",
-      "wave": 2,
-      "priority": "should",
-      "req": [
-        "R-034"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-15",
-      "title": "Change-set export",
-      "owner": "p2",
-      "deps": [
-        "T-23"
-      ],
-      "paths": [
-        "backend/gridtrust/api/engine/export.py"
-      ],
-      "size": "S",
-      "wave": 2,
-      "priority": "should",
-      "req": [
-        "R-035"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-17",
-      "title": "`make demo-data`: ingest + scenario + evidence + engine on the real sample (fixt",
-      "owner": "p1",
-      "deps": [
-        "T-12",
-        "T-23",
-        "T-41"
-      ],
-      "paths": [
-        "Makefile",
-        "backend/gridtrust/demo.py"
-      ],
-      "size": "S",
-      "wave": 2,
-      "priority": "must",
-      "req": [
-        "R-009"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-33",
-      "title": "Review queue (filters zone/kind/lane/confidence), GIS-vs-proposed table, ghost d",
-      "owner": "p3",
-      "deps": [
-        "T-31"
-      ],
-      "paths": [
-        "frontend/src/review/**"
-      ],
-      "size": "M",
-      "wave": 2,
-      "priority": "must",
-      "req": [
-        "R-025",
-        "R-026"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-34",
-      "title": "Dashboard: KPIs, zones by band, discrepancies by kind, source reliability bars w",
-      "owner": "p3",
-      "deps": [
-        "T-31"
-      ],
-      "paths": [
-        "frontend/src/dashboard/**"
-      ],
-      "size": "M",
-      "wave": 2,
-      "priority": "must",
-      "req": [
-        "R-027"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-35",
-      "title": "Trace view: path highlight house \u2192 PT with distance; candidate list when low tru",
-      "owner": "p3",
-      "deps": [
-        "T-31"
-      ],
-      "paths": [
-        "frontend/src/map/trace/**"
-      ],
-      "size": "S",
-      "wave": 2,
-      "priority": "should",
-      "req": [
-        "R-033"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-42",
-      "title": "`make eval`: precision/recall per kind, trust separation (AUC mutated vs clean),",
-      "owner": "p4",
-      "deps": [
-        "T-41",
-        "T-21"
-      ],
-      "paths": [
-        "backend/gridtrust/evaluation/**"
-      ],
-      "size": "M",
-      "wave": 2,
-      "priority": "should",
-      "req": [
-        "R-031"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-43",
-      "title": "Gemini parser (structured JSON, Romanian prompt) \u2192 Observations with q_e and sni",
-      "owner": "p4",
-      "deps": [
-        "T-41",
-        "T-02"
-      ],
-      "paths": [
-        "backend/gridtrust/sources/llm/**",
-        "data/cache/llm/**"
-      ],
-      "size": "M",
-      "wave": 2,
-      "priority": "should",
-      "req": [
-        "R-036"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-44",
-      "title": "`/field` PWA: geolocate, nearest assets, my tasks, trace + navigate, photo repor",
-      "owner": "p4",
-      "deps": [
-        "T-03"
-      ],
-      "paths": [
-        "frontend/src/field/**"
-      ],
-      "size": "M",
-      "wave": 2,
-      "priority": "should",
-      "req": [
-        "R-037"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-36",
-      "title": "\"Verify\" buttons: Street View / satellite deep links; reviewer records \"checked ",
-      "owner": "p3",
-      "deps": [
-        "T-31"
-      ],
-      "paths": [
-        "frontend/src/panels/verify/**"
-      ],
-      "size": "S",
-      "wave": 3,
-      "priority": "should",
-      "req": [
-        "R-038"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-45",
-      "title": "OSM Overpass power features + Mapillary utility-pole detections for the bbox \u2192 O",
-      "owner": "p4",
-      "deps": [
-        "T-20"
-      ],
-      "paths": [
-        "backend/gridtrust/sources/external/**"
-      ],
-      "size": "M",
-      "wave": 3,
-      "priority": "nice",
-      "req": [
-        "R-041"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-46",
-      "title": "Field photo \u2192 Gemini vision \u2192 attribute observations",
-      "owner": "p4",
-      "deps": [
-        "T-43",
-        "T-44"
-      ],
-      "paths": [
-        "backend/gridtrust/sources/vision/**"
-      ],
-      "size": "S",
-      "wave": 3,
-      "priority": "nice",
-      "req": [
-        "R-042"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-16",
-      "title": "N-1 view: for an MV fault, zones an alternate path can supply (only if the sampl",
-      "owner": "p1",
-      "deps": [
-        "T-11"
-      ],
-      "paths": [
-        "backend/gridtrust/network/n1.py"
-      ],
-      "size": "M",
-      "wave": 3,
-      "priority": "nice",
-      "req": [
-        "R-043"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-26",
-      "title": "Explanation sentences RO/EN from templates",
-      "owner": "p2",
-      "deps": [
-        "T-22"
-      ],
-      "paths": [
-        "backend/gridtrust/engine/explain.py"
-      ],
-      "size": "S",
-      "wave": 3,
-      "priority": "nice",
-      "req": [
-        "R-044"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "T-37",
-      "title": "RO/EN toggle, dark mode, loading/empty states",
-      "owner": "p3",
-      "deps": [
-        "T-34"
-      ],
-      "paths": [
-        "frontend/src/app/theme/**"
-      ],
-      "size": "S",
-      "wave": 3,
-      "priority": "nice",
-      "req": [
-        "R-044"
-      ],
-      "skill": ""
-    },
-    {
-      "id": "I-2",
-      "title": "integrate/verify wave 1",
-      "owner": "p1",
-      "deps": [
-        "T-10",
-        "T-11",
-        "T-12",
-        "T-20",
-        "T-21",
-        "T-22",
-        "T-30",
-        "T-31",
-        "T-32",
-        "T-40",
-        "T-41"
-      ],
-      "paths": [
-        "README.md",
-        "docs/DEMO.md",
-        "docs/PITCH.md"
-      ],
-      "size": "S",
-      "wave": 2,
-      "priority": "must",
-      "req": [
-        "R-040"
-      ],
-      "skill": "integrator"
-    },
-    {
-      "id": "I-3",
-      "title": "integrate/verify wave 2",
-      "owner": "p1",
-      "deps": [
-        "T-23",
-        "T-25",
-        "T-17",
-        "T-33",
-        "T-34"
-      ],
-      "paths": [
-        "README.md",
-        "docs/DEMO.md",
-        "docs/PITCH.md"
-      ],
-      "size": "S",
-      "wave": 3,
-      "priority": "must",
-      "req": [
-        "R-040"
-      ],
-      "skill": "integrator"
-    },
-    {
-      "id": "I-4",
-      "title": "Final demo rehearsal + fallback video checklist + pitch (docs/PITCH.md)",
-      "owner": "p1",
-      "deps": [
-        "I-3"
-      ],
-      "paths": [
-        "README.md",
-        "docs/DEMO.md",
-        "docs/PITCH.md"
-      ],
-      "size": "S",
-      "wave": 3,
-      "priority": "must",
-      "req": [
-        "R-040"
-      ],
-      "skill": "integrator"
-    },
-    {
-      "id": "V-2",
-      "title": "integrate/verify wave 1 + clean-clone smoke from p5 clone",
-      "owner": "p5",
-      "deps": [
-        "T-10",
-        "T-11",
-        "T-12",
-        "T-20",
-        "T-21",
-        "T-22",
-        "T-30",
-        "T-31",
-        "T-32",
-        "T-40",
-        "T-41"
-      ],
-      "paths": [
-        "tests/e2e/**"
-      ],
-      "size": "S",
-      "wave": 2,
-      "priority": "must",
-      "req": [
-        "R-039"
-      ],
-      "skill": "verifier"
-    },
-    {
-      "id": "V-3",
-      "title": "integrate/verify wave 2 + clean-clone smoke from p5 clone",
-      "owner": "p4",
-      "deps": [
-        "T-23",
-        "T-25",
-        "T-17",
-        "T-33",
-        "T-34"
-      ],
-      "paths": [
-        "tests/e2e/**"
-      ],
-      "size": "S",
-      "wave": 3,
-      "priority": "must",
-      "req": [
-        "R-039"
-      ],
-      "skill": "verifier"
-    },
-    {
-      "id": "V-4",
-      "title": "final demo path + clean-clone smoke from p5 clone + offline rehearsal",
-      "owner": "p4",
-      "deps": [
-        "V-3"
-      ],
-      "paths": [
-        "tests/e2e/**"
-      ],
-      "size": "S",
-      "wave": 3,
-      "priority": "must",
-      "req": [
-        "R-039"
-      ],
-      "skill": "verifier"
-    }
-  ]
+ "tasks": [
+  {
+   "id": "T-00",
+   "title": "Skeleton with every dependency: make dev (API + Vite), make test, make lint, make demo on $PORT, /api/health, network contracts + NetworkModel protocol with fixture impl, .env.example",
+   "owner": "p1",
+   "deps": [],
+   "paths": [
+    ".env.example",
+    "backend/pyproject.toml",
+    "backend/uv.lock",
+    "backend/.python-version",
+    "frontend/package.json",
+    "frontend/package-lock.json",
+    "frontend/vite.config.ts",
+    "Makefile",
+    "backend/gridtrust/contracts/network.py",
+    "backend/gridtrust/api/__init__.py",
+    "backend/gridtrust/main.py"
+   ],
+   "size": "S",
+   "wave": 0,
+   "priority": "must",
+   "req": [
+    "R-001",
+    "R-002"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-01",
+   "title": "Profile the PPC sample (layers, CRS, fields, null rates, ID/date fields, counts per kind) -> sample-profile.md + proposed sample_mapping.yaml + go/no-go decision (real / overlay / fixture)",
+   "owner": "p1",
+   "deps": [
+    "T-00"
+   ],
+   "paths": [
+    "backend/gridtrust/ingest/profile.py",
+    "docs/research/sample-profile.md"
+   ],
+   "size": "S",
+   "wave": 0,
+   "priority": "must",
+   "req": [
+    "R-003"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-02",
+   "title": "Evidence contracts, source priors, trust config + TrustProvider protocol",
+   "owner": "p2",
+   "deps": [],
+   "paths": [
+    "backend/gridtrust/contracts/evidence.py",
+    "config/sources.yaml",
+    "config/trust.yaml"
+   ],
+   "size": "S",
+   "wave": 0,
+   "priority": "must",
+   "req": [
+    "R-010"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-03",
+   "title": "App shell, MapLibre map, streets/satellite basemap switch, renders mock GeoJSON ",
+   "owner": "p3",
+   "deps": [],
+   "paths": [
+    "frontend/src/app/**",
+    "frontend/src/map/**",
+    "frontend/public/mock/**"
+   ],
+   "size": "S",
+   "wave": 0,
+   "priority": "must",
+   "req": [
+    "R-020"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-04",
+   "title": "\"Mini town\" fixture in contract format: 1 MV feeder, 3 PTs, ~60 poles, boxes, LE",
+   "owner": "p4",
+   "deps": [],
+   "paths": [
+    "data/fixtures/mini/**",
+    "backend/gridtrust/scenarios/fixture.py"
+   ],
+   "size": "M",
+   "wave": 0,
+   "priority": "must",
+   "req": [
+    "R-028"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "V-1",
+   "title": "Playwright skeleton of the demo script against mocks",
+   "owner": "p4",
+   "deps": [],
+   "paths": [
+    "tests/e2e/**"
+   ],
+   "size": "S",
+   "wave": 0,
+   "priority": "must",
+   "req": [
+    "R-039"
+   ],
+   "skill": "verifier"
+  },
+  {
+   "id": "I-1",
+   "title": "README skeleton, demo script draft, pitch outline",
+   "owner": "p1",
+   "deps": [],
+   "paths": [
+    "README.md",
+    "docs/DEMO.md",
+    "docs/PITCH.md"
+   ],
+   "size": "S",
+   "wave": 0,
+   "priority": "must",
+   "req": [
+    "R-040"
+   ],
+   "skill": "integrator"
+  },
+  {
+   "id": "T-10",
+   "title": "Sample \u2192 network model (all kinds, CRS normalise, field mapping YAML; fixture lo",
+   "owner": "p1",
+   "deps": [
+    "T-01"
+   ],
+   "paths": [
+    "backend/gridtrust/ingest/**",
+    "config/sample_mapping.yaml"
+   ],
+   "size": "M",
+   "wave": 1,
+   "priority": "must",
+   "req": [
+    "R-003",
+    "R-004"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-11",
+   "title": "Topology graph (explicit or snapped), voltage hierarchy, zones = PT service area",
+   "owner": "p1",
+   "deps": [
+    "T-10"
+   ],
+   "paths": [
+    "backend/gridtrust/network/**"
+   ],
+   "size": "M",
+   "wave": 1,
+   "priority": "must",
+   "req": [
+    "R-005",
+    "R-006"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-12",
+   "title": "/api/network, /assets/{id}, /zones, /search; serve the frontend build",
+   "owner": "p1",
+   "deps": [
+    "T-11",
+    "T-02"
+   ],
+   "paths": [
+    "backend/gridtrust/api/network/**"
+   ],
+   "size": "M",
+   "wave": 1,
+   "priority": "must",
+   "req": [
+    "R-007",
+    "R-008"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-20",
+   "title": "PostgreSQL+PostGIS lake (schemas bronze/silver/gold), docker-compose db, source registry, observation store, POST /api/observations",
+   "owner": "p2",
+   "deps": [
+    "T-02"
+   ],
+   "paths": [
+    "backend/gridtrust/lake/**",
+    "backend/gridtrust/db/**",
+    "docker-compose.yml"
+   ],
+   "size": "M",
+   "wave": 1,
+   "priority": "must",
+   "req": [
+    "R-011"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-21",
+   "title": "Matcher (ID \u2192 spatial per \u03c3 \u2192 topological), the 6 discrepancy kinds, <1 m ignore",
+   "owner": "p2",
+   "deps": [
+    "T-20",
+    "T-04",
+    "T-00",
+    "T-02"
+   ],
+   "paths": [
+    "backend/gridtrust/engine/match.py",
+    "backend/gridtrust/engine/discrepancy.py"
+   ],
+   "size": "L",
+   "wave": 1,
+   "priority": "must",
+   "req": [
+    "R-012",
+    "R-013"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-22",
+   "title": "Trust fusion exactly as in section 8, bands, coverage, propagation, zone aggrega",
+   "owner": "p2",
+   "deps": [
+    "T-21",
+    "T-00",
+    "T-02"
+   ],
+   "paths": [
+    "backend/gridtrust/engine/trust.py"
+   ],
+   "size": "M",
+   "wave": 1,
+   "priority": "must",
+   "req": [
+    "R-014",
+    "R-015"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-30",
+   "title": "Layers and symbology: distinct icons per node kind, voltage colours, LEA solid /",
+   "owner": "p3",
+   "deps": [
+    "T-03"
+   ],
+   "paths": [
+    "frontend/src/map/**"
+   ],
+   "size": "M",
+   "wave": 1,
+   "priority": "must",
+   "req": [
+    "R-021"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-31",
+   "title": "Click \u2192 side panel (attributes, TechSpec, trust gauge + band + coverage, evidenc",
+   "owner": "p3",
+   "deps": [
+    "T-30"
+   ],
+   "paths": [
+    "frontend/src/panels/**",
+    "frontend/src/api/**"
+   ],
+   "size": "M",
+   "wave": 1,
+   "priority": "must",
+   "req": [
+    "R-022",
+    "R-023"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-32",
+   "title": "Zone trust heatmap with a grey hatch for no evidence; toggle",
+   "owner": "p3",
+   "deps": [
+    "T-30"
+   ],
+   "paths": [
+    "frontend/src/map/heatmap/**"
+   ],
+   "size": "S",
+   "wave": 1,
+   "priority": "must",
+   "req": [
+    "R-024"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-40",
+   "title": "Scenario factory: seeded mutations of 7 kinds (move 5\u201330 m, insert pole 145A, LE",
+   "owner": "p4",
+   "deps": [
+    "T-04",
+    "T-00",
+    "T-02"
+   ],
+   "paths": [
+    "backend/gridtrust/scenarios/**"
+   ],
+   "size": "L",
+   "wave": 1,
+   "priority": "must",
+   "req": [
+    "R-029"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-41",
+   "title": "Evidence from truth with per-source noise: work orders (Romanian text), ATR/PIF ",
+   "owner": "p4",
+   "deps": [
+    "T-40",
+    "T-02"
+   ],
+   "paths": [
+    "backend/gridtrust/sources/generators/**"
+   ],
+   "size": "M",
+   "wave": 1,
+   "priority": "must",
+   "req": [
+    "R-030"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-23",
+   "title": "Decisions (3 lanes, batch approve), hash-chained audit log, rescore, Beta update",
+   "owner": "p2",
+   "deps": [
+    "T-22"
+   ],
+   "paths": [
+    "backend/gridtrust/engine/review.py",
+    "backend/gridtrust/engine/reliability.py",
+    "backend/gridtrust/api/engine/**"
+   ],
+   "size": "M",
+   "wave": 2,
+   "priority": "must",
+   "req": [
+    "R-016",
+    "R-017",
+    "R-018"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-25",
+   "title": "/api/kpis, /api/changes, trust snapshots over time",
+   "owner": "p2",
+   "deps": [
+    "T-23"
+   ],
+   "paths": [
+    "backend/gridtrust/engine/kpis.py"
+   ],
+   "size": "S",
+   "wave": 2,
+   "priority": "must",
+   "req": [
+    "R-019"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-24",
+   "title": "Meters per PT vs GIS clients; reverse flow without a GIS prosumer; outage co-occ",
+   "owner": "p2",
+   "deps": [
+    "T-21",
+    "T-41"
+   ],
+   "paths": [
+    "backend/gridtrust/engine/meters.py"
+   ],
+   "size": "M",
+   "wave": 2,
+   "priority": "should",
+   "req": [
+    "R-032"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-13",
+   "title": "/api/trace: path to PT, length, path trust; low trust \u2192 top-3 candidate PTs (net",
+   "owner": "p1",
+   "deps": [
+    "T-11",
+    "T-22"
+   ],
+   "paths": [
+    "backend/gridtrust/network/trace.py",
+    "backend/gridtrust/api/network/trace.py"
+   ],
+   "size": "M",
+   "wave": 2,
+   "priority": "should",
+   "req": [
+    "R-033"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-14",
+   "title": "/api/fieldwork: field-check tasks grouped by PT, priority \u03a3(1\u2212trust)\u00b7impact, nea",
+   "owner": "p2",
+   "deps": [
+    "T-13",
+    "T-23"
+   ],
+   "paths": [
+    "backend/gridtrust/fieldwork/**"
+   ],
+   "size": "M",
+   "wave": 2,
+   "priority": "should",
+   "req": [
+    "R-034"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-15",
+   "title": "Change-set export",
+   "owner": "p2",
+   "deps": [
+    "T-23"
+   ],
+   "paths": [
+    "backend/gridtrust/api/engine/export.py"
+   ],
+   "size": "S",
+   "wave": 2,
+   "priority": "should",
+   "req": [
+    "R-035"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-17",
+   "title": "`make demo-data`: ingest + scenario + evidence + engine on the real sample (fixt",
+   "owner": "p1",
+   "deps": [
+    "T-12",
+    "T-23",
+    "T-41"
+   ],
+   "paths": [
+    "Makefile",
+    "backend/gridtrust/demo.py"
+   ],
+   "size": "S",
+   "wave": 2,
+   "priority": "must",
+   "req": [
+    "R-009"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-33",
+   "title": "Review queue (filters zone/kind/lane/confidence), GIS-vs-proposed table, ghost d",
+   "owner": "p3",
+   "deps": [
+    "T-31"
+   ],
+   "paths": [
+    "frontend/src/review/**"
+   ],
+   "size": "M",
+   "wave": 2,
+   "priority": "must",
+   "req": [
+    "R-025",
+    "R-026"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-34",
+   "title": "Dashboard: KPIs, zones by band, discrepancies by kind, source reliability bars w",
+   "owner": "p3",
+   "deps": [
+    "T-31"
+   ],
+   "paths": [
+    "frontend/src/dashboard/**"
+   ],
+   "size": "M",
+   "wave": 2,
+   "priority": "must",
+   "req": [
+    "R-027"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-35",
+   "title": "Trace view: path highlight house \u2192 PT with distance; candidate list when low tru",
+   "owner": "p3",
+   "deps": [
+    "T-31"
+   ],
+   "paths": [
+    "frontend/src/map/trace/**"
+   ],
+   "size": "S",
+   "wave": 2,
+   "priority": "should",
+   "req": [
+    "R-033"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-42",
+   "title": "`make eval`: precision/recall per kind, trust separation (AUC mutated vs clean),",
+   "owner": "p4",
+   "deps": [
+    "T-41",
+    "T-21"
+   ],
+   "paths": [
+    "backend/gridtrust/evaluation/**"
+   ],
+   "size": "M",
+   "wave": 2,
+   "priority": "should",
+   "req": [
+    "R-031"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-43",
+   "title": "Gemini parser (structured JSON, Romanian prompt) \u2192 Observations with q_e and sni",
+   "owner": "p4",
+   "deps": [
+    "T-41",
+    "T-02"
+   ],
+   "paths": [
+    "backend/gridtrust/sources/llm/**",
+    "data/cache/llm/**"
+   ],
+   "size": "M",
+   "wave": 2,
+   "priority": "should",
+   "req": [
+    "R-036"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-44",
+   "title": "`/field` PWA: geolocate, nearest assets, my tasks, trace + navigate, photo repor",
+   "owner": "p4",
+   "deps": [
+    "T-03"
+   ],
+   "paths": [
+    "frontend/src/field/**"
+   ],
+   "size": "M",
+   "wave": 2,
+   "priority": "should",
+   "req": [
+    "R-037"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-36",
+   "title": "\"Verify\" buttons: Street View / satellite deep links; reviewer records \"checked ",
+   "owner": "p3",
+   "deps": [
+    "T-31"
+   ],
+   "paths": [
+    "frontend/src/panels/verify/**"
+   ],
+   "size": "S",
+   "wave": 3,
+   "priority": "should",
+   "req": [
+    "R-038"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-45",
+   "title": "OSM Overpass power features + Mapillary utility-pole detections for the bbox \u2192 O",
+   "owner": "p4",
+   "deps": [
+    "T-20"
+   ],
+   "paths": [
+    "backend/gridtrust/sources/external/**"
+   ],
+   "size": "M",
+   "wave": 3,
+   "priority": "nice",
+   "req": [
+    "R-041"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-46",
+   "title": "Field photo \u2192 Gemini vision \u2192 attribute observations",
+   "owner": "p4",
+   "deps": [
+    "T-43",
+    "T-44"
+   ],
+   "paths": [
+    "backend/gridtrust/sources/vision/**"
+   ],
+   "size": "S",
+   "wave": 3,
+   "priority": "nice",
+   "req": [
+    "R-042"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-16",
+   "title": "N-1 view: for an MV fault, zones an alternate path can supply (only if the sampl",
+   "owner": "p1",
+   "deps": [
+    "T-11"
+   ],
+   "paths": [
+    "backend/gridtrust/network/n1.py"
+   ],
+   "size": "M",
+   "wave": 3,
+   "priority": "nice",
+   "req": [
+    "R-043"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-26",
+   "title": "Explanation sentences RO/EN from templates",
+   "owner": "p2",
+   "deps": [
+    "T-22"
+   ],
+   "paths": [
+    "backend/gridtrust/engine/explain.py"
+   ],
+   "size": "S",
+   "wave": 3,
+   "priority": "nice",
+   "req": [
+    "R-044"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "T-37",
+   "title": "RO/EN toggle, dark mode, loading/empty states",
+   "owner": "p3",
+   "deps": [
+    "T-34"
+   ],
+   "paths": [
+    "frontend/src/app/theme/**"
+   ],
+   "size": "S",
+   "wave": 3,
+   "priority": "nice",
+   "req": [
+    "R-044"
+   ],
+   "skill": ""
+  },
+  {
+   "id": "I-2",
+   "title": "integrate/verify wave 1",
+   "owner": "p1",
+   "deps": [
+    "T-10",
+    "T-11",
+    "T-12",
+    "T-20",
+    "T-21",
+    "T-22",
+    "T-30",
+    "T-31",
+    "T-32",
+    "T-40",
+    "T-41"
+   ],
+   "paths": [
+    "README.md",
+    "docs/DEMO.md",
+    "docs/PITCH.md"
+   ],
+   "size": "S",
+   "wave": 2,
+   "priority": "must",
+   "req": [
+    "R-040"
+   ],
+   "skill": "integrator"
+  },
+  {
+   "id": "I-3",
+   "title": "integrate/verify wave 2",
+   "owner": "p1",
+   "deps": [
+    "T-23",
+    "T-25",
+    "T-17",
+    "T-33",
+    "T-34"
+   ],
+   "paths": [
+    "README.md",
+    "docs/DEMO.md",
+    "docs/PITCH.md"
+   ],
+   "size": "S",
+   "wave": 3,
+   "priority": "must",
+   "req": [
+    "R-040"
+   ],
+   "skill": "integrator"
+  },
+  {
+   "id": "I-4",
+   "title": "Final demo rehearsal + fallback video checklist + pitch (docs/PITCH.md)",
+   "owner": "p1",
+   "deps": [
+    "I-3"
+   ],
+   "paths": [
+    "README.md",
+    "docs/DEMO.md",
+    "docs/PITCH.md"
+   ],
+   "size": "S",
+   "wave": 3,
+   "priority": "must",
+   "req": [
+    "R-040"
+   ],
+   "skill": "integrator"
+  },
+  {
+   "id": "V-2",
+   "title": "integrate/verify wave 1 + clean-clone smoke from p5 clone",
+   "owner": "p4",
+   "deps": [
+    "T-10",
+    "T-11",
+    "T-12",
+    "T-20",
+    "T-21",
+    "T-22",
+    "T-30",
+    "T-31",
+    "T-32",
+    "T-40",
+    "T-41"
+   ],
+   "paths": [
+    "tests/e2e/**"
+   ],
+   "size": "S",
+   "wave": 2,
+   "priority": "must",
+   "req": [
+    "R-039"
+   ],
+   "skill": "verifier"
+  },
+  {
+   "id": "V-3",
+   "title": "integrate/verify wave 2 + clean-clone smoke from p5 clone",
+   "owner": "p4",
+   "deps": [
+    "T-23",
+    "T-25",
+    "T-17",
+    "T-33",
+    "T-34"
+   ],
+   "paths": [
+    "tests/e2e/**"
+   ],
+   "size": "S",
+   "wave": 3,
+   "priority": "must",
+   "req": [
+    "R-039"
+   ],
+   "skill": "verifier"
+  },
+  {
+   "id": "V-4",
+   "title": "final demo path + clean-clone smoke from p5 clone + offline rehearsal",
+   "owner": "p4",
+   "deps": [
+    "V-3"
+   ],
+   "paths": [
+    "tests/e2e/**"
+   ],
+   "size": "S",
+   "wave": 3,
+   "priority": "must",
+   "req": [
+    "R-039"
+   ],
+   "skill": "verifier"
+  },
+  {
+   "id": "T-50",
+   "title": "Keys + /api/config + make coverage; log demo-area decision",
+   "owner": "p1",
+   "deps": [],
+   "paths": [
+    "backend/gridtrust/api/config.py",
+    "Makefile"
+   ],
+   "size": "S",
+   "wave": 4,
+   "priority": "must",
+   "req": [
+    "R-p1-001"
+   ],
+   "skill": "",
+   "round": 2
+  },
+  {
+   "id": "T-51",
+   "title": "GIS upload (kmz/kml/geojson) -> dataset registry -> activate -> engine rebuild, raw attrs kept",
+   "owner": "p1",
+   "deps": [],
+   "paths": [
+    "backend/gridtrust/gisio/**",
+    "backend/gridtrust/api/gis/**",
+    "backend/tests/gis/**"
+   ],
+   "size": "M",
+   "wave": 4,
+   "priority": "must",
+   "req": [
+    "R-p1-002"
+   ],
+   "skill": "",
+   "round": 2
+  },
+  {
+   "id": "T-70",
+   "title": "Mapillary fetcher make imagery: images, thumbs, map_features, detections -> bronze imagery layout",
+   "owner": "p4",
+   "deps": [],
+   "paths": [
+    "backend/gridtrust/sources/imagery/**",
+    "backend/tests/sources_imagery/**"
+   ],
+   "size": "M",
+   "wave": 4,
+   "priority": "must",
+   "req": [
+    "R-p1-003"
+   ],
+   "skill": "",
+   "round": 2
+  },
+  {
+   "id": "T-80",
+   "title": "Detector make detect: Grounding DINO tiny on CPU (spike first), 4 labels, Detection2D with bearing, cached",
+   "owner": "p2",
+   "deps": [],
+   "paths": [
+    "backend/gridtrust/detection/detector.py",
+    "backend/tests/detection/**",
+    "config/detection.yaml"
+   ],
+   "size": "L",
+   "wave": 4,
+   "priority": "must",
+   "req": [
+    "R-p1-004"
+   ],
+   "skill": "",
+   "round": 2
+  },
+  {
+   "id": "T-60",
+   "title": "Real-data map: no fixture defaults, area from /api/config, GIS + detected layers, toggles, legend",
+   "owner": "p3",
+   "deps": [],
+   "paths": [
+    "frontend/src/app/**",
+    "frontend/src/map/**",
+    "frontend/public/mock/**"
+   ],
+   "size": "M",
+   "wave": 4,
+   "priority": "must",
+   "req": [
+    "R-p1-011"
+   ],
+   "skill": "",
+   "round": 2
+  },
+  {
+   "id": "T-61",
+   "title": "Click anything -> panel with all attributes, trust, explanation, provenance, history",
+   "owner": "p3",
+   "deps": [
+    "T-60"
+   ],
+   "paths": [
+    "frontend/src/panels/**",
+    "frontend/src/api/**"
+   ],
+   "size": "M",
+   "wave": 4,
+   "priority": "must",
+   "req": [
+    "R-p1-011"
+   ],
+   "skill": "",
+   "round": 2
+  },
+  {
+   "id": "T-81",
+   "title": "Triangulation + clustering -> DetectedAsset with sigma; merge Mapillary features",
+   "owner": "p2",
+   "deps": [
+    "T-80",
+    "T-70"
+   ],
+   "paths": [
+    "backend/gridtrust/detection/triangulate.py",
+    "backend/tests/detection/**"
+   ],
+   "size": "L",
+   "wave": 5,
+   "priority": "must",
+   "req": [
+    "R-p1-005"
+   ],
+   "skill": "",
+   "round": 2
+  },
+  {
+   "id": "T-82",
+   "title": "Imagery as engine source: exists, coverage-aware absent, has_transformer; real mode without synthetic",
+   "owner": "p2",
+   "deps": [
+    "T-81",
+    "T-51"
+   ],
+   "paths": [
+    "backend/gridtrust/engine/**",
+    "config/sources.yaml"
+   ],
+   "size": "M",
+   "wave": 5,
+   "priority": "must",
+   "req": [
+    "R-p1-006"
+   ],
+   "skill": "",
+   "round": 2
+  },
+  {
+   "id": "T-52",
+   "title": "As-observed GIS export geojson/kml 100% from detections",
+   "owner": "p1",
+   "deps": [
+    "T-81"
+   ],
+   "paths": [
+    "backend/gridtrust/gisio/export_observed.py"
+   ],
+   "size": "S",
+   "wave": 5,
+   "priority": "must",
+   "req": [
+    "R-p1-007"
+   ],
+   "skill": "",
+   "round": 2
+  },
+  {
+   "id": "T-53",
+   "title": "Routing: OSM roads, access point, OSRM route with fallback, /api/route",
+   "owner": "p1",
+   "deps": [],
+   "paths": [
+    "backend/gridtrust/routing/**",
+    "backend/gridtrust/api/route/**",
+    "backend/tests/routing/**"
+   ],
+   "size": "M",
+   "wave": 5,
+   "priority": "must",
+   "req": [
+    "R-p1-008"
+   ],
+   "skill": "",
+   "round": 2
+  },
+  {
+   "id": "T-55",
+   "title": "Imagery API: detections, image metadata + thumbs, asset imagery[] + street_view heading",
+   "owner": "p1",
+   "deps": [
+    "T-81"
+   ],
+   "paths": [
+    "backend/gridtrust/api/imagery/**",
+    "backend/tests/imagery_api/**"
+   ],
+   "size": "M",
+   "wave": 5,
+   "priority": "must",
+   "req": [
+    "R-p1-009"
+   ],
+   "skill": "",
+   "round": 2
+  },
+  {
+   "id": "T-71",
+   "title": "Own photos: /field capture + EXIF bulk import -> own_photo images",
+   "owner": "p4",
+   "deps": [
+    "T-70"
+   ],
+   "paths": [
+    "backend/gridtrust/sources/imagery/photos.py",
+    "frontend/src/field/**"
+   ],
+   "size": "M",
+   "wave": 5,
+   "priority": "should",
+   "req": [
+    "R-p1-010"
+   ],
+   "skill": "",
+   "round": 2
+  },
+  {
+   "id": "T-62",
+   "title": "Viewer: Street View tab + Detection tab with box, attribution",
+   "owner": "p3",
+   "deps": [
+    "T-61"
+   ],
+   "paths": [
+    "frontend/src/imagery/**"
+   ],
+   "size": "M",
+   "wave": 5,
+   "priority": "must",
+   "req": [
+    "R-p1-009"
+   ],
+   "skill": "",
+   "round": 2
+  },
+  {
+   "id": "T-63",
+   "title": "Go there: route to access point, distance/time, Google Maps link",
+   "owner": "p3",
+   "deps": [
+    "T-61"
+   ],
+   "paths": [
+    "frontend/src/map/route/**"
+   ],
+   "size": "S",
+   "wave": 5,
+   "priority": "must",
+   "req": [
+    "R-p1-008"
+   ],
+   "skill": "",
+   "round": 2
+  },
+  {
+   "id": "T-72",
+   "title": "Legacy map maker: documented edits -> legacy.geojson + ground_truth.json",
+   "owner": "p4",
+   "deps": [
+    "T-52"
+   ],
+   "paths": [
+    "data/fixtures/real_demo/**"
+   ],
+   "size": "S",
+   "wave": 6,
+   "priority": "must",
+   "req": [
+    "R-p1-012"
+   ],
+   "skill": "",
+   "round": 2
+  },
+  {
+   "id": "T-54",
+   "title": "make demo-real from cache, offline bundle",
+   "owner": "p1",
+   "deps": [
+    "T-82",
+    "T-52",
+    "T-72"
+   ],
+   "paths": [
+    "backend/gridtrust/demo.py",
+    "Makefile"
+   ],
+   "size": "M",
+   "wave": 6,
+   "priority": "must",
+   "req": [
+    "R-p1-013"
+   ],
+   "skill": "",
+   "round": 2
+  },
+  {
+   "id": "T-64",
+   "title": "Upload + compare view: diff layer, counts, review filtered",
+   "owner": "p3",
+   "deps": [
+    "T-62",
+    "T-51"
+   ],
+   "paths": [
+    "frontend/src/upload/**"
+   ],
+   "size": "M",
+   "wave": 6,
+   "priority": "must",
+   "req": [
+    "R-p1-012"
+   ],
+   "skill": "",
+   "round": 2
+  },
+  {
+   "id": "T-73",
+   "title": "make eval-real: discrepancy P/R, detector precision on hand-checked sample, PPC share",
+   "owner": "p4",
+   "deps": [
+    "T-72",
+    "T-82"
+   ],
+   "paths": [
+    "backend/gridtrust/evaluation/**"
+   ],
+   "size": "M",
+   "wave": 6,
+   "priority": "should",
+   "req": [
+    "R-p1-014"
+   ],
+   "skill": "",
+   "round": 2
+  },
+  {
+   "id": "T-83",
+   "title": "Decisions on imagery: refute/adopt, reliability, fast rescore, lanes",
+   "owner": "p2",
+   "deps": [
+    "T-82"
+   ],
+   "paths": [
+    "backend/gridtrust/engine/review.py"
+   ],
+   "size": "M",
+   "wave": 6,
+   "priority": "should",
+   "req": [
+    "R-p1-006"
+   ],
+   "skill": "",
+   "round": 2
+  },
+  {
+   "id": "V-5",
+   "title": "Playwright e2e of round-2 demo from clean clone + offline rehearsal",
+   "owner": "p4",
+   "deps": [
+    "T-54",
+    "T-64"
+   ],
+   "paths": [
+    "tests/e2e/**"
+   ],
+   "size": "M",
+   "wave": 7,
+   "priority": "must",
+   "req": [
+    "R-p1-013"
+   ],
+   "skill": "verifier",
+   "round": 2
+  },
+  {
+   "id": "I-5",
+   "title": "Integrate round 2: README, DEMO, PITCH; promote dev->main",
+   "owner": "p1",
+   "deps": [
+    "T-54"
+   ],
+   "paths": [
+    "README.md",
+    "docs/DEMO.md",
+    "docs/PITCH.md"
+   ],
+   "size": "S",
+   "wave": 7,
+   "priority": "must",
+   "req": [
+    "R-p1-013"
+   ],
+   "skill": "integrator",
+   "round": 2
+  },
+  {
+   "id": "I-6",
+   "title": "Final rehearsal x2, fallback video, numbers from make eval-real",
+   "owner": "p1",
+   "deps": [
+    "I-5",
+    "V-5"
+   ],
+   "paths": [
+    "docs/DEMO.md"
+   ],
+   "size": "S",
+   "wave": 7,
+   "priority": "must",
+   "req": [
+    "R-p1-013"
+   ],
+   "skill": "integrator",
+   "round": 2
+  },
+  {
+   "id": "T-65",
+   "title": "Polish: loading/empty states, RO/EN, mobile panel",
+   "owner": "p3",
+   "deps": [
+    "T-64"
+   ],
+   "paths": [
+    "frontend/src/app/theme/**"
+   ],
+   "size": "S",
+   "wave": 7,
+   "priority": "nice",
+   "req": [
+    "R-p1-014"
+   ],
+   "skill": "",
+   "round": 2
+  },
+  {
+   "id": "T-84",
+   "title": "Imagery explanations RO/EN",
+   "owner": "p2",
+   "deps": [
+    "T-82"
+   ],
+   "paths": [
+    "backend/gridtrust/engine/explain.py"
+   ],
+   "size": "S",
+   "wave": 7,
+   "priority": "nice",
+   "req": [
+    "R-p1-014"
+   ],
+   "skill": "",
+   "round": 2
+  }
+ ]
 }

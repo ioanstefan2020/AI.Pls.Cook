@@ -190,3 +190,70 @@ Env (p1 adds to `.env.example`): `DB_PORT=54000 + (PORT − 3000)` (p1 54001, p2
 | data/lake/scenarios/<seed>/ground_truth.json | p4 | evaluation only | see skill scenario-factory |
 | data/cache/llm/<sha256>.json | p4 | LLM parser in replay | `{"model","prompt_hash","response"}` |
 | tests/e2e/ | p5 | `make e2e` | Playwright |
+
+---
+
+## 5. Round 2: real imagery, detections, GIS upload, routing (docs/ROUND2.md, D-42..D-48)
+Mocks: the inline examples below until the producer's branch is merged into `dev`. p3 copies them to `frontend/public/mock/` (detections.json, imagery-IMG1.json, route.json, datasets.json, config.json).
+
+### Bronze layout for imagery (producer p4 T-70/T-71, consumer p2 T-80/T-81)
+```
+data/lake/bronze/imagery/<source>/          source = mapillary | own_photo   (gitignored; the demo subset is copied to data/fixtures/real_demo/)
+  images.jsonl                 one ImageRecord per line
+  thumbs/<image_id>.jpg        1024 px wide thumbnail as fetched (never re-encoded)
+  features.geojson             mapillary only: map_features (points) with object_value, first/last_seen_at, image_ids
+  detections_2d.jsonl          Detection2D rows from Mapillary's own detections (detector "mapillary")
+```
+
+### ImageRecord
+```json
+{"id":"mly:1234567890","source":"mapillary","captured_at":"2025-08-14T09:12:00Z","lon":26.06512,"lat":44.28051,
+ "compass_deg":83.4,"camera_type":"perspective","hfov_deg":72.5,"width":1024,"height":768,
+ "thumb_path":"data/lake/bronze/imagery/mapillary/thumbs/mly:1234567890.jpg","sequence_id":"seq-abc",
+ "licence":"CC BY-SA 4.0","attribution":"Mapillary contributors","link":"https://www.mapillary.com/app/?pKey=1234567890"}
+```
+`camera_type ∈ perspective | spherical | fisheye`; `hfov_deg` null for spherical (360). own_photo: `id = "own:<sha1>"`, `licence` "GridTrust team", `link` null.
+
+### Detection2D (producer p2 T-80, and p4 for detector "mapillary")
+```json
+{"id":"det:mly:1234567890:0","image_id":"mly:1234567890","label":"utility_pole","score":0.82,
+ "bbox_px":[512,140,548,700],"detector":"<model id from docs/research/imagery.md>","bearing_deg":86.1}
+```
+`label ∈ utility_pole | pole_transformer | street_light | distribution_box`. `bbox_px = [x0,y0,x1,y1]` in the stored thumbnail's pixels. `bearing_deg` = compass + offset of the box centre (perspective: `(cx/width-0.5)*hfov`; spherical: `(cx/width-0.5)*360`).
+
+### DetectedAsset (producer p2 T-81; table `gold.detected_assets`)
+```json
+{"id":"DA-0042","kind":"pole","has_transformer":true,"geom":{"type":"Point","coordinates":[26.06540,44.28060]},
+ "geom_m":[583120.4,301845.2],"sigma_m":2.8,"score":0.79,"n_images":4,"method":"triangulated",
+ "detections":["det:mly:1234567890:0","det:mly:1234567999:1"],"images":["mly:1234567890","mly:1234567999"],
+ "first_seen":"2024-05-02","last_seen":"2025-08-14"}
+```
+`kind ∈ pole | street_light | distribution_box` (a pole transformer is `kind: pole, has_transformer: true`); `method ∈ triangulated | mapillary_feature | single_view`. Each DetectedAsset becomes Observations of source `imagery_detection`: `exists` (geom, `position_sigma_m = sigma_m`, `extractor_confidence = score`), `attribute` `{"attribute":"has_transformer","value":true}`; `raw_ref.photo` = the best image id, `raw_ref.snippet` = "detected in 4 images, best score 0.82".
+Coverage (p2 T-82): `absent` claims only for a GIS asset with at least 2 camera positions within 25 m whose field of view contains it and no detection of that kind within max(5 m, 2*sigma).
+
+### GIS datasets (producer p1 T-51)
+- `POST /api/gis/upload` multipart `file` (.kmz | .kml | .geojson, max 50 MB), `name`, `role` (`legacy` | `observed` | `reference`) → `{"dataset_id":"ds-legacy-01","name":"Legacy GIS (demo)","n_nodes":212,"n_edges":0,"warnings":[]}`
+- `GET /api/gis/datasets` → `{"active":"ds-legacy-01","items":[{"dataset_id","name","role","n_nodes","n_edges","uploaded_at","source_file"}]}`
+- `POST /api/gis/datasets/{id}/activate` → `{"active":"ds-legacy-01","rebuild_ms":1840,"open_discrepancies":17}`. The active dataset is the NetworkModel the engine compares the evidence against. Every raw file attribute survives in `Node.attrs` / `Edge.attrs` (key `raw` = dict of the original fields).
+- `GET /api/export/observed.geojson` | `.kml` (p1 T-52) → FeatureCollection of DetectedAssets as GIS features (`properties`: id, kind, has_transformer, sigma_m, score, n_images, method, last_seen, `source:"imagery"`).
+
+### Imagery API (producer p1 T-55; data from p2's detection store)
+- `GET /api/detections?bbox=minx,miny,maxx,maxy` → FeatureCollection of DetectedAssets (properties = fields minus geom, plus `matched_asset_id|null`).
+- `GET /api/imagery/{image_id}` → `{"image": ImageRecord, "detections":[Detection2D], "thumb_url":"/api/imagery/mly:1234567890.jpg"}`
+- `GET /api/imagery/{image_id}.jpg` → the cached thumbnail (image/jpeg).
+- `/api/assets/{id}` adds (additive): `"imagery":[{"image_id","thumb_url","bbox_px","label","score","captured_at","compass_deg","attribution","link"}]` (best first, max 8) and `"street_view":{"lat":44.28051,"lon":26.06512,"heading":86.1,"pitch":5,"fov":70}` (camera = best image position, heading towards the asset; null when no image).
+- `POST /api/imagery/upload` (p1 route, p4 handler, T-71) multipart `file` (jpeg) + optional `lat`, `lon`, `compass_deg` (else EXIF) → `{"image_id":"own:...","detections_queued":true}`.
+
+### Routing (producer p1 T-53)
+`GET /api/route/{asset_id}?from=lon,lat` (default: the asset's PT, else the area centre) →
+```json
+{"asset_id":"N-S-0123","access_point":{"type":"Point","coordinates":[26.06531,44.28049]},"access_distance_m":7.5,
+ "route":{"type":"LineString","coordinates":[[26.0620,44.2790],[26.06531,44.28049]]},"distance_m":512.0,"duration_s":95,
+ "router":"osrm","nav_url":"https://www.google.com/maps/dir/?api=1&destination=44.28049,26.06531",
+ "street_view_url":"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=44.28051,26.06512&heading=86"}
+```
+`router ∈ osrm | straight_line` (fallback when OSRM is unreachable; then `route` is the straight segment and `duration_s` null).
+
+### Config for the UI (producer p1 T-50)
+`GET /api/config` → `{"data_mode":"real","area":{"name":"PTAB 7812","bbox":[26.0597,44.2753,26.0694,44.2858]},"maps_embed_key":"<public key or null>","mapillary_enabled":true,"street_view_mode":"link","depot":{"lon":26.0651,"lat":44.2807}}`. The Maps Embed key is a browser key restricted by HTTP referrer; it is the only key ever sent to the browser. The Mapillary token never leaves the server.
+Street View iframe (p3 T-62): `https://www.google.com/maps/embed/v1/streetview?key=<maps_embed_key>&location=<lat>,<lon>&heading=<h>&pitch=<p>&fov=<f>` (format to confirm in docs/research/imagery.md).

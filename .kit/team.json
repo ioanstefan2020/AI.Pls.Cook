@@ -27,7 +27,16 @@
         "docs/research/sample-profile.md",
         "README.md",
         "docs/DEMO.md",
-        "docs/PITCH.md"
+        "docs/PITCH.md",
+        "backend/gridtrust/api/config.py",
+        "backend/gridtrust/api/gis/**",
+        "backend/gridtrust/api/imagery/**",
+        "backend/gridtrust/api/route/**",
+        "backend/gridtrust/gisio/**",
+        "backend/gridtrust/routing/**",
+        "backend/tests/gis/**",
+        "backend/tests/imagery_api/**",
+        "backend/tests/routing/**"
       ],
       "human": "H1",
       "tool": "claude"
@@ -49,7 +58,10 @@
         "backend/gridtrust/db/**",
         "backend/tests/db/**",
         "backend/gridtrust/api/fieldwork/**",
-        "backend/tests/conftest.py"
+        "backend/tests/conftest.py",
+        "backend/gridtrust/detection/**",
+        "backend/tests/detection/**",
+        "config/detection.yaml"
       ],
       "human": "H2",
       "tool": "claude"
@@ -63,7 +75,9 @@
         "frontend/src/dashboard/**",
         "frontend/src/api/**",
         "frontend/src/main.tsx",
-        "frontend/public/mock/**"
+        "frontend/public/mock/**",
+        "frontend/src/imagery/**",
+        "frontend/src/upload/**"
       ],
       "human": "H3",
       "tool": "agy"
@@ -81,19 +95,11 @@
         "data/cache/llm/**",
         "frontend/src/field/**",
         "backend/gridtrust/api/evaluation/**",
+        "tests/e2e/**",
+        "backend/tests/sources_imagery/**",
         "tests/e2e/**"
       ],
       "human": "H4",
-      "tool": "agy"
-    },
-    "p5": {
-      "owns": [
-        "tests/e2e/**",
-        "tests/demo/**",
-        "docs/bugs/**"
-      ],
-      "role": "verifier",
-      "human": "H2",
       "tool": "agy"
     }
   },

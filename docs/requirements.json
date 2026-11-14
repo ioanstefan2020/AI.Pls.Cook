@@ -1941,6 +1941,449 @@
           "note": "REAL: npm --prefix frontend test -- --run src/panels/AssetDetailPanel.test.tsx -t R-044"
         }
       ]
+    },
+    {
+      "id": "R-p1-001",
+      "text": "API keys handled safely: MAPILLARY_TOKEN server-only, Maps Embed key the only browser key, /api/config reports which are set; coverage check picks the demo area",
+      "source": "ROUND2 D-45",
+      "tasks": [
+        "T-50"
+      ],
+      "keywords": [
+        "keys",
+        "config",
+        "coverage"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T21:26:13+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-p1-002",
+      "text": "Uploaded GIS file (kmz, kml, geojson) becomes the active dataset the engine compares against, keeping every raw attribute",
+      "source": "ROUND2 H1 demo story",
+      "tasks": [
+        "T-51"
+      ],
+      "keywords": [
+        "upload",
+        "dataset",
+        "gis_upload"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T21:26:13+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-p1-003",
+      "text": "Real Mapillary images, thumbnails, map features and feature detections fetched for the demo area into the bronze imagery layout",
+      "source": "ROUND2 D-42",
+      "tasks": [
+        "T-70"
+      ],
+      "keywords": [
+        "mapillary",
+        "imagery",
+        "fetch"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T21:26:13+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-p1-004",
+      "text": "Pretrained detector finds utility poles, pole transformers, street lights and distribution boxes in real images on CPU, cached per image",
+      "source": "ROUND2 D-42",
+      "tasks": [
+        "T-80"
+      ],
+      "keywords": [
+        "detector",
+        "detection",
+        "pole_transformer"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T21:26:13+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-p1-005",
+      "text": "Detections from several images are triangulated and clustered into map positions with sigma, merged with Mapillary features",
+      "source": "ROUND2 D-42",
+      "tasks": [
+        "T-81"
+      ],
+      "keywords": [
+        "triangulation",
+        "cluster",
+        "detected_asset"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T21:26:13+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-p1-006",
+      "text": "Imagery detections are an engine source: exists, coverage-aware absent and has_transformer claims produce discrepancies and trust on the active dataset; real mode uses no synthetic evidence",
+      "source": "ROUND2 D-47",
+      "tasks": [
+        "T-82",
+        "T-83"
+      ],
+      "keywords": [
+        "imagery_detection",
+        "coverage",
+        "real_mode"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T21:26:13+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-p1-007",
+      "text": "As-observed GIS map is exported 100 percent from detections as GeoJSON and KML",
+      "source": "ROUND2 H1 demo story",
+      "tasks": [
+        "T-52"
+      ],
+      "keywords": [
+        "observed",
+        "export_observed"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T21:26:13+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-p1-008",
+      "text": "Route from a start point to the nearest road access point of any asset with distance, time and a Google Maps link",
+      "source": "ROUND2 H1",
+      "tasks": [
+        "T-53",
+        "T-63"
+      ],
+      "keywords": [
+        "route",
+        "access_point",
+        "osrm"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T21:26:13+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-p1-009",
+      "text": "Clicking an asset gives its detection photos with boxes and the Street View camera position and heading",
+      "source": "ROUND2 H1",
+      "tasks": [
+        "T-55",
+        "T-62"
+      ],
+      "keywords": [
+        "imagery_api",
+        "street_view",
+        "bbox"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T21:26:13+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-p1-010",
+      "text": "Own geotagged phone photos join the same detection pipeline",
+      "source": "ROUND2 D-42 fallback",
+      "tasks": [
+        "T-71"
+      ],
+      "keywords": [
+        "own_photo",
+        "capture",
+        "exif"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T21:26:13+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-p1-011",
+      "text": "Clicking any map element (GIS asset, detected asset, discrepancy) shows all attributes, trust, explanation with provenance and history",
+      "source": "ROUND2 H1",
+      "tasks": [
+        "T-60",
+        "T-61"
+      ],
+      "keywords": [
+        "click_panel",
+        "attributes",
+        "real_map"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T21:26:13+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-p1-012",
+      "text": "Upload and compare view shows missing, ghost, moved and attribute differences between the active GIS and the detections",
+      "source": "ROUND2 H1 demo story",
+      "tasks": [
+        "T-64",
+        "T-72"
+      ],
+      "keywords": [
+        "compare",
+        "diff",
+        "legacy"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T21:26:13+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-p1-013",
+      "text": "make demo-real builds the real-imagery demo from cache with one command and runs offline from a clean clone",
+      "source": "ROUND2",
+      "tasks": [
+        "T-54",
+        "V-5",
+        "I-5",
+        "I-6"
+      ],
+      "keywords": [
+        "demo_real",
+        "offline",
+        "bundle"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T21:26:13+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-p1-014",
+      "text": "make eval-real reports discrepancy precision and recall against the documented legacy edits and detector precision on a hand-checked sample",
+      "source": "ROUND2 D-48",
+      "tasks": [
+        "T-73",
+        "T-65",
+        "T-84"
+      ],
+      "keywords": [
+        "eval_real",
+        "precision",
+        "hand_checked"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T21:26:13+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
     }
   ]
 }
