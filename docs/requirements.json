@@ -2017,14 +2017,18 @@
         "fetch"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/sources_imagery/test_fetcher.py",
+        "probe": "Real Mapillary vector tiles and Graph API metadata/detections fetched for PTAB 7812 demo bbox",
+        "verified_at": "2026-11-14T21:58:47+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.4,
+        "commit": "d479e89",
+        "output_sha": "1d29390658"
       },
       "history": [
         {
@@ -2032,6 +2036,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T21:58:47+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/sources_imagery/test_fetcher.py"
         }
       ]
     },
