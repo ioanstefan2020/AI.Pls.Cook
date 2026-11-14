@@ -28,7 +28,18 @@ _DB_NAME = re.compile(r"^[a-z_][a-z0-9_]{0,62}$")
 
 
 def database_url(database: str | None = None) -> str:
-    url = os.environ.get("DATABASE_URL") or DEFAULT_URL
+    url = os.environ.get("DATABASE_URL")
+    if not url:
+        try:
+            from dotenv import load_dotenv
+
+            load_dotenv()
+            url = os.environ.get("DATABASE_URL")
+        except Exception:
+            pass
+    if not url:
+        db_port = os.environ.get("DB_PORT", "54001")
+        url = f"postgresql://gridtrust:gridtrust@127.0.0.1:{db_port}/gridtrust"
     if not database:
         return url
     if not _DB_NAME.match(database):
