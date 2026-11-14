@@ -29,4 +29,16 @@ human decision -> Beta update of source reliability -> re-score
 ## 6. What is next (20 s)
 - Plug in real WFM work orders and the AMI meter feed; pilot on one locality; field app for crews.
 
-TODO verify: every number and claim above against `make eval` and the running demo before I-4.
+## Measured numbers (from `make eval`, run by p1 on 2026-11-14 18:43; synthetic evidence, seeds 42, 101, 2024)
+| change type | precision | recall | n |
+|---|---|---|---|
+| moved | 100.0% | 86.7% | 10 |
+| missing_in_gis | 80.6% | 100.0% | 11 |
+| ghost_in_gis | 100.0% | 90.0% | 10 |
+| attribute_mismatch | 100.0% | 90.9% | 11 |
+| connectivity_mismatch | 100.0% | 80.0% | 10 |
+
+Trust AUC (mutated vs clean assets): 0.8768. Source reliability error: default priors MAE 0.0683 -> learned Beta MAE 0.0105.
+Say "on synthetic evidence with known ground truth". `stale` is not in the eval yet. Re-run `make eval` before the pitch; replace these numbers if they change.
+
+TODO verify: every other claim above against the running demo before I-4.
