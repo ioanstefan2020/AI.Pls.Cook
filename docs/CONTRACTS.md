@@ -62,7 +62,9 @@ class NetworkModel(Protocol):
     def zone_of(self, asset_id: str) -> str | None: ...
     def get(self, asset_id: str) -> Node | Edge | None: ...
 ```
-Function `load_network(path) -> NetworkModel` in `backend/gridtrust/contracts/network.py`.
+Function `load_network(path) -> NetworkModel` in `backend/gridtrust/contracts/network.py` (landed in T-00).
+Folder format it reads: `nodes.geojson`, `edges.geojson`, `clients.geojson` (EPSG:4326 FeatureCollections, properties = contract fields; `geom_m`/`length_m` computed in 3844 when absent) and optional `techspec.csv` (columns = TechSpec fields). Zones: multi-source BFS from every transformer_post/pole_transformer over LV edges; MV/HV assets and edges between two zones get `zone_id` null; an explicit `zone_id` in the data wins. Example: backend/tests/network/fixture_tiny/.
+`gridtrust/` and `gridtrust/contracts/` are namespace packages: do not add `__init__.py` there.
 
 ---
 
@@ -125,6 +127,8 @@ class SourceAdapter(Protocol):
 ---
 
 ## 3. HTTP API (FastAPI, all under `/api`, on `$PORT`)
+
+Routers are auto-discovered: each package `backend/gridtrust/api/<name>/__init__.py` exposes `router = fastapi.APIRouter()` with paths WITHOUT the `/api` prefix (main.py adds it). p2 creates `api/engine/`, p4 may create `api/eval/`; nobody edits main.py. Unknown `/api/*` paths return 404; everything else falls back to the built SPA (`make demo`).
 
 | method | path | producer | consumer | mock until it lands |
 |---|---|---|---|---|
