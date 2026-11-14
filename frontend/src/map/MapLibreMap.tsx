@@ -53,14 +53,26 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
   useEffect(() => {
     if (!mapContainerRef.current) return;
 
+    const bounds: [[number, number], [number, number]] = [
+      [center[0] - 0.004, center[1] - 0.003],
+      [center[0] + 0.004, center[1] + 0.003],
+    ];
+
     const map = new maplibregl.Map({
       container: mapContainerRef.current,
       style: BASEMAP_STYLES[basemap],
       center,
       zoom,
+      minZoom: 15,
+      maxZoom: 19,
+      maxBounds: bounds,
+      fadeDuration: 0,
+      attributionControl: false,
+      pitchWithRotate: false,
+      dragRotate: false,
     });
 
-    map.addControl(new maplibregl.NavigationControl(), "top-right");
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
 
     map.on("load", () => {
       // Register custom programmatic icons
@@ -235,8 +247,21 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
     updateTracePath(map, activeTrace);
   }, [activeTrace]);
 
+  // Update center, zoom, and tight maxBounds when search location changes
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    const bounds: [[number, number], [number, number]] = [
+      [center[0] - 0.004, center[1] - 0.003],
+      [center[0] + 0.004, center[1] + 0.003],
+    ];
+    map.setMaxBounds(bounds);
+    map.jumpTo({ center, zoom });
+  }, [center, zoom]);
+
   return (
-    <div className="relative w-full h-full min-h-[500px]">
+    <div className="relative w-full h-full">
       <div ref={mapContainerRef} className="w-full h-full absolute inset-0" />
     </div>
   );
