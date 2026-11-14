@@ -2179,7 +2179,7 @@
         "osrm"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "claimed",
       "evidence": {
         "class": "UNTESTED",
         "check": "",
@@ -2194,6 +2194,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T22:18:16+00:00",
+          "status": "claimed",
+          "by": "agent",
+          "note": "API REAL (QA: live OSRM, offline e2e, 30 tests); access point on real OSM roads UNTESTED (Overpass 502/timeouts 2026-11-15 00:00-01:00); UI part = p3 T-63; T-54 must prefetch the road cache for offline demo"
         }
       ]
     },
