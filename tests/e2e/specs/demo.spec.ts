@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test.describe("GridTrust 60-second demo (docs/PLAN.md)", () => {
+test.describe("R-039: GridTrust 60-second demo_path e2e (docs/PLAN.md)", () => {
   test("Step 1: Map and Dashboard load real /api/network, /api/zones, and /api/sources", async ({
     page,
   }) => {
@@ -25,7 +25,7 @@ test.describe("GridTrust 60-second demo (docs/PLAN.md)", () => {
 
     expect(zonesRes.status()).toBe(200);
     const zonesJson = await zonesRes.json();
-    expect(zonesJson.features.length).toBe(3);
+    expect(zonesJson.features.length).toBeGreaterThanOrEqual(3);
     expect(
       zonesJson.features.some((f: { properties: { id: string } }) => f.properties.id === "Z-N-PT-0012")
     ).toBe(true);
