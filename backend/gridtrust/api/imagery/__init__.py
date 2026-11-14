@@ -2,9 +2,11 @@
 GET /api/imagery/{image_id}, GET /api/imagery/{image_id}.jpg, GET /api/detections?bbox=.
 Helpers for /api/assets/{id} (imagery[], street_view): store.imagery_for_asset, store.street_view_for."""
 
-from typing import Any
+import os
+from pathlib import Path
+from typing import Annotated, Any
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse
 
 from gridtrust.api.imagery import store
@@ -58,3 +60,37 @@ def detections(bbox: str | None = Query(None)) -> dict[str, Any]:
         props.setdefault("matched_asset_id", None)
         feats.append({"type": "Feature", "geometry": g, "properties": props})
     return {"type": "FeatureCollection", "features": feats}
+
+
+MAX_PHOTO_BYTES = 20 * 1024 * 1024
+
+
+@router.post("/imagery/upload")
+async def upload_photo(
+    file: Annotated[UploadFile, File()],
+    lat: Annotated[float | None, Form()] = None,
+    lon: Annotated[float | None, Form()] = None,
+    compass_deg: Annotated[float | None, Form()] = None,
+) -> dict[str, Any]:
+    """Own photo (CONTRACTS 5, T-71): p1 route, p4 handler; position/compass from the form, else EXIF."""
+    data = await file.read(MAX_PHOTO_BYTES + 1)
+    if len(data) > MAX_PHOTO_BYTES:
+        raise HTTPException(413, "photo larger than 20 MB")
+    if not data.startswith(b"\xff\xd8"):
+        raise HTTPException(400, "only JPEG photos are accepted")
+    from gridtrust.sources.imagery.photos import handle_photo_upload
+
+    env = os.environ.get("IMAGERY_BRONZE_DIR")
+    root = Path(env) if env else store.REPO / "data" / "lake" / "bronze" / "imagery"
+    try:
+        res = handle_photo_upload(
+            data,
+            file.filename or "photo.jpg",
+            lat=lat,
+            lon=lon,
+            compass_deg=compass_deg,
+            out_dir=root / "own_photo",
+        )
+    except ValueError as exc:
+        raise HTTPException(400, f"photo not usable: {exc}") from exc
+    return {"image_id": res["image_id"], "detections_queued": res.get("detections_queued", True)}

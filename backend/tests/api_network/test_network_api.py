@@ -89,3 +89,24 @@ def test_t55_asset_has_imagery_fields_even_without_detections(client):
     aid = next(iter(get_network().nodes())).id
     body = client.get(f"/api/assets/{aid}").json()
     assert isinstance(body["imagery"], list) and "street_view" in body
+
+
+def test_review_fixes_client_asset_and_bbox(client):
+    """Review findings (p1): client codes resolve in /api/assets; bbox rejects inf; crossing edges kept."""
+    from gridtrust.network.store import get_network
+
+    code = next(iter(get_network().clients())).code
+    r = client.get(f"/api/assets/{code}")
+    assert r.status_code == 200 and r.json()["asset_type"] == "client"
+    assert client.get("/api/network?bbox=-inf,-inf,inf,inf").status_code == 422
+    e = next(e for e in get_network().edges() if e.geom and len(e.geom["coordinates"]) >= 2)
+    (x0, y0), (x1, y1) = e.geom["coordinates"][0][:2], e.geom["coordinates"][-1][:2]
+    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+    d = 1e-6
+    ids = [
+        f["properties"]["id"]
+        for f in client.get(f"/api/network?bbox={mx - d},{my - d},{mx + d},{my + d}").json()["edges"][
+            "features"
+        ]
+    ]
+    assert e.id in ids or len(e.geom["coordinates"]) > 2

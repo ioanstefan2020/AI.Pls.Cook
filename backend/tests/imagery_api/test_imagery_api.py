@@ -232,3 +232,25 @@ def test_gis_asset_prefers_nearby_detected_asset_with_photos(monkeypatch):
     far = {**seen, "geom": {"type": "Point", "coordinates": [26.0700, 44.28]}}
     monkeypatch.setattr(store, "load_detected_assets", lambda: [bare, far])
     assert store.find_detected_asset("N-X", 26.06, 44.28)["id"] == "DA-bare"
+
+
+def test_photo_upload_route_stores_own_photo(tmp_path, monkeypatch):
+    """R-p1-009 / T-71: POST /api/imagery/upload (p1 route, p4 handler) stores an own_photo image."""
+    from fastapi.testclient import TestClient
+
+    from gridtrust.main import app
+
+    monkeypatch.setenv("IMAGERY_BRONZE_DIR", str(tmp_path))
+    c = TestClient(app)
+    r = c.post(
+        "/api/imagery/upload",
+        files={"file": ("p.jpg", JPEG, "image/jpeg")},
+        data={"lat": "44.28", "lon": "26.06", "compass_deg": "90"},
+    )
+    assert r.status_code == 200, r.text
+    iid = r.json()["image_id"]
+    assert iid.startswith("own:") and r.json()["detections_queued"] is True
+    assert (tmp_path / "own_photo" / "images.jsonl").exists()
+    assert c.get(f"/api/imagery/{iid}").status_code == 200
+    bad = c.post("/api/imagery/upload", files={"file": ("x.jpg", b"notjpeg", "image/jpeg")})
+    assert bad.status_code == 400
