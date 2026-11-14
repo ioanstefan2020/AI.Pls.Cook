@@ -71,6 +71,9 @@ def _strong_disagreement(evs: list[_Ev], cfg: TrustConfig) -> bool:
 
 
 def _lane(conf: float, supporting: list[_Ev], evs: list[_Ev], no_batch: bool, cfg: TrustConfig) -> str:
+    # High-uncertainty imagery detections (sigma > 5m, e.g. single-view) require field check (T-83)
+    if any((e.obs.position_sigma_m or 0.0) > 5.0 for e in supporting):
+        return "field"
     if conf < cfg.field_max_conf or _strong_disagreement(evs, cfg):
         return "field"
     lineages = {e.lineage for e in supporting}
