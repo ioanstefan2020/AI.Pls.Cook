@@ -155,6 +155,8 @@ export interface Observation {
   claim: "exists" | "absent" | "position" | "attribute" | "connectivity";
   value: Record<string, any>;
   extractor_confidence: number;
+  position_sigma_m?: number | null;
+  status?: "active" | "accepted" | "refuted";
   raw_ref?: ObservationRawRef;
 }
 

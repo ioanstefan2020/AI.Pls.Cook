@@ -236,47 +236,66 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
                 Nu există încă observații externe înregistrate pentru acest activ.
               </div>
             ) : (
-              observations.map((obs) => (
-                <div
-                  key={obs.id}
-                  className="p-3 rounded-lg bg-slate-950/80 border border-slate-800 text-xs space-y-2"
-                >
-                  <div className="flex justify-between items-center">
-                    <span className="font-semibold text-indigo-300 flex items-center gap-1.5">
-                      <span>{obs.source_id}</span>
-                      {obs.source_id.includes("synthetic") && (
-                        <span className="px-1 py-0.2 bg-amber-500/20 text-amber-300 text-[10px] rounded border border-amber-500/30">
-                          synthetic
+              observations.map((obs) => {
+                const isRefuted = obs.status === "refuted";
+                return (
+                  <div
+                    key={obs.id}
+                    className={`p-3 rounded-lg border text-xs space-y-2 transition-all ${
+                      isRefuted
+                        ? "bg-slate-950/40 border-slate-800/60 opacity-60"
+                        : "bg-slate-950/80 border-slate-800"
+                    }`}
+                  >
+                    <div className="flex justify-between items-center">
+                      <div className="flex items-center gap-1.5">
+                        <span className={`font-semibold ${isRefuted ? "line-through text-slate-400" : "text-indigo-300"}`}>
+                          {obs.source_id}
                         </span>
-                      )}
-                    </span>
-                    <span className="font-mono text-[10px] text-slate-400">
-                      {(obs.extractor_confidence * 100).toFixed(0)}% încredere
-                    </span>
-                  </div>
-                  <div className="text-slate-300 text-[11px]">
-                    Revendicare: <strong className="text-white">{obs.claim}</strong> &bull;{" "}
-                    {JSON.stringify(obs.value)}
-                  </div>
-                  {obs.raw_ref && (
-                    <div className="p-2 bg-slate-900 rounded border border-slate-800 text-[11px] space-y-1">
-                      {obs.raw_ref.snippet && (
-                        <div className="italic text-slate-300">
-                          &ldquo;{obs.raw_ref.snippet}&rdquo;
-                        </div>
-                      )}
-                      <div className="text-[10px] text-slate-400 font-mono flex justify-between">
-                        <span>Doc: {obs.raw_ref.uri?.split("/").pop()}</span>
-                        {obs.raw_ref.page && <span>Pag. {obs.raw_ref.page}</span>}
+                        {obs.source_id.includes("synthetic") && (
+                          <span className="px-1 py-0.2 bg-amber-500/20 text-amber-300 text-[10px] rounded border border-amber-500/30">
+                            synthetic
+                          </span>
+                        )}
+                        {isRefuted && (
+                          <span className="px-1 py-0.2 bg-red-500/20 text-red-300 text-[10px] rounded border border-red-500/30 font-mono">
+                            refutat
+                          </span>
+                        )}
+                        {obs.position_sigma_m != null && (
+                          <span className="text-[10px] font-mono text-slate-400">
+                            &plusmn;{obs.position_sigma_m}m
+                          </span>
+                        )}
                       </div>
+                      <span className="font-mono text-[10px] text-slate-400">
+                        {(obs.extractor_confidence * 100).toFixed(0)}% încredere
+                      </span>
                     </div>
-                  )}
-                  <div className="text-[10px] text-slate-400 flex justify-between">
-                    <span>Obs: {obs.id}</span>
-                    <span>{obs.observed_at.split("T")[0]}</span>
+                    <div className={`text-[11px] ${isRefuted ? "line-through text-slate-500" : "text-slate-300"}`}>
+                      Revendicare: <strong className={isRefuted ? "text-slate-400" : "text-white"}>{obs.claim}</strong> &bull;{" "}
+                      {JSON.stringify(obs.value)}
+                    </div>
+                    {obs.raw_ref && (
+                      <div className="p-2 bg-slate-900 rounded border border-slate-800 text-[11px] space-y-1">
+                        {obs.raw_ref.snippet && (
+                          <div className={`italic ${isRefuted ? "line-through text-slate-500" : "text-slate-300"}`}>
+                            &ldquo;{obs.raw_ref.snippet}&rdquo;
+                          </div>
+                        )}
+                        <div className="text-[10px] text-slate-400 font-mono flex justify-between">
+                          <span>Doc: {obs.raw_ref.uri?.split("/").pop()}</span>
+                          {obs.raw_ref.page && <span>Pag. {obs.raw_ref.page}</span>}
+                        </div>
+                      </div>
+                    )}
+                    <div className="text-[10px] text-slate-400 flex justify-between">
+                      <span>Obs: {obs.id}</span>
+                      <span>{obs.observed_at.split("T")[0]}</span>
+                    </div>
                   </div>
-                </div>
-              ))
+                );
+              })
             )}
           </div>
         )}
