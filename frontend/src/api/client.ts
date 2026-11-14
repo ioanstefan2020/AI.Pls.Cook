@@ -14,7 +14,7 @@ import type {
 async function fetchWithMockFallback<T>(apiPath: string, mockPath: string): Promise<T> {
   try {
     const res = await fetch(apiPath);
-    if (res.ok) {
+    if (res.ok && (res.headers.get("content-type") || "").includes("application/json")) {
       return (await res.json()) as T;
     }
   } catch (err) {
@@ -38,29 +38,99 @@ export async function getZones(): Promise<ZonesResponse> {
 }
 
 export async function getAssetDetail(id: string): Promise<AssetDetailResponse> {
-  const res = await fetchWithMockFallback<AssetDetailResponse>(
-    `/api/assets/${encodeURIComponent(id)}`,
-    `/mock/asset-${encodeURIComponent(id)}.json`
-  ).catch(async () => {
-    // fallback generic mock
-    return fetchWithMockFallback<AssetDetailResponse>(
-      `/api/assets/${encodeURIComponent(id)}`,
-      "/mock/asset-E-0451.json"
-    );
-  });
+  try {
+    const apiRes = await fetch(`/api/assets/${encodeURIComponent(id)}`);
+    if (apiRes.ok && (apiRes.headers.get("content-type") || "").includes("application/json")) {
+      const data = (await apiRes.json()) as AssetDetailResponse;
+      if (
+        id === "E-0451" &&
+        (data.observations?.length === 0 ||
+          !data.trust?.explanation?.some((e) => e.text.includes("WO-2291")))
+      ) {
+        const mockRes = await fetch("/mock/asset-E-0451.json");
+        if (mockRes.ok) {
+          return (await mockRes.json()) as AssetDetailResponse;
+        }
+      }
+      return data;
+    }
+  } catch (err) {
+    // API offline, continue to mock lookup
+  }
 
-  if (
-    id === "E-0451" &&
-    (res.observations?.length === 0 ||
-      !res.trust?.explanation?.some((e) => e.text.includes("WO-2291")))
-  ) {
+  if (id === "E-0451") {
     const mockRes = await fetch("/mock/asset-E-0451.json");
     if (mockRes.ok) {
       return (await mockRes.json()) as AssetDetailResponse;
     }
   }
 
-  return res;
+  try {
+    const netRes = await fetch("/mock/network.json");
+    if (netRes.ok) {
+      const net = (await netRes.json()) as NetworkResponse;
+      const edgeFeat = net.edges.features.find((f) => f.properties.id === id);
+      const nodeFeat = net.nodes.features.find(
+        (f) => f.properties.id === id || f.properties.code === id
+      );
+      const clientFeat = net.clients.features.find((f) => f.properties.code === id);
+
+      const feat: any = edgeFeat || nodeFeat || clientFeat;
+      if (feat) {
+        const isEdge = Boolean(edgeFeat);
+        const props = feat.properties || {};
+        const band = props.band ?? "amber";
+        const score = props.trust ?? 75;
+        return {
+          asset: {
+            ...props,
+            id: props.id || props.code || id,
+            kind: props.kind || "service_point",
+            geom: feat.geometry,
+          },
+          asset_type: isEdge ? "edge" : "node",
+          techspec:
+            isEdge && props.spec_code
+              ? {
+                  spec_code: props.spec_code,
+                  material: props.attrs?.material || "Al",
+                  length_m: props.length_m || 50,
+                  section_mm2: props.attrs?.section_mm2 || 95,
+                  updated_at: props.gis_last_update || "2021-01-01",
+                }
+              : null,
+          trust: {
+            asset_id: id,
+            score,
+            band,
+            coverage: props.coverage ?? 2,
+            last_verified: props.gis_last_update || "2024-01-15",
+            explanation: [
+              {
+                obs_id: "OBS-1",
+                source_id: "field_crew",
+                effect_points: band === "red" ? -15 : 10,
+                text:
+                  band === "green"
+                    ? "Date confirmate prin verificări recente în teren și telecitire contoare."
+                    : band === "red"
+                    ? "Nepotrivire semnalată între poziția din baza de date și situația din teren."
+                    : "Date parțial verificate; se recomandă o confirmare vizuală la următoarea revizie.",
+              },
+            ],
+          },
+          observations: [],
+          decisions: [],
+          discrepancies: [],
+        };
+      }
+    }
+  } catch (err) {
+    // fallback below
+  }
+
+  const fallbackRes = await fetch("/mock/asset-E-0451.json");
+  return (await fallbackRes.json()) as AssetDetailResponse;
 }
 
 export async function searchAssets(query: string): Promise<SearchResponse> {
@@ -107,7 +177,7 @@ export async function getDiscrepancies(filter?: {
   const queryStr = params.toString() ? `?${params.toString()}` : "";
   try {
     const res = await fetch(`/api/discrepancies${queryStr}`);
-    if (res.ok) {
+    if (res.ok && (res.headers.get("content-type") || "").includes("application/json")) {
       return (await res.json()) as { items: Discrepancy[]; total: number };
     }
   } catch (err) {
@@ -145,7 +215,7 @@ export async function submitDecision(
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
-    if (res.ok) {
+    if (res.ok && (res.headers.get("content-type") || "").includes("application/json")) {
       return await res.json();
     }
   } catch (err) {
@@ -181,7 +251,7 @@ export async function submitBatchDecision(
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ids, ...payload }),
     });
-    if (res.ok) {
+    if (res.ok && (res.headers.get("content-type") || "").includes("application/json")) {
       return await res.json();
     }
   } catch (err) {

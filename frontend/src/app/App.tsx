@@ -133,7 +133,7 @@ function createSearchedZonePerimeter(center: [number, number]): ZonesResponse["f
 
 function filterNetworkForLightMap(
   net: NetworkResponse,
-  zones: ZonesResponse,
+  _zones: ZonesResponse,
   center: [number, number]
 ): { filteredNet: NetworkResponse; filteredZones: ZonesResponse } {
   const sortedEdges = [...net.edges.features]
@@ -163,19 +163,6 @@ function filterNetworkForLightMap(
     .sort((a, b) => distSq(a.geometry.coordinates, center) - distSq(b.geometry.coordinates, center))
     .slice(0, 5);
 
-  const sortedZones = [...zones.features]
-    .sort((a, b) => {
-      const aPt = a.geometry.coordinates[0]?.[0] || center;
-      const bPt = b.geometry.coordinates[0]?.[0] || center;
-      return distSq(aPt, center) - distSq(bPt, center);
-    })
-    .slice(0, 1);
-
-  const activeZoneFeatures = [
-    ...sortedZones,
-    createSearchedZonePerimeter(center),
-  ];
-
   return {
     filteredNet: {
       nodes: { type: "FeatureCollection", features: sortedNodes },
@@ -184,7 +171,7 @@ function filterNetworkForLightMap(
     },
     filteredZones: {
       type: "FeatureCollection",
-      features: activeZoneFeatures,
+      features: [createSearchedZonePerimeter(center)],
     },
   };
 }
@@ -403,18 +390,18 @@ export const App: React.FC = () => {
           : `Branșament ${e.properties.id}`,
       band: e.properties.band || "grey",
     })) || []),
-    ...(networkData?.nodes.features.slice(0, 3).map((n) => ({
+    ...(networkData?.nodes.features.map((n) => ({
       id: n.properties.id,
       name: n.properties.name || n.properties.code,
       band: n.properties.band || "grey",
     })) || []),
-  ].slice(0, 5);
+  ].slice(0, 6);
 
   return (
     <div className="min-h-screen w-full bg-[#F5F5F7] text-[#1D1D1F] flex flex-col">
       {/* SLEEK TRANSLUCENT TOP BAR */}
       <header className="sticky top-0 z-30 h-16 bg-white/80 backdrop-blur-xl border-b border-[#E5E5EA]">
-        <div className="h-full px-4 md:px-8 flex items-center justify-between max-w-6xl w-full mx-auto">
+        <div className="h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between max-w-6xl w-full mx-auto">
           <button
             type="button"
             onClick={handleResetToSearch}
@@ -457,10 +444,10 @@ export const App: React.FC = () => {
       </header>
 
       {/* MAIN CONTENT */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 md:px-8 py-8 flex flex-col items-center justify-center">
+      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col justify-center">
         {!hasSearched ? (
           /* INITIAL SEARCH HERO STATE */
-          <div className="w-full max-w-xl bg-white border border-[#E5E5EA] rounded-[28px] p-8 md:p-12 text-center shadow-[0_20px_50px_rgba(0,0,0,0.04)] flex flex-col items-center gap-5">
+          <div className="w-full max-w-xl mx-auto bg-white border border-[#E5E5EA] rounded-[28px] p-8 md:p-12 text-center shadow-[0_20px_50px_rgba(0,0,0,0.04)] flex flex-col items-center gap-5">
             <GridTrustLogo size="lg" />
 
             <div className="space-y-2">
@@ -492,11 +479,11 @@ export const App: React.FC = () => {
             </div>
           </div>
         ) : (
-          /* LARGER FRAMED MAP + CLICK-TO-VIEW DETAILS */
-          <div className="w-full flex flex-col lg:flex-row items-start justify-center gap-6">
-            <div className="w-full max-w-4xl mx-auto lg:mx-0 flex flex-col gap-3.5 flex-1">
+          /* FLEXIBLE RESPONSIVE GRID: FRAMED MAP + CLICK-TO-VIEW DETAILS */
+          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div className="lg:col-span-7 xl:col-span-8 flex flex-col gap-3 min-w-0">
               {/* TOP BAR ABOVE MAP: BACK BUTTON + OBVIOUS SEARCHED ZONE INDICATOR */}
-              <div className="flex flex-wrap items-center justify-between gap-3 px-1">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-1">
                 <button
                   type="button"
                   onClick={handleResetToSearch}
@@ -527,9 +514,9 @@ export const App: React.FC = () => {
                 </div>
               </div>
 
-              {/* LARGER APPLE-FRAMED MAP CARD WITH OBVIOUS ZONE BORDER */}
-              <div className="w-full max-w-4xl h-[460px] md:h-[520px] rounded-[28px] bg-white p-2 shadow-[0_20px_50px_rgba(0,0,0,0.06)] border-2 border-[#0071E3]/35 relative">
-                <div className="w-full h-full rounded-[20px] overflow-hidden relative bg-[#F5F5F7]">
+              {/* APPLE-FRAMED MAP CARD WITH OBVIOUS ZONE BORDER */}
+              <div className="w-full h-[380px] sm:h-[430px] lg:h-[460px] rounded-[24px] bg-white p-2 shadow-[0_16px_40px_rgba(0,0,0,0.06)] border-2 border-[#0071E3]/35 relative">
+                <div className="w-full h-full rounded-[18px] overflow-hidden relative bg-[#F5F5F7]">
                   {loadingMap ? (
                     <div className="w-full h-full flex items-center justify-center text-xs font-medium text-[#6E6E73]">
                       Se încarcă perimetrul selectat...
@@ -549,14 +536,6 @@ export const App: React.FC = () => {
                       zoom={mapZoom}
                     />
                   )}
-
-                  {/* FLOATING ZONE BADGE INSIDE MAP TOP-LEFT */}
-                  <div className="absolute top-3 left-3 z-10 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-[#0071E3]/30 shadow-sm flex items-center gap-2 pointer-events-none">
-                    <span className="w-2 h-2 rounded-full bg-[#0071E3]" />
-                    <span className="text-[11px] font-medium text-[#1D1D1F]">
-                      Perimetru demarcat: {searchedLabel}
-                    </span>
-                  </div>
 
                   {/* STREETS / SATELLITE TOGGLE */}
                   <button
@@ -578,9 +557,9 @@ export const App: React.FC = () => {
                 </div>
               </div>
 
-              {/* COMPACT ELEMENT PILLS (<= 5 ELEMENTS) */}
+              {/* COMPACT ELEMENT PILLS */}
               {visibleElements.length > 0 && (
-                <div className="flex flex-wrap items-center gap-2 pt-1 px-1">
+                <div className="flex flex-wrap items-center gap-2 pt-0.5 px-1">
                   <span className="text-xs font-medium text-[#6E6E73] mr-1">
                     Elemente în acest perimetru:
                   </span>
@@ -614,8 +593,8 @@ export const App: React.FC = () => {
             </div>
 
             {/* TOPOLOGY ELEMENT DETAILS APPEAR ONLY AFTER CLICKING */}
-            {selectedAssetDetail ? (
-              <div className="w-full lg:w-[360px] shrink-0 mx-auto lg:mx-0 rounded-[24px] overflow-hidden border border-[#E5E5EA] bg-white shadow-[0_16px_40px_rgba(0,0,0,0.06)]">
+            <div className="lg:col-span-5 xl:col-span-4 w-full min-w-0 flex justify-center lg:justify-end">
+              {selectedAssetDetail ? (
                 <AssetDetailPanel
                   detail={selectedAssetDetail}
                   onClose={() => {
@@ -625,15 +604,15 @@ export const App: React.FC = () => {
                   onRequestTrace={handleRequestTrace}
                   language="ro"
                 />
-              </div>
-            ) : (
-              <div className="w-full lg:w-[280px] shrink-0 mx-auto lg:mx-0 bg-white border border-[#E5E5EA] rounded-[24px] p-6 text-xs text-[#6E6E73] shadow-[0_10px_30px_rgba(0,0,0,0.03)] leading-relaxed">
-                <p className="font-semibold text-[#1D1D1F] text-sm mb-1.5">
-                  Inspecție element
-                </p>
-                Apasă pe un element din perimetrul marcat pe hartă sau din lista de sub hartă pentru a deschide fișa tehnică și nivelul de încredere.
-              </div>
-            )}
+              ) : (
+                <div className="w-full bg-white border border-[#E5E5EA] rounded-[24px] p-6 text-xs text-[#6E6E73] shadow-[0_10px_30px_rgba(0,0,0,0.03)] leading-relaxed">
+                  <p className="font-semibold text-[#1D1D1F] text-sm mb-1.5">
+                    Inspecție element
+                  </p>
+                  Apasă pe un element din perimetrul marcat pe hartă sau din lista de sub hartă pentru a deschide fișa tehnică și nivelul de încredere.
+                </div>
+              )}
+            </div>
           </div>
         )}
       </main>

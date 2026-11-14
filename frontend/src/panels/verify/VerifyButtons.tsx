@@ -63,7 +63,7 @@ export const VerifyButtons: React.FC<VerifyButtonsProps> = ({
   };
 
   return (
-    <div className="p-4 bg-[#F5F5F7] rounded-2xl border border-[#E5E5EA] space-y-3 text-xs text-[#1D1D1F]">
+    <div className="p-3 bg-[#F5F5F7] rounded-2xl border border-[#E5E5EA] space-y-2 text-xs text-[#1D1D1F]">
       <div className="flex items-center justify-between">
         <span className="font-medium text-[#6E6E73]">
           Verificare vizuală
@@ -101,7 +101,7 @@ export const VerifyButtons: React.FC<VerifyButtonsProps> = ({
         <button
           disabled={isRecording}
           onClick={handleRecordImageryCheck}
-          className="w-full py-2.5 px-4 rounded-full bg-[#1D1D1F] hover:bg-[#333336] text-white text-xs font-medium flex items-center justify-center transition-colors"
+          className="w-full py-2 px-3 rounded-full bg-[#1D1D1F] hover:bg-[#333336] text-white text-xs font-medium flex items-center justify-center transition-colors"
         >
           Confirmă vizual
         </button>

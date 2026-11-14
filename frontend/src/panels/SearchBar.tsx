@@ -28,7 +28,7 @@ function getFriendlyKind(kind: string): string {
 
 export const SearchBar: React.FC<SearchBarProps> = ({
   onSelectResult,
-  placeholder = "Caută o stradă sau un element (ex: Str. Florilor, E-0451)...",
+  placeholder = "Caută stradă sau cod (ex: Str. Florilor, E-0451)",
 }) => {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResultItem[]>([]);
@@ -147,7 +147,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => results.length > 0 && setIsOpen(true)}
           placeholder={placeholder}
-          className="w-full bg-transparent text-sm py-3 pr-24 focus:outline-none text-[#1D1D1F] placeholder-[#86868B]"
+          className="w-full bg-transparent text-xs sm:text-sm py-3 pr-24 truncate focus:outline-none text-[#1D1D1F] placeholder-[#86868B]"
         />
         {query && (
           <button
