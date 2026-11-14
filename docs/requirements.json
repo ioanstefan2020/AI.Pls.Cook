@@ -225,14 +225,18 @@
         "service_area"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/network/test_topology.py tests/api_network/test_network_api.py -k 'r006 or zones'",
+        "probe": "zones built from the fixture town: one polygon per transformer post, client counts sum to all clients; /api/zones serves them with engine trust",
+        "verified_at": "2026-11-14T19:39:16+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.7,
+        "commit": "135698b",
+        "output_sha": "8e864aced7"
       },
       "history": [
         {
@@ -240,6 +244,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T19:39:16+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/network/test_topology.py tests/api_network/test_network_api.py -k 'r006 or zones'"
         }
       ]
     },
@@ -639,14 +649,18 @@
         "batch"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/engine/test_r016_review.py tests/api_engine/test_r016_decisions_api.py",
+        "probe": "p2 tests for approve/reject/field_check, lanes and batch; p1 also ran approve D-0046 and batch reject D-0028..30 on the running make demo server",
+        "verified_at": "2026-11-14T19:39:32+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.7,
+        "commit": "135698b",
+        "output_sha": "afb6d62ff8"
       },
       "history": [
         {
@@ -654,6 +668,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T19:39:32+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/engine/test_r016_review.py tests/api_engine/test_r016_decisions_api.py"
         }
       ]
     },
@@ -669,14 +689,18 @@
         "hash"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/engine/test_r017_audit.py",
+        "probe": "hash-chained append-only decision log with tamper detection (p2 test); decisions on the running server carry hash and prev_hash",
+        "verified_at": "2026-11-14T19:39:32+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.5,
+        "commit": "135698b",
+        "output_sha": "23bcf45c83"
       },
       "history": [
         {
@@ -684,6 +708,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T19:39:32+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/engine/test_r017_audit.py"
         }
       ]
     },
@@ -700,14 +730,18 @@
         "learn"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/lake/test_r018_beta_interval.py",
+        "probe": "Beta updates from decisions; on the running server work_order 0.750->0.762 after approve, mapillary 0.60->0.52 after batch reject",
+        "verified_at": "2026-11-14T19:39:33+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.3,
+        "commit": "135698b",
+        "output_sha": "d5fdfdc891"
       },
       "history": [
         {
@@ -715,6 +749,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T19:39:33+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/lake/test_r018_beta_interval.py"
         }
       ]
     },
@@ -730,14 +770,18 @@
         "changes"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/api_engine/test_r019_kpis_api.py",
+        "probe": "KPIs, change feed and snapshots API (p2 test); /api/kpis and /api/changes answered with real decision/rescore events on the running server",
+        "verified_at": "2026-11-14T19:39:33+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.6,
+        "commit": "135698b",
+        "output_sha": "8844abf81c"
       },
       "history": [
         {
@@ -745,6 +789,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T19:39:33+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/api_engine/test_r019_kpis_api.py"
         }
       ]
     },
@@ -1334,14 +1384,18 @@
         "reverse_flow"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/engine/test_r032_meters.py",
+        "probe": "meters per PT vs GIS clients, reverse flow, outage co-occurrence (p2 test on generated meter data)",
+        "verified_at": "2026-11-14T19:39:34+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.5,
+        "commit": "135698b",
+        "output_sha": "9d1ad2ba9c"
       },
       "history": [
         {
@@ -1349,6 +1403,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T19:39:34+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/engine/test_r032_meters.py"
         }
       ]
     },
@@ -1412,14 +1472,18 @@
         "visit"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/fieldwork/test_r034_fieldwork.py",
+        "probe": "field-check tasks grouped by PT with priority and visit order (p2 test)",
+        "verified_at": "2026-11-14T19:39:35+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.8,
+        "commit": "135698b",
+        "output_sha": "1096f2d38b"
       },
       "history": [
         {
@@ -1427,6 +1491,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T19:39:35+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/fieldwork/test_r034_fieldwork.py"
         }
       ]
     },
@@ -1442,14 +1512,18 @@
         "changeset"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/api_engine/test_r035_export.py",
+        "probe": "approved changes exported as GeoJSON change set with provenance (p2 test)",
+        "verified_at": "2026-11-14T19:39:35+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.5,
+        "commit": "135698b",
+        "output_sha": "bb4c028e12"
       },
       "history": [
         {
@@ -1457,6 +1531,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T19:39:35+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/api_engine/test_r035_export.py"
         }
       ]
     },
