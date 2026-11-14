@@ -15,18 +15,27 @@ from fastapi import APIRouter
 from gridtrust.evaluation.__main__ import run_evaluation
 
 router = APIRouter(tags=["eval"])
-REPO = Path(__file__).resolve().parents[3]
+REPO = Path(__file__).resolve().parents[4]
 REPORT_PATH = REPO / "data" / "lake" / "eval" / "report.json"
+REPORT_REAL_PATH = REPO / "data" / "lake" / "eval" / "report_real.json"
 
 
 @router.get("/eval")
 def get_eval() -> dict[str, Any]:
+    # If real evaluation is available, return it along with synthetic baseline
+    real_data = None
+    if REPORT_REAL_PATH.exists():
+        try:
+            real_data = json.loads(REPORT_REAL_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+
     if REPORT_PATH.exists():
         try:
             data = json.loads(REPORT_PATH.read_text(encoding="utf-8"))
             seed = data.get("seed", 42) if "seed" in data else data.get("seeds", [42])[0]
             gen_at = data.get("generated_at", datetime.now(UTC).isoformat())
-            return {
+            res = {
                 "seed": seed,
                 "generated_at": gen_at,
                 "per_kind": data.get("per_kind", {}),
@@ -34,12 +43,15 @@ def get_eval() -> dict[str, Any]:
                 "reliability": data.get("reliability", {}),
                 "synthetic": True,
             }
+            if real_data:
+                res["real_evaluation"] = real_data
+            return res
         except Exception:
             pass
 
     report = run_evaluation(seed=42)
     seed = report.get("seed", 42) if "seed" in report else report.get("seeds", [42])[0]
-    return {
+    res = {
         "seed": seed,
         "generated_at": datetime.now(UTC).isoformat(),
         "per_kind": report.get("per_kind", {}),
@@ -47,3 +59,6 @@ def get_eval() -> dict[str, Any]:
         "reliability": report.get("reliability", {}),
         "synthetic": True,
     }
+    if real_data:
+        res["real_evaluation"] = real_data
+    return res

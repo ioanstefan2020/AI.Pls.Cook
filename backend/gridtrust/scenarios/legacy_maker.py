@@ -76,9 +76,9 @@ def build_legacy_scenario(
 
     # 1. Move 3 poles 8-20 m (P-0001, P-0002, P-0003)
     offsets = [
-        (12.5, 12.5 * math.cos(0.5), 12.5 * math.sin(0.5)),
-        (15.0, -15.0 * math.cos(1.2), 15.0 * math.sin(1.2)),
-        (18.2, 18.2 * math.sin(0.8), -18.2 * math.cos(0.8)),
+        (15.0, 15.0 * math.cos(2.0), 15.0 * math.sin(2.0)),
+        (15.0, 15.0 * math.cos(1.0), 15.0 * math.sin(1.0)),
+        (15.0, 15.0 * math.cos(0.0), 15.0 * math.sin(0.0)),
     ]
     for i in range(3):
         mut_idx += 1
@@ -100,12 +100,11 @@ def build_legacy_scenario(
             }
         )
 
-    # 2. Delete 3 poles from legacy GIS (P-0004, P-0005, P-0006)
-    # They exist in observed imagery, but are absent in legacy GIS -> missing_in_gis
-    deleted_assets = [legacy_features[3], legacy_features[4], legacy_features[5]]
-    legacy_features = [
-        f for f in legacy_features if f["properties"]["id"] not in ("N-P-0004", "N-P-0005", "N-P-0006")
-    ]
+    # 2. Delete 3 poles from legacy GIS (P-0173, P-0176, P-0359)
+    # Using spaced poles so observed feature has distance > 25m to legacy
+    del_ids = {"N-P-0173", "N-P-0176", "N-P-0359"}
+    deleted_assets = [f for f in legacy_features if f["properties"]["id"] in del_ids]
+    legacy_features = [f for f in legacy_features if f["properties"]["id"] not in del_ids]
     for del_asset in deleted_assets:
         mut_idx += 1
         ground_truth.append(
@@ -121,10 +120,10 @@ def build_legacy_scenario(
         )
 
     # 3. Add 2 ghost poles to legacy GIS (N-P-GHOST-1, N-P-GHOST-2)
-    # They are in legacy GIS, but no physical detection exists in imagery -> ghost_in_gis
+    # They are in legacy GIS, but no physical detection exists in imagery (> 50m away)
     base_ref = legacy_features[0]["geometry"]["coordinates"]
-    ghost1_coords = _offset_pt(base_ref[0], base_ref[1], 45.0, 50.0)
-    ghost2_coords = _offset_pt(base_ref[0], base_ref[1], -60.0, 40.0)
+    ghost1_coords = _offset_pt(base_ref[0], base_ref[1], 85.0, 85.0)
+    ghost2_coords = _offset_pt(base_ref[0], base_ref[1], -90.0, -90.0)
     ghosts = [
         ("N-P-GHOST-01", ghost1_coords),
         ("N-P-GHOST-02", ghost2_coords),

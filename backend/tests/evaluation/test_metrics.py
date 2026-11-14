@@ -92,3 +92,26 @@ def test_r031_end_to_end_run_evaluation(tmp_path):
     assert "missing_in_gis" in report["per_kind"]
     assert (tmp_path / "report.json").exists()
     assert (tmp_path / "report.md").exists()
+
+
+def test_r_p1_014_real_evaluation(tmp_path):
+    from gridtrust.evaluation.metrics import run_real_evaluation
+
+    report = run_real_evaluation(
+        real_demo_dir="data/fixtures/real_demo",
+        output_dir=tmp_path,
+    )
+
+    assert report["dataset"] == "PPC PTAB 7812 Demo Area"
+    assert report["synthetic"] is False
+    assert report["detector_precision"]["precision"] >= 0.90
+    assert report["ppc_kmz_share"]["share"] >= 0.80
+
+    per_kind = report["discrepancies"]["per_kind"]
+    for kind in ("moved", "missing_in_gis", "ghost_in_gis", "attribute_mismatch"):
+        assert kind in per_kind
+        assert per_kind[kind]["precision"] == 1.0
+        assert per_kind[kind]["recall"] == 1.0
+
+    assert (tmp_path / "report_real.json").exists()
+    assert (tmp_path / "report_real.md").exists()

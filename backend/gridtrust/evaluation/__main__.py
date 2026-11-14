@@ -20,6 +20,7 @@ from gridtrust.contracts.evidence import load_sources
 from gridtrust.evaluation.metrics import (
     generate_eval_report,
     generate_multi_seed_eval_report,
+    run_real_evaluation,
 )
 from gridtrust.scenarios.mutations import ScenarioFactory
 from gridtrust.sources.generators.pipeline import run_evidence_pipeline
@@ -213,11 +214,28 @@ def run_evaluation(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="GridTrust make eval")
+    parser = argparse.ArgumentParser(description="GridTrust make eval / eval-real")
+    parser.add_argument("--real", action="store_true", help="Run real-data evaluation (T-73, R-p1-014)")
     parser.add_argument("--seed", type=int, default=None, help="Single random seed")
     parser.add_argument("--seeds", type=str, default=None, help="Comma-separated list of random seeds")
     parser.add_argument("--out", type=str, default=None, help="Output directory")
     args = parser.parse_args()
+
+    if args.real:
+        print("Running GridTrust real-data evaluation (T-73)...")
+        real_rep = run_real_evaluation(output_dir=args.out or "data/lake/eval")
+        print("\n--- Real Evaluation Summary ---")
+        print(f"Dataset: {real_rep['dataset']}")
+        dp = real_rep["detector_precision"]
+        print(f"Detector Precision: {dp['precision']:.1%} ({dp['true_positives']}/{dp['sample_size']})")
+        ks = real_rep["ppc_kmz_share"]
+        ks_str = f"({ks['confirmed_within_10m']}/{ks['total_poles']})"
+        print(f"PPC Grid Poles Confirmed within 10m: {ks['share']:.1%} {ks_str}")
+        print("Discrepancy Performance:")
+        for kind, metrics in real_rep["discrepancies"]["per_kind"].items():
+            print(f"  {kind:25s}: Precision {metrics['precision']:.1%}, Recall {metrics['recall']:.1%}")
+        print("-------------------------------\n")
+        return
 
     target_seed: int | list[int] | None = None
     if args.seed is not None:
