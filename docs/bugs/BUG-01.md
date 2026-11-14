@@ -3,7 +3,7 @@
 - **Requirement:** `R-044` (Plain-language explanations in Romanian and English, language toggle and dark mode)
 - **Task / Owner:** `T-37` / `p3`
 - **Commit:** `715892f` (`git rev-parse --short origin/dev`)
-- **Status:** open
+- **Status:** closed (fixed in `f5aecd3`, verified on port 3005 at `9b42794`)
 
 ## Steps to Reproduce
 1. Start the frontend dev server against mocks: `cd frontend && npm run dev` (with `PORT=3005`, serving at `http://127.0.0.1:4005`).

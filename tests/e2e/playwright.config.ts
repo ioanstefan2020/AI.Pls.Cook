@@ -1,5 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const port = process.env.PORT || "3005";
+const baseURL = process.env.E2E_BASE_URL || `http://127.0.0.1:${port}`;
+
 export default defineConfig({
   testDir: "./specs",
   fullyParallel: false,
@@ -8,7 +11,7 @@ export default defineConfig({
   workers: 1,
   reporter: "list",
   use: {
-    baseURL: "http://127.0.0.1:4005",
+    baseURL,
     headless: true,
     trace: "on-first-retry",
   },
@@ -18,15 +21,16 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
     },
   ],
-  webServer: {
-    command:
-      "sh -c '[ -d node_modules ] || npm ci --no-audit --no-fund; exec npm run dev'",
-    cwd: "../../frontend",
-    url: "http://127.0.0.1:4005",
-    reuseExistingServer: !process.env.CI,
-    env: {
-      PORT: "3005",
-    },
-    timeout: 60_000,
-  },
+  webServer: process.env.E2E_NO_SERVER
+    ? undefined
+    : {
+        command: "make -C ../.. demo",
+        url: `${baseURL}/api/health`,
+        reuseExistingServer: true,
+        env: {
+          ...process.env,
+          PORT: port,
+        },
+        timeout: 120_000,
+      },
 });
