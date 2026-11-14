@@ -122,10 +122,10 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/25 backdrop-blur-md p-4 font-sans text-[#1D1D1F]">
-      <div className="bg-white border border-[#E5E5EA] rounded-[28px] w-full max-w-3xl h-[75vh] flex flex-col shadow-[0_20px_50px_rgba(0,0,0,0.08)] overflow-hidden">
+      <div className="bg-white border border-[#E5E5EA] rounded-[28px] w-full max-w-5xl h-[80vh] flex flex-col shadow-[0_20px_50px_rgba(0,0,0,0.08)] overflow-hidden">
         {/* HEADER */}
-        <div className="px-6 py-4 bg-white border-b border-[#E5E5EA] flex items-center justify-between">
-          <h2 className="text-lg font-semibold tracking-tight text-[#1D1D1F]">
+        <div className="px-7 py-5 bg-white border-b border-[#E5E5EA] flex items-center justify-between">
+          <h2 className="text-2xl font-semibold tracking-tight text-[#1D1D1F]">
             Propuneri de actualizare
           </h2>
           <button
@@ -133,27 +133,27 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
               onHighlightGhostDiff(null);
               onClose();
             }}
-            className="text-[#86868B] hover:text-[#1D1D1F] p-1.5 rounded-full hover:bg-[#F5F5F7] text-xl leading-none transition-colors"
+            className="w-9 h-9 flex items-center justify-center text-[#86868B] hover:text-[#1D1D1F] rounded-full hover:bg-[#F5F5F7] text-xl leading-none transition-colors"
           >
             &times;
           </button>
         </div>
 
         {/* SIMPLE FILTER BAR */}
-        <div className="px-6 py-3 bg-[#F5F5F7] border-b border-[#E5E5EA] flex items-center justify-between text-xs">
-          <div className="flex items-center gap-2">
+        <div className="px-7 py-3.5 bg-[#F5F5F7] border-b border-[#E5E5EA] flex items-center justify-between text-sm">
+          <div className="flex items-center gap-3">
             <span className="text-[#6E6E73]">Afișează:</span>
             <select
               value={kindFilter}
               onChange={(e) => setKindFilter(e.target.value)}
-              className="bg-white border border-[#E5E5EA] rounded-full px-3 py-1.5 text-[#1D1D1F] font-medium focus:outline-none"
+              className="bg-white border border-[#E5E5EA] rounded-full px-4 py-2 text-sm text-[#1D1D1F] font-medium focus:outline-none"
             >
               <option value="all">Toate</option>
               <option value="moved">Mutate pe teren</option>
               <option value="missing_in_gis">Lipsă pe hartă</option>
             </select>
           </div>
-          <span className="text-[#6E6E73]">
+          <span className="text-sm font-medium text-[#6E6E73]">
             {filteredItems.length} propuneri
           </span>
         </div>
@@ -166,20 +166,20 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
               <div
                 key={d.id}
                 onClick={() => handleSelectDiscrepancy(d)}
-                className={`p-4 cursor-pointer transition-colors ${
+                className={`p-5 cursor-pointer transition-colors ${
                   selectedId === d.id
                     ? "bg-[#F5F5F7]"
                     : "hover:bg-[#F5F5F7]/60"
                 }`}
               >
-                <div className="text-sm font-medium text-[#1D1D1F] truncate">
+                <div className="text-base font-medium text-[#1D1D1F] truncate">
                   {d.title || d.asset_id}
                 </div>
-                <div className="text-xs text-[#6E6E73] mt-1 flex justify-between items-center gap-2">
+                <div className="text-sm text-[#6E6E73] mt-1.5 flex justify-between items-center gap-2">
                   <span className="truncate">{formatProposalSummary(d)}</span>
                   {d.status !== "open" && (
                     <span
-                      className={`px-2.5 py-0.5 rounded-full text-[10px] font-medium shrink-0 ${
+                      className={`px-3 py-0.5 rounded-full text-xs font-medium shrink-0 ${
                         d.status === "approved"
                           ? "bg-[#EAF7EE] text-[#1D8348]"
                           : "bg-[#FDEDEC] text-[#C0392B]"
@@ -195,39 +195,39 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
 
           {/* RIGHT: 3 SIMPLE LINES + 2 CLEAR BUTTONS */}
           {selectedItem ? (
-            <div className="flex-1 p-6 flex flex-col justify-between">
-              <div className="space-y-4">
-                <div className="p-5 rounded-2xl bg-[#F5F5F7] space-y-4 text-sm">
+            <div className="flex-1 p-7 sm:p-8 flex flex-col justify-between">
+              <div className="space-y-5">
+                <div className="p-6 rounded-2xl bg-[#F5F5F7] space-y-5 text-base">
                   <div>
-                    <div className="text-xs text-[#6E6E73]">Element</div>
-                    <div className="font-semibold tracking-tight text-[#1D1D1F] mt-0.5">
+                    <div className="text-sm text-[#6E6E73]">Element</div>
+                    <div className="text-xl font-semibold tracking-tight text-[#1D1D1F] mt-1">
                       {selectedItem.title || selectedItem.asset_id}
                     </div>
                   </div>
 
-                  <div className="border-t border-[#E5E5EA] pt-3">
-                    <div className="text-xs text-[#6E6E73]">Schimbare propusă</div>
-                    <div className="font-medium text-[#B45309] mt-0.5">
+                  <div className="border-t border-[#E5E5EA] pt-4">
+                    <div className="text-sm text-[#6E6E73]">Schimbare propusă</div>
+                    <div className="text-base font-medium text-[#B45309] mt-1">
                       {formatProposalSummary(selectedItem)}
                     </div>
                   </div>
 
-                  <div className="border-t border-[#E5E5EA] pt-3">
-                    <div className="text-xs text-[#6E6E73]">Clienți afectați</div>
-                    <div className="font-medium text-[#1D1D1F] mt-0.5">
+                  <div className="border-t border-[#E5E5EA] pt-4">
+                    <div className="text-sm text-[#6E6E73]">Clienți afectați</div>
+                    <div className="text-base font-medium text-[#1D1D1F] mt-1">
                       {selectedItem.impact_clients}
                     </div>
                   </div>
                 </div>
 
                 {statusMessage && (
-                  <div className="p-3 bg-[#EAF7EE] text-xs text-[#1D8348] font-medium rounded-2xl">
+                  <div className="p-4 bg-[#EAF7EE] text-sm text-[#1D8348] font-medium rounded-2xl">
                     {statusMessage}
                   </div>
                 )}
               </div>
 
-              <div className="pt-4 border-t border-[#E5E5EA] flex items-center justify-end gap-3">
+              <div className="pt-5 border-t border-[#E5E5EA] flex items-center justify-end gap-3.5">
                 <button
                   disabled={isSubmitting}
                   onClick={() => handleAction("reject")}
@@ -245,7 +245,7 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
               </div>
             </div>
           ) : (
-            <div className="flex-1 flex items-center justify-center text-sm text-[#86868B]">
+            <div className="flex-1 flex items-center justify-center text-base text-[#86868B]">
               Alegeți o propunere din listă.
             </div>
           )}

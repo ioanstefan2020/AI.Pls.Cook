@@ -63,22 +63,22 @@ export const VerifyButtons: React.FC<VerifyButtonsProps> = ({
   };
 
   return (
-    <div className="p-3 bg-[#F5F5F7] rounded-2xl border border-[#E5E5EA] space-y-2 text-xs text-[#1D1D1F]">
+    <div className="p-4 bg-[#F5F5F7] rounded-2xl border border-[#E5E5EA] space-y-3 text-sm text-[#1D1D1F]">
       <div className="flex items-center justify-between">
-        <span className="font-medium text-[#6E6E73]">
+        <span className="text-sm font-medium text-[#6E6E73]">
           Verificare vizuală
         </span>
-        <span className="text-[11px] text-[#86868B]">
+        <span className="text-xs text-[#86868B]">
           {lat.toFixed(4)}, {lon.toFixed(4)}
         </span>
       </div>
 
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 gap-2.5">
         <a
           href={streetViewUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="py-2 px-3 rounded-full bg-white hover:bg-[#EBEBED] border border-[#E5E5EA] text-[#1D1D1F] font-medium flex items-center justify-center transition-colors text-xs"
+          className="py-2.5 px-4 rounded-full bg-white hover:bg-[#EBEBED] border border-[#E5E5EA] text-[#1D1D1F] font-medium flex items-center justify-center transition-colors text-sm"
         >
           Street View
         </a>
@@ -87,21 +87,21 @@ export const VerifyButtons: React.FC<VerifyButtonsProps> = ({
           href={satelliteUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="py-2 px-3 rounded-full bg-white hover:bg-[#EBEBED] border border-[#E5E5EA] text-[#1D1D1F] font-medium flex items-center justify-center transition-colors text-xs"
+          className="py-2.5 px-4 rounded-full bg-white hover:bg-[#EBEBED] border border-[#E5E5EA] text-[#1D1D1F] font-medium flex items-center justify-center transition-colors text-sm"
         >
           Satelit
         </a>
       </div>
 
       {recordedSuccess ? (
-        <div className="py-2 px-3 rounded-full bg-[#EAF7EE] text-[#1D8348] text-xs font-medium text-center">
+        <div className="py-3 px-5 rounded-full bg-[#EAF7EE] text-[#1D8348] text-sm font-medium text-center">
           Verificare confirmată
         </div>
       ) : (
         <button
           disabled={isRecording}
           onClick={handleRecordImageryCheck}
-          className="w-full py-2 px-3 rounded-full bg-[#1D1D1F] hover:bg-[#333336] text-white text-xs font-medium flex items-center justify-center transition-colors"
+          className="w-full py-3 px-5 rounded-full bg-[#1D1D1F] hover:bg-[#333336] text-white text-sm font-medium flex items-center justify-center transition-colors"
         >
           Confirmă vizual
         </button>
