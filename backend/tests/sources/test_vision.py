@@ -14,7 +14,7 @@ def test_r042_field_photo_classification_replay_mode(tmp_path):
     obs = classifier.classify_photo(photo_file, target_asset_id="N-P-0205")
 
     assert isinstance(obs, Observation)
-    assert obs.source_id == "field_photo"
+    assert obs.source_id == "field_crew"
     assert obs.target_asset_id == "N-P-0205"
     assert obs.claim == "attribute"
     assert obs.value["material"] == "concrete"

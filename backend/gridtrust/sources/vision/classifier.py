@@ -108,7 +108,7 @@ class FieldPhotoClassifier:
 
         return Observation(
             id=f"OBS-VIS-{p.stem}",
-            source_id="field_photo",
+            source_id="field_crew",
             lineage_id=p.stem,
             observed_at=observed_at,
             target_asset_id=target_asset_id,

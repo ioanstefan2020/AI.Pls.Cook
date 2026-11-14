@@ -38,7 +38,7 @@ export async function submitPhotoObservation(
   payload: PhotoReportPayload
 ): Promise<ObservationSubmitResult> {
   const observationData = {
-    source_id: "field_photo",
+    source_id: "field_crew",
     target_asset_id: payload.asset_id,
     observed_at: new Date().toISOString(),
     claim: payload.claim,

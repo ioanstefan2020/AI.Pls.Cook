@@ -13,24 +13,14 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
-from gridtrust.sources.models import Observation, RawRef, Source
+from gridtrust.sources.models import Observation, RawRef, load_sources
 
 MAPILLARY_LICENCE = "© Mapillary (CC-BY-SA)"
 
 
 class MapillaryAdapter:
     def __init__(self) -> None:
-        self.source = Source(
-            id="mapillary",
-            kind="mapillary",
-            label="Mapillary detection",
-            synthetic=True,
-            prior=0.60,
-            alpha=6.0,
-            beta=4.0,
-            half_life_days=1095,
-            position_sigma_m=8.0,
-        )
+        self.source = load_sources()["mapillary"]
 
     def parse_detections_geojson(
         self,

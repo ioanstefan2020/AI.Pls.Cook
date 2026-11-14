@@ -10,22 +10,12 @@ from __future__ import annotations
 from collections.abc import Iterable
 from pathlib import Path
 
-from gridtrust.sources.models import Observation, RawRef, Source
+from gridtrust.sources.models import Observation, RawRef, load_sources
 
 
 class ATRAdapter:
     def __init__(self) -> None:
-        self.source = Source(
-            id="atr",
-            kind="atr",
-            label="Aviz Tehnic de Racordare (ATR)",
-            synthetic=True,
-            prior=0.65,
-            alpha=6.5,
-            beta=3.5,
-            half_life_days=365,
-            position_sigma_m=10.0,
-        )
+        self.source = load_sources()["atr"]
 
     def generate_for_project(
         self,
@@ -69,17 +59,7 @@ class ATRAdapter:
 
 class PIFAdapter:
     def __init__(self) -> None:
-        self.source = Source(
-            id="pif",
-            kind="pif",
-            label="Proces Verbal Punere in Functiune (PIF)",
-            synthetic=True,
-            prior=0.85,
-            alpha=8.5,
-            beta=1.5,
-            half_life_days=1095,
-            position_sigma_m=5.0,
-        )
+        self.source = load_sources()["pif"]
 
     def generate_for_project(
         self,

@@ -10,22 +10,12 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
-from gridtrust.sources.models import Observation, RawRef, Source
+from gridtrust.sources.models import Observation, RawRef, load_sources
 
 
 class WorkOrderAdapter:
     def __init__(self) -> None:
-        self.source = Source(
-            id="work_order",
-            kind="work_order",
-            label="Closed work orders (WFM)",
-            synthetic=True,
-            prior=0.75,
-            alpha=7.5,
-            beta=2.5,
-            half_life_days=730,
-            position_sigma_m=30.0,
-        )
+        self.source = load_sources()["work_order"]
 
     def generate_from_truth(
         self,

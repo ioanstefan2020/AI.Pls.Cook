@@ -10,22 +10,12 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
-from gridtrust.sources.models import Observation, RawRef, Source
+from gridtrust.sources.models import Observation, RawRef, load_sources
 
 
 class FieldReportAdapter:
     def __init__(self) -> None:
-        self.source = Source(
-            id="field_crew",
-            kind="field",
-            label="Echipă teren (Field crew)",
-            synthetic=True,
-            prior=0.90,
-            alpha=9.0,
-            beta=1.0,
-            half_life_days=730,
-            position_sigma_m=2.0,
-        )
+        self.source = load_sources()["field_crew"]
 
     def generate_inspections(
         self,

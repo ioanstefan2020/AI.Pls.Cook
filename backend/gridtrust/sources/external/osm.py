@@ -14,24 +14,14 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
-from gridtrust.sources.models import Observation, RawRef, Source
+from gridtrust.sources.models import Observation, RawRef, load_sources
 
 OSM_LICENCE = "© OpenStreetMap contributors (ODbL)"
 
 
 class OSMAdapter:
     def __init__(self) -> None:
-        self.source = Source(
-            id="osm",
-            kind="osm",
-            label="OpenStreetMap power feature",
-            synthetic=False,
-            prior=0.55,
-            alpha=5.5,
-            beta=4.5,
-            half_life_days=1825,
-            position_sigma_m=10.0,
-        )
+        self.source = load_sources()["osm"]
 
     def parse_overpass_json(
         self,

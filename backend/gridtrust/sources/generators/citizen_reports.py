@@ -10,22 +10,12 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
-from gridtrust.sources.models import Observation, RawRef, Source
+from gridtrust.sources.models import Observation, RawRef, load_sources
 
 
 class CitizenReportAdapter:
     def __init__(self) -> None:
-        self.source = Source(
-            id="citizen",
-            kind="citizen",
-            label="Sesizări clienți (Citizen reports)",
-            synthetic=True,
-            prior=0.40,
-            alpha=4.0,
-            beta=6.0,
-            half_life_days=60,
-            position_sigma_m=50.0,
-        )
+        self.source = load_sources()["citizen"]
 
     def generate_reports(
         self,

@@ -10,22 +10,12 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
-from gridtrust.sources.models import Observation, RawRef, Source
+from gridtrust.sources.models import Observation, RawRef, load_sources
 
 
 class SmartMeterAdapter:
     def __init__(self) -> None:
-        self.source = Source(
-            id="smart_meter",
-            kind="meter",
-            label="Smart meters (AMI)",
-            synthetic=True,
-            prior=0.80,
-            alpha=8.0,
-            beta=2.0,
-            half_life_days=90,
-            position_sigma_m=1.0,
-        )
+        self.source = load_sources()["smart_meter"]
 
     def generate_for_clients(
         self,
