@@ -218,3 +218,17 @@ def test_street_view_bearings():
     assert street_view_for(26.0, 44.0, 26.0, 44.1)["heading"] == pytest.approx(0.0, abs=0.1)
     assert bearing_deg(26.0, 44.0, 25.9, 44.0) == pytest.approx(270.0, abs=0.1)
     assert bearing_deg(26.0, 44.1, 26.0, 44.0) == pytest.approx(180.0, abs=0.1)
+
+
+def test_gis_asset_prefers_nearby_detected_asset_with_photos(monkeypatch):
+    """R-p1-009: a GIS pole next to a photo-less Mapillary feature still gets the photographed detection."""
+    from gridtrust.api.imagery import store
+
+    bare = {"id": "DA-bare", "geom": {"type": "Point", "coordinates": [26.06001, 44.28]}, "images": []}
+    seen = {"id": "DA-seen", "geom": {"type": "Point", "coordinates": [26.06010, 44.28]}, "images": ["mly:1"]}
+    monkeypatch.setattr(store, "images", lambda: {"mly:1": {}})
+    monkeypatch.setattr(store, "load_detected_assets", lambda: [bare, seen])
+    assert store.find_detected_asset("N-X", 26.06, 44.28)["id"] == "DA-seen"
+    far = {**seen, "geom": {"type": "Point", "coordinates": [26.0700, 44.28]}}
+    monkeypatch.setattr(store, "load_detected_assets", lambda: [bare, far])
+    assert store.find_detected_asset("N-X", 26.06, 44.28)["id"] == "DA-bare"
