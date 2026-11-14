@@ -47,7 +47,7 @@ def _text(el: ET.Element | None) -> str | None:
 
 def _coords(text: str | None) -> list[list[float]]:
     out: list[list[float]] = []
-    for tok in (text or "").split():
+    for tok in re.sub(r"\s*,\s*", ",", text or "").split():  # "26.1, 44.4" -> "26.1,44.4"
         parts = tok.split(",")
         if len(parts) >= 2:
             out.append([float(parts[0]), float(parts[1])])
