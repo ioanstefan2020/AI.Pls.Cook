@@ -1,17 +1,20 @@
 import React, { useState } from "react";
 import type { AssetDetailResponse } from "../api/types";
+import { VerifyButtons } from "./verify/VerifyButtons";
 
 interface AssetDetailPanelProps {
   detail: AssetDetailResponse;
   onClose: () => void;
   onRequestTrace?: (assetId: string) => void;
   onLocateOnMap?: (coords: [number, number]) => void;
+  onRefreshDetail?: () => void;
 }
 
 export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
   detail,
   onClose,
   onRequestTrace,
+  onRefreshDetail,
 }) => {
   const [tab, setTab] = useState<"overview" | "evidence" | "discrepancies" | "attributes">("overview");
   const { asset, asset_type, techspec, trust, observations, decisions, discrepancies } = detail;
@@ -31,6 +34,13 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
       : trust.band === "amber"
       ? "bg-amber-500"
       : "bg-red-500";
+
+  const assetCoords: [number, number] =
+    asset.geom && asset.geom.type === "Point"
+      ? asset.geom.coordinates
+      : asset.geom && asset.geom.type === "LineString" && asset.geom.coordinates.length > 0
+      ? asset.geom.coordinates[0]
+      : [26.1025, 44.4308];
 
   return (
     <aside className="w-84 md:w-96 bg-slate-900/95 backdrop-blur-md border-l border-slate-700/80 p-4 overflow-y-auto flex flex-col justify-between shadow-2xl z-20 text-slate-100">
@@ -73,6 +83,13 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
             <span>Urmărește Traseu spre PT (Trace)</span>
           </button>
         )}
+
+        {/* VERIFY BUTTONS: STREET VIEW & SATELLITE DEEP LINKS */}
+        <VerifyButtons
+          assetId={asset.id}
+          coordinates={assetCoords}
+          onObservationAdded={onRefreshDetail}
+        />
 
         {/* TABS NAVIGATION */}
         <div className="flex border-b border-slate-800 text-xs">
