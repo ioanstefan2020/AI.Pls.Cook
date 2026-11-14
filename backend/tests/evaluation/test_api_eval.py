@@ -31,3 +31,19 @@ def test_get_api_eval():
         assert "precision" in per_kind[k]
         assert "recall" in per_kind[k]
         assert "n" in per_kind[k]
+
+
+def test_get_api_eval_with_real_data():
+    from gridtrust.evaluation.metrics import run_real_evaluation
+
+    run_real_evaluation(output_dir="data/lake/eval")
+
+    client = TestClient(app)
+    resp = client.get("/api/eval")
+    assert resp.status_code == 200
+    data = resp.json()
+    assert "real_evaluation" in data
+    real_eval = data["real_evaluation"]
+    assert real_eval["dataset"] == "PPC PTAB 7812 Demo Area"
+    assert real_eval["detector_precision"]["precision"] >= 0.90
+    assert real_eval["ppc_kmz_share"]["share"] >= 0.80

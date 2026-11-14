@@ -5,7 +5,8 @@
 - **Area**: PTAB 7812 Distribution Substation Area, Bucharest & Ilfov County, Romania
 - **Licence**: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
 - **Attribution**: Mapillary and contributors (https://www.mapillary.com)
-- **Extracted Elements**: 346 utility poles and street lights with 2D detection bounding boxes and azimuth bearings.
+- **Extracted Elements**: 346 utility poles and street lights with 2D detections
+  and azimuth bearings.
 
 ## 2. OpenStreetMap (OSM)
 - **Source**: OpenStreetMap contributors via Overpass API

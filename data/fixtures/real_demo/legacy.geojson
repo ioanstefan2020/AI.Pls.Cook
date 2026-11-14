@@ -14,8 +14,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          26.0599716,
-          44.2854918
+          26.0597573,
+          44.2855627
         ]
       },
       "properties": {
@@ -34,8 +34,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          26.0599176,
-          44.2859073
+          26.060087,
+          44.2858935
         ]
       },
       "properties": {
@@ -54,8 +54,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          26.0604721,
-          44.2854081
+          26.0604985,
+          44.2855219
         ]
       },
       "properties": {
@@ -66,6 +66,66 @@
         "voltage": "LV",
         "source": "legacy_gis",
         "observed_mly_id": "mly:feat:1610134163895895"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0004",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.060257,
+          44.2855237
+        ]
+      },
+      "properties": {
+        "id": "N-P-0004",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2405136156562810"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0005",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602462,
+          44.2855544
+        ]
+      },
+      "properties": {
+        "id": "N-P-0005",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:206746867948480"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0006",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599834,
+          44.2855774
+        ]
+      },
+      "properties": {
+        "id": "N-P-0006",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:206992101257290"
       }
     },
     {
@@ -3390,26 +3450,6 @@
     },
     {
       "type": "Feature",
-      "id": "N-P-0173",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          26.0597527,
-          44.2768211
-        ]
-      },
-      "properties": {
-        "id": "N-P-0173",
-        "kind": "pole",
-        "has_transformer": false,
-        "material": "concrete",
-        "voltage": "LV",
-        "source": "legacy_gis",
-        "observed_mly_id": "mly:feat:1125510983346192"
-      }
-    },
-    {
-      "type": "Feature",
       "id": "N-P-0174",
       "geometry": {
         "type": "Point",
@@ -3446,26 +3486,6 @@
         "voltage": "LV",
         "source": "legacy_gis",
         "observed_mly_id": "mly:feat:28462907556697866"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "N-P-0176",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          26.0600853,
-          44.2786147
-        ]
-      },
-      "properties": {
-        "id": "N-P-0176",
-        "kind": "pole",
-        "has_transformer": false,
-        "material": "concrete",
-        "voltage": "LV",
-        "source": "legacy_gis",
-        "observed_mly_id": "mly:feat:28462907550031200"
       }
     },
     {
@@ -7110,26 +7130,6 @@
     },
     {
       "type": "Feature",
-      "id": "N-P-0359",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          26.0597259,
-          44.2774241
-        ]
-      },
-      "properties": {
-        "id": "N-P-0359",
-        "kind": "pole",
-        "has_transformer": false,
-        "material": "concrete",
-        "voltage": "LV",
-        "source": "legacy_gis",
-        "observed_mly_id": "mly:feat:318204569944699"
-      }
-    },
-    {
-      "type": "Feature",
       "id": "N-P-0360",
       "geometry": {
         "type": "Point",
@@ -7214,8 +7214,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          26.0605435,
-          44.2859364
+          26.0608361,
+          44.2863175
         ]
       },
       "properties": {
@@ -7234,8 +7234,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          26.0592266,
-          44.2858588
+          26.0586151,
+          44.2847634
         ]
       },
       "properties": {
