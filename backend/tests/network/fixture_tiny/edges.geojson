@@ -1,0 +1,144 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      26.1,
+      44.43
+     ],
+     [
+      26.102,
+      44.43
+     ]
+    ]
+   },
+   "properties": {
+    "id": "E-MV-1",
+    "kind": "underground_cable",
+    "voltage": "MV",
+    "from_node": "N-SS-1",
+    "to_node": "N-PT-1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      26.102,
+      44.43
+     ],
+     [
+      26.106,
+      44.43
+     ]
+    ]
+   },
+   "properties": {
+    "id": "E-MV-2",
+    "kind": "underground_cable",
+    "voltage": "MV",
+    "from_node": "N-PT-1",
+    "to_node": "N-PT-2"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      26.102,
+      44.43
+     ],
+     [
+      26.1025,
+      44.4305
+     ]
+    ]
+   },
+   "properties": {
+    "id": "E-1",
+    "kind": "overhead_line",
+    "voltage": "LV",
+    "from_node": "N-PT-1",
+    "to_node": "N-P-1",
+    "spec_code": "TS-1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      26.1025,
+      44.4305
+     ],
+     [
+      26.103,
+      44.431
+     ]
+    ]
+   },
+   "properties": {
+    "id": "E-2",
+    "kind": "overhead_line",
+    "voltage": "LV",
+    "from_node": "N-P-1",
+    "to_node": "N-P-2"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      26.103,
+      44.431
+     ],
+     [
+      26.1032,
+      44.4312
+     ]
+    ]
+   },
+   "properties": {
+    "id": "E-3",
+    "kind": "service_drop",
+    "voltage": "LV",
+    "from_node": "N-P-2",
+    "to_node": "N-SP-1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      26.106,
+      44.43
+     ],
+     [
+      26.1065,
+      44.4305
+     ]
+    ]
+   },
+   "properties": {
+    "id": "E-4",
+    "kind": "overhead_line",
+    "voltage": "LV",
+    "from_node": "N-PT-2",
+    "to_node": "N-P-3"
+   }
+  }
+ ]
+}

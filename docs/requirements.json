@@ -14,14 +14,18 @@
         "make"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/api_network/test_health.py tests/network/test_contracts.py && bash tests/api_network/smoke_demo.sh",
+        "probe": "starts make demo on a spare port; /api/health returns status ok and / serves the built frontend",
+        "verified_at": "2026-11-14T17:34:54+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 1.6,
+        "commit": "206f77d",
+        "output_sha": "97313636d0"
       },
       "history": [
         {
@@ -29,6 +33,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T17:34:54+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/api_network/test_health.py tests/network/test_contracts.py && bash tests/api_network/smoke_demo.sh"
         }
       ]
     },
@@ -45,14 +55,18 @@
         "raw"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/network/test_r002_data_protection.py",
+        "probe": "asks git itself: check-ignore on data/raw, data/lake, .env, *.duckdb and ls-files data/raw data/lake empty; .env.example has empty key values",
+        "verified_at": "2026-11-14T17:35:16+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.2,
+        "commit": "206f77d",
+        "output_sha": "dc41e8dc4c"
       },
       "history": [
         {
@@ -60,6 +74,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T17:35:16+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/network/test_r002_data_protection.py"
         }
       ]
     },

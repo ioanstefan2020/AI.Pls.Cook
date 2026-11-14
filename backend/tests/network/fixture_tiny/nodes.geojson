@@ -1,0 +1,114 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.1,
+     44.43
+    ]
+   },
+   "properties": {
+    "id": "N-SS-1",
+    "kind": "substation",
+    "voltage": "MV"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.102,
+     44.43
+    ]
+   },
+   "properties": {
+    "id": "N-PT-1",
+    "kind": "transformer_post",
+    "voltage": "MV",
+    "code": "41-0001",
+    "name": "PT 1 Str. Test"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.106,
+     44.43
+    ]
+   },
+   "properties": {
+    "id": "N-PT-2",
+    "kind": "transformer_post",
+    "voltage": "MV",
+    "code": "41-0002",
+    "name": "PT 2"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.1025,
+     44.4305
+    ]
+   },
+   "properties": {
+    "id": "N-P-1",
+    "kind": "pole",
+    "voltage": "LV"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.103,
+     44.431
+    ]
+   },
+   "properties": {
+    "id": "N-P-2",
+    "kind": "pole",
+    "voltage": "LV"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.1032,
+     44.4312
+    ]
+   },
+   "properties": {
+    "id": "N-SP-1",
+    "kind": "service_point",
+    "voltage": "LV"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.1065,
+     44.4305
+    ]
+   },
+   "properties": {
+    "id": "N-P-3",
+    "kind": "pole",
+    "voltage": "LV"
+   }
+  }
+ ]
+}

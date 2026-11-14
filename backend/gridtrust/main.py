@@ -1,0 +1,47 @@
+"""FastAPI app: /api/* routers (auto-discovered) + the built frontend (frontend/dist) on $PORT."""
+
+import os
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
+from gridtrust.api import discover_routers
+
+REPO = Path(__file__).resolve().parents[2]
+DIST = REPO / "frontend" / "dist"
+
+app = FastAPI(title="GridTrust", version="0.1.0")
+
+
+@app.get("/api/health")
+def health() -> dict:
+    return {
+        "status": "ok",
+        "data_mode": os.environ.get("DATA_MODE", "fixture"),
+        "llm_mode": os.environ.get("LLM_MODE", "replay"),
+    }
+
+
+for _r in discover_routers():
+    app.include_router(_r, prefix="/api")
+
+
+if DIST.is_dir():
+    app.mount("/assets", StaticFiles(directory=DIST / "assets", check_dir=False), name="assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def spa(full_path: str) -> FileResponse:
+        if full_path.startswith("api/"):
+            raise HTTPException(status_code=404)
+        target = DIST / full_path
+        if full_path and target.is_file() and DIST in target.resolve().parents:
+            return FileResponse(target)
+        return FileResponse(DIST / "index.html")
+
+
+def run() -> None:
+    import uvicorn
+
+    uvicorn.run("gridtrust.main:app", host="0.0.0.0", port=int(os.environ.get("PORT", "3001")))

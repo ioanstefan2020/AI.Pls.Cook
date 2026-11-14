@@ -1,0 +1,23 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.1033,
+     44.4313
+    ]
+   },
+   "properties": {
+    "code": "C-TEST-1",
+    "pod": "POD-TEST-1",
+    "node_id": "N-SP-1",
+    "type": "prosumer",
+    "pv_kw": 5.0,
+    "address": "Str. Test 1"
+   }
+  }
+ ]
+}
