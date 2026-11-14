@@ -17,7 +17,7 @@ from gridtrust import routing
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
 TILE_DEG = 0.01
 MARGIN_DEG = 0.003
-TIMEOUT_S = 25.0
+TIMEOUT_S = float(os.environ.get("OVERPASS_TIMEOUT_S", "6"))  # live clicks must not hang; make roads uses 25
 RETRY_AFTER_S = 300.0  # after a failure, do not hit Overpass again for this tile (a request would block 25 s)
 
 Road = dict[str, Any]  # {"id": int, "highway": str, "coords": [[lon, lat], ...]}

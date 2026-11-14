@@ -81,7 +81,7 @@ coverage: backend/.venv ## T-50: Mapillary images + pole/street-light features i
 	$(UV) python -m gridtrust.gisio.coverage
 
 roads: backend/.venv ## T-53: cache OSM roads (Overpass) for the active network + demo area, for offline routing
-	$(UV) python -m gridtrust.routing.prefetch
+	OVERPASS_TIMEOUT_S=25 $(UV) python -m gridtrust.routing.prefetch
 
 clean-check: ## real data must never be tracked
 	@test -z "$$(git ls-files data/raw data/lake)" && echo "ok: no data/raw or data/lake in git"
