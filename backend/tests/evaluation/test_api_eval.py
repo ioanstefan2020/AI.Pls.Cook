@@ -35,6 +35,7 @@ def test_get_api_eval():
 
 def test_get_api_eval_with_real_data():
     from pathlib import Path
+
     from gridtrust.evaluation.metrics import run_real_evaluation
 
     repo = Path(__file__).resolve().parents[3]
