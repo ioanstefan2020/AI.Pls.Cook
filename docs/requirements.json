@@ -175,14 +175,18 @@
         "snap"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/network/test_topology.py tests/api_network/test_network_api.py -k 'r005'",
+        "probe": "validate() on the fixture town and on mutated copies finds injected orphans, loops and broken edges; /api/topology serves it",
+        "verified_at": "2026-11-14T18:13:54+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.6,
+        "commit": "2b25b07",
+        "output_sha": "924f384621"
       },
       "history": [
         {
@@ -190,6 +194,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T18:13:54+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/network/test_topology.py tests/api_network/test_network_api.py -k 'r005'"
         }
       ]
     },

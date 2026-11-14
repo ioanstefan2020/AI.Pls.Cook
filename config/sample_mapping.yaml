@@ -15,12 +15,15 @@ nodes:
   - match: 'serie 7$'
     kind: service_point          # 148 leaf nodes in the sample: likely service points (p2)
     voltage: LV
+    attrs: {serie: 7}
   - match: 'serie 6$'
     kind: pole                   # 112 junctions (p2): poles or joints; refine if the attributes say so
     voltage: LV
+    attrs: {serie: 6}
   - match: 'serie 5$'
     kind: pole                   # UNVERIFIED: few nodes; keep as pole with attrs.serie = 5
     voltage: LV
+    attrs: {serie: 5}
 
 # Line placemarks: kind from the description field Tip, else from the folder name
 edges:
@@ -35,7 +38,9 @@ edges:
   voltage: LV
   attrs_from: {Sectiune: section_raw, Lungime: length_doc_m, Tip: type_raw}
   section_mm2_regex: '^\d+x(\d+(?:\.\d+)?)'   # "3x70+54.6" -> 70 (phase conductor)
-  multigeometry: endpoints   # LES drawn as many short dash pieces: rebuild from first and last piece
+  multigeometry: endpoints   # LES drawn as many short dash pieces: rebuild from first and last piece (or: chain)
+  multigeometry_gap_snap_max_m: 15  # the last dash may stop one gap short of the pole: snap within the dash gap
+  default_kind: overhead_line       # UNVERIFIED: Tip and folder both unknown
 
 feeder:
   from_folder: '^(Plecare [A-Z])'   # top folder -> attrs.feeder
