@@ -1479,14 +1479,18 @@
         "photo"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/sources/test_vision.py",
+        "probe": "Field photos classified by vision model into attribute observations in replay mode with cache",
+        "verified_at": "2026-11-14T18:01:46+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.2,
+        "commit": "dbdf474",
+        "output_sha": "3f1f0eb6ab"
       },
       "history": [
         {
@@ -1494,6 +1498,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T18:01:46+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/sources/test_vision.py"
         }
       ]
     },
