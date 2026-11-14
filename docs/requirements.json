@@ -398,14 +398,18 @@
         "observations"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "DATABASE_URL=postgresql://gridtrust:gridtrust@127.0.0.1:54002/gridtrust uv run --project backend pytest -q -p no:warnings backend/tests/lake/test_r011_lake.py backend/tests/api_engine/test_r011_observations_api.py -k R011",
+        "probe": "runs against the real PostGIS container: schemas, geometry round trip, spatial query in metres, HTTP POST/GET through FastAPI",
+        "verified_at": "2026-11-14T18:14:44+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 6.7,
+        "commit": "c39127f",
+        "output_sha": "925cc3a774"
       },
       "history": [
         {
@@ -419,6 +423,12 @@
           "status": "planned",
           "by": "human",
           "note": "D-36: lake is PostgreSQL+PostGIS (schemas bronze/silver/gold), not DuckDB"
+        },
+        {
+          "ts": "2026-11-14T18:14:44+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: DATABASE_URL=postgresql://gridtrust:gridtrust@127.0.0.1:54002/gridtrust uv run --project backend pytest -q -p no:warnings backend/tests/lake/test_r011_lake.py backend/tests/api_engine/test_r011_observations_api.py -k R011"
         }
       ]
     },
