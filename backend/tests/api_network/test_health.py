@@ -16,3 +16,7 @@ def test_r001_health_ok():
 
 def test_r001_unknown_api_path_404():
     assert client.get("/api/does-not-exist").status_code == 404
+
+
+def test_r001_health_reports_db_state():
+    assert client.get("/api/health").json()["db"] in ("ok", "down", "absent")

@@ -15,10 +15,25 @@ DIST = REPO / "frontend" / "dist"
 app = FastAPI(title="GridTrust", version="0.1.0")
 
 
+def _db_status() -> str:
+    """ok | down | absent (gridtrust.db from T-20 not there yet). Never raises."""
+    try:
+        from gridtrust.db import connect  # p2, T-20
+    except ImportError:
+        return "absent"
+    try:
+        with connect() as conn:
+            conn.execute("select 1")
+        return "ok"
+    except Exception:
+        return "down"
+
+
 @app.get("/api/health")
 def health() -> dict:
     return {
         "status": "ok",
+        "db": _db_status(),
         "data_mode": os.environ.get("DATA_MODE", "fixture"),
         "llm_mode": os.environ.get("LLM_MODE", "replay"),
     }
