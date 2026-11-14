@@ -126,11 +126,13 @@ def build_real(skip_db: bool = False) -> dict:
 
         build_legacy_scenario()
 
-    from gridtrust.gisio.datasets import add_dataset, activate
+    from gridtrust.gisio.datasets import activate, add_dataset
 
     ds_res = add_dataset("legacy.geojson", legacy_geojson.read_bytes(), "PPC PTAB 7812 Legacy", "legacy")
     ds_id = ds_res["dataset_id"]
-    _say("network", f"registered legacy dataset {ds_id} ({ds_res['n_nodes']} nodes, {ds_res['n_edges']} edges)")
+    nodes_cnt = ds_res["n_nodes"]
+    edges_cnt = ds_res["n_edges"]
+    _say("network", f"registered legacy dataset {ds_id} ({nodes_cnt} nodes, {edges_cnt} edges)")
 
     # 2. Triangulate detections from cached bronze/fixtures if needed
     from gridtrust.detection.triangulate import main as run_triangulate
@@ -330,7 +332,9 @@ def summarize(obs: list[Observation]) -> dict[str, Any]:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Build the demo state (make demo-data / make demo-real).")
-    ap.add_argument("--real", action="store_true", help="build real-data demo state from cache (T-54, R-p1-013)")
+    ap.add_argument(
+        "--real", action="store_true", help="build real-data demo state from cache (T-54, R-p1-013)"
+    )
     ap.add_argument("--seed", type=int, default=int(os.environ.get("DEMO_SEED", "42")))
     ap.add_argument("--mode", choices=["overlay", "sample", "fixture"], default=None)
     ap.add_argument("--no-db", action="store_true", help="stop before writing to Postgres")
