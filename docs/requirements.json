@@ -2178,15 +2178,15 @@
       "status": "verified",
       "evidence": {
         "class": "REAL",
-        "check": "cd backend && uv run pytest tests/engine/test_imagery.py",
-        "probe": "Imagery detection source with exists, coverage-aware absent and has_transformer claims tested and passing",
-        "verified_at": "2026-11-14T22:30:58+00:00",
+        "check": "cd backend && uv run pytest tests/engine/test_imagery.py tests/engine/test_r083_imagery_decisions.py",
+        "probe": "Imagery detection source, coverage-aware absent, transformer attribute, decisions refuting detections, Beta reliability drop, and rescore under 2s verified",
+        "verified_at": "2026-11-14T22:33:21+00:00",
         "verified_by": "ledger-run",
-        "note": "Coverage-aware absent and transformer attribute claims tested, sources.yaml configured",
+        "note": "Decisions on imagery refute/adopt, lane rules, reliability update and fast rescore verified",
         "exit": 0,
         "seconds": 0.7,
-        "commit": "bf65478",
-        "output_sha": "0798ec2a10"
+        "commit": "7c0f4fe",
+        "output_sha": "9596b12f4a"
       },
       "history": [
         {
@@ -2206,6 +2206,12 @@
           "status": "verified",
           "by": "ledger-run",
           "note": "REAL: cd backend && uv run pytest tests/engine/test_imagery.py"
+        },
+        {
+          "ts": "2026-11-14T22:33:21+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/engine/test_imagery.py tests/engine/test_r083_imagery_decisions.py"
         }
       ]
     },
