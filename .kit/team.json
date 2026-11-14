@@ -47,7 +47,9 @@
         "config/trust.yaml",
         "docker-compose.yml",
         "backend/gridtrust/db/**",
-        "backend/tests/db/**"
+        "backend/tests/db/**",
+        "backend/gridtrust/api/fieldwork/**",
+        "backend/tests/conftest.py"
       ],
       "human": "H2",
       "tool": "claude"
