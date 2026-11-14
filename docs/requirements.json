@@ -1246,14 +1246,18 @@
         "photo"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
+        "class": "REAL",
+        "check": "python3 frontend/src/field/verify_R_037.py",
         "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "verified_at": "2026-11-14T17:47:54+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 1.5,
+        "commit": "8b96311",
+        "output_sha": "756853c46e"
       },
       "history": [
         {
@@ -1261,6 +1265,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T17:47:54+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: python3 frontend/src/field/verify_R_037.py"
         }
       ]
     },
