@@ -165,4 +165,29 @@ describe("FieldApp PWA (T-44, R-037)", () => {
     });
     expect(api.submitPhotoObservation).toHaveBeenCalled();
   });
+
+  it("uploads photo with compass azimuth to imagery detection pipeline (T-71, R-p1-010)", async () => {
+    const uploadSpy = vi.spyOn(api, "uploadImageryPhoto").mockResolvedValue({
+      image_id: "own:test-photo-sha1",
+      detections_queued: true,
+    });
+
+    render(<FieldApp />);
+    const photoTabBtn = screen.getByRole("button", { name: "📷 Foto" });
+    fireEvent.click(photoTabBtn);
+
+    expect(screen.getByText(/Azimut \/ Direcție Cameră/)).toBeInTheDocument();
+
+    const file = new File(["dummy_jpeg_content"], "pole.jpg", { type: "image/jpeg" });
+    const fileInput = document.querySelector('input[type="file"]') as HTMLInputElement;
+    fireEvent.change(fileInput, { target: { files: [file] } });
+
+    const submitBtn = screen.getByRole("button", { name: /Trimite Raport Foto către Dispecerat/i });
+    fireEvent.click(submitBtn);
+
+    await waitFor(() => {
+      expect(uploadSpy).toHaveBeenCalledWith(file, [26.1026, 44.4312], 90);
+      expect(screen.getByText(/own:test-photo-sha1/)).toBeInTheDocument();
+    });
+  });
 });

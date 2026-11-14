@@ -2295,14 +2295,18 @@
         "exif"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/sources_imagery/test_photos.py",
+        "probe": "Field photo EXIF parser extracts GPS/compass/date and writes ImageRecord to bronze own_photo imagery lake",
+        "verified_at": "2026-11-14T22:03:54+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.5,
+        "commit": "c4bd7cf",
+        "output_sha": "a0d34642ba"
       },
       "history": [
         {
@@ -2310,6 +2314,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T22:03:54+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/sources_imagery/test_photos.py"
         }
       ]
     },

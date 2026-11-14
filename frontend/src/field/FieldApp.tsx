@@ -7,6 +7,7 @@ import {
   getFieldNetwork,
   submitPhotoObservation,
   getOfflineObservations,
+  uploadImageryPhoto,
 } from "./api";
 
 // Default coordinates in Bucharest near PT-0012 (Str. Florilor)
@@ -45,6 +46,30 @@ export const FieldApp: React.FC = () => {
   const [submitStatus, setSubmitStatus] = useState<{ id?: string; msg?: string } | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [offlineCount, setOfflineCount] = useState<number>(0);
+  const [compassHeading, setCompassHeading] = useState<number>(90);
+  const [hasDeviceOrientation, setHasDeviceOrientation] = useState<boolean>(false);
+
+  // Device orientation / compass
+  useEffect(() => {
+    function handleOrientation(e: DeviceOrientationEvent) {
+      if ((e as any).webkitCompassHeading !== undefined) {
+        setCompassHeading(Math.round((e as any).webkitCompassHeading));
+        setHasDeviceOrientation(true);
+      } else if (e.alpha !== null) {
+        setCompassHeading(Math.round((360 - e.alpha) % 360));
+        setHasDeviceOrientation(true);
+      }
+    }
+
+    if (typeof window !== "undefined" && "DeviceOrientationEvent" in window) {
+      window.addEventListener("deviceorientation", handleOrientation, true);
+    }
+    return () => {
+      if (typeof window !== "undefined" && "DeviceOrientationEvent" in window) {
+        window.removeEventListener("deviceorientation", handleOrientation, true);
+      }
+    };
+  }, []);
 
   // Initial data loading
   useEffect(() => {
@@ -147,16 +172,26 @@ export const FieldApp: React.FC = () => {
     setIsSubmitting(true);
     setSubmitStatus(null);
     try {
-      const res = await submitPhotoObservation({
-        asset_id: selectedAssetId,
-        claim: claimType,
-        notes: reportNotes,
-        coords: coords,
-        file: photoFile || undefined,
-      });
+      const [res, imageryRes] = await Promise.all([
+        submitPhotoObservation({
+          asset_id: selectedAssetId,
+          claim: claimType,
+          notes: reportNotes,
+          coords: coords,
+          file: photoFile || undefined,
+        }),
+        photoFile
+          ? uploadImageryPhoto(photoFile, coords, compassHeading)
+          : Promise.resolve(null),
+      ]);
+
+      const imageryInfo = imageryRes
+        ? ` • Înregistrată în fluxul de detecție (${imageryRes.image_id})`
+        : "";
+
       setSubmitStatus({
         id: res.ids[0],
-        msg: `Raport foto transmis cu succes (${res.ids.join(", ")})!`,
+        msg: `Raport foto transmis cu succes (${res.ids.join(", ")})${imageryInfo}!`,
       });
       setOfflineCount(getOfflineObservations().length);
     } catch (err: any) {
@@ -565,6 +600,36 @@ export const FieldApp: React.FC = () => {
                     />
                   </div>
                 )}
+              </div>
+
+              {/* COMPASS DIRECTION & ORIENTATION */}
+              <div className="bg-slate-950/60 border border-slate-800 rounded-lg p-2.5 space-y-1.5">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-medium text-slate-300 flex items-center gap-1.5">
+                    <span>🧭</span> Azimut / Direcție Cameră
+                  </span>
+                  <span className="font-mono text-indigo-400 font-bold">
+                    {compassHeading}° {hasDeviceOrientation ? "(senzor busolă activ)" : "(manual)"}
+                  </span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <input
+                    type="range"
+                    min="0"
+                    max="359"
+                    value={compassHeading}
+                    onChange={(e) => setCompassHeading(Number(e.target.value))}
+                    className="w-full accent-indigo-500 cursor-pointer"
+                  />
+                  <input
+                    type="number"
+                    min="0"
+                    max="359"
+                    value={compassHeading}
+                    onChange={(e) => setCompassHeading(Number(e.target.value))}
+                    className="w-16 bg-slate-900 border border-slate-700 rounded px-2 py-0.5 text-xs font-mono text-center text-white"
+                  />
+                </div>
               </div>
 
               {/* NOTES / SNIPPET */}
