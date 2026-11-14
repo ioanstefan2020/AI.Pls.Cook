@@ -8,6 +8,9 @@ import { HeatmapToggle } from "../map/heatmap/HeatmapToggle";
 import { ReviewQueueModal } from "../review/ReviewQueueModal";
 import { DashboardModal } from "../dashboard/DashboardModal";
 import { TracePanel } from "../map/trace/TracePanel";
+import { LanguageThemeControls } from "./theme/LanguageThemeControls";
+import { Language, getTranslation } from "./theme/i18n";
+import { ThemeMode, THEMES } from "./theme/theme";
 import {
   LayerVisibilityState,
   DEFAULT_LAYER_VISIBILITY,
@@ -23,6 +26,8 @@ import type {
 } from "../api/types";
 
 export const App: React.FC = () => {
+  const [language, setLanguage] = useState<Language>("ro");
+  const [theme, setTheme] = useState<ThemeMode>("dark");
   const [basemap, setBasemap] = useState<BasemapMode>("streets");
   const [heatmapEnabled, setHeatmapEnabled] = useState(true);
   const [isReviewQueueOpen, setIsReviewQueueOpen] = useState(false);
@@ -39,6 +44,9 @@ export const App: React.FC = () => {
   const [mapCenter, setMapCenter] = useState<[number, number]>([26.1025, 44.4308]);
   const [mapZoom, setMapZoom] = useState<number>(15);
   const [loading, setLoading] = useState(true);
+
+  const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(language, key);
+  const themeStyles = THEMES[theme];
 
   // Load initial network and zones
   useEffect(() => {
@@ -61,6 +69,14 @@ export const App: React.FC = () => {
       ...prev,
       [layerKey]: !prev[layerKey],
     }));
+  };
+
+  const handleToggleLanguage = () => {
+    setLanguage((prev) => (prev === "ro" ? "en" : "ro"));
+  };
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
   };
 
   // When asset is selected, fetch asset detail
@@ -116,44 +132,47 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col h-screen w-screen bg-slate-900 text-slate-100 overflow-hidden font-sans">
+    <div className={`flex flex-col h-screen w-screen ${themeStyles.background} ${themeStyles.textPrimary} overflow-hidden font-sans`}>
       {/* HEADER */}
-      <header className="h-14 bg-slate-800/90 backdrop-blur border-b border-slate-700/60 px-4 flex items-center justify-between z-10 shadow-sm">
+      <header className={`h-14 ${themeStyles.headerBg} backdrop-blur border-b ${themeStyles.border} px-4 flex items-center justify-between z-10 shadow-sm`}>
         <div className="flex items-center space-x-3">
           <div className="flex items-center space-x-2">
             <span className="w-3.5 h-3.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]"></span>
-            <h1 className="font-bold text-lg tracking-tight text-white flex items-center gap-1.5">
-              GridTrust
+            <h1 className="font-bold text-lg tracking-tight flex items-center gap-1.5">
+              {t("appTitle")}
               <span className="text-xs px-2 py-0.5 rounded font-mono font-normal bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                PPC GIS Sidecar
+                {t("appSubtitle")}
               </span>
             </h1>
           </div>
         </div>
 
         {/* SEARCH BAR COMPONENT */}
-        <SearchBar onSelectResult={handleSelectSearchResult} />
+        <SearchBar
+          onSelectResult={handleSelectSearchResult}
+          placeholder={t("searchPlaceholder")}
+        />
 
-        {/* CONTROLS: DASHBOARD, REVIEW QUEUE, HEATMAP, BASEMAP */}
+        {/* CONTROLS: DASHBOARD, REVIEW QUEUE, HEATMAP, BASEMAP, I18N/THEME */}
         <div className="flex items-center space-x-2.5">
           {/* DASHBOARD MODAL BUTTON */}
           <button
             onClick={() => setIsDashboardOpen(true)}
             className="px-3 py-1 rounded-md text-xs font-semibold bg-slate-750 hover:bg-slate-700 text-slate-200 border border-slate-600 flex items-center gap-1.5 transition-colors shadow-sm"
-            title="Deschide Tabloul de Bord cu KPIs și fiabilitate surse"
+            title="Dashboard"
           >
             <span>📊</span>
-            <span>Dashboard</span>
+            <span>{t("dashboard")}</span>
           </button>
 
           {/* REVIEW QUEUE BUTTON */}
           <button
             onClick={() => setIsReviewQueueOpen(true)}
             className="px-3 py-1 rounded-md text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1.5 transition-colors shadow-sm"
-            title="Deschide coada de revizuire a discrepanțelor"
+            title="Review Queue"
           >
             <span>⚖️</span>
-            <span>Revizuire AI</span>
+            <span>{t("reviewAI")}</span>
             <span className="bg-indigo-800 text-indigo-200 text-[10px] px-1.5 py-0.2 rounded-full font-mono">
               1
             </span>
@@ -161,6 +180,7 @@ export const App: React.FC = () => {
 
           <HeatmapToggle enabled={heatmapEnabled} onToggle={setHeatmapEnabled} />
 
+          {/* BASEMAP SELECTOR */}
           <div className="flex bg-slate-950/80 p-0.5 rounded-lg border border-slate-700 text-xs">
             <button
               onClick={() => setBasemap("streets")}
@@ -170,7 +190,7 @@ export const App: React.FC = () => {
                   : "text-slate-400 hover:text-white"
               }`}
             >
-              Străzi (OSM)
+              {t("streets")}
             </button>
             <button
               onClick={() => setBasemap("satellite")}
@@ -180,7 +200,7 @@ export const App: React.FC = () => {
                   : "text-slate-400 hover:text-white"
               }`}
             >
-              Satelit (Esri)
+              {t("satellite")}
             </button>
             <button
               onClick={() => setBasemap("blank")}
@@ -190,9 +210,17 @@ export const App: React.FC = () => {
                   : "text-slate-400 hover:text-white"
               }`}
             >
-              Neutru
+              {t("blank")}
             </button>
           </div>
+
+          {/* LANGUAGE & THEME TOGGLES */}
+          <LanguageThemeControls
+            language={language}
+            onToggleLanguage={handleToggleLanguage}
+            theme={theme}
+            onToggleTheme={handleToggleTheme}
+          />
         </div>
       </header>
 
@@ -202,7 +230,7 @@ export const App: React.FC = () => {
         <div className="flex-1 relative">
           {loading ? (
             <div className="w-full h-full flex items-center justify-center bg-slate-900 text-slate-400">
-              <span className="animate-pulse">Se încarcă rețeaua GIS...</span>
+              <span className="animate-pulse">{t("loadingNetwork")}</span>
             </div>
           ) : (
             <MapLibreMap

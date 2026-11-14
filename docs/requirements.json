@@ -1464,14 +1464,18 @@
         "i18n"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
+        "class": "MOCKED",
+        "check": "python3 frontend/src/app/theme/verify_R_044.py",
         "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "verified_at": "2026-11-14T17:45:41+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.0,
+        "commit": "bbb83b2",
+        "output_sha": "0ddcc61745"
       },
       "history": [
         {
@@ -1479,6 +1483,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T17:45:41+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "MOCKED: python3 frontend/src/app/theme/verify_R_044.py"
         }
       ]
     }
