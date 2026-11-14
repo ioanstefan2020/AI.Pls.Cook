@@ -1,0 +1,17 @@
+{
+  "model": "gemini-3.8-flash",
+  "prompt_hash": "efc2fc9a81293a8f5ca1dac4c7197fd2c42e208cb0c4c29ce60c357b063ded6b",
+  "response": {
+    "target_asset_id": "N-CD-0031",
+    "claim": "attribute",
+    "value": {
+      "type": "prosumer",
+      "contracted_kw": 7.0,
+      "pv_kw": 5.0,
+      "project": "PRJ-1044"
+    },
+    "extractor_confidence": 0.96,
+    "snippet": "Racordare prosumator casnic la reteaua de joasa tensiune a PT 1234 Str. Florilor (N-PT-0012). Punct de racordare: Firida N-CD-0031",
+    "observed_at": "2026-01-15T10:00:00+02:00"
+  }
+}

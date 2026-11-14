@@ -1,0 +1,17 @@
+{
+  "model": "gemini-3.8-flash",
+  "prompt_hash": "efc2fc9a81293a8f5ca1dac4c7197fd2c42e208cb0c4c29ce60c357b063ded6b",
+  "response": {
+    "target_asset_id": "E-0451",
+    "claim": "position",
+    "value": {
+      "route": "proposed",
+      "offset_m": 14.2,
+      "material": "Al",
+      "section_mm2": 150
+    },
+    "extractor_confidence": 0.95,
+    "snippet": "cablu LES mutat pe partea dreapta a sensului giratoriu, traseu modificat cu 14.2 metri fata de amplasamentul initial din proiect",
+    "observed_at": "2026-10-25T10:00:00+03:00"
+  }
+}

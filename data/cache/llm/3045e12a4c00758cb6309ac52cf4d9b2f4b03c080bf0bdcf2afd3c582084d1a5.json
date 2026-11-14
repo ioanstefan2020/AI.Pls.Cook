@@ -1,0 +1,16 @@
+{
+  "model": "gemini-3.8-flash",
+  "prompt_hash": "efc2fc9a81293a8f5ca1dac4c7197fd2c42e208cb0c4c29ce60c357b063ded6b",
+  "response": {
+    "target_asset_id": "N-P-0205",
+    "claim": "attribute",
+    "value": {
+      "subtype": "SE-4",
+      "material": "concrete",
+      "action": "replaced"
+    },
+    "extractor_confidence": 0.94,
+    "snippet": "Stalp N-P-0205 inlocuit cu stalp nou beton armat tip SE-4",
+    "observed_at": "2026-09-15T16:30:00+03:00"
+  }
+}

@@ -1215,14 +1215,18 @@
         "replay"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/sources/test_llm_parser.py",
+        "probe": "parses Romanian utility documents via LLM parser in replay mode from data/cache/llm without API key",
+        "verified_at": "2026-11-14T17:53:49+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.2,
+        "commit": "7b43c57",
+        "output_sha": "9d4cf5c5a9"
       },
       "history": [
         {
@@ -1230,6 +1234,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T17:53:49+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/sources/test_llm_parser.py"
         }
       ]
     },

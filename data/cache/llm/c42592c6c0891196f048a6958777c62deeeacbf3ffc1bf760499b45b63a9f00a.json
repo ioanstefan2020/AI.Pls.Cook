@@ -1,0 +1,17 @@
+{
+  "model": "gemini-3.8-flash",
+  "prompt_hash": "efc2fc9a81293a8f5ca1dac4c7197fd2c42e208cb0c4c29ce60c357b063ded6b",
+  "response": {
+    "target_asset_id": "N-SP-0123",
+    "claim": "attribute",
+    "value": {
+      "status": "commissioned",
+      "pv_kw": 5.0,
+      "type": "prosumer",
+      "project": "PRJ-1044"
+    },
+    "extractor_confidence": 0.98,
+    "snippet": "Instalatia indeplineste cerintele tehnice si s-a pus sub tensiune la data de 10.04.2026",
+    "observed_at": "2026-04-10T10:00:00+03:00"
+  }
+}
