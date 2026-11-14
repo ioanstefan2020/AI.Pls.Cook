@@ -39,23 +39,57 @@ class OSMAdapter:
 
             lon = el.get("lon")
             lat = el.get("lat")
+            if lon is None or lat is None:
+                center = el.get("center", {})
+                lon = center.get("lon")
+                lat = center.get("lat")
 
             geom = None
             if lon is not None and lat is not None:
                 geom = {"type": "Point", "coordinates": [round(lon, 6), round(lat, 6)]}
+
+            kind = (
+                "transformer_post"
+                if power_tag in ("transformer", "substation")
+                else "pole"
+                if power_tag in ("pole", "tower", "portal")
+                else "underground_cable"
+                if power_tag in ("cable", "underground_cable")
+                else "overhead_line"
+                if power_tag in ("line", "minor_line")
+                else "pole"
+            )
+
+            cdate = tags.get("check_date", "")
+            if not cdate:
+                observed_at = "2026-05-01T00:00:00Z"
+            elif "T" in cdate:
+                observed_at = cdate
+            elif len(cdate) == 4:
+                observed_at = f"{cdate}-01-01T00:00:00Z"
+            elif len(cdate) == 7:
+                observed_at = f"{cdate}-01T00:00:00Z"
+            elif len(cdate) == 10:
+                observed_at = f"{cdate}T00:00:00Z"
+            else:
+                observed_at = "2026-05-01T00:00:00Z"
 
             snippet = f"OSM {el_type} {el_id}: power={power_tag}. Licence: {OSM_LICENCE}"
             obs = Observation(
                 id=f"OBS-OSM-{el_id}",
                 source_id="osm",
                 lineage_id=f"osm-{el_id}",
-                observed_at=tags.get("check_date", "2026-05-01") + "T00:00:00Z"
-                if "T" not in tags.get("check_date", "")
-                else tags.get("check_date", "2026-05-01T00:00:00Z"),
+                observed_at=observed_at,
                 target_asset_id=None,  # Spatial matcher links this to nearest asset
                 geom=geom,
                 claim="exists",
-                value={"osm_id": el_id, "power": power_tag, "tags": tags, "licence": OSM_LICENCE},
+                value={
+                    "osm_id": el_id,
+                    "kind": kind,
+                    "power": power_tag,
+                    "tags": tags,
+                    "licence": OSM_LICENCE,
+                },
                 extractor_confidence=0.85,
                 position_sigma_m=10.0,
                 status="active",

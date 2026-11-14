@@ -48,6 +48,8 @@ hidden_true_reliabilities:
   atr: 0.68
   pif: 0.88
   smart_meter: 0.82
+  field_crew: 0.92
   field_photo: 0.92
+  citizen: 0.35
   mapillary: 0.45
   osm: 0.40

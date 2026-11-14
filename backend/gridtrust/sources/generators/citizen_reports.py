@@ -28,7 +28,18 @@ class CitizenReportAdapter:
         observations: list[Observation] = []
 
         reports = []
-        for n in nodes[:5]:
+        target_nodes = [
+            n
+            for n in nodes
+            if (n.get("properties", n).get("kind") in ("pole", "pole_transformer"))
+            or (n.get("kind") in ("pole", "pole_transformer"))
+        ]
+        if not target_nodes:
+            target_nodes = nodes[:5]
+        else:
+            target_nodes = target_nodes[:5]
+
+        for n in target_nodes:
             props = n.get("properties", n)
             nid = props["id"]
             geom = n.get("geometry")
@@ -49,7 +60,7 @@ class CitizenReportAdapter:
                 target_asset_id=nid,
                 geom=geom,
                 claim="attribute",
-                value={"defect": "înclinat"},
+                value={"attribute": "defect", "value": "înclinat"},
                 extractor_confidence=0.70,
                 position_sigma_m=50.0,
                 status="active",

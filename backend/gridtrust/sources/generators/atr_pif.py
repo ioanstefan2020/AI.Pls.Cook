@@ -48,7 +48,7 @@ class ATRAdapter:
             observed_at="2026-01-15T10:00:00+02:00",
             target_asset_id=target_asset_id,
             claim="attribute",
-            value={"type": "prosumer", "pv_kw": prosumer_kw},
+            value={"attribute": "prosumer_kw", "value": prosumer_kw, "type": "prosumer"},
             extractor_confidence=0.98,
             raw_ref=RawRef(uri=str(doc_path), page=1, snippet=snippet),
         )
@@ -91,7 +91,12 @@ class PIFAdapter:
             observed_at="2026-04-10T11:00:00+03:00",
             target_asset_id=target_asset_id,
             claim="attribute",
-            value={"type": "prosumer", "pv_kw": prosumer_kw, "status": "commissioned"},
+            value={
+                "attribute": "prosumer_kw",
+                "value": prosumer_kw,
+                "type": "prosumer",
+                "status": "commissioned",
+            },
             extractor_confidence=0.99,
             raw_ref=RawRef(uri=str(doc_path), page=1, snippet=snippet),
         )

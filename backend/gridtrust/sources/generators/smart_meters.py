@@ -49,6 +49,15 @@ class SmartMeterAdapter:
             }
             meter_records.append(reading)
 
+            val = {
+                "parent": node_id,
+                "reverse_flow": has_reverse_flow,
+                "type": c_type,
+                "meter_id": reading["meter_id"],
+                "pod": pod,
+                "attribute": "reverse_flow" if has_reverse_flow else "connectivity",
+                "value": has_reverse_flow if has_reverse_flow else node_id,
+            }
             obs = Observation(
                 id=f"OBS-MTR-{code}",
                 source_id="smart_meter",
@@ -56,11 +65,7 @@ class SmartMeterAdapter:
                 observed_at=observed_date,
                 target_asset_id=node_id,
                 claim="connectivity" if not has_reverse_flow else "attribute",
-                value={
-                    "type": c_type,
-                    "reverse_flow": has_reverse_flow,
-                    "meter_id": reading["meter_id"],
-                },
+                value=val,
                 extractor_confidence=1.0,
                 status="active",
                 raw_ref=RawRef(
@@ -82,15 +87,17 @@ class SmartMeterAdapter:
         data = json.loads(p.read_text(encoding="utf-8"))
         res = []
         for r in data:
+            mid = r["meter_id"]
+            obs_id = f"OBS-{mid}" if mid.startswith("MTR-") else f"OBS-MTR-{mid}"
             res.append(
                 Observation(
-                    id=f"OBS-MTR-{r['meter_id']}",
+                    id=obs_id,
                     source_id="smart_meter",
                     lineage_id=r["pod"],
                     observed_at=r["ts"],
-                    target_asset_id=r["node_id"],
+                    target_asset_id=r.get("code") or r.get("node_id"),
                     claim="connectivity",
-                    value=r,
+                    value={"parent": r.get("node_id"), **r},
                     extractor_confidence=1.0,
                     raw_ref=RawRef(
                         uri=str(p),

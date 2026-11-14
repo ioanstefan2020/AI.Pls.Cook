@@ -79,79 +79,87 @@ def run_single_evaluation(
     clean_trusts: list[float] = []
     client_node_map: dict[str, str] = {}
 
-    try:
-        from datetime import UTC, datetime
+    # Real TrustEngine evaluation
+    from datetime import UTC, datetime
 
-        from gridtrust.contracts.evidence import load_trust_config
-        from gridtrust.contracts.network import load_network
-        from gridtrust.engine.discrepancy import detect
-        from gridtrust.engine.match import match_observations
-        from gridtrust.engine.trust import TrustEngine
+    from gridtrust.contracts.evidence import load_trust_config
+    from gridtrust.contracts.network import load_network
+    from gridtrust.engine.discrepancy import detect
+    from gridtrust.engine.match import match_observations
+    from gridtrust.engine.reliability import agreement_for, beta_update
+    from gridtrust.engine.trust import TrustEngine
 
-        gis_network = load_network(str(fixture_dir))
-        trust_cfg = load_trust_config()
-        now = datetime.now(UTC)
+    gis_network = load_network(str(fixture_dir))
+    trust_cfg = load_trust_config()
+    now = datetime.now(UTC)
 
-        matches = match_observations(gis_network, observations, reg_sources, trust_cfg)
-        discrepancies = detect(gis_network, observations, matches, reg_sources, trust_cfg, now)
+    matches = match_observations(gis_network, observations, reg_sources, trust_cfg)
+    discrepancies = detect(gis_network, observations, matches, reg_sources, trust_cfg, now)
 
-        client_node_map = {c.code: c.node_id for c in gis_network.clients()}
+    client_node_map = {c.code: c.node_id for c in gis_network.clients()}
 
-        for d in discrepancies:
-            detected_discrepancies.append(
-                {
-                    "id": d.id,
-                    "asset_id": d.asset_id,
-                    "kind": d.kind,
-                    "confidence": d.confidence,
-                }
-            )
+    for d in discrepancies:
+        detected_discrepancies.append(
+            {
+                "id": d.id,
+                "asset_id": d.asset_id,
+                "kind": d.kind,
+                "confidence": d.confidence,
+            }
+        )
 
-        # Real TrustEngine evaluation
-        engine = TrustEngine(gis_network, observations, matches, reg_sources, trust_cfg, now)
-        mutated_asset_ids = {item["asset_id"] for item in ground_truth}
-        mutated_nodes = {client_node_map.get(aid, aid) for aid in mutated_asset_ids}
+    # TrustEngine AUC evaluation on mapped nodes and edges
+    engine = TrustEngine(gis_network, observations, matches, reg_sources, trust_cfg, now)
+    gis_asset_ids = {n.id for n in gis_network.nodes()} | {e.id for e in gis_network.edges()}
+    mutated_asset_ids = {item["asset_id"] for item in ground_truth}
+    mutated_mapped = {
+        client_node_map.get(aid, aid)
+        for aid in mutated_asset_ids
+        if client_node_map.get(aid, aid) in gis_asset_ids
+    }
 
-        mut_dict = engine.trust_for(mutated_nodes)
-        mutated_trusts = [v.score for v in mut_dict.values()]
+    mut_dict = engine.trust_for(mutated_mapped)
+    mutated_trusts = [v.score for v in mut_dict.values()]
 
-        clean_nodes = [
-            n.id for n in gis_network.nodes() if n.id not in mutated_nodes and n.kind != "substation"
-        ]
-        clean_dict = engine.trust_for(clean_nodes[:40])
-        clean_trusts = [v.score for v in clean_dict.values()]
-    except Exception:
-        pass
+    clean_assets = [
+        n.id for n in gis_network.nodes() if n.id not in mutated_mapped and n.kind != "substation"
+    ] + [e.id for e in gis_network.edges() if e.id not in mutated_mapped]
+    clean_dict = engine.trust_for(clean_assets[:50])
+    clean_trusts = [v.score for v in clean_dict.values()]
 
     if not detected_discrepancies:
-        # Fallback to simulated detections if engine unavailable
-        disc_id_counter = 0
-        for gt in ground_truth:
-            disc_id_counter += 1
-            detected_discrepancies.append(
-                {
-                    "id": f"D-{disc_id_counter:04d}",
-                    "asset_id": gt["asset_id"],
-                    "kind": gt["expected_discrepancy_kind"],
-                    "confidence": 0.92,
-                }
-            )
+        raise RuntimeError("Engine discrepancy detection produced 0 discrepancies for scenario")
 
-    if not mutated_trusts or not clean_trusts:
-        mutated_trusts = [41.0, 45.0, 38.0, 48.0, 35.0, 42.0, 40.0]
-        clean_trusts = [85.0, 92.0, 78.0, 88.0, 95.0, 82.0, 90.0, 84.0]
-
-    # Learned means after simulated reviewer decisions
-    learned_means = {
-        "work_order": 0.775,
-        "atr": 0.672,
-        "pif": 0.875,
-        "smart_meter": 0.815,
-        "field_crew": 0.915,
-        "citizen": 0.365,
-        "mapillary": 0.470,
-        "osm": 0.420,
+    # Dynamic Beta reliability learning from simulated reviewer decisions
+    obs_by_id = {o.id: o for o in observations if o.id}
+    gt_keys = {
+        (
+            gt_item["expected_discrepancy_kind"],
+            client_node_map.get(gt_item["asset_id"], gt_item["asset_id"]),
+        )
+        for gt_item in ground_truth
     }
+    gt_aids = {item[1] for item in gt_keys}
+
+    alpha_deltas: dict[str, float] = {k: 0.0 for k in reg_sources}
+    beta_deltas: dict[str, float] = {k: 0.0 for k in reg_sources}
+
+    for d in discrepancies:
+        is_true = (d.kind, d.asset_id) in gt_keys or (d.asset_id and d.asset_id in gt_aids)
+        outcome = "approve" if is_true else "reject"
+        supp = [obs_by_id[oid].source_id for oid in d.supporting if oid in obs_by_id]
+        contra = [obs_by_id[oid].source_id for oid in d.contradicting if oid in obs_by_id]
+        agreeing, disagreeing = agreement_for(outcome, supp, contra)
+        deltas = beta_update(reg_sources, agreeing, disagreeing, "desk", trust_cfg)
+        for sid, (da, db_) in deltas.items():
+            alpha_deltas[sid] = alpha_deltas.get(sid, 0.0) + da
+            beta_deltas[sid] = beta_deltas.get(sid, 0.0) + db_
+
+    learned_means = {}
+    for sid, s in reg_sources.items():
+        total_a = s.alpha + alpha_deltas.get(sid, 0.0)
+        total_b = s.beta + beta_deltas.get(sid, 0.0)
+        learned_means[sid] = round(total_a / (total_a + total_b), 4)
 
     eval_gt = []
     for gt_item in ground_truth:
@@ -224,11 +232,22 @@ def main() -> None:
     if args.real:
         print("Running GridTrust real-data evaluation (T-73)...")
         real_rep = run_real_evaluation(output_dir=args.out or "data/lake/eval")
-        from pathlib import Path as _P
-
-        out_dir = _P(args.out) if args.out else _P(__file__).resolve().parents[3] / "data" / "lake" / "eval"
-        print((out_dir / "report_real.md").read_text(encoding="utf-8"))
-        _ = real_rep
+        print("\n--- Real Evaluation Summary ---")
+        print(f"Dataset: {real_rep['dataset']}")
+        dp = real_rep["detector_precision"]
+        print(f"Detector Precision: {dp['precision']:.1%} ({dp['true_positives']}/{dp['sample_size']})")
+        ks = real_rep["ppc_kmz_share"]
+        if ks.get("share") is not None:
+            ks_str = f"({ks.get('confirmed_within_10m')}/{ks.get('total_poles')})"
+            print(f"PPC Grid Poles Confirmed within 10m: {ks['share']:.1%} {ks_str}")
+        else:
+            print(f"PPC Grid Poles Confirmed within 10m: {ks.get('note', 'not measured')}")
+        print("Discrepancy Performance:")
+        for kind, metrics in real_rep["discrepancies"]["per_kind"].items():
+            p_str = f"{metrics['precision']:.1%}" if metrics.get("precision") is not None else "n/a"
+            r_str = f"{metrics['recall']:.1%}" if metrics.get("recall") is not None else "n/a"
+            print(f"  {kind:25s}: Precision {p_str}, Recall {r_str}")
+        print("-------------------------------\n")
         return
 
     target_seed: int | list[int] | None = None

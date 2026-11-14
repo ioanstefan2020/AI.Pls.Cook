@@ -31,11 +31,13 @@ class FieldReportAdapter:
         for n in nodes:
             props = n.get("properties", n)
             nid = props["id"]
+            kind = props.get("kind") or n.get("kind", "pole")
             geom = n.get("geometry")
 
             rec = {
                 "report_id": f"REP-{nid}",
                 "asset_id": nid,
+                "kind": kind,
                 "inspector": "Formația JT Obor / Tehnician Ionescu",
                 "condition": "bună",
                 "ts": observed_date,
@@ -50,7 +52,7 @@ class FieldReportAdapter:
                 target_asset_id=nid,
                 geom=geom,
                 claim="exists",
-                value={"condition": "bună", "inspector": rec["inspector"]},
+                value={"kind": kind, "condition": "bună", "inspector": rec["inspector"]},
                 extractor_confidence=0.98,
                 position_sigma_m=2.0,
                 status="active",

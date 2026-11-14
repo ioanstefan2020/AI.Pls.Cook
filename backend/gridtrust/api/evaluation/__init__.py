@@ -6,13 +6,10 @@ GET /api/eval -> {seed, generated_at, per_kind, trust_auc, reliability, syntheti
 from __future__ import annotations
 
 import json
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter
-
-from gridtrust.evaluation.__main__ import run_evaluation
 
 router = APIRouter(tags=["eval"])
 REPO = Path(__file__).resolve().parents[4]
@@ -34,13 +31,13 @@ def get_eval() -> dict[str, Any]:
         try:
             data = json.loads(REPORT_PATH.read_text(encoding="utf-8"))
             seed = data.get("seed", 42) if "seed" in data else data.get("seeds", [42])[0]
-            gen_at = data.get("generated_at", datetime.now(UTC).isoformat())
+            gen_at = data.get("generated_at")
             res = {
                 "seed": seed,
                 "generated_at": gen_at,
                 "per_kind": data.get("per_kind", {}),
-                "trust_auc": data.get("trust_auc", 0.88),
-                "reliability": data.get("reliability", {}),
+                "trust_auc": data.get("trust_auc", 0.0),
+                "reliability": data.get("reliability", {"default_err": 0.0, "learned_err": 0.0}),
                 "synthetic": True,
             }
             if real_data:
@@ -49,14 +46,13 @@ def get_eval() -> dict[str, Any]:
         except Exception:
             pass
 
-    report = run_evaluation(seed=42)
-    seed = report.get("seed", 42) if "seed" in report else report.get("seeds", [42])[0]
+    # Default missing metrics per CONTRACTS.md without triggering synchronous heavy run
     res = {
-        "seed": seed,
-        "generated_at": datetime.now(UTC).isoformat(),
-        "per_kind": report.get("per_kind", {}),
-        "trust_auc": report.get("trust_auc", 0.88),
-        "reliability": report.get("reliability", {}),
+        "seed": 42,
+        "generated_at": None,
+        "per_kind": {},
+        "trust_auc": 0.0,
+        "reliability": {"default_err": 0.0, "learned_err": 0.0},
         "synthetic": True,
     }
     if real_data:
