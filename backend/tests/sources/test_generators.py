@@ -1,13 +1,17 @@
-"""R-030 Evidence generators for work orders, ATR/PIF, and smart meters."""
+"""R-030 Evidence generators for work orders, ATR/PIF, smart meters, field reports, and citizen reports."""
 
 from pathlib import Path
 
 from gridtrust.sources.generators.atr_pif import ATRAdapter, PIFAdapter
+from gridtrust.sources.generators.citizen_reports import CitizenReportAdapter
+from gridtrust.sources.generators.field_reports import FieldReportAdapter
+from gridtrust.sources.generators.pipeline import run_evidence_pipeline
 from gridtrust.sources.generators.smart_meters import SmartMeterAdapter
 from gridtrust.sources.generators.work_orders import WorkOrderAdapter
 from gridtrust.sources.models import Observation
 
 REPO = Path(__file__).resolve().parents[3]
+FIXTURE_DIR = REPO / "data" / "fixtures" / "mini"
 
 
 def test_r030_work_orders_generator(tmp_path):
@@ -48,6 +52,7 @@ def test_r030_atr_pif_generator(tmp_path):
 
     assert atr_adapter.source.prior == 0.65
     assert pif_adapter.source.prior == 0.85
+    assert atr_adapter.source.synthetic is True
 
     bronze_dir = tmp_path / "bronze" / "projects"
     obs_atr = atr_adapter.generate_for_project(
@@ -78,6 +83,7 @@ def test_r030_atr_pif_generator(tmp_path):
 
 def test_r030_smart_meters_generator(tmp_path):
     meter_adapter = SmartMeterAdapter()
+    assert meter_adapter.source.synthetic is True
     clients = [
         {"code": "C-001", "pod": "POD-001", "node_id": "N-SP-1", "type": "consumer"},
         {"code": "C-002", "pod": "POD-002", "node_id": "N-SP-2", "type": "prosumer", "pv_kw": 6.0},
@@ -90,3 +96,46 @@ def test_r030_smart_meters_generator(tmp_path):
     prosumer_obs = next(o for o in obs_list if o.target_asset_id == "N-SP-2")
     assert prosumer_obs.value["reverse_flow"] is True
     assert (bronze_dir / "ami_readings.json").exists()
+
+
+def test_r030_field_reports_and_citizen_reports(tmp_path):
+    fld_adapter = FieldReportAdapter()
+    cit_adapter = CitizenReportAdapter()
+    assert fld_adapter.source.synthetic is True
+    assert cit_adapter.source.synthetic is True
+
+    nodes = [{"id": "N-P-1", "properties": {"id": "N-P-1"}}]
+    fld_obs = fld_adapter.generate_inspections(nodes, tmp_path / "field")
+    cit_obs = cit_adapter.generate_reports(nodes, tmp_path / "citizen")
+
+    assert len(fld_obs) == 1
+    assert len(cit_obs) == 1
+    assert fld_obs[0].source_id == "field_crew"
+    assert cit_obs[0].source_id == "citizen"
+
+
+def test_r030_full_evidence_pipeline(tmp_path):
+    ground_truth = [
+        {
+            "kind": "move",
+            "asset_id": "E-0451",
+            "after": {
+                "geometry": {
+                    "type": "LineString",
+                    "coordinates": [[26.1021, 44.4305], [26.1030, 44.4311]],
+                },
+                "offset_m": 14.2,
+            },
+        }
+    ]
+
+    obs_all = run_evidence_pipeline(
+        truth_network_dir=FIXTURE_DIR,
+        ground_truth=ground_truth,
+        bronze_root_dir=tmp_path / "bronze",
+        seed=42,
+    )
+
+    assert len(obs_all) > 50  # broad coverage across zones
+    source_ids = {o.source_id for o in obs_all}
+    assert {"work_order", "atr", "pif", "smart_meter", "field_crew", "citizen"}.issubset(source_ids)

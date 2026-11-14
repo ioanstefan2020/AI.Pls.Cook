@@ -1040,14 +1040,18 @@
         "synthetic"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/sources/test_generators.py",
+        "probe": "Evidence generators produce work orders, ATR/PIF, smart meters, field reports and citizen reports with noise, flagged synthetic",
+        "verified_at": "2026-11-14T17:59:26+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.2,
+        "commit": "ba3bb09",
+        "output_sha": "8cc8f10bf2"
       },
       "history": [
         {
@@ -1055,6 +1059,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T17:59:26+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/sources/test_generators.py"
         }
       ]
     },
