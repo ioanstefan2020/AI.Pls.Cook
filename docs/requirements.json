@@ -138,14 +138,18 @@
         "techspec"
       ],
       "umbrella": false,
-      "status": "claimed",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "FAKE-ONLY",
+        "check": "cd backend && uv run pytest tests/ingest/test_sample_ingest.py tests/api_network/test_qa_e2e_ingest_serve.py",
+        "probe": "ingest CLI on a synthetic KMZ shaped like the PPC sample, then a real uvicorn serves it; real KMZ not on this machine yet",
+        "verified_at": "2026-11-14T18:20:02+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 1.4,
+        "commit": "b5baab6",
+        "output_sha": "29ae3bbb79"
       },
       "history": [
         {
@@ -159,6 +163,12 @@
           "status": "claimed",
           "by": "agent",
           "note": "ingest_kml + write_network + build_network/CLI; tests/ingest/test_sample_ingest.py r004 (synthetic sample_like.kmz; real KMZ not run)"
+        },
+        {
+          "ts": "2026-11-14T18:20:02+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "FAKE-ONLY: cd backend && uv run pytest tests/ingest/test_sample_ingest.py tests/api_network/test_qa_e2e_ingest_serve.py"
         }
       ]
     },
