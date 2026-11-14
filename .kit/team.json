@@ -44,7 +44,10 @@
         "backend/tests/api_engine/**",
         "backend/tests/fieldwork/**",
         "config/sources.yaml",
-        "config/trust.yaml"
+        "config/trust.yaml",
+        "docker-compose.yml",
+        "backend/gridtrust/db/**",
+        "backend/tests/db/**"
       ],
       "human": "H2",
       "tool": "claude"
@@ -107,6 +110,6 @@
   ],
   "integration": "p1",
   "remote": "origin",
-  "main": "main",
+  "main": "dev",
   "demo": "p1"
 }

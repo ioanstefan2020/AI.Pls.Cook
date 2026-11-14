@@ -135,7 +135,7 @@
   },
   {
    "id": "T-10",
-   "title": "Sample \u2192 network model (all kinds, CRS normalise, field mapping YAML; fixture lo",
+   "title": "Sample → network model (all kinds, CRS normalise, field mapping YAML; fixture lo",
    "owner": "p1",
    "deps": [
     "T-01"
@@ -194,13 +194,15 @@
   },
   {
    "id": "T-20",
-   "title": "DuckDB lake bronze/silver/gold, source registry, observation store, `POST /api/o",
+   "title": "PostgreSQL+PostGIS lake (schemas bronze/silver/gold), docker-compose db, source registry, observation store, POST /api/observations",
    "owner": "p2",
    "deps": [
     "T-02"
    ],
    "paths": [
-    "backend/gridtrust/lake/**"
+    "backend/gridtrust/lake/**",
+    "backend/gridtrust/db/**",
+    "docker-compose.yml"
    ],
    "size": "M",
    "wave": 1,
@@ -212,7 +214,7 @@
   },
   {
    "id": "T-21",
-   "title": "Matcher (ID \u2192 spatial per \u03c3 \u2192 topological), the 6 discrepancy kinds, <1 m ignore",
+   "title": "Matcher (ID → spatial per σ → topological), the 6 discrepancy kinds, <1 m ignore",
    "owner": "p2",
    "deps": [
     "T-20",
@@ -274,7 +276,7 @@
   },
   {
    "id": "T-31",
-   "title": "Click \u2192 side panel (attributes, TechSpec, trust gauge + band + coverage, evidenc",
+   "title": "Click → side panel (attributes, TechSpec, trust gauge + band + coverage, evidenc",
    "owner": "p3",
    "deps": [
     "T-30"
@@ -312,7 +314,7 @@
   },
   {
    "id": "T-40",
-   "title": "Scenario factory: seeded mutations of 7 kinds (move 5\u201330 m, insert pole 145A, LE",
+   "title": "Scenario factory: seeded mutations of 7 kinds (move 5–30 m, insert pole 145A, LE",
    "owner": "p4",
    "deps": [
     "T-04",
@@ -410,7 +412,7 @@
   },
   {
    "id": "T-13",
-   "title": "/api/trace: path to PT, length, path trust; low trust \u2192 top-3 candidate PTs (net",
+   "title": "/api/trace: path to PT, length, path trust; low trust → top-3 candidate PTs (net",
    "owner": "p1",
    "deps": [
     "T-11",
@@ -430,7 +432,7 @@
   },
   {
    "id": "T-14",
-   "title": "/api/fieldwork: field-check tasks grouped by PT, priority \u03a3(1\u2212trust)\u00b7impact, nea",
+   "title": "/api/fieldwork: field-check tasks grouped by PT, priority Σ(1−trust)·impact, nea",
    "owner": "p2",
    "deps": [
     "T-13",
@@ -525,7 +527,7 @@
   },
   {
    "id": "T-35",
-   "title": "Trace view: path highlight house \u2192 PT with distance; candidate list when low tru",
+   "title": "Trace view: path highlight house → PT with distance; candidate list when low tru",
    "owner": "p3",
    "deps": [
     "T-31"
@@ -562,7 +564,7 @@
   },
   {
    "id": "T-43",
-   "title": "Gemini parser (structured JSON, Romanian prompt) \u2192 Observations with q_e and sni",
+   "title": "Gemini parser (structured JSON, Romanian prompt) → Observations with q_e and sni",
    "owner": "p4",
    "deps": [
     "T-41",
@@ -618,7 +620,7 @@
   },
   {
    "id": "T-45",
-   "title": "OSM Overpass power features + Mapillary utility-pole detections for the bbox \u2192 O",
+   "title": "OSM Overpass power features + Mapillary utility-pole detections for the bbox → O",
    "owner": "p4",
    "deps": [
     "T-20"
@@ -636,7 +638,7 @@
   },
   {
    "id": "T-46",
-   "title": "Field photo \u2192 Gemini vision \u2192 attribute observations",
+   "title": "Field photo → Gemini vision → attribute observations",
    "owner": "p4",
    "deps": [
     "T-43",

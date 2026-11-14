@@ -84,6 +84,7 @@ Folder format it reads: `nodes.geojson`, `edges.geojson`, `clients.geojson` (EPS
  "claim":"position","value":{"route":"proposed"},"extractor_confidence":0.86,
  "raw_ref":{"uri":"data/fixtures/mini/docs/WO-2291.txt","page":1,"snippet":"cablu LES mutat pe partea dreapta a sensului giratoriu","photo":null}}
 ```
+Optional fields (added 2026-11-14, D-38; additive, old mocks stay valid): `"position_sigma_m": 3.0` (accuracy of THIS observation; null/absent = the source's value) and `"status": "active" | "accepted" | "refuted"` (set by the engine after a decision; default `active`; refuted observations are shown struck through and do not count).
 `claim ∈ exists | absent | position | attribute | connectivity`. `value` examples: `{"attribute":"material","value":"Cu"}`, `{"parent":"N-PT-0013"}`, `{"kind":"pole"}`.
 
 ### Discrepancy
@@ -100,14 +101,15 @@ Folder format it reads: `nodes.geojson`, `edges.geojson`, `clients.geojson` (EPS
 {"id":"DEC-0003","discrepancy_id":"D-0007","actor":"ana","role":"reviewer","outcome":"approve","method":"desk",
  "note":"matches PIF","ts":"2026-11-15T10:12:00+02:00","prev_hash":"9f1c...","hash":"a83b..."}
 ```
-`hash = sha256(prev_hash + canonical JSON of the other fields)`. `role ∈ viewer | reviewer | field`; only reviewer/field may decide.
+`hash = sha256(prev_hash + json.dumps(other fields, sort_keys=True, separators=(",",":"), ensure_ascii=False))`, hex; first `prev_hash` = 64 zeros. `role ∈ viewer | reviewer | field`; only reviewer/field may decide (the role comes from the request body: demo roles, not authentication; never call it secure in the pitch).
+Effect of a decision on trust (MASTER-PLAN 8.1 item 4): **approve** = the working model adopts the proposed change, the claim is re-based as verified now, trust rises; **reject** = the supporting observations become `refuted` and stop counting; **field_check** = no learning, goes to fieldwork.
 
 ### AssetTrust
 ```json
 {"asset_id":"E-0451","score":41.0,"band":"red","coverage":3,"last_verified":"2026-10-25",
  "explanation":[{"obs_id":"OBS-77","source_id":"work_order","effect_points":-18.5,"text":"Work order WO-2291 says the cable was moved"}]}
 ```
-`band ∈ green | amber | red | grey`.
+`band ∈ green | amber | red | grey`. Red when exists/connectivity ≤ 50 with contradicting evidence (inclusive, MASTER-PLAN 8.1). `effect_points` is 0 for a source at reliability ≤ 0.5 (weights are never negative).
 
 ### TrustProvider protocol (DA-2; p2 provides it in T-02 with a constant fake, the real one in T-22; p1's routes call it)
 ```python
@@ -157,12 +159,20 @@ Shapes:
 - **/api/fieldwork?near=** → `{"groups":[{"pt_id":"N-PT-0012","priority":12.4,"tasks":[{"discrepancy_id":"D-0007","asset_id":"E-0451","kind":"moved","geom":Point}]}],"visit_order":["N-PT-0012","N-PT-0013"]}`.
 - **/api/export/changeset** → `{"type":"FeatureCollection","features":[{"type":"Feature","geometry":...,"properties":{"op":"update"|"insert"|"delete","asset_id":"E-0451","discrepancy_id":"D-0007","decision_id":"DEC-0003","provenance":[{"source_id":"work_order","uri":"...","snippet":"..."}]}}]}`.
 - **POST /api/observations** → body: one Observation (without id/ingested_at) or `{"observations":[...]}`; multipart for a field photo (`file` + `observation` JSON; max 10 MB, image/jpeg|png). Returns `{"ids":["OBS-901"],"rescored_assets":12}`.
-- **/api/discrepancies** → `{"items":[Discrepancy + {"asset_kind","title"}],"total":27}`.
+- **/api/discrepancies** → `{"items":[Discrepancy + {"asset_kind","title"}],"total":27}`. `kind=stale` items are returned only when asked for with `kind=stale` (they can be many).
 - **POST /api/discrepancies/{id}/decision** → body `{"outcome":"approve"|"reject"|"field_check","method":"desk"|"field","actor":"ana","role":"reviewer","note":""}`; batch: `POST /api/discrepancies/batch-decision` with `{"ids":[...], ...same}`. Returns `{"decision":Decision,"sources_changed":[{"id":"work_order","mean_before":0.750,"mean_after":0.762}],"assets_changed":14,"zones_changed":[{"id":"Z-N-PT-0012","trust_before":41.0,"trust_after":63.2,"band_before":"red","band_after":"amber"}]}`.
 - **/api/sources** → `{"items":[Source + {"mean":0.762,"ci90":[0.56,0.91],"n_obs":42,"n_decisions":3}]}`.
 - **/api/kpis** → `{"n_assets":812,"n_zones":5,"zones_by_band":{"green":3,"amber":0,"red":1,"grey":1},"open_discrepancies":27,"by_kind":{"moved":6,"missing_in_gis":5},"pct_verified_365d":0.34}`.
 - **/api/changes** → `{"feed":[{"ts":"...","type":"decision"|"observation"|"rescore","text":"Approved D-0007; 14 assets changed","assets_changed":14}],"snapshots":[{"ts":"...","avg_trust":61.2,"zones_by_band":{...}}]}`.
 - **/api/eval** → `{"seed":42,"generated_at":"...","per_kind":{"moved":{"precision":0.0,"recall":0.0,"n":0}},"trust_auc":0.0,"reliability":{"default_err":0.0,"learned_err":0.0},"synthetic":true}` (numbers only from a real `make eval` run).
+
+### Database access (D-36; p2 provides it in T-20, everyone else imports it)
+```python
+# backend/gridtrust/db/__init__.py
+def connect(database: str | None = None) -> "psycopg.Connection": ...   # DATABASE_URL, optional db name override
+def migrate(database: str | None = None) -> None: ...                    # idempotent: schemas, PostGIS extension, tables
+```
+Env (p1 adds to `.env.example`): `DB_PORT=54000 + (PORT − 3000)` (p1 54001, p2 54002, p5 54005: two clones on one machine never clash) and `DATABASE_URL=postgresql://gridtrust:gridtrust@127.0.0.1:${DB_PORT}/gridtrust` (local development credentials only, bound to localhost). `make db` = `docker compose up -d --wait db` then `migrate()`; `make dev`, `make demo`, `make demo-data`, `make eval`, `make test` depend on it. `/api/health` adds `"db":"ok"`.
 
 ---
 
@@ -173,7 +183,8 @@ Shapes:
 | config/sample_mapping.yaml | p1 (T-01/T-10) | ingest | source field → contract field, per layer, CRS |
 | config/sources.yaml, config/trust.yaml | p2 | engine, p4 generators (ids only) | YAML |
 | config/scenarios.yaml | p4 | scenarios, generators, evaluation ONLY | seeds, mutation counts, noise knobs, hidden true_reliability |
-| data/lake/{bronze,silver,gold}/ | p2 lake, p4 sources | engine | files + DuckDB `data/lake/gridtrust.duckdb` (server); eval uses `data/lake/eval.duckdb` |
+| data/lake/bronze/ + PostgreSQL | p2 lake, p4 sources | engine | bronze = files as received under `data/lake/bronze/<source>/` plus a row in `bronze.files`; silver/gold = tables in PostgreSQL + PostGIS (schemas `silver`, `gold`), database `gridtrust` from `DATABASE_URL`; eval uses database `gridtrust_eval`, tests `gridtrust_test`. Reach it only through `backend/gridtrust/db/` (p2) or the API |
+| docker-compose.yml | p2 (T-20) | everyone, `make db` (p1) | service `db`, image `postgis/postgis:16-3.4`, bound to `127.0.0.1:${DB_PORT}`, named volume, healthcheck |
 | data/lake/scenarios/<seed>/ground_truth.json | p4 | evaluation only | see skill scenario-factory |
 | data/cache/llm/<sha256>.json | p4 | LLM parser in replay | `{"model","prompt_hash","response"}` |
 | tests/e2e/ | p5 | `make e2e` | Playwright |

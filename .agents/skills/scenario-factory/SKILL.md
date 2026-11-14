@@ -13,6 +13,6 @@ make eval: runs scenario -> generators -> engine -> simulated reviewer decisions
 - precision/recall per discrepancy kind (match on asset_id + kind),
 - trust AUC: mutated vs clean assets,
 - learned vs default reliability distance to the hidden true values.
-Use its own DuckDB file (single-writer lock). Same seed -> same numbers (test it). Only printed numbers go in the pitch.
+Use its own database `gridtrust_eval` on the same Postgres server (DATABASE_URL with the db name swapped), never the server's `gridtrust` database. Same seed -> same numbers (test it). Only printed numbers go in the pitch.
 
 Feedback: if this skill or agent misled you or fell short, add one line to docs/skill-feedback.md (name | problem | fix idea). Do not edit skills or agents mid-task; skill-evolve applies the fixes at handoff (hackathon: at each wave end, by the integration owner).

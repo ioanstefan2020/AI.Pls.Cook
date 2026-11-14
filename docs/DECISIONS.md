@@ -36,6 +36,11 @@
 | D-33 | Satellite basemap | Esri World Imagery display-only with attribution "Esri, Vantor, Earthstar Geographics, and the GIS User Community"; licence UNVERIFIED; ANCPI not usable | 2026-11-14 | researcher |
 | D-34 | Mapillary licence | derived data shown with Mapillary logo and link back; CC BY-SA imagery | 2026-11-14 | researcher |
 | LOCK | decisions frozen | LOCK | 2026-11-14 | human |
+| D-35 | D-35 branches (amends trunk-on-main) | everybody works on branch dev; nobody commits to main; ship hook pushes dev; p1 promotes dev to main (fast-forward) only when make test, make lint and smoke pass; team.json main=dev | 2026-11-14 | human |
+| D-36 | D-36 database (supersedes D-15, D-30, DuckDB in D-05 and D-13) | PostgreSQL 16 + PostGIS in Docker (postgis/postgis:16-3.4), psycopg 3, schemas bronze/silver/gold, docker-compose.yml and backend/gridtrust/db owned by p2, eval uses database gridtrust_eval | 2026-11-14 | human |
+| D-37 | D-37 helpers | H2 uses Codex and Claude subagents as workers inside p2 paths only; amends "Codex not used" in D-07 and D-23; they are not team agents | 2026-11-14 | human |
+| D-38 | D-38 trust spec amendments | MASTER-PLAN section 8.1 overrides section 8: weight floor 0, red at <= 50, per-observation position_sigma_m, decision effects on the asset (approve raises trust), definitions for missing_in_gis prior, stale, coverage, strong disagreement, audit hash; Observation gains optional position_sigma_m and status | 2026-11-14 | human |
+| D-39 | D-39 hosting (open) | Lovable can host only the built frontend; demo stays make demo on a laptop; public URL only after MUST is green, p1 decides | 2026-11-14 | human |
 
 ## Kit changes
 

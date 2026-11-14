@@ -338,7 +338,11 @@
       ],
       "keywords": [
         "lake",
-        "duckdb",
+        "postgres",
+        "postgis",
+        "bronze",
+        "silver",
+        "gold",
         "observations"
       ],
       "umbrella": false,
@@ -357,6 +361,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T17:47:40+00:00",
+          "status": "planned",
+          "by": "human",
+          "note": "D-36: lake is PostgreSQL+PostGIS (schemas bronze/silver/gold), not DuckDB"
         }
       ]
     },

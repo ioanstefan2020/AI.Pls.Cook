@@ -1,5 +1,7 @@
 # Plan split: GridTrust (5 agents, 4 humans)
 
+> **UPDATE 2026-11-14 (read docs/TEAM-UPDATE.md first):** everybody works on branch **`dev`**, never on `main` (D-35). Database is **PostgreSQL + PostGIS** in Docker, not DuckDB (D-36). Trust spec amended (MASTER-PLAN section 8.1, D-38). One-time switch: `git fetch origin && git switch dev && git merge --no-edit origin/main`.
+
 Deadline **Mon 2026-11-16 12:00 +02:00**. Freeze **Mon 08:00**. Demo prep **Mon 10:30**. Integration owner and demo owner: **p1**.
 Read first: docs/CONTRACTS.md, skill gridtrust-rules, your folder's skill (below). State lives in git: `python3 tools/team.py next` tells you what to do.
 
@@ -12,7 +14,7 @@ Read first: docs/CONTRACTS.md, skill gridtrust-rules, your folder's skill (below
 | H4 | p4 | agy | builder: fixtures, scenario factory, generators, evaluation, LLM parser, /field PWA, Mapillary/OSM | 3004 | scenario-factory, evidence-adapter |
 | H2 | p5 | agy (second clone on H2's machine) | verifier: Playwright e2e of the demo path each wave + clean-clone smoke + offline rehearsal | 3005 | verifier |
 
-Second agent: on H2's machine `python3 tools/team.py clone-as p5`, start agy in that folder. Codex is not used.
+Second agent: on H2's machine `python3 tools/team.py clone-as p5`, then `git switch dev` in that folder, start agy there. Codex and Claude subagents are used by H2 only as helpers inside p2's paths (D-37); they are not team agents.
 Ports: API on $PORT (`python3 tools/team.py port`), Vite dev on $PORT+1000 with /api proxied.
 
 ## Paths (edit only your own; docs/** shared)
@@ -39,7 +41,7 @@ Ports: API on $PORT (`python3 tools/team.py port`), Vite dev on $PORT+1000 with 
 Mocks until deps land: TrustProvider fake (constant 70/amber) from contracts/evidence.py; fixture data/fixtures/mini/ (T-04) or CONTRACTS.md examples.
 ### p2 (first: T-02)
   - T-02 [must, S, wave 0] Evidence contracts, source priors, trust config + TrustProvider protocol
-  - T-20 [must, M, wave 1] DuckDB lake bronze/silver/gold, source registry, observation store, `POST /api/o (deps T-02)
+  - T-20 [must, M, wave 1] PostgreSQL+PostGIS lake (schemas bronze/silver/gold), docker-compose db, source registry, observation store, `POST /api/observations` (deps T-02)
   - T-21 [must, L, wave 1] Matcher (ID → spatial per σ → topological), the 6 discrepancy kinds, <1 m ignore (deps T-20, T-04, T-00, T-02)
   - T-22 [must, M, wave 1] Trust fusion exactly as in section 8, bands, coverage, propagation, zone aggrega (deps T-21, T-00, T-02)
   - T-14 [should, M, wave 2] /api/fieldwork: field-check tasks grouped by PT, priority Σ(1−trust)·impact, nea (deps T-13, T-23)
@@ -74,7 +76,7 @@ Mocks: NetworkModel from T-00 over your own fixture; Source/Observation from T-0
   - V-1 [must, S, wave 0] Playwright skeleton of the demo script against mocks
   - V-2 [must, S, wave 2] integrate/verify wave 1 + clean-clone smoke from p5 clone (deps T-10, T-11, T-12, T-20, T-21, T-22, T-30, T-31, T-32, T-40, T-41)
   - V-3 [must, S, wave 3] integrate/verify wave 2 + clean-clone smoke from p5 clone (deps T-23, T-25, T-17, T-33, T-34)
-  - V-4 [must, S, wave 3] Final demo rehearsal + fallback video checklist + pitch (docs/PITCH.md) + clean-clone smoke from p5 clone + offline rehearsal (deps V-3)
+  - V-4 [must, S, wave 3] Final demo path + clean-clone smoke from p5 clone + offline rehearsal, docker image pre-pulled (deps V-3)
 Mocks: V-1 runs against p3's mock-backed UI; later waves against `make demo` from a clean clone.
 
 ## Waves with clock times (Europe/Bucharest)
@@ -103,7 +105,7 @@ docs/CONTRACTS.md: Network (Node, Edge, Client, TechSpec, Zone), NetworkModel pr
 | shapes disagree | CONTRACTS.md + V-1 |
 | tiny demo deltas | T-22 pinned delta test, demo script wording |
 | circular eval | T-40/T-42 hidden true reliabilities |
-| DuckDB lock / offline | T-20 WKB + own eval DB, V-4 offline rehearsal |
+| Postgres container missing / offline | T-20 docker-compose + `make db`; image pre-pulled; eval uses database `gridtrust_eval`; V-4 offline rehearsal |
 | Gemini quota | T-43 cache + replay |
 | demo breaks | T-17, V-2..V-4 clean-clone smoke, I-4 video |
 | data leak | T-00 .gitignore, geo-qa |
@@ -124,6 +126,7 @@ Put the PPC sample from the team drive in `data/raw/ppc_sample/`. It is gitignor
 ```bash
 git clone git@github.com:ioanstefan2020/AI.Pls.Cook.git
 cd AI.Pls.Cook
+git switch dev            # all work happens on dev, never on main
 python3 tools/team.py preflight
 claude                 # accept the trust dialog the first time
 /team-build            # answer: I am p1
@@ -134,6 +137,7 @@ The planner (H1) also starts p1 in a NEW session (all state is in the repo).
 ```bash
 git clone git@github.com:ioanstefan2020/AI.Pls.Cook.git
 cd AI.Pls.Cook
+git switch dev            # all work happens on dev, never on main
 python3 tools/team.py preflight
 claude                 # accept the trust dialog the first time
 /team-build            # answer: I am p2
@@ -143,6 +147,7 @@ claude                 # accept the trust dialog the first time
 ```bash
 git clone git@github.com:ioanstefan2020/AI.Pls.Cook.git
 cd AI.Pls.Cook
+git switch dev            # all work happens on dev, never on main
 python3 tools/team.py preflight
 python3 tools/agy_allow.py --apply   # backs up your agy settings first
 # restart agy, open this folder, then say:
@@ -153,6 +158,7 @@ team-build             # answer: I am p3
 ```bash
 git clone git@github.com:ioanstefan2020/AI.Pls.Cook.git
 cd AI.Pls.Cook
+git switch dev            # all work happens on dev, never on main
 python3 tools/team.py preflight
 python3 tools/agy_allow.py --apply   # backs up your agy settings first
 # restart agy, open this folder, then say:
@@ -164,6 +170,7 @@ team-build             # answer: I am p4
 cd AI.Pls.Cook                       # your main clone
 python3 tools/team.py clone-as p5  # makes a second clone for p5 (identity, hook, port)
 cd <the folder it prints>
+git switch dev            # all work happens on dev, never on main
 python3 tools/team.py preflight
 python3 tools/agy_allow.py --apply   # backs up your agy settings first
 # restart agy, open this folder, then say:

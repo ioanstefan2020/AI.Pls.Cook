@@ -4,6 +4,8 @@
 >
 > This file is the spec. The kit's kickoff reads it as `docs/ref/MASTER-PLAN.md`. Section 3 holds the locked decisions. Items marked **OPEN** are the only things the kickoff may still ask about.
 
+> **AMENDED 2026-11-14 (docs/DECISIONS.md D-35..D-39 win over this file):** 5 agents, not 6 (D-23); fieldwork and export belong to p2 (D-31); the database is **PostgreSQL + PostGIS**, not DuckDB (D-36: read D3, D5 and every "DuckDB" below as Postgres); all work on branch `dev` (D-35); trust maths as amended in **section 8.1**. How to continue: `docs/TEAM-UPDATE.md`.
+
 ---
 
 ## 0. Reading order
@@ -243,6 +245,25 @@ Makefile                                            p1
 | LLM-extracted observation | inherits the document's source × q_e | | |
 
 Every number must be covered by a unit test that pins the formula (e.g. fresh GIS + one field contradiction → red).
+
+### 8.1 Amendments (2026-11-14, p2, D-38): these OVERRIDE the text of section 8 above where they differ
+
+Found by running the formulas with numbers before any engine code was written. Every item gets a pinned test in T-22/T-23.
+
+1. **Weight never negative.** `w_e = clip(logit(r_s), 0, 3) · exp(−Δt_e/H_s) · q_e`. A source at or below r = 0.5 has weight 0: it can still open a discrepancy (lane `field`) but cannot move trust. Without this, Mapillary after 5 desk rejects (r = 0.48) would make "the pole exists" evidence *lower* trust, and citizen reports (0.40) would count backwards from the start.
+2. **Band boundary is inclusive.** Red if `T_exists` or `T_connectivity` is **≤ 50** with at least one contradicting observation (compare after rounding to 1 decimal). Fresh GIS (p0 = 0.90) + one field-crew contradiction today gives exactly 50.0; with `< 50` that pinned case was amber.
+3. **Per-observation position accuracy.** `Observation.position_sigma_m` (optional) overrides the source's `position_sigma_m`. Asset-linked work orders and surveyed routes set it (2–5 m); address-geocoded ones leave it null and inherit 30 m. "Moved" uses the effective σ of the **consensus observation** = the active position observation with the largest weight `w_e`: moved iff `distance_3844 > max(1 m, 2·σ_eff)`.
+4. **What a decision does to the asset** (the original text only updated the source):
+   - **approve**: Beta update (supporting sources `α += m`, contradicting `β += m`). The sidecar's *working model* adopts the proposed change (the official GIS is untouched; the change goes to the export). For the affected claim: `p0 := 0.90`, age counted from the decision time, `last_verified := decision.ts`; supporting observations become `status: accepted` and count as `y = +1`, contradicting ones as `y = −1`. Trust of the asset therefore **rises** after an approve.
+   - **reject**: Beta update the other way (supporting `β += m`, contradicting `α += m`). The supporting observations become `status: refuted` and are left out of fusion and coverage. A **field** reject (method `field`) is a human verification of the GIS: `p0 := 0.90`, `last_verified := decision.ts`. A desk reject leaves the prior as it was.
+   - **field_check**: no Beta update; discrepancy `status: field_check`; it appears in `/api/fieldwork`.
+5. **Definitions that were missing.**
+   - *Independent lineage / coverage*: coverage = number of distinct `lineage_id` among active (not refuted) observations of the asset with `observed_at` within 365 days.
+   - *missing_in_gis*: there is no GIS claim, so the prior is that the GIS is complete here: `p0 = 0.60`; confidence = `1 − σ(logit(0.60) − Σ w_e)`.
+   - *stale*: `gis_last_update` older than `stale_days` (trust.yaml, default 1825) **and** coverage = 0. Confidence = `1 − p0`, lane `field`, no supporting observation needed (the only kind exempt from "≥ 1 supporting observation"). `/api/discrepancies` leaves `stale` out unless `kind=stale` is asked for; KPIs count it separately.
+   - *Strong sources disagree* (lane `field`): two active observations on the same claim with opposite `y` and both `w_e ≥ 1.0`.
+   - *Audit hash*: `hash = sha256(prev_hash + json.dumps(fields_without_hash, sort_keys=True, separators=(",",":"), ensure_ascii=False))` as hex; the first `prev_hash` is 64 zeros.
+6. **Lane thresholds are config** (`config/trust.yaml`: `batch_min_conf 0.90`, `field_max_conf 0.50`, `batch_min_lineages 2`). With the default priors the batch lane is reached only by old GIS records contradicted by two strong fresh sources (0.90); that is intended, do not lower it to make the demo look busier.
 
 ---
 

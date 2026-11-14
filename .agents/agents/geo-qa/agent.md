@@ -22,7 +22,7 @@ Checks, each PASS/FAIL with the command and output tail:
 2. Geometry validity: shapely.is_valid on every node/edge/zone geometry; no empty geometries; LineStrings have >= 2 points; zone polygons non-empty.
 3. Topology report: count orphans (nodes with no edge), dangles (edge ends not on a node within the snap tolerance), loops in LV, clients without a feeding PT. Compare with the validation report the code produced.
 4. Contract conformance: every fixture object round-trips through the Pydantic models in backend/gridtrust/contracts/ (model_validate then model_dump equal).
-5. Data safety: `git ls-files data/raw data/lake` is empty; no *.duckdb or .env tracked; grep the diff for real-looking client codes or PODs.
+5. Data safety: `git ls-files data/raw data/lake` is empty; no database dump (*.sql, *.dump, *.duckdb) or .env tracked; grep the diff for real-looking client codes or PODs.
 6. Discrepancy sanity (if engine touched): no "moved" below max(1 m, 2*sigma).
 Report (max 25 lines): severity-ranked findings (BLOCKER, MAJOR, MINOR) with file:line and the fix; then what you could not check and why.
 

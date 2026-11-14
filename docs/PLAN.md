@@ -28,14 +28,14 @@ Rebuilding a GIS; automatic writes to the official GIS; training CV models; trac
 ```
 bronze: PPC sample (data/raw, gitignored) | fixtures (committed) | docs | meters | field | Mapillary/OSM
   ingest/ (p1) -> NetworkModel (contracts/network.py)      sources/ adapters + LLM parser (p4) -> Observation
-        network/ graph, zones, trace (p1)                 lake/ DuckDB bronze/silver/gold, registry (p2)
+        network/ graph, zones, trace (p1)                 lake/ PostgreSQL+PostGIS bronze/silver/gold, registry (p2)
                      \__________ engine/ (p2): match -> discrepancy -> trust -> reliability (Beta) __________/
                                    FastAPI /api on $PORT (p1 network routes, p2 engine routes)
               React app (p3): map, panels, review, dashboard  |  /field PWA (p4)
                                    change-set export (human-approved only)
 scenarios/ + generators/ + evaluation/ (p4): truth with hidden reliabilities -> evidence -> make eval
 ```
-Geometry stored as WKB, maths in Shapely (DuckDB spatial optional). One process in demo mode: `make demo` builds the frontend, FastAPI serves it and /api.
+Geometry stored in PostGIS (`geometry(...,4326)`); metric maths in EPSG:3844 with Shapely/pyproj or PostGIS `ST_Transform`. Demo mode: `make demo` starts the `db` container (docker compose), builds the frontend, FastAPI serves it and /api. Branches: all work on `dev`; `main` only receives verified states promoted by p1 at wave ends (docs/TEAM-UPDATE.md).
 
 ## Top risks (MASTER-PLAN section 14 + kickoff)
 | risk | retired by |
@@ -46,7 +46,8 @@ Geometry stored as WKB, maths in Shapely (DuckDB spatial optional). One process 
 | Engine and UI disagree on shapes | CONTRACTS.md + mocks in wave 0; V-1 e2e against mocks |
 | Demo clicks barely move numbers | trust-model pinned delta test; script shows reliability bar + assets changed |
 | Circular evaluation | hidden true reliabilities in scenarios.yaml (engine never reads) |
-| DuckDB single-writer lock, runtime extension download | WKB + Shapely; eval/demo-data own DB file |
+| Docker/Postgres not running or image not pulled (offline) | `make db` waits for healthy; image pre-pulled in demo prep; eval uses database `gridtrust_eval`; fallback video |
+| Trust numbers contradict the demo story (approve lowers trust, knife-edge band) | MASTER-PLAN section 8.1 amendments + pinned tests in T-22/T-23 |
 | Gemini quota / model churn | gemini-3.8-flash pinned, cache + replay; parser is SHOULD |
 | Network down on stage | blank basemap fallback; offline rehearsal in V-4 |
 | Agy quota on H3/H4 | clear specs + mocks; Claude Code agents can take a folder via reassign |
