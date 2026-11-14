@@ -7,17 +7,19 @@ import { AssetDetailPanel } from "../panels/AssetDetailPanel";
 import { HeatmapToggle } from "../map/heatmap/HeatmapToggle";
 import { ReviewQueueModal } from "../review/ReviewQueueModal";
 import { DashboardModal } from "../dashboard/DashboardModal";
+import { TracePanel } from "../map/trace/TracePanel";
 import {
   LayerVisibilityState,
   DEFAULT_LAYER_VISIBILITY,
 } from "../map/layers";
-import { getNetwork, getZones, getAssetDetail } from "../api/client";
+import { getNetwork, getZones, getAssetDetail, getTrace } from "../api/client";
 import type {
   NetworkResponse,
   ZonesResponse,
   AssetDetailResponse,
   SearchResultItem,
   ProposedChangeFeature,
+  TraceResponse,
 } from "../api/types";
 
 export const App: React.FC = () => {
@@ -25,6 +27,7 @@ export const App: React.FC = () => {
   const [heatmapEnabled, setHeatmapEnabled] = useState(true);
   const [isReviewQueueOpen, setIsReviewQueueOpen] = useState(false);
   const [isDashboardOpen, setIsDashboardOpen] = useState(false);
+  const [activeTrace, setActiveTrace] = useState<TraceResponse | null>(null);
   const [ghostDiffFeature, setGhostDiffFeature] = useState<ProposedChangeFeature | null>(null);
   const [layerVisibility, setLayerVisibility] = useState<LayerVisibilityState>(
     DEFAULT_LAYER_VISIBILITY
@@ -80,6 +83,20 @@ export const App: React.FC = () => {
     } else if (result.geom && result.geom.type === "LineString") {
       setMapCenter(result.geom.coordinates[0]);
       setMapZoom(16);
+    }
+  };
+
+  // Trace request handler
+  const handleRequestTrace = async (assetId: string) => {
+    try {
+      const trace = await getTrace(assetId);
+      setActiveTrace(trace);
+      if (trace.geom && trace.geom.coordinates.length > 0) {
+        setMapCenter(trace.geom.coordinates[0]);
+        setMapZoom(16);
+      }
+    } catch (err) {
+      console.error("Failed to calculate trace", err);
     }
   };
 
@@ -179,7 +196,7 @@ export const App: React.FC = () => {
         </div>
       </header>
 
-      {/* MAIN BODY: MAP + SIDE DETAIL PANEL */}
+      {/* MAIN BODY: MAP + SIDE DETAIL PANEL + TRACE PANEL */}
       <div className="relative flex-1 flex overflow-hidden">
         {/* MAP CONTAINER */}
         <div className="flex-1 relative">
@@ -195,6 +212,7 @@ export const App: React.FC = () => {
               layerVisibility={layerVisibility}
               heatmapEnabled={heatmapEnabled}
               ghostDiffFeature={ghostDiffFeature}
+              activeTrace={activeTrace}
               onSelectAsset={handleSelectAsset}
               selectedAssetId={selectedAssetId}
               center={mapCenter}
@@ -209,6 +227,15 @@ export const App: React.FC = () => {
               onToggleLayer={handleToggleLayer}
             />
           </div>
+
+          {/* TRACE PANEL OVERLAY */}
+          {activeTrace && (
+            <TracePanel
+              trace={activeTrace}
+              onClose={() => setActiveTrace(null)}
+              onSelectCandidatePt={handleSelectAsset}
+            />
+          )}
         </div>
 
         {/* ASSET DETAIL PANEL COMPONENT */}
@@ -216,6 +243,7 @@ export const App: React.FC = () => {
           <AssetDetailPanel
             detail={selectedAssetDetail}
             onClose={() => setSelectedAssetDetail(null)}
+            onRequestTrace={handleRequestTrace}
           />
         )}
 

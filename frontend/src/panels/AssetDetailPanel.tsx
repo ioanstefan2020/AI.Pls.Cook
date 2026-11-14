@@ -1,16 +1,17 @@
 import React, { useState } from "react";
-import type { AssetDetailResponse, Observation, Discrepancy } from "../api/types";
+import type { AssetDetailResponse } from "../api/types";
 
 interface AssetDetailPanelProps {
   detail: AssetDetailResponse;
   onClose: () => void;
+  onRequestTrace?: (assetId: string) => void;
   onLocateOnMap?: (coords: [number, number]) => void;
 }
 
 export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
   detail,
   onClose,
-  onLocateOnMap,
+  onRequestTrace,
 }) => {
   const [tab, setTab] = useState<"overview" | "evidence" | "discrepancies" | "attributes">("overview");
   const { asset, asset_type, techspec, trust, observations, decisions, discrepancies } = detail;
@@ -61,6 +62,17 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
             &times;
           </button>
         </div>
+
+        {/* TRACE ACTION BUTTON IF APPLICABLE */}
+        {onRequestTrace && (
+          <button
+            onClick={() => onRequestTrace(asset.id)}
+            className="w-full py-1.5 px-3 rounded-lg bg-cyan-600/20 hover:bg-cyan-600/30 border border-cyan-500/40 text-cyan-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-sm"
+          >
+            <span>⚡</span>
+            <span>Urmărește Traseu spre PT (Trace)</span>
+          </button>
+        )}
 
         {/* TABS NAVIGATION */}
         <div className="flex border-b border-slate-800 text-xs">
