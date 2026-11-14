@@ -54,6 +54,9 @@
 | D-50 | D-49 street_view_mode | embed: Google Street View iframe (Maps Embed API) inside the app panel; link mode stays as fallback when no key; human accepted the terms risk | 2026-11-14 | human |
 | D-51 | D-50 demo area | PPC PTAB 7812 bbox: 2396 Mapillary images, 212 utility-pole and 132 street-light features (vector tiles, 2026-11-14) | 2026-11-14 | T-50 p1 |
 | D-52 | I-5: promote dev->main despite red tests and invalid eval-real | human: promote anyway, gaps documented in DEMO.md | 2026-11-15 | human |
+| D-52 | D-50 street view (amends D-50) | Google Street View = deep link only, no Google key, no embed; imagery analysed = Mapillary (CC BY-SA) and own photos only | 2026-11-15 | human H2 |
+| D-53 | done criterion | a task is done after a review by a STRONGER model than the writer (Hydrogen->Argon, Astra medium->Astra high, Sonnet->Opus) against the real data path (no mocks, no hardcoded results), no blocker/high open; critical-path tasks also get a second-vendor review when quota allows; no end batch review | 2026-11-15 | human H2 |
+| D-54 | merge rights (amends D-45) | anyone merges their own PR into dev after make test + make lint green and the D-53 verdict is recorded in the PR; p1 no longer gates merges; main is still moved only by p1 | 2026-11-15 | human H2 |
 
 ## Kit changes
 
