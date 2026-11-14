@@ -15,6 +15,7 @@ from pathlib import Path
 
 import yaml
 
+from gridtrust.contracts.evidence import load_sources
 from gridtrust.evaluation.metrics import generate_eval_report
 from gridtrust.scenarios.mutations import ScenarioFactory
 from gridtrust.sources.generators.pipeline import run_evidence_pipeline
@@ -49,16 +50,8 @@ def run_evaluation(
         },
     )
 
-    sources_priors = {
-        "work_order": 0.75,
-        "atr": 0.65,
-        "pif": 0.85,
-        "smart_meter": 0.80,
-        "field_crew": 0.90,
-        "citizen": 0.40,
-        "mapillary": 0.60,
-        "osm": 0.50,
-    }
+    reg_sources = load_sources()
+    sources_priors = {k: s.prior for k, s in reg_sources.items()}
 
     # 1. Apply mutations
     sf = ScenarioFactory(seed=seed)
