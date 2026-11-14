@@ -1,0 +1,8494 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.966007,
+            44.517271
+          ],
+          [
+            25.94621,
+            44.560937
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-MV-0001",
+        "kind": "underground_cable",
+        "voltage": "MV",
+        "from_node": "N-SS-0001",
+        "to_node": "N-PT-0001",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "conductor_type": "NA2X2Y 3x95"
+        },
+        "spec_code": "TS-20101",
+        "gis_last_update": "2019-06-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.966007,
+            44.517271
+          ],
+          [
+            25.958206,
+            44.566724
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-MV-0002",
+        "kind": "underground_cable",
+        "voltage": "MV",
+        "from_node": "N-SS-0001",
+        "to_node": "N-PT-0002",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "conductor_type": "NA2X2Y 3x95"
+        },
+        "spec_code": "TS-20101",
+        "gis_last_update": "2019-06-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.966007,
+            44.517271
+          ],
+          [
+            25.970897,
+            44.545772
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-MV-0003",
+        "kind": "overhead_line",
+        "voltage": "MV",
+        "from_node": "N-SS-0001",
+        "to_node": "N-PT-0003",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "conductor_type": "Ol-Al 95/15"
+        },
+        "spec_code": "TS-20101",
+        "gis_last_update": "2019-06-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.966007,
+            44.517271
+          ],
+          [
+            25.967411,
+            44.550832
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-MV-0004",
+        "kind": "overhead_line",
+        "voltage": "MV",
+        "from_node": "N-SS-0001",
+        "to_node": "N-PT-0004",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "conductor_type": "Ol-Al 95/15"
+        },
+        "spec_code": "TS-20101",
+        "gis_last_update": "2019-06-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.966007,
+            44.517271
+          ],
+          [
+            25.943857,
+            44.579363
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-MV-0005",
+        "kind": "overhead_line",
+        "voltage": "MV",
+        "from_node": "N-SS-0001",
+        "to_node": "N-PT-0005",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "conductor_type": "Ol-Al 95/15"
+        },
+        "spec_code": "TS-20101",
+        "gis_last_update": "2019-06-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.94621,
+            44.560937
+          ],
+          [
+            25.946592,
+            44.560971
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2001",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0001",
+        "to_node": "N-P-1001",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.946592,
+            44.560971
+          ],
+          [
+            25.947006,
+            44.561008
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2002",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1001",
+        "to_node": "N-P-1002",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.947006,
+            44.561008
+          ],
+          [
+            25.947091,
+            44.561067
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2003",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1002",
+        "to_node": "N-CD-1003",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.947091,
+            44.561067
+          ],
+          [
+            25.946837,
+            44.561002
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2004",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1003",
+        "to_node": "N-SP-1004",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.947091,
+            44.561067
+          ],
+          [
+            25.947254,
+            44.561068
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2005",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1003",
+        "to_node": "N-SP-1005",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.947091,
+            44.561067
+          ],
+          [
+            25.94701,
+            44.56095
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2006",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1003",
+        "to_node": "N-SP-1006",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.947091,
+            44.561067
+          ],
+          [
+            25.947319,
+            44.561065
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2007",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1003",
+        "to_node": "N-SP-1007",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.947006,
+            44.561008
+          ],
+          [
+            25.947373,
+            44.561016
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2008",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1002",
+        "to_node": "N-P-1008",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.947373,
+            44.561016
+          ],
+          [
+            25.947796,
+            44.560995
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2009",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1008",
+        "to_node": "N-P-1009",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.947796,
+            44.560995
+          ],
+          [
+            25.947879,
+            44.561041
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2010",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1009",
+        "to_node": "N-CD-1010",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.947879,
+            44.561041
+          ],
+          [
+            25.947694,
+            44.561113
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2011",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1010",
+        "to_node": "N-SP-1011",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.947879,
+            44.561041
+          ],
+          [
+            25.947696,
+            44.56114
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2012",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1010",
+        "to_node": "N-SP-1012",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.947879,
+            44.561041
+          ],
+          [
+            25.947903,
+            44.560845
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2013",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1010",
+        "to_node": "N-SP-1013",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.94621,
+            44.560937
+          ],
+          [
+            25.946172,
+            44.561198
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2014",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0001",
+        "to_node": "N-P-1014",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.946172,
+            44.561198
+          ],
+          [
+            25.946227,
+            44.561509
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2015",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1014",
+        "to_node": "N-P-1015",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.946227,
+            44.561509
+          ],
+          [
+            25.946304,
+            44.561562
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2016",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1015",
+        "to_node": "N-CD-1016",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.946304,
+            44.561562
+          ],
+          [
+            25.946574,
+            44.561468
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2017",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1016",
+        "to_node": "N-SP-1017",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.946304,
+            44.561562
+          ],
+          [
+            25.946066,
+            44.561511
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2018",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1016",
+        "to_node": "N-SP-1018",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.946304,
+            44.561562
+          ],
+          [
+            25.946254,
+            44.561694
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2019",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1016",
+        "to_node": "N-SP-1019",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.946304,
+            44.561562
+          ],
+          [
+            25.946397,
+            44.561365
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2020",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1016",
+        "to_node": "N-SP-1020",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.946227,
+            44.561509
+          ],
+          [
+            25.946224,
+            44.561819
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2021",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1015",
+        "to_node": "N-P-1021",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.946224,
+            44.561819
+          ],
+          [
+            25.946185,
+            44.562135
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2022",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1021",
+        "to_node": "N-P-1022",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.946185,
+            44.562135
+          ],
+          [
+            25.946249,
+            44.562195
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2023",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1022",
+        "to_node": "N-CD-1023",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.946249,
+            44.562195
+          ],
+          [
+            25.94601,
+            44.562267
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2024",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1023",
+        "to_node": "N-SP-1024",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.946249,
+            44.562195
+          ],
+          [
+            25.946369,
+            44.56206
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2025",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1023",
+        "to_node": "N-SP-1025",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.946185,
+            44.562135
+          ],
+          [
+            25.946202,
+            44.56244
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2026",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1022",
+        "to_node": "N-P-1026",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.94621,
+            44.560937
+          ],
+          [
+            25.945769,
+            44.56098
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2027",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0001",
+        "to_node": "N-P-1027",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.945769,
+            44.56098
+          ],
+          [
+            25.945371,
+            44.560979
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2028",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1027",
+        "to_node": "N-P-1028",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.945371,
+            44.560979
+          ],
+          [
+            25.945454,
+            44.561031
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2029",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1028",
+        "to_node": "N-CD-1029",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.945454,
+            44.561031
+          ],
+          [
+            25.94546,
+            44.561206
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2030",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1029",
+        "to_node": "N-SP-1030",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.945454,
+            44.561031
+          ],
+          [
+            25.945706,
+            44.561034
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2031",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1029",
+        "to_node": "N-SP-1031",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.945371,
+            44.560979
+          ],
+          [
+            25.944974,
+            44.561014
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2032",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1028",
+        "to_node": "N-P-1032",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.944974,
+            44.561014
+          ],
+          [
+            25.944562,
+            44.561
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2033",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1032",
+        "to_node": "N-P-1033",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.944562,
+            44.561
+          ],
+          [
+            25.944624,
+            44.561047
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2034",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1033",
+        "to_node": "N-CD-1034",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.944624,
+            44.561047
+          ],
+          [
+            25.94487,
+            44.560968
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2035",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1034",
+        "to_node": "N-SP-1035",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.944624,
+            44.561047
+          ],
+          [
+            25.944445,
+            44.561032
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2036",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1034",
+        "to_node": "N-SP-1036",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.944562,
+            44.561
+          ],
+          [
+            25.944147,
+            44.560965
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2037",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1033",
+        "to_node": "N-P-1037",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.94621,
+            44.560937
+          ],
+          [
+            25.946203,
+            44.560683
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2038",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0001",
+        "to_node": "N-P-1038",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.946203,
+            44.560683
+          ],
+          [
+            25.946192,
+            44.560382
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2039",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1038",
+        "to_node": "N-P-1039",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.946192,
+            44.560382
+          ],
+          [
+            25.946278,
+            44.560431
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2040",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1039",
+        "to_node": "N-CD-1040",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.946278,
+            44.560431
+          ],
+          [
+            25.946031,
+            44.560348
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2041",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1040",
+        "to_node": "N-SP-1041",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.946278,
+            44.560431
+          ],
+          [
+            25.946308,
+            44.560614
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2042",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1040",
+        "to_node": "N-SP-1042",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.946278,
+            44.560431
+          ],
+          [
+            25.94601,
+            44.560378
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2043",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1040",
+        "to_node": "N-SP-1043",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.946192,
+            44.560382
+          ],
+          [
+            25.946191,
+            44.560121
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2044",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1039",
+        "to_node": "N-P-1044",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.946191,
+            44.560121
+          ],
+          [
+            25.946188,
+            44.559812
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2045",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1044",
+        "to_node": "N-P-1045",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.946188,
+            44.559812
+          ],
+          [
+            25.946275,
+            44.559852
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2046",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1045",
+        "to_node": "N-CD-1046",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.946275,
+            44.559852
+          ],
+          [
+            25.946111,
+            44.559951
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2047",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1046",
+        "to_node": "N-SP-1047",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.946275,
+            44.559852
+          ],
+          [
+            25.946259,
+            44.560013
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2048",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1046",
+        "to_node": "N-SP-1048",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0001"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.958206,
+            44.566724
+          ],
+          [
+            25.95857,
+            44.566744
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2049",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0002",
+        "to_node": "N-P-1049",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.95857,
+            44.566744
+          ],
+          [
+            25.959001,
+            44.56677
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2050",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1049",
+        "to_node": "N-P-1050",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.959001,
+            44.56677
+          ],
+          [
+            25.959084,
+            44.566811
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2051",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1050",
+        "to_node": "N-CD-1051",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.959084,
+            44.566811
+          ],
+          [
+            25.959262,
+            44.566687
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2052",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1051",
+        "to_node": "N-SP-1052",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.959084,
+            44.566811
+          ],
+          [
+            25.959281,
+            44.566774
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2053",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1051",
+        "to_node": "N-SP-1053",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.959001,
+            44.56677
+          ],
+          [
+            25.959364,
+            44.566783
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2054",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1050",
+        "to_node": "N-P-1054",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.959364,
+            44.566783
+          ],
+          [
+            25.959772,
+            44.566786
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2055",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1054",
+        "to_node": "N-P-1055",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.959772,
+            44.566786
+          ],
+          [
+            25.959831,
+            44.566829
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2056",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1055",
+        "to_node": "N-CD-1056",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.959831,
+            44.566829
+          ],
+          [
+            25.959748,
+            44.566723
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2057",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1056",
+        "to_node": "N-SP-1057",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.959831,
+            44.566829
+          ],
+          [
+            25.959843,
+            44.566644
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2058",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1056",
+        "to_node": "N-SP-1058",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.959831,
+            44.566829
+          ],
+          [
+            25.959783,
+            44.566967
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2059",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1056",
+        "to_node": "N-SP-1059",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.959772,
+            44.566786
+          ],
+          [
+            25.960214,
+            44.566759
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2060",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1055",
+        "to_node": "N-P-1060",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.958206,
+            44.566724
+          ],
+          [
+            25.958239,
+            44.566979
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2061",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0002",
+        "to_node": "N-P-1061",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.958239,
+            44.566979
+          ],
+          [
+            25.95829,
+            44.567251
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2062",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1061",
+        "to_node": "N-P-1062",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.95829,
+            44.567251
+          ],
+          [
+            25.958362,
+            44.567313
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2063",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1062",
+        "to_node": "N-CD-1063",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.958362,
+            44.567313
+          ],
+          [
+            25.958278,
+            44.567458
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2064",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1063",
+        "to_node": "N-SP-1064",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.958362,
+            44.567313
+          ],
+          [
+            25.958182,
+            44.567229
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2065",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1063",
+        "to_node": "N-SP-1065",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.958362,
+            44.567313
+          ],
+          [
+            25.958139,
+            44.56745
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2066",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1063",
+        "to_node": "N-SP-1066",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.95829,
+            44.567251
+          ],
+          [
+            25.958314,
+            44.567523
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2067",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1062",
+        "to_node": "N-P-1067",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.958314,
+            44.567523
+          ],
+          [
+            25.958284,
+            44.567826
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2068",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1067",
+        "to_node": "N-P-1068",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.958284,
+            44.567826
+          ],
+          [
+            25.95837,
+            44.56787
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2069",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1068",
+        "to_node": "N-CD-1069",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.95837,
+            44.56787
+          ],
+          [
+            25.958253,
+            44.568057
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2070",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1069",
+        "to_node": "N-SP-1070",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.95837,
+            44.56787
+          ],
+          [
+            25.958558,
+            44.567982
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2071",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1069",
+        "to_node": "N-SP-1071",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.95837,
+            44.56787
+          ],
+          [
+            25.958564,
+            44.567844
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2072",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1069",
+        "to_node": "N-SP-1072",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.958206,
+            44.566724
+          ],
+          [
+            25.957788,
+            44.566703
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2073",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0002",
+        "to_node": "N-P-1073",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.957788,
+            44.566703
+          ],
+          [
+            25.957421,
+            44.566743
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2074",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1073",
+        "to_node": "N-P-1074",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.957421,
+            44.566743
+          ],
+          [
+            25.957499,
+            44.566793
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2075",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1074",
+        "to_node": "N-CD-1075",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.957499,
+            44.566793
+          ],
+          [
+            25.95735,
+            44.566876
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2076",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1075",
+        "to_node": "N-SP-1076",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.957499,
+            44.566793
+          ],
+          [
+            25.957244,
+            44.5669
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2077",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1075",
+        "to_node": "N-SP-1077",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.957499,
+            44.566793
+          ],
+          [
+            25.957378,
+            44.566933
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2078",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1075",
+        "to_node": "N-SP-1078",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.957499,
+            44.566793
+          ],
+          [
+            25.957509,
+            44.566907
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2079",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1075",
+        "to_node": "N-SP-1079",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.957421,
+            44.566743
+          ],
+          [
+            25.956998,
+            44.56676
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2080",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1074",
+        "to_node": "N-P-1080",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.956998,
+            44.56676
+          ],
+          [
+            25.956566,
+            44.566758
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2081",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1080",
+        "to_node": "N-P-1081",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.956566,
+            44.566758
+          ],
+          [
+            25.956628,
+            44.566816
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2082",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1081",
+        "to_node": "N-CD-1082",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.956628,
+            44.566816
+          ],
+          [
+            25.956474,
+            44.566955
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2083",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1082",
+        "to_node": "N-SP-1083",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.956628,
+            44.566816
+          ],
+          [
+            25.956724,
+            44.566978
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2084",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1082",
+        "to_node": "N-SP-1084",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.956628,
+            44.566816
+          ],
+          [
+            25.956695,
+            44.566646
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2085",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1082",
+        "to_node": "N-SP-1085",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.956566,
+            44.566758
+          ],
+          [
+            25.956145,
+            44.566797
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2086",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1081",
+        "to_node": "N-P-1086",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.958206,
+            44.566724
+          ],
+          [
+            25.958244,
+            44.566435
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2087",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0002",
+        "to_node": "N-P-1087",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.958244,
+            44.566435
+          ],
+          [
+            25.958214,
+            44.566134
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2088",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1087",
+        "to_node": "N-P-1088",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.958214,
+            44.566134
+          ],
+          [
+            25.958267,
+            44.56618
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2089",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1088",
+        "to_node": "N-CD-1089",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.958267,
+            44.56618
+          ],
+          [
+            25.958489,
+            44.56614
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2090",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1089",
+        "to_node": "N-SP-1090",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.958267,
+            44.56618
+          ],
+          [
+            25.958243,
+            44.566037
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2091",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1089",
+        "to_node": "N-SP-1091",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.958267,
+            44.56618
+          ],
+          [
+            25.958208,
+            44.566341
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2092",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1089",
+        "to_node": "N-SP-1092",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.958267,
+            44.56618
+          ],
+          [
+            25.958408,
+            44.566033
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2093",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1089",
+        "to_node": "N-SP-1093",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.958214,
+            44.566134
+          ],
+          [
+            25.958149,
+            44.565833
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2094",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1088",
+        "to_node": "N-P-1094",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.958149,
+            44.565833
+          ],
+          [
+            25.958104,
+            44.56556
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2095",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1094",
+        "to_node": "N-P-1095",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.958104,
+            44.56556
+          ],
+          [
+            25.958156,
+            44.565599
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2096",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1095",
+        "to_node": "N-CD-1096",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.958156,
+            44.565599
+          ],
+          [
+            25.958338,
+            44.565478
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2097",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1096",
+        "to_node": "N-SP-1097",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.958156,
+            44.565599
+          ],
+          [
+            25.958296,
+            44.565741
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2098",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1096",
+        "to_node": "N-SP-1098",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.958156,
+            44.565599
+          ],
+          [
+            25.957979,
+            44.565719
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2099",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1096",
+        "to_node": "N-SP-1099",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.958156,
+            44.565599
+          ],
+          [
+            25.957978,
+            44.565555
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2100",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1096",
+        "to_node": "N-SP-1100",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970897,
+            44.545772
+          ],
+          [
+            25.97133,
+            44.545794
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2101",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0003",
+        "to_node": "N-P-1101",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.97133,
+            44.545794
+          ],
+          [
+            25.971708,
+            44.545804
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2102",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1101",
+        "to_node": "N-P-1102",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.971708,
+            44.545804
+          ],
+          [
+            25.971766,
+            44.545851
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2103",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1102",
+        "to_node": "N-CD-1103",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.971766,
+            44.545851
+          ],
+          [
+            25.971628,
+            44.546032
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2104",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1103",
+        "to_node": "N-SP-1104",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.971766,
+            44.545851
+          ],
+          [
+            25.971817,
+            44.54603
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2105",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1103",
+        "to_node": "N-SP-1105",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.971766,
+            44.545851
+          ],
+          [
+            25.971819,
+            44.546002
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2106",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1103",
+        "to_node": "N-SP-1106",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.971766,
+            44.545851
+          ],
+          [
+            25.971651,
+            44.546032
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2107",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1103",
+        "to_node": "N-SP-1107",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.971708,
+            44.545804
+          ],
+          [
+            25.972159,
+            44.545806
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2108",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1102",
+        "to_node": "N-P-1108",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.972159,
+            44.545806
+          ],
+          [
+            25.972522,
+            44.545787
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2109",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1108",
+        "to_node": "N-P-1109",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.972522,
+            44.545787
+          ],
+          [
+            25.972591,
+            44.545833
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2110",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1109",
+        "to_node": "N-CD-1110",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.972591,
+            44.545833
+          ],
+          [
+            25.972399,
+            44.545791
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2111",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1110",
+        "to_node": "N-SP-1111",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.972591,
+            44.545833
+          ],
+          [
+            25.972757,
+            44.545659
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2112",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1110",
+        "to_node": "N-SP-1112",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970897,
+            44.545772
+          ],
+          [
+            25.970872,
+            44.54609
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2113",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0003",
+        "to_node": "N-P-1113",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970872,
+            44.54609
+          ],
+          [
+            25.97087,
+            44.546343
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2114",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1113",
+        "to_node": "N-P-1114",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.97087,
+            44.546343
+          ],
+          [
+            25.970931,
+            44.546387
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2115",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1114",
+        "to_node": "N-CD-1115",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970931,
+            44.546387
+          ],
+          [
+            25.970718,
+            44.546261
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2116",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1115",
+        "to_node": "N-SP-1116",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970931,
+            44.546387
+          ],
+          [
+            25.970764,
+            44.546253
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2117",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1115",
+        "to_node": "N-SP-1117",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970931,
+            44.546387
+          ],
+          [
+            25.970687,
+            44.546373
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2118",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1115",
+        "to_node": "N-SP-1118",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970931,
+            44.546387
+          ],
+          [
+            25.971104,
+            44.546372
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2119",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1115",
+        "to_node": "N-SP-1119",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.97087,
+            44.546343
+          ],
+          [
+            25.970884,
+            44.546601
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2120",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1114",
+        "to_node": "N-P-1120",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970884,
+            44.546601
+          ],
+          [
+            25.970878,
+            44.54689
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2121",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1120",
+        "to_node": "N-P-1121",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970878,
+            44.54689
+          ],
+          [
+            25.970934,
+            44.546926
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2122",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1121",
+        "to_node": "N-CD-1122",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970934,
+            44.546926
+          ],
+          [
+            25.97116,
+            44.546971
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2123",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1122",
+        "to_node": "N-SP-1123",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970934,
+            44.546926
+          ],
+          [
+            25.970825,
+            44.547046
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2124",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1122",
+        "to_node": "N-SP-1124",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970934,
+            44.546926
+          ],
+          [
+            25.971153,
+            44.546961
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2125",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1122",
+        "to_node": "N-SP-1125",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970897,
+            44.545772
+          ],
+          [
+            25.970508,
+            44.545774
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2126",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0003",
+        "to_node": "N-P-1126",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970508,
+            44.545774
+          ],
+          [
+            25.970083,
+            44.545796
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2127",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1126",
+        "to_node": "N-P-1127",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970083,
+            44.545796
+          ],
+          [
+            25.970156,
+            44.545853
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2128",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1127",
+        "to_node": "N-CD-1128",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970156,
+            44.545853
+          ],
+          [
+            25.970115,
+            44.545678
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2129",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1128",
+        "to_node": "N-SP-1129",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970156,
+            44.545853
+          ],
+          [
+            25.969945,
+            44.545721
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2130",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1128",
+        "to_node": "N-SP-1130",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970083,
+            44.545796
+          ],
+          [
+            25.969715,
+            44.54576
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2131",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1127",
+        "to_node": "N-P-1131",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.969715,
+            44.54576
+          ],
+          [
+            25.969279,
+            44.545795
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2132",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1131",
+        "to_node": "N-P-1132",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.969279,
+            44.545795
+          ],
+          [
+            25.96934,
+            44.545856
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2133",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1132",
+        "to_node": "N-CD-1133",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.96934,
+            44.545856
+          ],
+          [
+            25.969132,
+            44.545838
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2134",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1133",
+        "to_node": "N-SP-1134",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.96934,
+            44.545856
+          ],
+          [
+            25.969109,
+            44.545849
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2135",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1133",
+        "to_node": "N-SP-1135",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.96934,
+            44.545856
+          ],
+          [
+            25.969508,
+            44.545992
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2136",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1133",
+        "to_node": "N-SP-1136",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.96934,
+            44.545856
+          ],
+          [
+            25.969477,
+            44.545991
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2137",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1133",
+        "to_node": "N-SP-1137",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970897,
+            44.545772
+          ],
+          [
+            25.97087,
+            44.545501
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2138",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0003",
+        "to_node": "N-P-1138",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.97087,
+            44.545501
+          ],
+          [
+            25.970817,
+            44.545192
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2139",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1138",
+        "to_node": "N-P-1139",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970817,
+            44.545192
+          ],
+          [
+            25.970905,
+            44.545246
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2140",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1139",
+        "to_node": "N-CD-1140",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970905,
+            44.545246
+          ],
+          [
+            25.970733,
+            44.545281
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2141",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1140",
+        "to_node": "N-SP-1141",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970905,
+            44.545246
+          ],
+          [
+            25.971155,
+            44.545133
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2142",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1140",
+        "to_node": "N-SP-1142",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970817,
+            44.545192
+          ],
+          [
+            25.970842,
+            44.544907
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2143",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1139",
+        "to_node": "N-P-1143",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970842,
+            44.544907
+          ],
+          [
+            25.970818,
+            44.544644
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2144",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1143",
+        "to_node": "N-P-1144",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970818,
+            44.544644
+          ],
+          [
+            25.970896,
+            44.544681
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2145",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1144",
+        "to_node": "N-CD-1145",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970896,
+            44.544681
+          ],
+          [
+            25.971088,
+            44.544731
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2146",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1145",
+        "to_node": "N-SP-1146",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.970896,
+            44.544681
+          ],
+          [
+            25.971007,
+            44.544593
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2147",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1145",
+        "to_node": "N-SP-1147",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0003"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967411,
+            44.550832
+          ],
+          [
+            25.967859,
+            44.5508
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2148",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0004",
+        "to_node": "N-P-1148",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967859,
+            44.5508
+          ],
+          [
+            25.968224,
+            44.550836
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2149",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1148",
+        "to_node": "N-P-1149",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.968224,
+            44.550836
+          ],
+          [
+            25.968291,
+            44.550883
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2150",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1149",
+        "to_node": "N-CD-1150",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.968291,
+            44.550883
+          ],
+          [
+            25.968204,
+            44.550679
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2151",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1150",
+        "to_node": "N-SP-1151",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.968291,
+            44.550883
+          ],
+          [
+            25.968533,
+            44.550993
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2152",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1150",
+        "to_node": "N-SP-1152",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.968291,
+            44.550883
+          ],
+          [
+            25.968178,
+            44.550719
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2153",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1150",
+        "to_node": "N-SP-1153",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.968224,
+            44.550836
+          ],
+          [
+            25.968668,
+            44.550878
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2154",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1149",
+        "to_node": "N-P-1154",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.968668,
+            44.550878
+          ],
+          [
+            25.96902,
+            44.550911
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2155",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1154",
+        "to_node": "N-P-1155",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.96902,
+            44.550911
+          ],
+          [
+            25.969096,
+            44.550971
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2156",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1155",
+        "to_node": "N-CD-1156",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.969096,
+            44.550971
+          ],
+          [
+            25.969051,
+            44.551115
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2157",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1156",
+        "to_node": "N-SP-1157",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.969096,
+            44.550971
+          ],
+          [
+            25.968925,
+            44.550982
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2158",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1156",
+        "to_node": "N-SP-1158",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.969096,
+            44.550971
+          ],
+          [
+            25.969323,
+            44.550893
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2159",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1156",
+        "to_node": "N-SP-1159",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.96902,
+            44.550911
+          ],
+          [
+            25.969406,
+            44.550935
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2160",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1155",
+        "to_node": "N-P-1160",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.969406,
+            44.550935
+          ],
+          [
+            25.969811,
+            44.550934
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2161",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1160",
+        "to_node": "N-P-1161",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.969811,
+            44.550934
+          ],
+          [
+            25.969866,
+            44.550977
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2162",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1161",
+        "to_node": "N-CD-1162",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.969866,
+            44.550977
+          ],
+          [
+            25.970004,
+            44.55103
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2163",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1162",
+        "to_node": "N-SP-1163",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.969866,
+            44.550977
+          ],
+          [
+            25.969688,
+            44.55087
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2164",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1162",
+        "to_node": "N-SP-1164",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967411,
+            44.550832
+          ],
+          [
+            25.967446,
+            44.551121
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2165",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0004",
+        "to_node": "N-P-1165",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967446,
+            44.551121
+          ],
+          [
+            25.967418,
+            44.551443
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2166",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1165",
+        "to_node": "N-P-1166",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967418,
+            44.551443
+          ],
+          [
+            25.967471,
+            44.551495
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2167",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1166",
+        "to_node": "N-CD-1167",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967471,
+            44.551495
+          ],
+          [
+            25.967437,
+            44.551296
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2168",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1167",
+        "to_node": "N-SP-1168",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967471,
+            44.551495
+          ],
+          [
+            25.967423,
+            44.55134
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2169",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1167",
+        "to_node": "N-SP-1169",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967418,
+            44.551443
+          ],
+          [
+            25.967424,
+            44.551725
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2170",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1166",
+        "to_node": "N-P-1170",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967424,
+            44.551725
+          ],
+          [
+            25.967436,
+            44.55202
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2171",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1170",
+        "to_node": "N-P-1171",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967436,
+            44.55202
+          ],
+          [
+            25.967516,
+            44.552071
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2172",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1171",
+        "to_node": "N-CD-1172",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967516,
+            44.552071
+          ],
+          [
+            25.967348,
+            44.552184
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2173",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1172",
+        "to_node": "N-SP-1173",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967516,
+            44.552071
+          ],
+          [
+            25.967556,
+            44.551934
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2174",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1172",
+        "to_node": "N-SP-1174",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967516,
+            44.552071
+          ],
+          [
+            25.967348,
+            44.552233
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2175",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1172",
+        "to_node": "N-SP-1175",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967516,
+            44.552071
+          ],
+          [
+            25.967314,
+            44.551986
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2176",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1172",
+        "to_node": "N-SP-1176",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967411,
+            44.550832
+          ],
+          [
+            25.966962,
+            44.550861
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2177",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0004",
+        "to_node": "N-P-1177",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.966962,
+            44.550861
+          ],
+          [
+            25.966605,
+            44.550844
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2178",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1177",
+        "to_node": "N-P-1178",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.966605,
+            44.550844
+          ],
+          [
+            25.966663,
+            44.550887
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2179",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1178",
+        "to_node": "N-CD-1179",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.966663,
+            44.550887
+          ],
+          [
+            25.966816,
+            44.55095
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2180",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1179",
+        "to_node": "N-SP-1180",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.966663,
+            44.550887
+          ],
+          [
+            25.96685,
+            44.550787
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2181",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1179",
+        "to_node": "N-SP-1181",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.966663,
+            44.550887
+          ],
+          [
+            25.966784,
+            44.550748
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2182",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1179",
+        "to_node": "N-SP-1182",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.966605,
+            44.550844
+          ],
+          [
+            25.966226,
+            44.550875
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2183",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1178",
+        "to_node": "N-P-1183",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.966226,
+            44.550875
+          ],
+          [
+            25.965869,
+            44.5509
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2184",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1183",
+        "to_node": "N-P-1184",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.965869,
+            44.5509
+          ],
+          [
+            25.965931,
+            44.550953
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2185",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1184",
+        "to_node": "N-CD-1185",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.965931,
+            44.550953
+          ],
+          [
+            25.966074,
+            44.550899
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2186",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1185",
+        "to_node": "N-SP-1186",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.965931,
+            44.550953
+          ],
+          [
+            25.966124,
+            44.551
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2187",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1185",
+        "to_node": "N-SP-1187",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.965931,
+            44.550953
+          ],
+          [
+            25.965731,
+            44.551042
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2188",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1185",
+        "to_node": "N-SP-1188",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.965869,
+            44.5509
+          ],
+          [
+            25.965466,
+            44.550918
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2189",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1184",
+        "to_node": "N-P-1189",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967411,
+            44.550832
+          ],
+          [
+            25.967427,
+            44.550509
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2190",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0004",
+        "to_node": "N-P-1190",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967427,
+            44.550509
+          ],
+          [
+            25.967364,
+            44.550227
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2191",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1190",
+        "to_node": "N-P-1191",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967364,
+            44.550227
+          ],
+          [
+            25.967419,
+            44.550283
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2192",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1191",
+        "to_node": "N-CD-1192",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967419,
+            44.550283
+          ],
+          [
+            25.967591,
+            44.550136
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2193",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1192",
+        "to_node": "N-SP-1193",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967419,
+            44.550283
+          ],
+          [
+            25.967254,
+            44.550246
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2194",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1192",
+        "to_node": "N-SP-1194",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967419,
+            44.550283
+          ],
+          [
+            25.96732,
+            44.550157
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2195",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1192",
+        "to_node": "N-SP-1195",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967419,
+            44.550283
+          ],
+          [
+            25.967437,
+            44.550431
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2196",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1192",
+        "to_node": "N-SP-1196",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967364,
+            44.550227
+          ],
+          [
+            25.967363,
+            44.549953
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2197",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1191",
+        "to_node": "N-P-1197",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967363,
+            44.549953
+          ],
+          [
+            25.967337,
+            44.549632
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2198",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1197",
+        "to_node": "N-P-1198",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967337,
+            44.549632
+          ],
+          [
+            25.967416,
+            44.549686
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2199",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1198",
+        "to_node": "N-CD-1199",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967416,
+            44.549686
+          ],
+          [
+            25.967624,
+            44.549787
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2200",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1199",
+        "to_node": "N-SP-1200",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967416,
+            44.549686
+          ],
+          [
+            25.967588,
+            44.54981
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2201",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1199",
+        "to_node": "N-SP-1201",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967416,
+            44.549686
+          ],
+          [
+            25.967185,
+            44.549556
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2202",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1199",
+        "to_node": "N-SP-1202",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967416,
+            44.549686
+          ],
+          [
+            25.967521,
+            44.54955
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2203",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1199",
+        "to_node": "N-SP-1203",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.967337,
+            44.549632
+          ],
+          [
+            25.967374,
+            44.549328
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2204",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1198",
+        "to_node": "N-P-1204",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943857,
+            44.579363
+          ],
+          [
+            25.944254,
+            44.57937
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2205",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0005",
+        "to_node": "N-P-1205",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.944254,
+            44.57937
+          ],
+          [
+            25.944652,
+            44.579398
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2206",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1205",
+        "to_node": "N-P-1206",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.944652,
+            44.579398
+          ],
+          [
+            25.944734,
+            44.579436
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2207",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1206",
+        "to_node": "N-CD-1207",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.944734,
+            44.579436
+          ],
+          [
+            25.944915,
+            44.579459
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2208",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1207",
+        "to_node": "N-SP-1208",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.944734,
+            44.579436
+          ],
+          [
+            25.944777,
+            44.579616
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2209",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1207",
+        "to_node": "N-SP-1209",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.944734,
+            44.579436
+          ],
+          [
+            25.944533,
+            44.579332
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2210",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1207",
+        "to_node": "N-SP-1210",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.944734,
+            44.579436
+          ],
+          [
+            25.944661,
+            44.5793
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2211",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1207",
+        "to_node": "N-SP-1211",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.944652,
+            44.579398
+          ],
+          [
+            25.945065,
+            44.579367
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2212",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1206",
+        "to_node": "N-P-1212",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.945065,
+            44.579367
+          ],
+          [
+            25.945435,
+            44.579358
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2213",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1212",
+        "to_node": "N-P-1213",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.945435,
+            44.579358
+          ],
+          [
+            25.945508,
+            44.579406
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2214",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1213",
+        "to_node": "N-CD-1214",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.945508,
+            44.579406
+          ],
+          [
+            25.945339,
+            44.57927
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2215",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1214",
+        "to_node": "N-SP-1215",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.945508,
+            44.579406
+          ],
+          [
+            25.94525,
+            44.579333
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2216",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1214",
+        "to_node": "N-SP-1216",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.945508,
+            44.579406
+          ],
+          [
+            25.945592,
+            44.579217
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2217",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1214",
+        "to_node": "N-SP-1217",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.945435,
+            44.579358
+          ],
+          [
+            25.945835,
+            44.579313
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2218",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1213",
+        "to_node": "N-P-1218",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943857,
+            44.579363
+          ],
+          [
+            25.943847,
+            44.579646
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2219",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0005",
+        "to_node": "N-P-1219",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943847,
+            44.579646
+          ],
+          [
+            25.943805,
+            44.579962
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2220",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1219",
+        "to_node": "N-P-1220",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943805,
+            44.579962
+          ],
+          [
+            25.943887,
+            44.580012
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2221",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1220",
+        "to_node": "N-CD-1221",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943887,
+            44.580012
+          ],
+          [
+            25.943726,
+            44.580161
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2222",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1221",
+        "to_node": "N-SP-1222",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943887,
+            44.580012
+          ],
+          [
+            25.943617,
+            44.580048
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2223",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1221",
+        "to_node": "N-SP-1223",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943887,
+            44.580012
+          ],
+          [
+            25.944054,
+            44.579997
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2224",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1221",
+        "to_node": "N-SP-1224",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943805,
+            44.579962
+          ],
+          [
+            25.943831,
+            44.580243
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2225",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1220",
+        "to_node": "N-P-1225",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943831,
+            44.580243
+          ],
+          [
+            25.94389,
+            44.580557
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2226",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1225",
+        "to_node": "N-P-1226",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.94389,
+            44.580557
+          ],
+          [
+            25.943943,
+            44.580602
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2227",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1226",
+        "to_node": "N-CD-1227",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943943,
+            44.580602
+          ],
+          [
+            25.943736,
+            44.580641
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2228",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1227",
+        "to_node": "N-SP-1228",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943943,
+            44.580602
+          ],
+          [
+            25.943848,
+            44.58071
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2229",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1227",
+        "to_node": "N-SP-1229",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.94389,
+            44.580557
+          ],
+          [
+            25.943888,
+            44.580875
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2230",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1226",
+        "to_node": "N-P-1230",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943888,
+            44.580875
+          ],
+          [
+            25.943859,
+            44.581197
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2231",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1230",
+        "to_node": "N-P-1231",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943859,
+            44.581197
+          ],
+          [
+            25.943915,
+            44.581233
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2232",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1231",
+        "to_node": "N-CD-1232",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943915,
+            44.581233
+          ],
+          [
+            25.94365,
+            44.581335
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2233",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1232",
+        "to_node": "N-SP-1233",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943915,
+            44.581233
+          ],
+          [
+            25.944045,
+            44.581298
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2234",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1232",
+        "to_node": "N-SP-1234",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943915,
+            44.581233
+          ],
+          [
+            25.943734,
+            44.581301
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2235",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1232",
+        "to_node": "N-SP-1235",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943857,
+            44.579363
+          ],
+          [
+            25.943426,
+            44.579373
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2236",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0005",
+        "to_node": "N-P-1236",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943426,
+            44.579373
+          ],
+          [
+            25.943065,
+            44.579397
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2237",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1236",
+        "to_node": "N-P-1237",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943065,
+            44.579397
+          ],
+          [
+            25.943151,
+            44.579434
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2238",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1237",
+        "to_node": "N-CD-1238",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943151,
+            44.579434
+          ],
+          [
+            25.943385,
+            44.579527
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2239",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1238",
+        "to_node": "N-SP-1239",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943151,
+            44.579434
+          ],
+          [
+            25.943182,
+            44.57963
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2240",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1238",
+        "to_node": "N-SP-1240",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943151,
+            44.579434
+          ],
+          [
+            25.942959,
+            44.579412
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2241",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1238",
+        "to_node": "N-SP-1241",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943151,
+            44.579434
+          ],
+          [
+            25.943228,
+            44.579304
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2242",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1238",
+        "to_node": "N-SP-1242",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943065,
+            44.579397
+          ],
+          [
+            25.942693,
+            44.579392
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2243",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1237",
+        "to_node": "N-P-1243",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.942693,
+            44.579392
+          ],
+          [
+            25.942271,
+            44.579375
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2244",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1243",
+        "to_node": "N-P-1244",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.942271,
+            44.579375
+          ],
+          [
+            25.942358,
+            44.579414
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2245",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1244",
+        "to_node": "N-CD-1245",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.942358,
+            44.579414
+          ],
+          [
+            25.942181,
+            44.579501
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2246",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1245",
+        "to_node": "N-SP-1246",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.942358,
+            44.579414
+          ],
+          [
+            25.942363,
+            44.579257
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2247",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1245",
+        "to_node": "N-SP-1247",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.942358,
+            44.579414
+          ],
+          [
+            25.94233,
+            44.579221
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2248",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1245",
+        "to_node": "N-SP-1248",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.942271,
+            44.579375
+          ],
+          [
+            25.941832,
+            44.579398
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2249",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1244",
+        "to_node": "N-P-1249",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943857,
+            44.579363
+          ],
+          [
+            25.943802,
+            44.579056
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2250",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-PT-0005",
+        "to_node": "N-P-1250",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943802,
+            44.579056
+          ],
+          [
+            25.94377,
+            44.578782
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2251",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1250",
+        "to_node": "N-P-1251",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.94377,
+            44.578782
+          ],
+          [
+            25.943833,
+            44.57884
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2252",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1251",
+        "to_node": "N-CD-1252",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943833,
+            44.57884
+          ],
+          [
+            25.943827,
+            44.578971
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2253",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1252",
+        "to_node": "N-SP-1253",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943833,
+            44.57884
+          ],
+          [
+            25.944104,
+            44.578754
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2254",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1252",
+        "to_node": "N-SP-1254",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943833,
+            44.57884
+          ],
+          [
+            25.944001,
+            44.578935
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2255",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1252",
+        "to_node": "N-SP-1255",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943833,
+            44.57884
+          ],
+          [
+            25.944116,
+            44.578837
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2256",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1252",
+        "to_node": "N-SP-1256",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.94377,
+            44.578782
+          ],
+          [
+            25.943707,
+            44.578493
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2257",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1251",
+        "to_node": "N-P-1257",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943707,
+            44.578493
+          ],
+          [
+            25.943675,
+            44.578186
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2258",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1257",
+        "to_node": "N-P-1258",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943675,
+            44.578186
+          ],
+          [
+            25.943761,
+            44.578236
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2259",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1258",
+        "to_node": "N-CD-1259",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943761,
+            44.578236
+          ],
+          [
+            25.943821,
+            44.578341
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2260",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1259",
+        "to_node": "N-SP-1260",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943761,
+            44.578236
+          ],
+          [
+            25.943556,
+            44.578123
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2261",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1259",
+        "to_node": "N-SP-1261",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943761,
+            44.578236
+          ],
+          [
+            25.943531,
+            44.578302
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2262",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1259",
+        "to_node": "N-SP-1262",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943675,
+            44.578186
+          ],
+          [
+            25.943643,
+            44.577904
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2263",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1258",
+        "to_node": "N-P-1263",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943643,
+            44.577904
+          ],
+          [
+            25.943641,
+            44.577599
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LV-2264",
+        "kind": "overhead_line",
+        "voltage": "LV",
+        "from_node": "N-P-1263",
+        "to_node": "N-P-1264",
+        "attrs": {
+          "section_mm2": 70,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88813",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943641,
+            44.577599
+          ],
+          [
+            25.943698,
+            44.577643
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-LES-2265",
+        "kind": "underground_cable",
+        "voltage": "LV",
+        "from_node": "N-P-1264",
+        "to_node": "N-CD-1265",
+        "attrs": {
+          "section_mm2": 95,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88812",
+        "gis_last_update": "2021-04-12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943698,
+            44.577643
+          ],
+          [
+            25.943621,
+            44.577839
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2266",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1265",
+        "to_node": "N-SP-1266",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943698,
+            44.577643
+          ],
+          [
+            25.943792,
+            44.577557
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2267",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1265",
+        "to_node": "N-SP-1267",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943698,
+            44.577643
+          ],
+          [
+            25.943692,
+            44.577784
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2268",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1265",
+        "to_node": "N-SP-1268",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.943698,
+            44.577643
+          ],
+          [
+            25.9435,
+            44.577677
+          ]
+        ]
+      },
+      "properties": {
+        "id": "E-DROP-2269",
+        "kind": "service_drop",
+        "voltage": "LV",
+        "from_node": "N-CD-1265",
+        "to_node": "N-SP-1269",
+        "attrs": {
+          "section_mm2": 16,
+          "material": "Al",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "spec_code": "TS-88814",
+        "gis_last_update": "2022-01-20"
+      }
+    }
+  ]
+}

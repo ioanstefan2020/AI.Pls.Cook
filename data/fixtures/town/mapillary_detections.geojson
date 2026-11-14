@@ -1,0 +1,565 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946581,
+          44.56098
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1001",
+        "value": "object--support--utility-pole",
+        "score": 0.89,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946975,
+          44.561034
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1002",
+        "value": "object--support--utility-pole",
+        "score": 0.95,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.94737,
+          44.561057
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1008",
+        "value": "object--support--utility-pole",
+        "score": 0.9,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.947808,
+          44.560974
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1009",
+        "value": "object--support--utility-pole",
+        "score": 0.96,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946175,
+          44.561247
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1014",
+        "value": "object--support--utility-pole",
+        "score": 0.87,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946271,
+          44.561531
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1015",
+        "value": "object--support--utility-pole",
+        "score": 0.89,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946266,
+          44.561861
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1021",
+        "value": "object--support--utility-pole",
+        "score": 0.84,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.94618,
+          44.562174
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1022",
+        "value": "object--support--utility-pole",
+        "score": 0.95,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946223,
+          44.562411
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1026",
+        "value": "object--support--utility-pole",
+        "score": 0.84,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.945816,
+          44.561012
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1027",
+        "value": "object--support--utility-pole",
+        "score": 0.83,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.945353,
+          44.560959
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1028",
+        "value": "object--support--utility-pole",
+        "score": 0.96,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944994,
+          44.561047
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1032",
+        "value": "object--support--utility-pole",
+        "score": 0.95,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944541,
+          44.560994
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1033",
+        "value": "object--support--utility-pole",
+        "score": 0.94,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944162,
+          44.561009
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1037",
+        "value": "object--support--utility-pole",
+        "score": 0.82,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946251,
+          44.560653
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1038",
+        "value": "object--support--utility-pole",
+        "score": 0.91,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946174,
+          44.560357
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1039",
+        "value": "object--support--utility-pole",
+        "score": 0.96,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946225,
+          44.560139
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1044",
+        "value": "object--support--utility-pole",
+        "score": 0.9,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.9462,
+          44.559766
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1045",
+        "value": "object--support--utility-pole",
+        "score": 0.94,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958578,
+          44.566743
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1049",
+        "value": "object--support--utility-pole",
+        "score": 0.92,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.95902,
+          44.566726
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1050",
+        "value": "object--support--utility-pole",
+        "score": 0.91,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.959401,
+          44.566753
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1054",
+        "value": "object--support--utility-pole",
+        "score": 0.95,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.959777,
+          44.566788
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1055",
+        "value": "object--support--utility-pole",
+        "score": 0.93,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.960218,
+          44.566785
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1060",
+        "value": "object--support--utility-pole",
+        "score": 0.91,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958278,
+          44.567008
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1061",
+        "value": "object--support--utility-pole",
+        "score": 0.88,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958333,
+          44.567206
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1062",
+        "value": "object--support--utility-pole",
+        "score": 0.9,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958311,
+          44.56756
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1067",
+        "value": "object--support--utility-pole",
+        "score": 0.89,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958246,
+          44.567868
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1068",
+        "value": "object--support--utility-pole",
+        "score": 0.94,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.957834,
+          44.566679
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1073",
+        "value": "object--support--utility-pole",
+        "score": 0.85,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.957394,
+          44.566714
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1074",
+        "value": "object--support--utility-pole",
+        "score": 0.96,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.956994,
+          44.566778
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1080",
+        "value": "object--support--utility-pole",
+        "score": 0.84,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.95659,
+          44.566761
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1081",
+        "value": "object--support--utility-pole",
+        "score": 0.87,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.956134,
+          44.566827
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1086",
+        "value": "object--support--utility-pole",
+        "score": 0.91,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958275,
+          44.566455
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1087",
+        "value": "object--support--utility-pole",
+        "score": 0.86,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958195,
+          44.566127
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1088",
+        "value": "object--support--utility-pole",
+        "score": 0.88,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958143,
+          44.565826
+        ]
+      },
+      "properties": {
+        "id": "mly-buftea-N-P-1094",
+        "value": "object--support--utility-pole",
+        "score": 0.83,
+        "first_seen_at": "2026-06-12T14:30:00Z"
+      }
+    }
+  ]
+}

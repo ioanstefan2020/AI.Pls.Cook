@@ -1,0 +1,6468 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.966007,
+          44.517271
+        ]
+      },
+      "properties": {
+        "id": "N-SS-0001",
+        "kind": "substation",
+        "voltage": "HV",
+        "code": "SS-BUFTEA-01",
+        "name": "Stație 110/20kV Buftea",
+        "attrs": {
+          "subtype": "110/20kV",
+          "power_mva": 40,
+          "operator": "Rețele Electrice Muntenia (PPC)"
+        },
+        "gis_last_update": "2019-05-10",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.94621,
+          44.560937
+        ]
+      },
+      "properties": {
+        "id": "N-PT-0001",
+        "kind": "transformer_post",
+        "voltage": "MV",
+        "code": "PT-7801",
+        "name": "PTAB 7801 Buftea Centru",
+        "attrs": {
+          "subtype": "PTAB",
+          "power_kva": 630
+        },
+        "gis_last_update": "2020-03-15",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958206,
+          44.566724
+        ]
+      },
+      "properties": {
+        "id": "N-PT-0002",
+        "kind": "transformer_post",
+        "voltage": "MV",
+        "code": "PT-7802",
+        "name": "PTAB 7802 Buftea Nord",
+        "attrs": {
+          "subtype": "PTAB",
+          "power_kva": 400
+        },
+        "gis_last_update": "2020-03-15",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970897,
+          44.545772
+        ]
+      },
+      "properties": {
+        "id": "N-PT-0003",
+        "kind": "transformer_post",
+        "voltage": "MV",
+        "code": "PT-7803",
+        "name": "PTA 7803 Flămânzeni",
+        "attrs": {
+          "subtype": "PTAB",
+          "power_kva": 250
+        },
+        "gis_last_update": "2020-03-15",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967411,
+          44.550832
+        ]
+      },
+      "properties": {
+        "id": "N-PT-0004",
+        "kind": "transformer_post",
+        "voltage": "MV",
+        "code": "PT-7804",
+        "name": "PTAB 7804 Buciumeni",
+        "attrs": {
+          "subtype": "PTAB",
+          "power_kva": 400
+        },
+        "gis_last_update": "2020-03-15",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943857,
+          44.579363
+        ]
+      },
+      "properties": {
+        "id": "N-PT-0005",
+        "kind": "transformer_post",
+        "voltage": "MV",
+        "code": "PT-7805",
+        "name": "PTAB 7805 Crevedia Sud",
+        "attrs": {
+          "subtype": "PTAB",
+          "power_kva": 400
+        },
+        "gis_last_update": "2020-03-15",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946592,
+          44.560971
+        ]
+      },
+      "properties": {
+        "id": "N-P-1001",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-1001",
+        "name": "Stâlp SE 1.0.1",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.947006,
+          44.561008
+        ]
+      },
+      "properties": {
+        "id": "N-P-1002",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-1002",
+        "name": "Stâlp SE 1.0.2",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.947091,
+          44.561067
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1003",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-1002",
+        "name": "Cutie Distribuție CD 1.2",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946837,
+          44.561002
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1004",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1004",
+        "name": "Branșament Str. 1 Mai 126",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.947254,
+          44.561068
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1005",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1005",
+        "name": "Branșament Str. Oltului 26",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.94701,
+          44.56095
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1006",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1006",
+        "name": "Branșament Str. Oltului 90",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.947319,
+          44.561065
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1007",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1007",
+        "name": "Branșament Str. Independenței 88",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.947373,
+          44.561016
+        ]
+      },
+      "properties": {
+        "id": "N-P-1008",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-1003",
+        "name": "Stâlp SE 1.0.3",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.947796,
+          44.560995
+        ]
+      },
+      "properties": {
+        "id": "N-P-1009",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-1004",
+        "name": "Stâlp SE 1.0.4",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.947879,
+          44.561041
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1010",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-1004",
+        "name": "Cutie Distribuție CD 1.4",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.947694,
+          44.561113
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1011",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1011",
+        "name": "Branșament Str. Liliacului 128",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.947696,
+          44.56114
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1012",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1012",
+        "name": "Branșament Str. Livezilor 123",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.947903,
+          44.560845
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1013",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1013",
+        "name": "Branșament Str. Pădurii 134",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946172,
+          44.561198
+        ]
+      },
+      "properties": {
+        "id": "N-P-1014",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-1101",
+        "name": "Stâlp SE 1.1.1",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946227,
+          44.561509
+        ]
+      },
+      "properties": {
+        "id": "N-P-1015",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-1102",
+        "name": "Stâlp SE 1.1.2",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946304,
+          44.561562
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1016",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-1102",
+        "name": "Cutie Distribuție CD 1.2",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946574,
+          44.561468
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1017",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1017",
+        "name": "Branșament Str. 1 Mai 65",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946066,
+          44.561511
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1018",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1018",
+        "name": "Branșament Str. Pădurii 123",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946254,
+          44.561694
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1019",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1019",
+        "name": "Branșament Str. Mihai Eminescu 39",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946397,
+          44.561365
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1020",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1020",
+        "name": "Branșament Str. Viilor 52",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946224,
+          44.561819
+        ]
+      },
+      "properties": {
+        "id": "N-P-1021",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-1103",
+        "name": "Stâlp SE 1.1.3",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946185,
+          44.562135
+        ]
+      },
+      "properties": {
+        "id": "N-P-1022",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-1104",
+        "name": "Stâlp SE 1.1.4",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946249,
+          44.562195
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1023",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-1104",
+        "name": "Cutie Distribuție CD 1.4",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.94601,
+          44.562267
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1024",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1024",
+        "name": "Branșament Str. 1 Mai 67",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946369,
+          44.56206
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1025",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1025",
+        "name": "Branșament Str. Independenței 69",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946202,
+          44.56244
+        ]
+      },
+      "properties": {
+        "id": "N-P-1026",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-1105",
+        "name": "Stâlp SE 1.1.5",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "B",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.945769,
+          44.56098
+        ]
+      },
+      "properties": {
+        "id": "N-P-1027",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-1201",
+        "name": "Stâlp SE 1.2.1",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.945371,
+          44.560979
+        ]
+      },
+      "properties": {
+        "id": "N-P-1028",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-1202",
+        "name": "Stâlp SE 1.2.2",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.945454,
+          44.561031
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1029",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-1202",
+        "name": "Cutie Distribuție CD 1.2",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "C",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.94546,
+          44.561206
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1030",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1030",
+        "name": "Branșament Str. 1 Mai 69",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.945706,
+          44.561034
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1031",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1031",
+        "name": "Branșament Str. Liliacului 126",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944974,
+          44.561014
+        ]
+      },
+      "properties": {
+        "id": "N-P-1032",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-1203",
+        "name": "Stâlp SE 1.2.3",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944562,
+          44.561
+        ]
+      },
+      "properties": {
+        "id": "N-P-1033",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-1204",
+        "name": "Stâlp SE 1.2.4",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944624,
+          44.561047
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1034",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-1204",
+        "name": "Cutie Distribuție CD 1.4",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "C",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.94487,
+          44.560968
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1035",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1035",
+        "name": "Branșament Str. Liliacului 79",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944445,
+          44.561032
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1036",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1036",
+        "name": "Branșament Str. Mihai Eminescu 28",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944147,
+          44.560965
+        ]
+      },
+      "properties": {
+        "id": "N-P-1037",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-1205",
+        "name": "Stâlp SE 1.2.5",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946203,
+          44.560683
+        ]
+      },
+      "properties": {
+        "id": "N-P-1038",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-1301",
+        "name": "Stâlp SE 1.3.1",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "D",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946192,
+          44.560382
+        ]
+      },
+      "properties": {
+        "id": "N-P-1039",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-1302",
+        "name": "Stâlp SE 1.3.2",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "D",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946278,
+          44.560431
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1040",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-1302",
+        "name": "Cutie Distribuție CD 1.2",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "D",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946031,
+          44.560348
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1041",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1041",
+        "name": "Branșament Str. Gării 134",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946308,
+          44.560614
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1042",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1042",
+        "name": "Branșament Str. 1 Mai 103",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.94601,
+          44.560378
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1043",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1043",
+        "name": "Branșament Str. Agricultori 49",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946191,
+          44.560121
+        ]
+      },
+      "properties": {
+        "id": "N-P-1044",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-1303",
+        "name": "Stâlp SE 1.3.3",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "D",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946188,
+          44.559812
+        ]
+      },
+      "properties": {
+        "id": "N-P-1045",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-1304",
+        "name": "Stâlp SE 1.3.4",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "D",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946275,
+          44.559852
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1046",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-1304",
+        "name": "Cutie Distribuție CD 1.4",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "D",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946111,
+          44.559951
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1047",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1047",
+        "name": "Branșament Str. Livezilor 21",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946259,
+          44.560013
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1048",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1048",
+        "name": "Branșament Str. Livezilor 74",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0001"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.95857,
+          44.566744
+        ]
+      },
+      "properties": {
+        "id": "N-P-1049",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-2001",
+        "name": "Stâlp SE 2.0.1",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.959001,
+          44.56677
+        ]
+      },
+      "properties": {
+        "id": "N-P-1050",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-2002",
+        "name": "Stâlp SE 2.0.2",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.959084,
+          44.566811
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1051",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-2002",
+        "name": "Cutie Distribuție CD 2.2",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.959262,
+          44.566687
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1052",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1052",
+        "name": "Branșament Str. Livezilor 140",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.959281,
+          44.566774
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1053",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1053",
+        "name": "Branșament Str. Gării 91",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.959364,
+          44.566783
+        ]
+      },
+      "properties": {
+        "id": "N-P-1054",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-2003",
+        "name": "Stâlp SE 2.0.3",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.959772,
+          44.566786
+        ]
+      },
+      "properties": {
+        "id": "N-P-1055",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-2004",
+        "name": "Stâlp SE 2.0.4",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.959831,
+          44.566829
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1056",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-2004",
+        "name": "Cutie Distribuție CD 2.4",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.959748,
+          44.566723
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1057",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1057",
+        "name": "Branșament Str. Oltului 25",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.959843,
+          44.566644
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1058",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1058",
+        "name": "Branșament Str. Gării 28",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.959783,
+          44.566967
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1059",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1059",
+        "name": "Branșament Str. Oltului 66",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.960214,
+          44.566759
+        ]
+      },
+      "properties": {
+        "id": "N-P-1060",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-2005",
+        "name": "Stâlp SE 2.0.5",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958239,
+          44.566979
+        ]
+      },
+      "properties": {
+        "id": "N-P-1061",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-2101",
+        "name": "Stâlp SE 2.1.1",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.95829,
+          44.567251
+        ]
+      },
+      "properties": {
+        "id": "N-P-1062",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-2102",
+        "name": "Stâlp SE 2.1.2",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958362,
+          44.567313
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1063",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-2102",
+        "name": "Cutie Distribuție CD 2.2",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958278,
+          44.567458
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1064",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1064",
+        "name": "Branșament Str. Câmpului 10",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958182,
+          44.567229
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1065",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1065",
+        "name": "Branșament Str. Câmpului 31",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958139,
+          44.56745
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1066",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1066",
+        "name": "Branșament Str. Viilor 15",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958314,
+          44.567523
+        ]
+      },
+      "properties": {
+        "id": "N-P-1067",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-2103",
+        "name": "Stâlp SE 2.1.3",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958284,
+          44.567826
+        ]
+      },
+      "properties": {
+        "id": "N-P-1068",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-2104",
+        "name": "Stâlp SE 2.1.4",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.95837,
+          44.56787
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1069",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-2104",
+        "name": "Cutie Distribuție CD 2.4",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958253,
+          44.568057
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1070",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1070",
+        "name": "Branșament Str. 1 Mai 88",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958558,
+          44.567982
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1071",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1071",
+        "name": "Branșament Str. Independenței 10",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958564,
+          44.567844
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1072",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1072",
+        "name": "Branșament Str. Livezilor 33",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.957788,
+          44.566703
+        ]
+      },
+      "properties": {
+        "id": "N-P-1073",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-2201",
+        "name": "Stâlp SE 2.2.1",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.957421,
+          44.566743
+        ]
+      },
+      "properties": {
+        "id": "N-P-1074",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-2202",
+        "name": "Stâlp SE 2.2.2",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.957499,
+          44.566793
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1075",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-2202",
+        "name": "Cutie Distribuție CD 2.2",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.95735,
+          44.566876
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1076",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1076",
+        "name": "Branșament Str. Gării 59",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.957244,
+          44.5669
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1077",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1077",
+        "name": "Branșament Str. Gării 23",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.957378,
+          44.566933
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1078",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1078",
+        "name": "Branșament Str. Pădurii 82",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.957509,
+          44.566907
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1079",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1079",
+        "name": "Branșament Str. Ştirbei Vodă 131",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.956998,
+          44.56676
+        ]
+      },
+      "properties": {
+        "id": "N-P-1080",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-2203",
+        "name": "Stâlp SE 2.2.3",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.956566,
+          44.566758
+        ]
+      },
+      "properties": {
+        "id": "N-P-1081",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-2204",
+        "name": "Stâlp SE 2.2.4",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.956628,
+          44.566816
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1082",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-2204",
+        "name": "Cutie Distribuție CD 2.4",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.956474,
+          44.566955
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1083",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1083",
+        "name": "Branșament Str. 1 Mai 122",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.956724,
+          44.566978
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1084",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1084",
+        "name": "Branșament Str. Gării 125",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.956695,
+          44.566646
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1085",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1085",
+        "name": "Branșament Str. Independenței 77",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.956145,
+          44.566797
+        ]
+      },
+      "properties": {
+        "id": "N-P-1086",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-2205",
+        "name": "Stâlp SE 2.2.5",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958244,
+          44.566435
+        ]
+      },
+      "properties": {
+        "id": "N-P-1087",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-2301",
+        "name": "Stâlp SE 2.3.1",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958214,
+          44.566134
+        ]
+      },
+      "properties": {
+        "id": "N-P-1088",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-2302",
+        "name": "Stâlp SE 2.3.2",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958267,
+          44.56618
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1089",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-2302",
+        "name": "Cutie Distribuție CD 2.2",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958489,
+          44.56614
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1090",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1090",
+        "name": "Branșament Str. Câmpului 41",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958243,
+          44.566037
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1091",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1091",
+        "name": "Branșament Str. Oltului 80",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958208,
+          44.566341
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1092",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1092",
+        "name": "Branșament Str. Viilor 35",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958408,
+          44.566033
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1093",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1093",
+        "name": "Branșament Str. Livezilor 92",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958149,
+          44.565833
+        ]
+      },
+      "properties": {
+        "id": "N-P-1094",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-2303",
+        "name": "Stâlp SE 2.3.3",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958104,
+          44.56556
+        ]
+      },
+      "properties": {
+        "id": "N-P-1095",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-2304",
+        "name": "Stâlp SE 2.3.4",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958156,
+          44.565599
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1096",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-2304",
+        "name": "Cutie Distribuție CD 2.4",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958338,
+          44.565478
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1097",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1097",
+        "name": "Branșament Str. Mihai Eminescu 96",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958296,
+          44.565741
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1098",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1098",
+        "name": "Branșament Str. Gării 28",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.957979,
+          44.565719
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1099",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1099",
+        "name": "Branșament Str. Câmpului 31",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.957978,
+          44.565555
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1100",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1100",
+        "name": "Branșament Str. Viilor 117",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0002"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.97133,
+          44.545794
+        ]
+      },
+      "properties": {
+        "id": "N-P-1101",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-3001",
+        "name": "Stâlp SE 3.0.1",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.971708,
+          44.545804
+        ]
+      },
+      "properties": {
+        "id": "N-P-1102",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-3002",
+        "name": "Stâlp SE 3.0.2",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.971766,
+          44.545851
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1103",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-3002",
+        "name": "Cutie Distribuție CD 3.2",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.971628,
+          44.546032
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1104",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1104",
+        "name": "Branșament Str. Pădurii 127",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.971817,
+          44.54603
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1105",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1105",
+        "name": "Branșament Str. Viilor 90",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.971819,
+          44.546002
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1106",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1106",
+        "name": "Branșament Str. Liliacului 33",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.971651,
+          44.546032
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1107",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1107",
+        "name": "Branșament Str. Agricultori 68",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.972159,
+          44.545806
+        ]
+      },
+      "properties": {
+        "id": "N-P-1108",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-3003",
+        "name": "Stâlp SE 3.0.3",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.972522,
+          44.545787
+        ]
+      },
+      "properties": {
+        "id": "N-P-1109",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-3004",
+        "name": "Stâlp SE 3.0.4",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.972591,
+          44.545833
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1110",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-3004",
+        "name": "Cutie Distribuție CD 3.4",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.972399,
+          44.545791
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1111",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1111",
+        "name": "Branșament Str. Livezilor 87",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.972757,
+          44.545659
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1112",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1112",
+        "name": "Branșament Str. Câmpului 140",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970872,
+          44.54609
+        ]
+      },
+      "properties": {
+        "id": "N-P-1113",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-3101",
+        "name": "Stâlp SE 3.1.1",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.97087,
+          44.546343
+        ]
+      },
+      "properties": {
+        "id": "N-P-1114",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-3102",
+        "name": "Stâlp SE 3.1.2",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970931,
+          44.546387
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1115",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-3102",
+        "name": "Cutie Distribuție CD 3.2",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970718,
+          44.546261
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1116",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1116",
+        "name": "Branșament Str. Agricultori 124",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970764,
+          44.546253
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1117",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1117",
+        "name": "Branșament Str. Oltului 84",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970687,
+          44.546373
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1118",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1118",
+        "name": "Branșament Str. Viilor 21",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.971104,
+          44.546372
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1119",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1119",
+        "name": "Branșament Str. Ştirbei Vodă 119",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970884,
+          44.546601
+        ]
+      },
+      "properties": {
+        "id": "N-P-1120",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-3103",
+        "name": "Stâlp SE 3.1.3",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970878,
+          44.54689
+        ]
+      },
+      "properties": {
+        "id": "N-P-1121",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-3104",
+        "name": "Stâlp SE 3.1.4",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970934,
+          44.546926
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1122",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-3104",
+        "name": "Cutie Distribuție CD 3.4",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.97116,
+          44.546971
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1123",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1123",
+        "name": "Branșament Str. 1 Mai 60",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970825,
+          44.547046
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1124",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1124",
+        "name": "Branșament Str. Agricultori 66",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.971153,
+          44.546961
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1125",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1125",
+        "name": "Branșament Str. Mihai Eminescu 124",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970508,
+          44.545774
+        ]
+      },
+      "properties": {
+        "id": "N-P-1126",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-3201",
+        "name": "Stâlp SE 3.2.1",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970083,
+          44.545796
+        ]
+      },
+      "properties": {
+        "id": "N-P-1127",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-3202",
+        "name": "Stâlp SE 3.2.2",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970156,
+          44.545853
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1128",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-3202",
+        "name": "Cutie Distribuție CD 3.2",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970115,
+          44.545678
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1129",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1129",
+        "name": "Branșament Str. 1 Mai 137",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.969945,
+          44.545721
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1130",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1130",
+        "name": "Branșament Str. 1 Mai 84",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.969715,
+          44.54576
+        ]
+      },
+      "properties": {
+        "id": "N-P-1131",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-3203",
+        "name": "Stâlp SE 3.2.3",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.969279,
+          44.545795
+        ]
+      },
+      "properties": {
+        "id": "N-P-1132",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-3204",
+        "name": "Stâlp SE 3.2.4",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.96934,
+          44.545856
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1133",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-3204",
+        "name": "Cutie Distribuție CD 3.4",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.969132,
+          44.545838
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1134",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1134",
+        "name": "Branșament Str. Independenței 55",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.969109,
+          44.545849
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1135",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1135",
+        "name": "Branșament Str. 1 Mai 55",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.969508,
+          44.545992
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1136",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1136",
+        "name": "Branșament Str. Viilor 94",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.969477,
+          44.545991
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1137",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1137",
+        "name": "Branșament Str. Gării 37",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.97087,
+          44.545501
+        ]
+      },
+      "properties": {
+        "id": "N-P-1138",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-3301",
+        "name": "Stâlp SE 3.3.1",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "D",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970817,
+          44.545192
+        ]
+      },
+      "properties": {
+        "id": "N-P-1139",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-3302",
+        "name": "Stâlp SE 3.3.2",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "D",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970905,
+          44.545246
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1140",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-3302",
+        "name": "Cutie Distribuție CD 3.2",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "D",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970733,
+          44.545281
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1141",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1141",
+        "name": "Branșament Str. Mihai Eminescu 48",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.971155,
+          44.545133
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1142",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1142",
+        "name": "Branșament Str. Oltului 57",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970842,
+          44.544907
+        ]
+      },
+      "properties": {
+        "id": "N-P-1143",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-3303",
+        "name": "Stâlp SE 3.3.3",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "D",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970818,
+          44.544644
+        ]
+      },
+      "properties": {
+        "id": "N-P-1144",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-3304",
+        "name": "Stâlp SE 3.3.4",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "D",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970896,
+          44.544681
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1145",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-3304",
+        "name": "Cutie Distribuție CD 3.4",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "D",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.971088,
+          44.544731
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1146",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1146",
+        "name": "Branșament Str. Pădurii 66",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.971007,
+          44.544593
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1147",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1147",
+        "name": "Branșament Str. Câmpului 111",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0003"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967859,
+          44.5508
+        ]
+      },
+      "properties": {
+        "id": "N-P-1148",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-4001",
+        "name": "Stâlp SE 4.0.1",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.968224,
+          44.550836
+        ]
+      },
+      "properties": {
+        "id": "N-P-1149",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-4002",
+        "name": "Stâlp SE 4.0.2",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.968291,
+          44.550883
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1150",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-4002",
+        "name": "Cutie Distribuție CD 4.2",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.968204,
+          44.550679
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1151",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1151",
+        "name": "Branșament Str. Câmpului 113",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.968533,
+          44.550993
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1152",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1152",
+        "name": "Branșament Str. Pădurii 51",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.968178,
+          44.550719
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1153",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1153",
+        "name": "Branșament Str. Independenței 45",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.968668,
+          44.550878
+        ]
+      },
+      "properties": {
+        "id": "N-P-1154",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-4003",
+        "name": "Stâlp SE 4.0.3",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.96902,
+          44.550911
+        ]
+      },
+      "properties": {
+        "id": "N-P-1155",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-4004",
+        "name": "Stâlp SE 4.0.4",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.969096,
+          44.550971
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1156",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-4004",
+        "name": "Cutie Distribuție CD 4.4",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.969051,
+          44.551115
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1157",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1157",
+        "name": "Branșament Str. Mihai Eminescu 123",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.968925,
+          44.550982
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1158",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1158",
+        "name": "Branșament Str. Gării 57",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.969323,
+          44.550893
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1159",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1159",
+        "name": "Branșament Str. Viilor 66",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.969406,
+          44.550935
+        ]
+      },
+      "properties": {
+        "id": "N-P-1160",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-4005",
+        "name": "Stâlp SE 4.0.5",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.969811,
+          44.550934
+        ]
+      },
+      "properties": {
+        "id": "N-P-1161",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-4006",
+        "name": "Stâlp SE 4.0.6",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.969866,
+          44.550977
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1162",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-4006",
+        "name": "Cutie Distribuție CD 4.6",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970004,
+          44.55103
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1163",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1163",
+        "name": "Branșament Str. 1 Mai 116",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.969688,
+          44.55087
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1164",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1164",
+        "name": "Branșament Str. Gării 82",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967446,
+          44.551121
+        ]
+      },
+      "properties": {
+        "id": "N-P-1165",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-4101",
+        "name": "Stâlp SE 4.1.1",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967418,
+          44.551443
+        ]
+      },
+      "properties": {
+        "id": "N-P-1166",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-4102",
+        "name": "Stâlp SE 4.1.2",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967471,
+          44.551495
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1167",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-4102",
+        "name": "Cutie Distribuție CD 4.2",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967437,
+          44.551296
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1168",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1168",
+        "name": "Branșament Str. Viilor 40",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967423,
+          44.55134
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1169",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1169",
+        "name": "Branșament Str. Ştirbei Vodă 103",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967424,
+          44.551725
+        ]
+      },
+      "properties": {
+        "id": "N-P-1170",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-4103",
+        "name": "Stâlp SE 4.1.3",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967436,
+          44.55202
+        ]
+      },
+      "properties": {
+        "id": "N-P-1171",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-4104",
+        "name": "Stâlp SE 4.1.4",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967516,
+          44.552071
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1172",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-4104",
+        "name": "Cutie Distribuție CD 4.4",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967348,
+          44.552184
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1173",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1173",
+        "name": "Branșament Str. Agricultori 56",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967556,
+          44.551934
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1174",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1174",
+        "name": "Branșament Str. 1 Mai 81",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967348,
+          44.552233
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1175",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1175",
+        "name": "Branșament Str. Gării 136",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967314,
+          44.551986
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1176",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1176",
+        "name": "Branșament Str. Agricultori 104",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.966962,
+          44.550861
+        ]
+      },
+      "properties": {
+        "id": "N-P-1177",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-4201",
+        "name": "Stâlp SE 4.2.1",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.966605,
+          44.550844
+        ]
+      },
+      "properties": {
+        "id": "N-P-1178",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-4202",
+        "name": "Stâlp SE 4.2.2",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.966663,
+          44.550887
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1179",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-4202",
+        "name": "Cutie Distribuție CD 4.2",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.966816,
+          44.55095
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1180",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1180",
+        "name": "Branșament Str. Mihai Eminescu 56",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.96685,
+          44.550787
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1181",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1181",
+        "name": "Branșament Str. Mihai Eminescu 92",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.966784,
+          44.550748
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1182",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1182",
+        "name": "Branșament Str. Mihai Eminescu 49",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.966226,
+          44.550875
+        ]
+      },
+      "properties": {
+        "id": "N-P-1183",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-4203",
+        "name": "Stâlp SE 4.2.3",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.965869,
+          44.5509
+        ]
+      },
+      "properties": {
+        "id": "N-P-1184",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-4204",
+        "name": "Stâlp SE 4.2.4",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.965931,
+          44.550953
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1185",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-4204",
+        "name": "Cutie Distribuție CD 4.4",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.966074,
+          44.550899
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1186",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1186",
+        "name": "Branșament Str. Pădurii 140",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.966124,
+          44.551
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1187",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1187",
+        "name": "Branșament Str. 1 Mai 101",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.965731,
+          44.551042
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1188",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1188",
+        "name": "Branșament Str. Agricultori 46",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.965466,
+          44.550918
+        ]
+      },
+      "properties": {
+        "id": "N-P-1189",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-4205",
+        "name": "Stâlp SE 4.2.5",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967427,
+          44.550509
+        ]
+      },
+      "properties": {
+        "id": "N-P-1190",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-4301",
+        "name": "Stâlp SE 4.3.1",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967364,
+          44.550227
+        ]
+      },
+      "properties": {
+        "id": "N-P-1191",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-4302",
+        "name": "Stâlp SE 4.3.2",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967419,
+          44.550283
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1192",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-4302",
+        "name": "Cutie Distribuție CD 4.2",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967591,
+          44.550136
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1193",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1193",
+        "name": "Branșament Str. Agricultori 39",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967254,
+          44.550246
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1194",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1194",
+        "name": "Branșament Str. Livezilor 23",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.96732,
+          44.550157
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1195",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1195",
+        "name": "Branșament Str. Viilor 22",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967437,
+          44.550431
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1196",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1196",
+        "name": "Branșament Str. Ştirbei Vodă 78",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967363,
+          44.549953
+        ]
+      },
+      "properties": {
+        "id": "N-P-1197",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-4303",
+        "name": "Stâlp SE 4.3.3",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967337,
+          44.549632
+        ]
+      },
+      "properties": {
+        "id": "N-P-1198",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-4304",
+        "name": "Stâlp SE 4.3.4",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967416,
+          44.549686
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1199",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-4304",
+        "name": "Cutie Distribuție CD 4.4",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967624,
+          44.549787
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1200",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1200",
+        "name": "Branșament Str. Gării 129",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967588,
+          44.54981
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1201",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1201",
+        "name": "Branșament Str. Oltului 38",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967185,
+          44.549556
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1202",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1202",
+        "name": "Branșament Str. Livezilor 2",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967521,
+          44.54955
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1203",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1203",
+        "name": "Branșament Str. Independenței 99",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967374,
+          44.549328
+        ]
+      },
+      "properties": {
+        "id": "N-P-1204",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-4305",
+        "name": "Stâlp SE 4.3.5",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "D",
+          "zone": "Z-N-PT-0004"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944254,
+          44.57937
+        ]
+      },
+      "properties": {
+        "id": "N-P-1205",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-5001",
+        "name": "Stâlp SE 5.0.1",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944652,
+          44.579398
+        ]
+      },
+      "properties": {
+        "id": "N-P-1206",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-5002",
+        "name": "Stâlp SE 5.0.2",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944734,
+          44.579436
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1207",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-5002",
+        "name": "Cutie Distribuție CD 5.2",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944915,
+          44.579459
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1208",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1208",
+        "name": "Branșament Str. Pădurii 76",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944777,
+          44.579616
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1209",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1209",
+        "name": "Branșament Str. Viilor 43",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944533,
+          44.579332
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1210",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1210",
+        "name": "Branșament Str. Livezilor 54",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944661,
+          44.5793
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1211",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1211",
+        "name": "Branșament Str. Agricultori 63",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.945065,
+          44.579367
+        ]
+      },
+      "properties": {
+        "id": "N-P-1212",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-5003",
+        "name": "Stâlp SE 5.0.3",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.945435,
+          44.579358
+        ]
+      },
+      "properties": {
+        "id": "N-P-1213",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-5004",
+        "name": "Stâlp SE 5.0.4",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.945508,
+          44.579406
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1214",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-5004",
+        "name": "Cutie Distribuție CD 5.4",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.945339,
+          44.57927
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1215",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1215",
+        "name": "Branșament Str. Liliacului 79",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.94525,
+          44.579333
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1216",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1216",
+        "name": "Branșament Str. Ştirbei Vodă 137",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.945592,
+          44.579217
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1217",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1217",
+        "name": "Branșament Str. Liliacului 130",
+        "attrs": {
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.945835,
+          44.579313
+        ]
+      },
+      "properties": {
+        "id": "N-P-1218",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-5005",
+        "name": "Stâlp SE 5.0.5",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "A",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943847,
+          44.579646
+        ]
+      },
+      "properties": {
+        "id": "N-P-1219",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-5101",
+        "name": "Stâlp SE 5.1.1",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943805,
+          44.579962
+        ]
+      },
+      "properties": {
+        "id": "N-P-1220",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-5102",
+        "name": "Stâlp SE 5.1.2",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943887,
+          44.580012
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1221",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-5102",
+        "name": "Cutie Distribuție CD 5.2",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943726,
+          44.580161
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1222",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1222",
+        "name": "Branșament Str. Mihai Eminescu 28",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943617,
+          44.580048
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1223",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1223",
+        "name": "Branșament Str. Livezilor 132",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944054,
+          44.579997
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1224",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1224",
+        "name": "Branșament Str. Livezilor 32",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943831,
+          44.580243
+        ]
+      },
+      "properties": {
+        "id": "N-P-1225",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-5103",
+        "name": "Stâlp SE 5.1.3",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.94389,
+          44.580557
+        ]
+      },
+      "properties": {
+        "id": "N-P-1226",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-5104",
+        "name": "Stâlp SE 5.1.4",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943943,
+          44.580602
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1227",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-5104",
+        "name": "Cutie Distribuție CD 5.4",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943736,
+          44.580641
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1228",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1228",
+        "name": "Branșament Str. Câmpului 28",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943848,
+          44.58071
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1229",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1229",
+        "name": "Branșament Str. Independenței 89",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943888,
+          44.580875
+        ]
+      },
+      "properties": {
+        "id": "N-P-1230",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-5105",
+        "name": "Stâlp SE 5.1.5",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943859,
+          44.581197
+        ]
+      },
+      "properties": {
+        "id": "N-P-1231",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-5106",
+        "name": "Stâlp SE 5.1.6",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943915,
+          44.581233
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1232",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-5106",
+        "name": "Cutie Distribuție CD 5.6",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.94365,
+          44.581335
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1233",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1233",
+        "name": "Branșament Str. Agricultori 128",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944045,
+          44.581298
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1234",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1234",
+        "name": "Branșament Str. Gării 110",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943734,
+          44.581301
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1235",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1235",
+        "name": "Branșament Str. Gării 3",
+        "attrs": {
+          "feeder": "B",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943426,
+          44.579373
+        ]
+      },
+      "properties": {
+        "id": "N-P-1236",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-5201",
+        "name": "Stâlp SE 5.2.1",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943065,
+          44.579397
+        ]
+      },
+      "properties": {
+        "id": "N-P-1237",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-5202",
+        "name": "Stâlp SE 5.2.2",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943151,
+          44.579434
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1238",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-5202",
+        "name": "Cutie Distribuție CD 5.2",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943385,
+          44.579527
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1239",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1239",
+        "name": "Branșament Str. Oltului 82",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943182,
+          44.57963
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1240",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1240",
+        "name": "Branșament Str. 1 Mai 47",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.942959,
+          44.579412
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1241",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1241",
+        "name": "Branșament Str. Pădurii 67",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943228,
+          44.579304
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1242",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1242",
+        "name": "Branșament Str. Oltului 80",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.942693,
+          44.579392
+        ]
+      },
+      "properties": {
+        "id": "N-P-1243",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-5203",
+        "name": "Stâlp SE 5.2.3",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.942271,
+          44.579375
+        ]
+      },
+      "properties": {
+        "id": "N-P-1244",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-5204",
+        "name": "Stâlp SE 5.2.4",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.942358,
+          44.579414
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1245",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-5204",
+        "name": "Cutie Distribuție CD 5.4",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.942181,
+          44.579501
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1246",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1246",
+        "name": "Branșament Str. Agricultori 97",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.942363,
+          44.579257
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1247",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1247",
+        "name": "Branșament Str. Viilor 97",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.94233,
+          44.579221
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1248",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1248",
+        "name": "Branșament Str. Agricultori 3",
+        "attrs": {
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.941832,
+          44.579398
+        ]
+      },
+      "properties": {
+        "id": "N-P-1249",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-5205",
+        "name": "Stâlp SE 5.2.5",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "C",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943802,
+          44.579056
+        ]
+      },
+      "properties": {
+        "id": "N-P-1250",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-5301",
+        "name": "Stâlp SE 5.3.1",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.94377,
+          44.578782
+        ]
+      },
+      "properties": {
+        "id": "N-P-1251",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-5302",
+        "name": "Stâlp SE 5.3.2",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943833,
+          44.57884
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1252",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-5302",
+        "name": "Cutie Distribuție CD 5.2",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943827,
+          44.578971
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1253",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1253",
+        "name": "Branșament Str. Mihai Eminescu 20",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944104,
+          44.578754
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1254",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1254",
+        "name": "Branșament Str. 1 Mai 117",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944001,
+          44.578935
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1255",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1255",
+        "name": "Branșament Str. Independenței 18",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944116,
+          44.578837
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1256",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1256",
+        "name": "Branșament Str. Pădurii 100",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943707,
+          44.578493
+        ]
+      },
+      "properties": {
+        "id": "N-P-1257",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-5303",
+        "name": "Stâlp SE 5.3.3",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943675,
+          44.578186
+        ]
+      },
+      "properties": {
+        "id": "N-P-1258",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-5304",
+        "name": "Stâlp SE 5.3.4",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943761,
+          44.578236
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1259",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-5304",
+        "name": "Cutie Distribuție CD 5.4",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943821,
+          44.578341
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1260",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1260",
+        "name": "Branșament Str. Oltului 39",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943556,
+          44.578123
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1261",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1261",
+        "name": "Branșament Str. Independenței 117",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943531,
+          44.578302
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1262",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1262",
+        "name": "Branșament Str. Mihai Eminescu 74",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943643,
+          44.577904
+        ]
+      },
+      "properties": {
+        "id": "N-P-1263",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-5305",
+        "name": "Stâlp SE 5.3.5",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943641,
+          44.577599
+        ]
+      },
+      "properties": {
+        "id": "N-P-1264",
+        "kind": "pole",
+        "voltage": "LV",
+        "code": "P-5306",
+        "name": "Stâlp SE 5.3.6",
+        "attrs": {
+          "pole_type": "beton_SE4",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943698,
+          44.577643
+        ]
+      },
+      "properties": {
+        "id": "N-CD-1265",
+        "kind": "distribution_box",
+        "voltage": "LV",
+        "code": "CD-5306",
+        "name": "Cutie Distribuție CD 5.6",
+        "attrs": {
+          "model": "BMPT",
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2021-04-12",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943621,
+          44.577839
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1266",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1266",
+        "name": "Branșament Str. Ştirbei Vodă 120",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943792,
+          44.577557
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1267",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1267",
+        "name": "Branșament Str. Liliacului 24",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943692,
+          44.577784
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1268",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1268",
+        "name": "Branșament Str. 1 Mai 29",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.9435,
+          44.577677
+        ]
+      },
+      "properties": {
+        "id": "N-SP-1269",
+        "kind": "service_point",
+        "voltage": "LV",
+        "code": "SP-1269",
+        "name": "Branșament Str. Gării 44",
+        "attrs": {
+          "feeder": "D",
+          "zone": "Z-N-PT-0005"
+        },
+        "gis_last_update": "2022-01-20",
+        "source": "gis"
+      }
+    }
+  ]
+}

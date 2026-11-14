@@ -1,0 +1,2513 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946837,
+          44.561002
+        ]
+      },
+      "properties": {
+        "code": "C-000101",
+        "pod": "POD-RO-000101",
+        "node_id": "N-SP-1004",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. 1 Mai nr. 126, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.947254,
+          44.561068
+        ]
+      },
+      "properties": {
+        "code": "C-000102",
+        "pod": "POD-RO-000102",
+        "node_id": "N-SP-1005",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Oltului nr. 26, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.94701,
+          44.56095
+        ]
+      },
+      "properties": {
+        "code": "C-000103",
+        "pod": "POD-RO-000103",
+        "node_id": "N-SP-1006",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Oltului nr. 90, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.947319,
+          44.561065
+        ]
+      },
+      "properties": {
+        "code": "C-000104",
+        "pod": "POD-RO-000104",
+        "node_id": "N-SP-1007",
+        "type": "prosumer",
+        "contracted_kw": 10.0,
+        "pv_kw": 5.3,
+        "address": "Str. Independenței nr. 88, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.947694,
+          44.561113
+        ]
+      },
+      "properties": {
+        "code": "C-000105",
+        "pod": "POD-RO-000105",
+        "node_id": "N-SP-1011",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Liliacului nr. 128, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.947696,
+          44.56114
+        ]
+      },
+      "properties": {
+        "code": "C-000106",
+        "pod": "POD-RO-000106",
+        "node_id": "N-SP-1012",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. Livezilor nr. 123, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.947903,
+          44.560845
+        ]
+      },
+      "properties": {
+        "code": "C-000107",
+        "pod": "POD-RO-000107",
+        "node_id": "N-SP-1013",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Pădurii nr. 134, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946574,
+          44.561468
+        ]
+      },
+      "properties": {
+        "code": "C-000108",
+        "pod": "POD-RO-000108",
+        "node_id": "N-SP-1017",
+        "type": "consumer",
+        "contracted_kw": 10.0,
+        "pv_kw": null,
+        "address": "Str. 1 Mai nr. 65, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946066,
+          44.561511
+        ]
+      },
+      "properties": {
+        "code": "C-000109",
+        "pod": "POD-RO-000109",
+        "node_id": "N-SP-1018",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. Pădurii nr. 123, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946254,
+          44.561694
+        ]
+      },
+      "properties": {
+        "code": "C-000110",
+        "pod": "POD-RO-000110",
+        "node_id": "N-SP-1019",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Mihai Eminescu nr. 39, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946397,
+          44.561365
+        ]
+      },
+      "properties": {
+        "code": "C-000111",
+        "pod": "POD-RO-000111",
+        "node_id": "N-SP-1020",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Viilor nr. 52, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.94601,
+          44.562267
+        ]
+      },
+      "properties": {
+        "code": "C-000112",
+        "pod": "POD-RO-000112",
+        "node_id": "N-SP-1024",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. 1 Mai nr. 67, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946369,
+          44.56206
+        ]
+      },
+      "properties": {
+        "code": "C-000113",
+        "pod": "POD-RO-000113",
+        "node_id": "N-SP-1025",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. Independenței nr. 69, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.94546,
+          44.561206
+        ]
+      },
+      "properties": {
+        "code": "C-000114",
+        "pod": "POD-RO-000114",
+        "node_id": "N-SP-1030",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. 1 Mai nr. 69, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.945706,
+          44.561034
+        ]
+      },
+      "properties": {
+        "code": "C-000115",
+        "pod": "POD-RO-000115",
+        "node_id": "N-SP-1031",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. Liliacului nr. 126, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.94487,
+          44.560968
+        ]
+      },
+      "properties": {
+        "code": "C-000116",
+        "pod": "POD-RO-000116",
+        "node_id": "N-SP-1035",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. Liliacului nr. 79, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944445,
+          44.561032
+        ]
+      },
+      "properties": {
+        "code": "C-000117",
+        "pod": "POD-RO-000117",
+        "node_id": "N-SP-1036",
+        "type": "consumer",
+        "contracted_kw": 10.0,
+        "pv_kw": null,
+        "address": "Str. Mihai Eminescu nr. 28, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946031,
+          44.560348
+        ]
+      },
+      "properties": {
+        "code": "C-000118",
+        "pod": "POD-RO-000118",
+        "node_id": "N-SP-1041",
+        "type": "prosumer",
+        "contracted_kw": 10.0,
+        "pv_kw": 6.4,
+        "address": "Str. Gării nr. 134, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946308,
+          44.560614
+        ]
+      },
+      "properties": {
+        "code": "C-000119",
+        "pod": "POD-RO-000119",
+        "node_id": "N-SP-1042",
+        "type": "prosumer",
+        "contracted_kw": 7.0,
+        "pv_kw": 3.8,
+        "address": "Str. 1 Mai nr. 103, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.94601,
+          44.560378
+        ]
+      },
+      "properties": {
+        "code": "C-000120",
+        "pod": "POD-RO-000120",
+        "node_id": "N-SP-1043",
+        "type": "consumer",
+        "contracted_kw": 6.0,
+        "pv_kw": null,
+        "address": "Str. Agricultori nr. 49, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946111,
+          44.559951
+        ]
+      },
+      "properties": {
+        "code": "C-000121",
+        "pod": "POD-RO-000121",
+        "node_id": "N-SP-1047",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. Livezilor nr. 21, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.946259,
+          44.560013
+        ]
+      },
+      "properties": {
+        "code": "C-000122",
+        "pod": "POD-RO-000122",
+        "node_id": "N-SP-1048",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Livezilor nr. 74, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.959262,
+          44.566687
+        ]
+      },
+      "properties": {
+        "code": "C-000123",
+        "pod": "POD-RO-000123",
+        "node_id": "N-SP-1052",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. Livezilor nr. 140, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.959281,
+          44.566774
+        ]
+      },
+      "properties": {
+        "code": "C-000124",
+        "pod": "POD-RO-000124",
+        "node_id": "N-SP-1053",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. Gării nr. 91, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.959748,
+          44.566723
+        ]
+      },
+      "properties": {
+        "code": "C-000125",
+        "pod": "POD-RO-000125",
+        "node_id": "N-SP-1057",
+        "type": "consumer",
+        "contracted_kw": 6.0,
+        "pv_kw": null,
+        "address": "Str. Oltului nr. 25, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.959843,
+          44.566644
+        ]
+      },
+      "properties": {
+        "code": "C-000126",
+        "pod": "POD-RO-000126",
+        "node_id": "N-SP-1058",
+        "type": "consumer",
+        "contracted_kw": 6.0,
+        "pv_kw": null,
+        "address": "Str. Gării nr. 28, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.959783,
+          44.566967
+        ]
+      },
+      "properties": {
+        "code": "C-000127",
+        "pod": "POD-RO-000127",
+        "node_id": "N-SP-1059",
+        "type": "prosumer",
+        "contracted_kw": 15.0,
+        "pv_kw": 9.0,
+        "address": "Str. Oltului nr. 66, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958278,
+          44.567458
+        ]
+      },
+      "properties": {
+        "code": "C-000128",
+        "pod": "POD-RO-000128",
+        "node_id": "N-SP-1064",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. Câmpului nr. 10, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958182,
+          44.567229
+        ]
+      },
+      "properties": {
+        "code": "C-000129",
+        "pod": "POD-RO-000129",
+        "node_id": "N-SP-1065",
+        "type": "consumer",
+        "contracted_kw": 10.0,
+        "pv_kw": null,
+        "address": "Str. Câmpului nr. 31, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958139,
+          44.56745
+        ]
+      },
+      "properties": {
+        "code": "C-000130",
+        "pod": "POD-RO-000130",
+        "node_id": "N-SP-1066",
+        "type": "consumer",
+        "contracted_kw": 6.0,
+        "pv_kw": null,
+        "address": "Str. Viilor nr. 15, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958253,
+          44.568057
+        ]
+      },
+      "properties": {
+        "code": "C-000131",
+        "pod": "POD-RO-000131",
+        "node_id": "N-SP-1070",
+        "type": "prosumer",
+        "contracted_kw": 6.0,
+        "pv_kw": 8.0,
+        "address": "Str. 1 Mai nr. 88, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958558,
+          44.567982
+        ]
+      },
+      "properties": {
+        "code": "C-000132",
+        "pod": "POD-RO-000132",
+        "node_id": "N-SP-1071",
+        "type": "prosumer",
+        "contracted_kw": 10.0,
+        "pv_kw": 7.3,
+        "address": "Str. Independenței nr. 10, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958564,
+          44.567844
+        ]
+      },
+      "properties": {
+        "code": "C-000133",
+        "pod": "POD-RO-000133",
+        "node_id": "N-SP-1072",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. Livezilor nr. 33, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.95735,
+          44.566876
+        ]
+      },
+      "properties": {
+        "code": "C-000134",
+        "pod": "POD-RO-000134",
+        "node_id": "N-SP-1076",
+        "type": "prosumer",
+        "contracted_kw": 10.0,
+        "pv_kw": 6.9,
+        "address": "Str. Gării nr. 59, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.957244,
+          44.5669
+        ]
+      },
+      "properties": {
+        "code": "C-000135",
+        "pod": "POD-RO-000135",
+        "node_id": "N-SP-1077",
+        "type": "consumer",
+        "contracted_kw": 10.0,
+        "pv_kw": null,
+        "address": "Str. Gării nr. 23, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.957378,
+          44.566933
+        ]
+      },
+      "properties": {
+        "code": "C-000136",
+        "pod": "POD-RO-000136",
+        "node_id": "N-SP-1078",
+        "type": "prosumer",
+        "contracted_kw": 6.0,
+        "pv_kw": 7.5,
+        "address": "Str. Pădurii nr. 82, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.957509,
+          44.566907
+        ]
+      },
+      "properties": {
+        "code": "C-000137",
+        "pod": "POD-RO-000137",
+        "node_id": "N-SP-1079",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Ştirbei Vodă nr. 131, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.956474,
+          44.566955
+        ]
+      },
+      "properties": {
+        "code": "C-000138",
+        "pod": "POD-RO-000138",
+        "node_id": "N-SP-1083",
+        "type": "consumer",
+        "contracted_kw": 10.0,
+        "pv_kw": null,
+        "address": "Str. 1 Mai nr. 122, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.956724,
+          44.566978
+        ]
+      },
+      "properties": {
+        "code": "C-000139",
+        "pod": "POD-RO-000139",
+        "node_id": "N-SP-1084",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Gării nr. 125, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.956695,
+          44.566646
+        ]
+      },
+      "properties": {
+        "code": "C-000140",
+        "pod": "POD-RO-000140",
+        "node_id": "N-SP-1085",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. Independenței nr. 77, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958489,
+          44.56614
+        ]
+      },
+      "properties": {
+        "code": "C-000141",
+        "pod": "POD-RO-000141",
+        "node_id": "N-SP-1090",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. Câmpului nr. 41, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958243,
+          44.566037
+        ]
+      },
+      "properties": {
+        "code": "C-000142",
+        "pod": "POD-RO-000142",
+        "node_id": "N-SP-1091",
+        "type": "prosumer",
+        "contracted_kw": 7.0,
+        "pv_kw": 4.5,
+        "address": "Str. Oltului nr. 80, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958208,
+          44.566341
+        ]
+      },
+      "properties": {
+        "code": "C-000143",
+        "pod": "POD-RO-000143",
+        "node_id": "N-SP-1092",
+        "type": "consumer",
+        "contracted_kw": 6.0,
+        "pv_kw": null,
+        "address": "Str. Viilor nr. 35, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958408,
+          44.566033
+        ]
+      },
+      "properties": {
+        "code": "C-000144",
+        "pod": "POD-RO-000144",
+        "node_id": "N-SP-1093",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. Livezilor nr. 92, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958338,
+          44.565478
+        ]
+      },
+      "properties": {
+        "code": "C-000145",
+        "pod": "POD-RO-000145",
+        "node_id": "N-SP-1097",
+        "type": "prosumer",
+        "contracted_kw": 10.0,
+        "pv_kw": 4.9,
+        "address": "Str. Mihai Eminescu nr. 96, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.958296,
+          44.565741
+        ]
+      },
+      "properties": {
+        "code": "C-000146",
+        "pod": "POD-RO-000146",
+        "node_id": "N-SP-1098",
+        "type": "consumer",
+        "contracted_kw": 6.0,
+        "pv_kw": null,
+        "address": "Str. Gării nr. 28, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.957979,
+          44.565719
+        ]
+      },
+      "properties": {
+        "code": "C-000147",
+        "pod": "POD-RO-000147",
+        "node_id": "N-SP-1099",
+        "type": "consumer",
+        "contracted_kw": 6.0,
+        "pv_kw": null,
+        "address": "Str. Câmpului nr. 31, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.957978,
+          44.565555
+        ]
+      },
+      "properties": {
+        "code": "C-000148",
+        "pod": "POD-RO-000148",
+        "node_id": "N-SP-1100",
+        "type": "consumer",
+        "contracted_kw": 6.0,
+        "pv_kw": null,
+        "address": "Str. Viilor nr. 117, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.971628,
+          44.546032
+        ]
+      },
+      "properties": {
+        "code": "C-000149",
+        "pod": "POD-RO-000149",
+        "node_id": "N-SP-1104",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Pădurii nr. 127, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.971817,
+          44.54603
+        ]
+      },
+      "properties": {
+        "code": "C-000150",
+        "pod": "POD-RO-000150",
+        "node_id": "N-SP-1105",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Viilor nr. 90, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.971819,
+          44.546002
+        ]
+      },
+      "properties": {
+        "code": "C-000151",
+        "pod": "POD-RO-000151",
+        "node_id": "N-SP-1106",
+        "type": "consumer",
+        "contracted_kw": 6.0,
+        "pv_kw": null,
+        "address": "Str. Liliacului nr. 33, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.971651,
+          44.546032
+        ]
+      },
+      "properties": {
+        "code": "C-000152",
+        "pod": "POD-RO-000152",
+        "node_id": "N-SP-1107",
+        "type": "prosumer",
+        "contracted_kw": 10.0,
+        "pv_kw": 5.0,
+        "address": "Str. Agricultori nr. 68, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.972399,
+          44.545791
+        ]
+      },
+      "properties": {
+        "code": "C-000153",
+        "pod": "POD-RO-000153",
+        "node_id": "N-SP-1111",
+        "type": "prosumer",
+        "contracted_kw": 15.0,
+        "pv_kw": 9.2,
+        "address": "Str. Livezilor nr. 87, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.972757,
+          44.545659
+        ]
+      },
+      "properties": {
+        "code": "C-000154",
+        "pod": "POD-RO-000154",
+        "node_id": "N-SP-1112",
+        "type": "consumer",
+        "contracted_kw": 10.0,
+        "pv_kw": null,
+        "address": "Str. Câmpului nr. 140, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970718,
+          44.546261
+        ]
+      },
+      "properties": {
+        "code": "C-000155",
+        "pod": "POD-RO-000155",
+        "node_id": "N-SP-1116",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. Agricultori nr. 124, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970764,
+          44.546253
+        ]
+      },
+      "properties": {
+        "code": "C-000156",
+        "pod": "POD-RO-000156",
+        "node_id": "N-SP-1117",
+        "type": "prosumer",
+        "contracted_kw": 7.0,
+        "pv_kw": 8.5,
+        "address": "Str. Oltului nr. 84, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970687,
+          44.546373
+        ]
+      },
+      "properties": {
+        "code": "C-000157",
+        "pod": "POD-RO-000157",
+        "node_id": "N-SP-1118",
+        "type": "consumer",
+        "contracted_kw": 6.0,
+        "pv_kw": null,
+        "address": "Str. Viilor nr. 21, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.971104,
+          44.546372
+        ]
+      },
+      "properties": {
+        "code": "C-000158",
+        "pod": "POD-RO-000158",
+        "node_id": "N-SP-1119",
+        "type": "prosumer",
+        "contracted_kw": 7.0,
+        "pv_kw": 7.9,
+        "address": "Str. Ştirbei Vodă nr. 119, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.97116,
+          44.546971
+        ]
+      },
+      "properties": {
+        "code": "C-000159",
+        "pod": "POD-RO-000159",
+        "node_id": "N-SP-1123",
+        "type": "consumer",
+        "contracted_kw": 10.0,
+        "pv_kw": null,
+        "address": "Str. 1 Mai nr. 60, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970825,
+          44.547046
+        ]
+      },
+      "properties": {
+        "code": "C-000160",
+        "pod": "POD-RO-000160",
+        "node_id": "N-SP-1124",
+        "type": "consumer",
+        "contracted_kw": 10.0,
+        "pv_kw": null,
+        "address": "Str. Agricultori nr. 66, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.971153,
+          44.546961
+        ]
+      },
+      "properties": {
+        "code": "C-000161",
+        "pod": "POD-RO-000161",
+        "node_id": "N-SP-1125",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Mihai Eminescu nr. 124, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970115,
+          44.545678
+        ]
+      },
+      "properties": {
+        "code": "C-000162",
+        "pod": "POD-RO-000162",
+        "node_id": "N-SP-1129",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. 1 Mai nr. 137, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.969945,
+          44.545721
+        ]
+      },
+      "properties": {
+        "code": "C-000163",
+        "pod": "POD-RO-000163",
+        "node_id": "N-SP-1130",
+        "type": "consumer",
+        "contracted_kw": 10.0,
+        "pv_kw": null,
+        "address": "Str. 1 Mai nr. 84, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.969132,
+          44.545838
+        ]
+      },
+      "properties": {
+        "code": "C-000164",
+        "pod": "POD-RO-000164",
+        "node_id": "N-SP-1134",
+        "type": "prosumer",
+        "contracted_kw": 7.0,
+        "pv_kw": 4.8,
+        "address": "Str. Independenței nr. 55, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.969109,
+          44.545849
+        ]
+      },
+      "properties": {
+        "code": "C-000165",
+        "pod": "POD-RO-000165",
+        "node_id": "N-SP-1135",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. 1 Mai nr. 55, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.969508,
+          44.545992
+        ]
+      },
+      "properties": {
+        "code": "C-000166",
+        "pod": "POD-RO-000166",
+        "node_id": "N-SP-1136",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. Viilor nr. 94, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.969477,
+          44.545991
+        ]
+      },
+      "properties": {
+        "code": "C-000167",
+        "pod": "POD-RO-000167",
+        "node_id": "N-SP-1137",
+        "type": "prosumer",
+        "contracted_kw": 6.0,
+        "pv_kw": 8.6,
+        "address": "Str. Gării nr. 37, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970733,
+          44.545281
+        ]
+      },
+      "properties": {
+        "code": "C-000168",
+        "pod": "POD-RO-000168",
+        "node_id": "N-SP-1141",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Mihai Eminescu nr. 48, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.971155,
+          44.545133
+        ]
+      },
+      "properties": {
+        "code": "C-000169",
+        "pod": "POD-RO-000169",
+        "node_id": "N-SP-1142",
+        "type": "consumer",
+        "contracted_kw": 6.0,
+        "pv_kw": null,
+        "address": "Str. Oltului nr. 57, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.971088,
+          44.544731
+        ]
+      },
+      "properties": {
+        "code": "C-000170",
+        "pod": "POD-RO-000170",
+        "node_id": "N-SP-1146",
+        "type": "producer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. Pădurii nr. 66, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.971007,
+          44.544593
+        ]
+      },
+      "properties": {
+        "code": "C-000171",
+        "pod": "POD-RO-000171",
+        "node_id": "N-SP-1147",
+        "type": "prosumer",
+        "contracted_kw": 7.0,
+        "pv_kw": 5.0,
+        "address": "Str. Câmpului nr. 111, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.968204,
+          44.550679
+        ]
+      },
+      "properties": {
+        "code": "C-000172",
+        "pod": "POD-RO-000172",
+        "node_id": "N-SP-1151",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Câmpului nr. 113, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.968533,
+          44.550993
+        ]
+      },
+      "properties": {
+        "code": "C-000173",
+        "pod": "POD-RO-000173",
+        "node_id": "N-SP-1152",
+        "type": "prosumer",
+        "contracted_kw": 6.0,
+        "pv_kw": 5.7,
+        "address": "Str. Pădurii nr. 51, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.968178,
+          44.550719
+        ]
+      },
+      "properties": {
+        "code": "C-000174",
+        "pod": "POD-RO-000174",
+        "node_id": "N-SP-1153",
+        "type": "prosumer",
+        "contracted_kw": 15.0,
+        "pv_kw": 4.7,
+        "address": "Str. Independenței nr. 45, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.969051,
+          44.551115
+        ]
+      },
+      "properties": {
+        "code": "C-000175",
+        "pod": "POD-RO-000175",
+        "node_id": "N-SP-1157",
+        "type": "consumer",
+        "contracted_kw": 10.0,
+        "pv_kw": null,
+        "address": "Str. Mihai Eminescu nr. 123, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.968925,
+          44.550982
+        ]
+      },
+      "properties": {
+        "code": "C-000176",
+        "pod": "POD-RO-000176",
+        "node_id": "N-SP-1158",
+        "type": "consumer",
+        "contracted_kw": 6.0,
+        "pv_kw": null,
+        "address": "Str. Gării nr. 57, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.969323,
+          44.550893
+        ]
+      },
+      "properties": {
+        "code": "C-000177",
+        "pod": "POD-RO-000177",
+        "node_id": "N-SP-1159",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Viilor nr. 66, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.970004,
+          44.55103
+        ]
+      },
+      "properties": {
+        "code": "C-000178",
+        "pod": "POD-RO-000178",
+        "node_id": "N-SP-1163",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. 1 Mai nr. 116, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.969688,
+          44.55087
+        ]
+      },
+      "properties": {
+        "code": "C-000179",
+        "pod": "POD-RO-000179",
+        "node_id": "N-SP-1164",
+        "type": "prosumer",
+        "contracted_kw": 6.0,
+        "pv_kw": 6.0,
+        "address": "Str. Gării nr. 82, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967437,
+          44.551296
+        ]
+      },
+      "properties": {
+        "code": "C-000180",
+        "pod": "POD-RO-000180",
+        "node_id": "N-SP-1168",
+        "type": "consumer",
+        "contracted_kw": 10.0,
+        "pv_kw": null,
+        "address": "Str. Viilor nr. 40, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967423,
+          44.55134
+        ]
+      },
+      "properties": {
+        "code": "C-000181",
+        "pod": "POD-RO-000181",
+        "node_id": "N-SP-1169",
+        "type": "consumer",
+        "contracted_kw": 10.0,
+        "pv_kw": null,
+        "address": "Str. Ştirbei Vodă nr. 103, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967348,
+          44.552184
+        ]
+      },
+      "properties": {
+        "code": "C-000182",
+        "pod": "POD-RO-000182",
+        "node_id": "N-SP-1173",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Agricultori nr. 56, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967556,
+          44.551934
+        ]
+      },
+      "properties": {
+        "code": "C-000183",
+        "pod": "POD-RO-000183",
+        "node_id": "N-SP-1174",
+        "type": "consumer",
+        "contracted_kw": 6.0,
+        "pv_kw": null,
+        "address": "Str. 1 Mai nr. 81, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967348,
+          44.552233
+        ]
+      },
+      "properties": {
+        "code": "C-000184",
+        "pod": "POD-RO-000184",
+        "node_id": "N-SP-1175",
+        "type": "prosumer",
+        "contracted_kw": 10.0,
+        "pv_kw": 8.6,
+        "address": "Str. Gării nr. 136, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967314,
+          44.551986
+        ]
+      },
+      "properties": {
+        "code": "C-000185",
+        "pod": "POD-RO-000185",
+        "node_id": "N-SP-1176",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Agricultori nr. 104, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.966816,
+          44.55095
+        ]
+      },
+      "properties": {
+        "code": "C-000186",
+        "pod": "POD-RO-000186",
+        "node_id": "N-SP-1180",
+        "type": "consumer",
+        "contracted_kw": 6.0,
+        "pv_kw": null,
+        "address": "Str. Mihai Eminescu nr. 56, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.96685,
+          44.550787
+        ]
+      },
+      "properties": {
+        "code": "C-000187",
+        "pod": "POD-RO-000187",
+        "node_id": "N-SP-1181",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Mihai Eminescu nr. 92, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.966784,
+          44.550748
+        ]
+      },
+      "properties": {
+        "code": "C-000188",
+        "pod": "POD-RO-000188",
+        "node_id": "N-SP-1182",
+        "type": "consumer",
+        "contracted_kw": 6.0,
+        "pv_kw": null,
+        "address": "Str. Mihai Eminescu nr. 49, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.966074,
+          44.550899
+        ]
+      },
+      "properties": {
+        "code": "C-000189",
+        "pod": "POD-RO-000189",
+        "node_id": "N-SP-1186",
+        "type": "prosumer",
+        "contracted_kw": 7.0,
+        "pv_kw": 6.6,
+        "address": "Str. Pădurii nr. 140, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.966124,
+          44.551
+        ]
+      },
+      "properties": {
+        "code": "C-000190",
+        "pod": "POD-RO-000190",
+        "node_id": "N-SP-1187",
+        "type": "consumer",
+        "contracted_kw": 6.0,
+        "pv_kw": null,
+        "address": "Str. 1 Mai nr. 101, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.965731,
+          44.551042
+        ]
+      },
+      "properties": {
+        "code": "C-000191",
+        "pod": "POD-RO-000191",
+        "node_id": "N-SP-1188",
+        "type": "prosumer",
+        "contracted_kw": 7.0,
+        "pv_kw": 7.0,
+        "address": "Str. Agricultori nr. 46, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967591,
+          44.550136
+        ]
+      },
+      "properties": {
+        "code": "C-000192",
+        "pod": "POD-RO-000192",
+        "node_id": "N-SP-1193",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Agricultori nr. 39, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967254,
+          44.550246
+        ]
+      },
+      "properties": {
+        "code": "C-000193",
+        "pod": "POD-RO-000193",
+        "node_id": "N-SP-1194",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Livezilor nr. 23, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.96732,
+          44.550157
+        ]
+      },
+      "properties": {
+        "code": "C-000194",
+        "pod": "POD-RO-000194",
+        "node_id": "N-SP-1195",
+        "type": "consumer",
+        "contracted_kw": 10.0,
+        "pv_kw": null,
+        "address": "Str. Viilor nr. 22, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967437,
+          44.550431
+        ]
+      },
+      "properties": {
+        "code": "C-000195",
+        "pod": "POD-RO-000195",
+        "node_id": "N-SP-1196",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. Ştirbei Vodă nr. 78, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967624,
+          44.549787
+        ]
+      },
+      "properties": {
+        "code": "C-000196",
+        "pod": "POD-RO-000196",
+        "node_id": "N-SP-1200",
+        "type": "consumer",
+        "contracted_kw": 6.0,
+        "pv_kw": null,
+        "address": "Str. Gării nr. 129, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967588,
+          44.54981
+        ]
+      },
+      "properties": {
+        "code": "C-000197",
+        "pod": "POD-RO-000197",
+        "node_id": "N-SP-1201",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Oltului nr. 38, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967185,
+          44.549556
+        ]
+      },
+      "properties": {
+        "code": "C-000198",
+        "pod": "POD-RO-000198",
+        "node_id": "N-SP-1202",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. Livezilor nr. 2, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.967521,
+          44.54955
+        ]
+      },
+      "properties": {
+        "code": "C-000199",
+        "pod": "POD-RO-000199",
+        "node_id": "N-SP-1203",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Independenței nr. 99, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944915,
+          44.579459
+        ]
+      },
+      "properties": {
+        "code": "C-000200",
+        "pod": "POD-RO-000200",
+        "node_id": "N-SP-1208",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Pădurii nr. 76, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944777,
+          44.579616
+        ]
+      },
+      "properties": {
+        "code": "C-000201",
+        "pod": "POD-RO-000201",
+        "node_id": "N-SP-1209",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. Viilor nr. 43, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944533,
+          44.579332
+        ]
+      },
+      "properties": {
+        "code": "C-000202",
+        "pod": "POD-RO-000202",
+        "node_id": "N-SP-1210",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Livezilor nr. 54, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944661,
+          44.5793
+        ]
+      },
+      "properties": {
+        "code": "C-000203",
+        "pod": "POD-RO-000203",
+        "node_id": "N-SP-1211",
+        "type": "prosumer",
+        "contracted_kw": 10.0,
+        "pv_kw": 3.7,
+        "address": "Str. Agricultori nr. 63, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.945339,
+          44.57927
+        ]
+      },
+      "properties": {
+        "code": "C-000204",
+        "pod": "POD-RO-000204",
+        "node_id": "N-SP-1215",
+        "type": "consumer",
+        "contracted_kw": 10.0,
+        "pv_kw": null,
+        "address": "Str. Liliacului nr. 79, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.94525,
+          44.579333
+        ]
+      },
+      "properties": {
+        "code": "C-000205",
+        "pod": "POD-RO-000205",
+        "node_id": "N-SP-1216",
+        "type": "consumer",
+        "contracted_kw": 10.0,
+        "pv_kw": null,
+        "address": "Str. Ştirbei Vodă nr. 137, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.945592,
+          44.579217
+        ]
+      },
+      "properties": {
+        "code": "C-000206",
+        "pod": "POD-RO-000206",
+        "node_id": "N-SP-1217",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Liliacului nr. 130, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943726,
+          44.580161
+        ]
+      },
+      "properties": {
+        "code": "C-000207",
+        "pod": "POD-RO-000207",
+        "node_id": "N-SP-1222",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Mihai Eminescu nr. 28, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943617,
+          44.580048
+        ]
+      },
+      "properties": {
+        "code": "C-000208",
+        "pod": "POD-RO-000208",
+        "node_id": "N-SP-1223",
+        "type": "prosumer",
+        "contracted_kw": 6.0,
+        "pv_kw": 6.9,
+        "address": "Str. Livezilor nr. 132, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944054,
+          44.579997
+        ]
+      },
+      "properties": {
+        "code": "C-000209",
+        "pod": "POD-RO-000209",
+        "node_id": "N-SP-1224",
+        "type": "consumer",
+        "contracted_kw": 6.0,
+        "pv_kw": null,
+        "address": "Str. Livezilor nr. 32, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943736,
+          44.580641
+        ]
+      },
+      "properties": {
+        "code": "C-000210",
+        "pod": "POD-RO-000210",
+        "node_id": "N-SP-1228",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Câmpului nr. 28, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943848,
+          44.58071
+        ]
+      },
+      "properties": {
+        "code": "C-000211",
+        "pod": "POD-RO-000211",
+        "node_id": "N-SP-1229",
+        "type": "consumer",
+        "contracted_kw": 6.0,
+        "pv_kw": null,
+        "address": "Str. Independenței nr. 89, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.94365,
+          44.581335
+        ]
+      },
+      "properties": {
+        "code": "C-000212",
+        "pod": "POD-RO-000212",
+        "node_id": "N-SP-1233",
+        "type": "prosumer",
+        "contracted_kw": 15.0,
+        "pv_kw": 5.7,
+        "address": "Str. Agricultori nr. 128, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944045,
+          44.581298
+        ]
+      },
+      "properties": {
+        "code": "C-000213",
+        "pod": "POD-RO-000213",
+        "node_id": "N-SP-1234",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. Gării nr. 110, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943734,
+          44.581301
+        ]
+      },
+      "properties": {
+        "code": "C-000214",
+        "pod": "POD-RO-000214",
+        "node_id": "N-SP-1235",
+        "type": "consumer",
+        "contracted_kw": 10.0,
+        "pv_kw": null,
+        "address": "Str. Gării nr. 3, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943385,
+          44.579527
+        ]
+      },
+      "properties": {
+        "code": "C-000215",
+        "pod": "POD-RO-000215",
+        "node_id": "N-SP-1239",
+        "type": "consumer",
+        "contracted_kw": 10.0,
+        "pv_kw": null,
+        "address": "Str. Oltului nr. 82, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943182,
+          44.57963
+        ]
+      },
+      "properties": {
+        "code": "C-000216",
+        "pod": "POD-RO-000216",
+        "node_id": "N-SP-1240",
+        "type": "consumer",
+        "contracted_kw": 10.0,
+        "pv_kw": null,
+        "address": "Str. 1 Mai nr. 47, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.942959,
+          44.579412
+        ]
+      },
+      "properties": {
+        "code": "C-000217",
+        "pod": "POD-RO-000217",
+        "node_id": "N-SP-1241",
+        "type": "prosumer",
+        "contracted_kw": 15.0,
+        "pv_kw": 4.5,
+        "address": "Str. Pădurii nr. 67, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943228,
+          44.579304
+        ]
+      },
+      "properties": {
+        "code": "C-000218",
+        "pod": "POD-RO-000218",
+        "node_id": "N-SP-1242",
+        "type": "prosumer",
+        "contracted_kw": 7.0,
+        "pv_kw": 3.5,
+        "address": "Str. Oltului nr. 80, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.942181,
+          44.579501
+        ]
+      },
+      "properties": {
+        "code": "C-000219",
+        "pod": "POD-RO-000219",
+        "node_id": "N-SP-1246",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Agricultori nr. 97, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.942363,
+          44.579257
+        ]
+      },
+      "properties": {
+        "code": "C-000220",
+        "pod": "POD-RO-000220",
+        "node_id": "N-SP-1247",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Viilor nr. 97, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.94233,
+          44.579221
+        ]
+      },
+      "properties": {
+        "code": "C-000221",
+        "pod": "POD-RO-000221",
+        "node_id": "N-SP-1248",
+        "type": "consumer",
+        "contracted_kw": 6.0,
+        "pv_kw": null,
+        "address": "Str. Agricultori nr. 3, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943827,
+          44.578971
+        ]
+      },
+      "properties": {
+        "code": "C-000222",
+        "pod": "POD-RO-000222",
+        "node_id": "N-SP-1253",
+        "type": "consumer",
+        "contracted_kw": 10.0,
+        "pv_kw": null,
+        "address": "Str. Mihai Eminescu nr. 20, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944104,
+          44.578754
+        ]
+      },
+      "properties": {
+        "code": "C-000223",
+        "pod": "POD-RO-000223",
+        "node_id": "N-SP-1254",
+        "type": "prosumer",
+        "contracted_kw": 6.0,
+        "pv_kw": 5.3,
+        "address": "Str. 1 Mai nr. 117, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944001,
+          44.578935
+        ]
+      },
+      "properties": {
+        "code": "C-000224",
+        "pod": "POD-RO-000224",
+        "node_id": "N-SP-1255",
+        "type": "consumer",
+        "contracted_kw": 6.0,
+        "pv_kw": null,
+        "address": "Str. Independenței nr. 18, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.944116,
+          44.578837
+        ]
+      },
+      "properties": {
+        "code": "C-000225",
+        "pod": "POD-RO-000225",
+        "node_id": "N-SP-1256",
+        "type": "prosumer",
+        "contracted_kw": 15.0,
+        "pv_kw": 9.6,
+        "address": "Str. Pădurii nr. 100, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943821,
+          44.578341
+        ]
+      },
+      "properties": {
+        "code": "C-000226",
+        "pod": "POD-RO-000226",
+        "node_id": "N-SP-1260",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. Oltului nr. 39, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943556,
+          44.578123
+        ]
+      },
+      "properties": {
+        "code": "C-000227",
+        "pod": "POD-RO-000227",
+        "node_id": "N-SP-1261",
+        "type": "consumer",
+        "contracted_kw": 15.0,
+        "pv_kw": null,
+        "address": "Str. Independenței nr. 117, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943531,
+          44.578302
+        ]
+      },
+      "properties": {
+        "code": "C-000228",
+        "pod": "POD-RO-000228",
+        "node_id": "N-SP-1262",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. Mihai Eminescu nr. 74, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943621,
+          44.577839
+        ]
+      },
+      "properties": {
+        "code": "C-000229",
+        "pod": "POD-RO-000229",
+        "node_id": "N-SP-1266",
+        "type": "consumer",
+        "contracted_kw": 6.0,
+        "pv_kw": null,
+        "address": "Str. Ştirbei Vodă nr. 120, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943792,
+          44.577557
+        ]
+      },
+      "properties": {
+        "code": "C-000230",
+        "pod": "POD-RO-000230",
+        "node_id": "N-SP-1267",
+        "type": "consumer",
+        "contracted_kw": 10.0,
+        "pv_kw": null,
+        "address": "Str. Liliacului nr. 24, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.943692,
+          44.577784
+        ]
+      },
+      "properties": {
+        "code": "C-000231",
+        "pod": "POD-RO-000231",
+        "node_id": "N-SP-1268",
+        "type": "consumer",
+        "contracted_kw": 7.0,
+        "pv_kw": null,
+        "address": "Str. 1 Mai nr. 29, Buftea, Ilfov"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.9435,
+          44.577677
+        ]
+      },
+      "properties": {
+        "code": "C-000232",
+        "pod": "POD-RO-000232",
+        "node_id": "N-SP-1269",
+        "type": "prosumer",
+        "contracted_kw": 10.0,
+        "pv_kw": 7.8,
+        "address": "Str. Gării nr. 44, Buftea, Ilfov"
+      }
+    }
+  ]
+}
