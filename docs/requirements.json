@@ -1419,7 +1419,7 @@
         "smoke"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "in-progress",
       "evidence": {
         "class": "UNTESTED",
         "check": "",
@@ -1434,6 +1434,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T18:04:48+00:00",
+          "status": "in-progress",
+          "by": "agent",
+          "note": "I-1 skeleton docs landed; verified only after I-4 clean clone"
         }
       ]
     },
