@@ -46,10 +46,10 @@ describe("TracePanel (R-033)", () => {
 
     expect(screen.getByText("N-PT-0012")).toBeInTheDocument();
     expect(screen.getByText("240.5 m")).toBeInTheDocument();
-    expect(screen.getByText("48.0%")).toBeInTheDocument();
+    expect(screen.getByText("48%")).toBeInTheDocument();
 
     const navLink = screen.getByRole("link", {
-      name: /Navigare Google Maps spre PT/i,
+      name: /Deschide în Google Maps/i,
     });
     expect(navLink).toHaveAttribute(
       "href",
@@ -58,7 +58,7 @@ describe("TracePanel (R-033)", () => {
 
     // Low trust candidate PTs
     expect(
-      screen.getByText(/Încredere Scăzută: Posturi Trafo Alternative/i)
+      screen.getByText(/Alte transformatoare posibile/i)
     ).toBeInTheDocument();
     const candidateEl = screen.getByText(/#1 • N-PT-0013/);
     expect(candidateEl).toBeInTheDocument();

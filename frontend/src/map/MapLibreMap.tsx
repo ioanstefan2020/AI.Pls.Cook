@@ -19,24 +19,6 @@ import type {
   TraceResponse,
 } from "../api/types";
 
-export const TOPOLOGY_MIN_ZOOM = 15.5; // 150% zoom threshold
-
-export function zoomToPercent(zoom: number): number {
-  return Math.max(50, Math.round(100 + (zoom - 13) * 20));
-}
-
-export interface ViewportSettledInfo {
-  bounds: [number, number, number, number]; // [west, south, east, north]
-  center: [number, number];
-  zoom: number;
-  isZoomedInEnough: boolean;
-}
-
-export interface ViewportMovingInfo {
-  zoom: number;
-  isZoomedInEnough: boolean;
-}
-
 interface MapLibreMapProps {
   basemap: BasemapMode;
   networkData: NetworkResponse | null;
@@ -49,8 +31,6 @@ interface MapLibreMapProps {
   selectedAssetId?: string | null;
   center?: [number, number];
   zoom?: number;
-  onViewportSettled?: (info: ViewportSettledInfo) => void;
-  onViewportMoving?: (info: ViewportMovingInfo) => void;
 }
 
 export const MapLibreMap: React.FC<MapLibreMapProps> = ({
@@ -64,28 +44,21 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
   onSelectAsset,
   selectedAssetId,
   center = [26.1025, 44.4308], // Bucharest coordinates near sample area
-  zoom = 16.5,
-  onViewportSettled,
-  onViewportMoving,
+  zoom = 15,
 }) => {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreInstance | null>(null);
   const centerMarkerRef = useRef<maplibregl.Marker | null>(null);
-  const stillnessTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const onSelectAssetRef = useRef(onSelectAsset);
   onSelectAssetRef.current = onSelectAsset;
-  const onViewportSettledRef = useRef(onViewportSettled);
-  onViewportSettledRef.current = onViewportSettled;
-  const onViewportMovingRef = useRef(onViewportMoving);
-  onViewportMovingRef.current = onViewportMoving;
 
   // Initialize Map
   useEffect(() => {
     if (!mapContainerRef.current) return;
 
-    const cityBounds: [[number, number], [number, number]] = [
-      [25.95, 44.35],
-      [26.25, 44.55],
+    const bounds: [[number, number], [number, number]] = [
+      [center[0] - 0.012, center[1] - 0.009],
+      [center[0] + 0.012, center[1] + 0.009],
     ];
 
     const map = new maplibregl.Map({
@@ -93,9 +66,9 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
       style: BASEMAP_STYLES[basemap],
       center,
       zoom,
-      minZoom: 11,
+      minZoom: 13,
       maxZoom: 19,
-      maxBounds: cityBounds,
+      maxBounds: bounds,
       fadeDuration: 0,
       attributionControl: false,
       pitchWithRotate: false,
@@ -108,82 +81,15 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
     const markerEl = document.createElement("div");
     markerEl.style.pointerEvents = "none";
     markerEl.innerHTML = `
-      <div style="position:relative;display:flex;align-items:center;justify-content:center;width:40px;height:40px;">
-        <span style="position:absolute;width:36px;height:36px;border-radius:9999px;background:rgba(0,113,227,0.18);border:1.5px solid rgba(0,113,227,0.45);"></span>
-        <span style="position:relative;width:13px;height:13px;border-radius:9999px;background:#0071E3;border:2.5px solid #FFFFFF;box-shadow:0 2px 6px rgba(0,113,227,0.45);"></span>
+      <div style="position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:36px;">
+        <span style="position:absolute;width:34px;height:34px;border-radius:9999px;background:rgba(0,113,227,0.18);border:1.5px solid rgba(0,113,227,0.45);"></span>
+        <span style="position:relative;width:12px;height:12px;border-radius:9999px;background:#0071E3;border:2.5px solid #FFFFFF;box-shadow:0 2px 6px rgba(0,113,227,0.45);"></span>
       </div>
     `;
     const centerMarker = new maplibregl.Marker({ element: markerEl, anchor: "center" })
       .setLngLat(center)
       .addTo(map);
     centerMarkerRef.current = centerMarker;
-
-    const clearStillnessTimer = () => {
-      if (stillnessTimerRef.current) {
-        clearTimeout(stillnessTimerRef.current);
-        stillnessTimerRef.current = null;
-      }
-    };
-
-    const scheduleViewportCheck = () => {
-      clearStillnessTimer();
-      const z = map.getZoom();
-      const isZoomedInEnough = z >= TOPOLOGY_MIN_ZOOM;
-
-      if (!isZoomedInEnough) {
-        const b = map.getBounds();
-        const c = map.getCenter();
-        onViewportSettledRef.current?.({
-          bounds: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()],
-          center: [c.lng, c.lat],
-          zoom: z,
-          isZoomedInEnough: false,
-        });
-        return;
-      }
-
-      onViewportMovingRef.current?.({
-        zoom: z,
-        isZoomedInEnough: true,
-      });
-
-      stillnessTimerRef.current = setTimeout(() => {
-        const b = map.getBounds();
-        const c = map.getCenter();
-        const curZ = map.getZoom();
-        if (centerMarkerRef.current) {
-          centerMarkerRef.current.setLngLat([c.lng, c.lat]);
-        }
-        onViewportSettledRef.current?.({
-          bounds: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()],
-          center: [c.lng, c.lat],
-          zoom: curZ,
-          isZoomedInEnough: curZ >= TOPOLOGY_MIN_ZOOM,
-        });
-      }, 2000);
-    };
-
-    map.on("movestart", () => {
-      clearStillnessTimer();
-      const z = map.getZoom();
-      onViewportMovingRef.current?.({
-        zoom: z,
-        isZoomedInEnough: z >= TOPOLOGY_MIN_ZOOM,
-      });
-    });
-
-    map.on("move", () => {
-      clearStillnessTimer();
-      const z = map.getZoom();
-      onViewportMovingRef.current?.({
-        zoom: z,
-        isZoomedInEnough: z >= TOPOLOGY_MIN_ZOOM,
-      });
-    });
-
-    map.on("moveend", () => {
-      scheduleViewportCheck();
-    });
 
     map.on("load", () => {
       // Register custom programmatic icons
@@ -215,8 +121,6 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
           updateTracePath(map, activeTrace);
         }
       }
-
-      scheduleViewportCheck();
     });
 
     // Interaction handlers (exclude zone polygon fills so they never intercept clicks on topology)
@@ -291,7 +195,6 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
     mapRef.current = map;
 
     return () => {
-      clearStillnessTimer();
       map.remove();
       mapRef.current = null;
     };
@@ -378,12 +281,17 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
     updateTracePath(map, activeTrace);
   }, [activeTrace]);
 
-  // Update center and zoom when search location or explicit zoom target changes
+  // Update center, zoom, and maxBounds when search location changes
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
 
-    map.easeTo({ center, zoom, duration: 350 });
+    const bounds: [[number, number], [number, number]] = [
+      [center[0] - 0.012, center[1] - 0.009],
+      [center[0] + 0.012, center[1] + 0.009],
+    ];
+    map.setMaxBounds(bounds);
+    map.easeTo({ center, zoom, duration: 300 });
     if (centerMarkerRef.current) {
       centerMarkerRef.current.setLngLat(center);
     }

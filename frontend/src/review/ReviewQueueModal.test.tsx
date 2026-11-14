@@ -91,17 +91,18 @@ describe("ReviewQueueModal (R-025, R-026)", () => {
       mockDiscrepancies[0].proposed_change
     );
 
-    // GIS vs Proposed table checks
-    expect(screen.getByText("Stare GIS Oficială")).toBeInTheDocument();
-    expect(screen.getByText("Propunere AI din Dovezi")).toBeInTheDocument();
-    expect(screen.getByText(/LineString relocat/)).toBeInTheDocument();
-    expect(screen.getByText(/14.2m offset/)).toBeInTheDocument();
-    expect(screen.getByText("42 clienți afectați")).toBeInTheDocument();
-    expect(screen.getByText("OBS-77, OBS-79")).toBeInTheDocument();
+    // GIS vs Proposed summary checks
+    expect(screen.getByText("Element")).toBeInTheDocument();
+    expect(screen.getByText("Schimbare propusă")).toBeInTheDocument();
+    expect(
+      screen.getAllByText(/Mutat pe teren \(14\.2m diferență\)/i).length
+    ).toBeGreaterThan(0);
+    expect(screen.getByText("Clienți afectați")).toBeInTheDocument();
+    expect(screen.getByText("42")).toBeInTheDocument();
 
     // Submit approve decision
     const approveBtn = screen.getByRole("button", {
-      name: /Aprobă Modificarea \(Approve\)/i,
+      name: /Aprobă schimbarea/i,
     });
     fireEvent.click(approveBtn);
 
@@ -117,7 +118,7 @@ describe("ReviewQueueModal (R-025, R-026)", () => {
 
     expect(onDecisionApplied).toHaveBeenCalled();
     expect(
-      screen.getByText(/Decizie înregistrată! 2 active actualizate live\./i)
+      screen.getByText(/Schimbarea a fost aprobată și harta a fost actualizată\./i)
     ).toBeInTheDocument();
   });
 });
