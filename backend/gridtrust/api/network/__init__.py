@@ -144,3 +144,11 @@ def search(q: str = Query("", max_length=100)) -> dict[str, Any]:
                 c.geom or (n.geom if n else None),
             )
     return {"results": results}
+
+
+@router.get("/topology")
+def topology() -> dict[str, Any]:
+    """Validation report (R-005): orphans, dangles, loops, broken edges, voltage hierarchy breaks."""
+    from gridtrust.network.topology import validate
+
+    return validate(get_network())

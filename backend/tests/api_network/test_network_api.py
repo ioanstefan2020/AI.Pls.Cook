@@ -64,3 +64,8 @@ def test_r008_search_by_id_code_pod_address(client):
     assert r and r[0]["kind"] == "service_point" and r[0]["geom"]["type"] == "Point"
     assert len(client.get("/api/search?q=N-").json()["results"]) == 20
     assert client.get("/api/search?q=").json() == {"results": []}
+
+
+def test_r005_topology_report_endpoint(client):
+    r = client.get("/api/topology").json()
+    assert r["counts"]["zones"] == 3 and r["broken_edges"] == [] and "loops" in r
