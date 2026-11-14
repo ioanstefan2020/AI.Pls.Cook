@@ -73,9 +73,11 @@ if DIST.is_dir():
     def spa(full_path: str) -> FileResponse:
         if full_path == "api" or full_path.startswith("api/"):
             raise HTTPException(status_code=404)
-        target = DIST / full_path
-        if full_path and target.is_file() and DIST in target.resolve().parents:
+        target = (DIST / full_path).resolve()
+        if full_path and target.is_file() and DIST.resolve() in target.parents:
             return FileResponse(target)
+        if not (DIST / "index.html").is_file():
+            raise HTTPException(status_code=404, detail="frontend not built: run make build")
         return FileResponse(DIST / "index.html")
 
 
