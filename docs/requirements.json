@@ -1,0 +1,1356 @@
+{
+  "version": 2,
+  "requirements": [
+    {
+      "id": "R-001",
+      "text": "Repo skeleton runs with one command: make dev starts API and frontend; make test and make lint run; /api/health answers on $PORT",
+      "source": "MASTER-PLAN D3 D4",
+      "tasks": [
+        "T-00"
+      ],
+      "keywords": [
+        "skeleton",
+        "health",
+        "make"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-002",
+      "text": "Real data and secrets protected: data/raw, data/lake and .env are gitignored; no real client code in fixtures",
+      "source": "MASTER-PLAN D11",
+      "tasks": [
+        "T-00"
+      ],
+      "keywords": [
+        "gitignore",
+        "secrets",
+        "raw"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-003",
+      "text": "PPC sample profiled: layers, CRS, fields, null rates, id and date fields documented, field mapping YAML proposed",
+      "source": "MENTOR-NOTES sample",
+      "tasks": [
+        "T-01",
+        "T-10"
+      ],
+      "keywords": [
+        "profile",
+        "mapping",
+        "crs"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-004",
+      "text": "Sample ingested into the network model with all asset kinds (substation, transformer post, pole transformer, pole, distribution box, branch box, switch, client; LEA, LES, service drop; consumer, prosumer, producer) and TechSpec by code",
+      "source": "MENTOR-NOTES grid model",
+      "tasks": [
+        "T-10"
+      ],
+      "keywords": [
+        "ingest",
+        "kinds",
+        "techspec"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-005",
+      "text": "Topology graph built (explicit or snapped) with a validation report of orphans, dangles and loops",
+      "source": "MASTER-PLAN 6",
+      "tasks": [
+        "T-11"
+      ],
+      "keywords": [
+        "topology",
+        "graph",
+        "snap"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-006",
+      "text": "Zones are transformer service areas with polygons, client counts, trust and weakest asset",
+      "source": "MENTOR-NOTES zone",
+      "tasks": [
+        "T-11"
+      ],
+      "keywords": [
+        "zone",
+        "service_area"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-007",
+      "text": "Network API returns layers as GeoJSON, asset detail with attributes and TechSpec, zones",
+      "source": "MASTER-PLAN 9",
+      "tasks": [
+        "T-12"
+      ],
+      "keywords": [
+        "api",
+        "network",
+        "assets"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-008",
+      "text": "Search by asset id, code, POD or address returns assets and the map flies to them",
+      "source": "MENTOR-NOTES search",
+      "tasks": [
+        "T-12",
+        "T-31"
+      ],
+      "keywords": [
+        "search"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-009",
+      "text": "make demo-data builds the full demo state from the real sample (fixture fallback) and make demo serves it on $PORT",
+      "source": "BRIEF 2",
+      "tasks": [
+        "T-17"
+      ],
+      "keywords": [
+        "demo",
+        "demo-data"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-010",
+      "text": "Evidence contracts and source registry with priors, half-life, sigma, lineage and synthetic flag",
+      "source": "MASTER-PLAN 7.2",
+      "tasks": [
+        "T-02"
+      ],
+      "keywords": [
+        "contracts",
+        "evidence",
+        "source"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-011",
+      "text": "Evidence lake with bronze, silver, gold layers in DuckDB; POST /api/observations stores observations",
+      "source": "MASTER-PLAN D5",
+      "tasks": [
+        "T-20"
+      ],
+      "keywords": [
+        "lake",
+        "duckdb",
+        "observations"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-012",
+      "text": "Matcher links observations to assets by id, then spatial within source sigma, then topology; ambiguous matches go to review",
+      "source": "MASTER-PLAN 4 A3",
+      "tasks": [
+        "T-21"
+      ],
+      "keywords": [
+        "match",
+        "crosswalk",
+        "spatial"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-013",
+      "text": "Discrepancies detected of kinds missing_in_gis, ghost_in_gis, moved, attribute_mismatch, connectivity_mismatch, stale; moves under 1 m ignored",
+      "source": "MENTOR-NOTES 1m",
+      "tasks": [
+        "T-21"
+      ],
+      "keywords": [
+        "discrepancy",
+        "moved",
+        "ghost"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-014",
+      "text": "Trust per asset follows MASTER-PLAN section 8 exactly (prior, log-odds fusion, decay, lineage dedup, bands)",
+      "source": "MASTER-PLAN 8",
+      "tasks": [
+        "T-22"
+      ],
+      "keywords": [
+        "trust",
+        "fusion",
+        "logodds"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-015",
+      "text": "Zone trust aggregates assets by criticality, client connectivity trust propagates as path minimum, grey when no evidence",
+      "source": "MASTER-PLAN 8",
+      "tasks": [
+        "T-22"
+      ],
+      "keywords": [
+        "zone_trust",
+        "propagation",
+        "coverage"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-016",
+      "text": "Decisions approve, reject, field_check with three lanes batch, desk, field and batch approve",
+      "source": "MASTER-PLAN D9",
+      "tasks": [
+        "T-23"
+      ],
+      "keywords": [
+        "decision",
+        "lane",
+        "batch"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-017",
+      "text": "Decision log is append-only and hash-chained; tampering is detected",
+      "source": "MASTER-PLAN 17",
+      "tasks": [
+        "T-23"
+      ],
+      "keywords": [
+        "audit",
+        "hash"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-018",
+      "text": "Source reliability learned as Beta(alpha,beta) from decisions (desk 0.5, field 1.0) and affected assets are re-scored",
+      "source": "MENTOR-NOTES trust feedback",
+      "tasks": [
+        "T-23"
+      ],
+      "keywords": [
+        "reliability",
+        "beta",
+        "learn"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-019",
+      "text": "KPIs, change feed and trust-over-time snapshots served by the API",
+      "source": "MENTOR-NOTES dashboard",
+      "tasks": [
+        "T-25"
+      ],
+      "keywords": [
+        "kpis",
+        "changes"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-020",
+      "text": "Web app shell with MapLibre map and streets/satellite basemap switch",
+      "source": "MASTER-PLAN D4",
+      "tasks": [
+        "T-03"
+      ],
+      "keywords": [
+        "shell",
+        "maplibre",
+        "basemap"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-021",
+      "text": "Distinct symbology per node kind, voltage colours, LEA solid vs LES dashed, width by section, prosumer/producer markers, legend, layer toggles",
+      "source": "MENTOR-NOTES symbology",
+      "tasks": [
+        "T-30"
+      ],
+      "keywords": [
+        "symbology",
+        "legend",
+        "layers"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-022",
+      "text": "Click any asset opens a panel with attributes, TechSpec, trust gauge, band, coverage, evidence list with snippets or photos, history",
+      "source": "MENTOR-NOTES click",
+      "tasks": [
+        "T-31"
+      ],
+      "keywords": [
+        "panel",
+        "attributes",
+        "evidence"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-023",
+      "text": "Search bar in the UI",
+      "source": "MENTOR-NOTES search",
+      "tasks": [
+        "T-31"
+      ],
+      "keywords": [
+        "searchbar"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-024",
+      "text": "Zone trust heatmap with grey hatch for no evidence",
+      "source": "Challenge rubric 2",
+      "tasks": [
+        "T-32"
+      ],
+      "keywords": [
+        "heatmap"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-025",
+      "text": "Review queue UI with filters and GIS-vs-proposed comparison and approve, reject, field-check actions that re-colour live",
+      "source": "Challenge rubric 1",
+      "tasks": [
+        "T-33"
+      ],
+      "keywords": [
+        "review",
+        "queue"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-026",
+      "text": "Ghost diff shows the proposed geometry dashed over the GIS geometry on the map",
+      "source": "MASTER-PLAN 5",
+      "tasks": [
+        "T-33"
+      ],
+      "keywords": [
+        "ghost",
+        "diff"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-027",
+      "text": "Dashboard with KPIs, zones by band, discrepancies by kind, source reliability with interval, change feed, trust over time",
+      "source": "MENTOR-NOTES dashboard",
+      "tasks": [
+        "T-34"
+      ],
+      "keywords": [
+        "dashboard"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-028",
+      "text": "Mini town fixture in contract format committed for tests and fallback demo",
+      "source": "BRIEF 10",
+      "tasks": [
+        "T-04"
+      ],
+      "keywords": [
+        "fixture",
+        "mini"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-029",
+      "text": "Scenario factory applies seeded mutations of 7 kinds to the network and writes ground truth",
+      "source": "MASTER-PLAN D10",
+      "tasks": [
+        "T-40"
+      ],
+      "keywords": [
+        "scenario",
+        "mutation",
+        "ground_truth"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-030",
+      "text": "Evidence generators produce work orders (Romanian text), ATR/PIF, smart meters, field reports, Mapillary-like detections and citizen reports from truth with per-source noise, flagged synthetic",
+      "source": "MASTER-PLAN D10",
+      "tasks": [
+        "T-41"
+      ],
+      "keywords": [
+        "generator",
+        "noise",
+        "synthetic"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-031",
+      "text": "make eval reports precision and recall per discrepancy kind, trust AUC, learned vs default reliability",
+      "source": "MASTER-PLAN D10",
+      "tasks": [
+        "T-42"
+      ],
+      "keywords": [
+        "eval",
+        "precision",
+        "recall"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-032",
+      "text": "Smart-meter analytics: meters per PT vs GIS clients, reverse flow without GIS prosumer, outage co-occurrence infers parent and flags connectivity",
+      "source": "MENTOR-NOTES outages",
+      "tasks": [
+        "T-24"
+      ],
+      "keywords": [
+        "meters",
+        "outage",
+        "reverse_flow"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-033",
+      "text": "Trace from a client to its connected transformer post with path, length and path trust; low trust gives top-3 candidate posts with reasons and a navigation link",
+      "source": "MENTOR-NOTES nearest transformer",
+      "tasks": [
+        "T-13",
+        "T-35"
+      ],
+      "keywords": [
+        "trace",
+        "transformer",
+        "candidates"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-034",
+      "text": "Field-check tasks grouped by transformer post with priority and visit order",
+      "source": "MENTOR-NOTES send to X Y Z",
+      "tasks": [
+        "T-14"
+      ],
+      "keywords": [
+        "fieldwork",
+        "visit"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-035",
+      "text": "Approved changes export as a GeoJSON change set for the existing GIS",
+      "source": "Challenge constraint",
+      "tasks": [
+        "T-15"
+      ],
+      "keywords": [
+        "export",
+        "changeset"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-036",
+      "text": "Romanian documents parsed by LLM into observations with confidence and snippet; cached; replay mode needs no key",
+      "source": "MASTER-PLAN D7",
+      "tasks": [
+        "T-43"
+      ],
+      "keywords": [
+        "llm",
+        "parser",
+        "replay"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-037",
+      "text": "Field PWA route shows location, tasks, trace and navigation and sends photo reports as observations",
+      "source": "MENTOR-NOTES field app",
+      "tasks": [
+        "T-44"
+      ],
+      "keywords": [
+        "field",
+        "pwa",
+        "photo"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-038",
+      "text": "Verify buttons open Street View and satellite at the asset and record an imagery check observation",
+      "source": "MASTER-PLAN D8",
+      "tasks": [
+        "T-36"
+      ],
+      "keywords": [
+        "verify",
+        "streetview"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-039",
+      "text": "End-to-end test of the demo script passes against the running app",
+      "source": "BRIEF 2",
+      "tasks": [
+        "V-1",
+        "V-2",
+        "V-3",
+        "V-4"
+      ],
+      "keywords": [
+        "e2e",
+        "demo_path"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-040",
+      "text": "README with verified run commands, demo script, pitch and fallback video ready; clean clone runs",
+      "source": "BRIEF 10",
+      "tasks": [
+        "I-1",
+        "I-2",
+        "I-3",
+        "I-4"
+      ],
+      "keywords": [
+        "readme",
+        "pitch",
+        "smoke"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-041",
+      "text": "OSM power features and Mapillary utility-pole detections become observations with licence noted",
+      "source": "MASTER-PLAN D8",
+      "tasks": [
+        "T-45"
+      ],
+      "keywords": [
+        "osm",
+        "mapillary"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-042",
+      "text": "Field photos classified by a vision model into attribute observations",
+      "source": "MASTER-PLAN 5",
+      "tasks": [
+        "T-46"
+      ],
+      "keywords": [
+        "vision",
+        "photo"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-043",
+      "text": "N-1 view shows which zones an alternate path can supply for an MV fault",
+      "source": "MENTOR-NOTES N-1",
+      "tasks": [
+        "T-16"
+      ],
+      "keywords": [
+        "n1",
+        "backfeed"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    },
+    {
+      "id": "R-044",
+      "text": "Plain-language explanations in Romanian and English, language toggle and dark mode",
+      "source": "MASTER-PLAN 5",
+      "tasks": [
+        "T-26",
+        "T-37"
+      ],
+      "keywords": [
+        "explain",
+        "i18n"
+      ],
+      "umbrella": false,
+      "status": "planned",
+      "evidence": {
+        "class": "UNTESTED",
+        "check": "",
+        "probe": "",
+        "verified_at": "",
+        "verified_by": "",
+        "note": ""
+      },
+      "history": [
+        {
+          "ts": "2026-11-14T17:04:02+00:00",
+          "status": "planned",
+          "by": "agent",
+          "note": "added"
+        }
+      ]
+    }
+  ]
+}

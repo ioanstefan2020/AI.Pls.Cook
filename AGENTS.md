@@ -2,13 +2,13 @@ MODE: HACKATHON
 STYLE: ponytail=lite caveman=off adhd=off
 
 # Project
-(empty: fill docs/BRIEF.md, then say kickoff (OpenCode and Claude Code: /kickoff))
+GridTrust: GIS trust sidecar for PPC. Spec docs/ref/MASTER-PLAN.md
+Skills: gridtrust-rules, gis-domain
 
-# Commands (verified by running them)
-build:
-test:
-run:
-lint:
+# Commands (land with T-00; unverified)
+test: make test
+run: make dev; make demo-data && make demo
+lint: make lint
 
 # How we work (timed event: speed and automation first)
 - Default agent: orchestrator (Claude Code: the main session). XS and S tasks directly, M and L delegated, qa-tester verifies. No context limit, no handoff, no call budget, no size ceiling: your tool compacts the context itself.

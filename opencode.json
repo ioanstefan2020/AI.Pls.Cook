@@ -13,7 +13,7 @@
         "-y",
         "@playwright/mcp@latest"
       ],
-      "enabled": false
+      "enabled": true
     },
     "chrome-devtools": {
       "type": "local",

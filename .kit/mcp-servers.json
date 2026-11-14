@@ -4,7 +4,7 @@
     "remote": "https://mcp.context7.com/mcp"
   },
   "playwright": {
-    "enabled": false,
+    "enabled": true,
     "command": [
       "npx",
       "-y",

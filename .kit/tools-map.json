@@ -47,7 +47,17 @@
       "git branch --list*",
       "pwd"
     ],
-    "bash_allow": []
+    "bash_allow": [
+      "uv",
+      "uv run *",
+      "make *",
+      "npm *",
+      "npx *",
+      "pytest *",
+      "ruff *",
+      "curl *",
+      "python3 -m *"
+    ]
   },
   "agy_profile": "apikey",
   "agy_profiles": {

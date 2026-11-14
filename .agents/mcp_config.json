@@ -8,8 +8,7 @@
       "args": [
         "-y",
         "@playwright/mcp@latest"
-      ],
-      "disabled": true
+      ]
     },
     "chrome-devtools": {
       "command": "npx",

@@ -1,5 +1,42 @@
 # Decisions
 | id | question | answer | date | source |
 |----|----------|--------|------|--------|
+| D-01 | Brief 1: what we build | GridTrust: GIS reconciliation and trust sidecar for PPC, Challenge 2 (self-updating digital grid model) | 2026-11-14 | BRIEF |
+| D-02 | Brief 2: 60-second demo | trust dashboard -> red zone/cable evidence -> ghost diff approve -> reject false Mapillary pole -> /field trace + photo -> make eval numbers; works when make demo-data && make demo + Playwright e2e pass | 2026-11-14 | BRIEF |
+| D-03 | Brief 3: judging | (1) mechanism identifying field changes, (2) visible confidence for unverified sections; works alongside existing GIS; ANRE human-in-the-loop | 2026-11-14 | BRIEF |
+| D-04 | Brief 4: scope | MUST/SHOULD/NICE as in docs/BRIEF.md item 4 and MASTER-PLAN section 5 | 2026-11-14 | BRIEF |
+| D-05 | Brief 5: constraints | Python 3.12 uv FastAPI GeoPandas DuckDB; React TS Vite MapLibre; no Google imagery extraction, no GIS write, no real data in git, no live LLM on demo path | 2026-11-14 | BRIEF |
+| D-06 | Brief 6: deadline | 2026-11-16T12:00+02:00 (ASSUMED until confirmed), freeze 240 min, demo prep 90 min | 2026-11-14 | BRIEF |
+| D-07 | Brief 7: team | 4 humans, 5 agents (Codex not used): p1-p4 builders, p5 = H2 agy verifier; integrator tasks to p1 | 2026-11-14 | human |
+| D-08 | Brief 8: accounts | GitHub x4, Claude Code (H1,H2), agy (all); GEMINI_API_KEY per person, MAPILLARY_TOKEN optional; no paid LLM keys | 2026-11-14 | BRIEF |
+| D-09 | Brief 9: repo | git@github.com:ioanstefan2020/AI.Pls.Cook.git, no existing code, PPC sample in data/raw/ppc_sample (gitignored) | 2026-11-14 | BRIEF |
+| D-10 | Brief 10: cut order and fallback | explanations -> N-1 -> vision -> Mapillary/OSM -> verify -> planner -> field PWA -> LLM -> meters -> eval; fallback mini town fixture + replay + video | 2026-11-14 | BRIEF |
+| D-11 | D1 product | GridTrust: GIS reconciliation and trust sidecar for the GIS team plus a field view for electricians | 2026-11-14 | human |
+| D-12 | D2 scope | 48-hour build, demo on ONE small locality from the real PPC sample | 2026-11-14 | human |
+| D-13 | D3 backend | Python 3.12 (uv), FastAPI, GeoPandas+Shapely 2+pyproj, NetworkX, DuckDB+spatial, Pydantic v2, pytest, ruff | 2026-11-14 | human |
+| D-14 | D4 frontend | React+TypeScript+Vite+MapLibre GL JS, TanStack Query, Tailwind; responsive /field PWA route | 2026-11-14 | human |
+| D-15 | D5 data lake | folders + DuckDB medallion bronze/silver/gold; no Spark, Kafka, Postgres | 2026-11-14 | human |
+| D-16 | D6 trust | Bayesian log-odds evidence fusion with per-source reliability learned as Beta(alpha,beta) from decisions; not an LLM | 2026-11-14 | human |
+| D-17 | D7 LLM | only for reading documents/free text (and optional photos); Gemini free key behind provider interface; every call cached; demo in replay mode | 2026-11-14 | human |
+| D-18 | D8 imagery | Google Maps/Street View for human verification via deep links only; Mapillary + OSM as automated sources (NICE) | 2026-11-14 | human |
+| D-19 | D9 human in the loop | always; lanes batch-approve, desk review, field check grouped by transformer post | 2026-11-14 | human |
+| D-20 | D10 proof | scenario factory injects known changes into the real sample, noisy generators, evaluation harness precision/recall | 2026-11-14 | human |
+| D-21 | D11 data | real PPC data never in git; data/raw gitignored; only synthetic fixtures committed | 2026-11-14 | human |
+| D-22 | D12 CRS | compare in EPSG:3844, display in EPSG:4326; ignore differences < 1 m or within source sigma | 2026-11-14 | human |
+| D-23 | D13 team (amended at kickoff) | 5 agents for 4 humans: p1-p4 builders, p5 = H2's second agent (agy) verifier; Codex not used; integrator tasks I-1..I-4 go to p1 | 2026-11-14 | human |
+| D-24 | D14 deadline (ASSUMPTION until confirmed) | 2026-11-16T12:00+02:00; freeze 240 min; demo prep 90 min | 2026-11-14 | human |
+| D-25 | D14 deadline confirmed | 2026-11-16T12:00+02:00 confirmed by human; supersedes the D14 assumption (D-24) | 2026-11-14 | human |
+| D-26 | DA-2 shared network code | T-00 adds NetworkModel protocol (load, graph, upstream_path, zone_of) + fixture impl in contracts/network.py; T-02 adds TrustProvider protocol (trust_for(ids)) in contracts/evidence.py; T-21, T-22, T-40 depend on T-00 and T-02 | 2026-11-14 | human |
+| D-27 | DA-3 demo beats 3-4 | script shows the reliability bar moving and "N assets changed, delta X" in the change feed, not guaranteed zone recolour; beat 4 is a batch reject of several Mapillary detections; T-22 pins the deltas in a test | 2026-11-14 | human |
+| D-28 | DA-4 real sample go/no-go | at end of T-01 (H+3) p1 logs one decision: real sample, real sample + fixture overlay, or fixture town; p4 ties the demo case to a named edge id then | 2026-11-14 | human |
+| D-29 | DA-5 eval not circular | config/scenarios.yaml holds hidden true source reliabilities that differ from config/sources.yaml priors; engine never reads them | 2026-11-14 | human |
+| D-30 | DA-6 DuckDB and offline | geometry stored as WKB, maths in Shapely/GeoPandas; DuckDB spatial extension optional, never required; eval and demo-data use their own DB file or the API (single-writer lock); blank map style fallback; one offline rehearsal in V-4 | 2026-11-14 | human |
+| D-31 | DA-1 p1 load | I-1..I-4 stay on p1 (README, DEMO, PITCH); V-2..V-4 on p5 also run the clean-clone smoke from p5's clone; T-14 fieldwork and T-15 export move to p2 (export at backend/gridtrust/api/engine/export.py) | 2026-11-14 | human |
+| D-32 | Gemini model and SDK | google-genai 3.3.x, model gemini-3.8-flash pinned in config, structured output via response_json_schema (research 2026-11-14) | 2026-11-14 | researcher |
+| D-33 | Satellite basemap | Esri World Imagery display-only with attribution "Esri, Vantor, Earthstar Geographics, and the GIS User Community"; licence UNVERIFIED; ANCPI not usable | 2026-11-14 | researcher |
+| D-34 | Mapillary licence | derived data shown with Mapillary logo and link back; CC BY-SA imagery | 2026-11-14 | researcher |
+| LOCK | decisions frozen | LOCK | 2026-11-14 | human |
 
 ## Kit changes
+
+- 2026-11-14 kit change: project skills gridtrust-rules, gis-domain, trust-model, evidence-adapter, scenario-factory, map-ui; agent geo-qa; library: security-review, design-review, wiring-audit, agent-forge, security-auditor; playwright MCP on; bash_allow uv/make/npm/npx/pytest/ruff/curl/python3 -m; kit.json deadline, freeze 240, demo prep 90, commands, smoke, wiring

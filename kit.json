@@ -6,9 +6,9 @@
   "evolve": "auto",
   "targets": {},
   "commands": {
-    "lint": "",
-    "test": "",
-    "e2e": ""
+    "lint": "make lint",
+    "test": "make test",
+    "e2e": "make e2e"
   },
   "globs": {
     "tests": [],
@@ -21,22 +21,27 @@
   },
   "smoke": {
     "prepare": "",
-    "cmd": "",
+    "cmd": "make demo",
     "stop": "",
-    "ready_urls": [],
+    "ready_urls": [
+      "http://127.0.0.1:3001/api/health"
+    ],
     "checks": [],
     "timeout": 180
   },
   "wiring": {
     "ignore": [],
-    "entrypoints": []
+    "entrypoints": [
+      "backend/gridtrust/main.py",
+      "frontend/src/main.tsx"
+    ]
   },
   "session": {
     "max_context_tokens": 0
   },
   "hackathon": {
-    "deadline": "",
-    "freeze_before_min": 120,
-    "demo_prep_min": 60
+    "deadline": "2026-11-16T12:00+02:00",
+    "freeze_before_min": 240,
+    "demo_prep_min": 90
   }
 }
