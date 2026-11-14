@@ -18,3 +18,11 @@ __pycache__/
 .kit/stop-hook.json
 .claude/settings.local.json
 CLAUDE.local.md
+
+# GridTrust: real PPC data never goes into git
+data/raw/
+data/lake/
+*.duckdb
+frontend/dist/
+.venv/
+!.env.example
