@@ -12,9 +12,18 @@
         "geometry": {
           "type": "LineString",
           "coordinates": [
-            [26.1021, 44.4305],
-            [26.1026, 44.4312],
-            [26.1030, 44.4311]
+            [
+              26.1021,
+              44.4305
+            ],
+            [
+              26.1026,
+              44.4312
+            ],
+            [
+              26.103,
+              44.4311
+            ]
           ]
         },
         "properties": {
@@ -24,13 +33,164 @@
           }
         }
       },
-      "supporting": ["OBS-77", "OBS-81"],
+      "supporting": [
+        "OBS-77",
+        "OBS-81"
+      ],
       "contradicting": [],
       "confidence": 0.82,
       "lane": "desk",
       "status": "open",
       "impact_clients": 37
+    },
+    {
+      "id": "D-0101",
+      "kind": "missing_in_gis",
+      "asset_id": "DA-0045",
+      "asset_kind": "distribution_box",
+      "title": "Cutie de distribuție detectată, lipsă în GIS",
+      "zone_id": "Z-PTAB-7812",
+      "source_id": "mapillary",
+      "proposed_change": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            26.06575,
+            44.2808
+          ]
+        },
+        "properties": {
+          "diff": {
+            "kind": "distribution_box"
+          }
+        }
+      },
+      "supporting": [
+        "OBS-201"
+      ],
+      "contradicting": [],
+      "confidence": 0.78,
+      "lane": "desk",
+      "status": "open",
+      "impact_clients": 6
+    },
+    {
+      "id": "D-0102",
+      "kind": "ghost_in_gis",
+      "asset_id": "E-7812-GH1",
+      "asset_kind": "overhead_line",
+      "title": "Tronson LEA din GIS nevăzut pe teren",
+      "zone_id": "Z-PTAB-7812",
+      "source_id": "mapillary",
+      "proposed_change": {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              26.0632,
+              44.2792
+            ],
+            [
+              26.0641,
+              44.2797
+            ],
+            [
+              26.065,
+              44.2801
+            ]
+          ]
+        },
+        "properties": {
+          "diff": {
+            "geom": "not_observed"
+          }
+        }
+      },
+      "supporting": [
+        "OBS-201"
+      ],
+      "contradicting": [],
+      "confidence": 0.78,
+      "lane": "field",
+      "status": "open",
+      "impact_clients": 0
+    },
+    {
+      "id": "D-0103",
+      "kind": "moved",
+      "asset_id": "N-7812-P14",
+      "asset_kind": "pole",
+      "title": "Stâlp mutat față de poziția din GIS",
+      "zone_id": "Z-PTAB-7812",
+      "source_id": "mapillary",
+      "proposed_change": {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              26.0662,
+              44.2815
+            ],
+            [
+              26.06635,
+              44.28162
+            ]
+          ]
+        },
+        "properties": {
+          "diff": {
+            "geom": "moved",
+            "max_offset_m": 17.5
+          }
+        }
+      },
+      "supporting": [
+        "OBS-201"
+      ],
+      "contradicting": [],
+      "confidence": 0.78,
+      "lane": "desk",
+      "status": "open",
+      "impact_clients": 12
+    },
+    {
+      "id": "D-0104",
+      "kind": "attribute_mismatch",
+      "asset_id": "DA-0042",
+      "asset_kind": "pole",
+      "title": "Stâlp cu transformator, GIS fără PT",
+      "zone_id": "Z-PTAB-7812",
+      "source_id": "mapillary",
+      "proposed_change": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            26.0654,
+            44.2806
+          ]
+        },
+        "properties": {
+          "diff": {
+            "has_transformer": [
+              false,
+              true
+            ]
+          }
+        }
+      },
+      "supporting": [
+        "OBS-201"
+      ],
+      "contradicting": [],
+      "confidence": 0.78,
+      "lane": "desk",
+      "status": "open",
+      "impact_clients": 48
     }
   ],
-  "total": 1
+  "total": 5
 }

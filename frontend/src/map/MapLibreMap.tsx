@@ -12,22 +12,33 @@ import { registerAllMapIcons } from "./icons";
 import { setupZoneHeatmapLayer, toggleZoneHeatmap } from "./heatmap/ZoneHeatmap";
 import { setupGhostDiffLayer, updateGhostDiffFeature } from "../review/GhostDiffLayer";
 import { setupTraceLayer, updateTracePath } from "./trace/TraceLayer";
+import { setupRouteLayer, updateRouteLayer } from "./route/RouteLayer";
+import { setupDiffLayer, updateDiffLayer, COMPARE_KINDS } from "../upload/DiffLayer";
 import type {
   NetworkResponse,
   ZonesResponse,
   ProposedChangeFeature,
   TraceResponse,
+  DetectionsResponse,
+  RouteResponse,
+  Discrepancy,
 } from "../api/types";
+
+const NO_DIFFS: Discrepancy[] = [];
 
 interface MapLibreMapProps {
   basemap: BasemapMode;
   networkData: NetworkResponse | null;
   zonesData: ZonesResponse | null;
+  detectionsData?: DetectionsResponse | null;
   layerVisibility?: LayerVisibilityState;
   heatmapEnabled?: boolean;
   ghostDiffFeature?: ProposedChangeFeature | null;
   activeTrace?: TraceResponse | null;
-  onSelectAsset?: (id: string, type: "node" | "edge" | "client" | "zone") => void;
+  activeRoute?: RouteResponse | null;
+  diffDiscrepancies?: Discrepancy[];
+  diffVisibleKinds?: string[];
+  onSelectAsset?: (id: string, type?: "node" | "edge" | "client" | "zone" | "detected") => void;
   selectedAssetId?: string | null;
   center?: [number, number];
   zoom?: number;
@@ -37,13 +48,17 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
   basemap,
   networkData,
   zonesData,
+  detectionsData = null,
   layerVisibility = DEFAULT_LAYER_VISIBILITY,
   heatmapEnabled = true,
   ghostDiffFeature = null,
   activeTrace = null,
+  activeRoute = null,
+  diffDiscrepancies = NO_DIFFS,
+  diffVisibleKinds = COMPARE_KINDS,
   onSelectAsset,
   selectedAssetId,
-  center = [26.1025, 44.4308], // Bucharest coordinates near sample area
+  center = [26.06455, 44.28055],
   zoom = 15,
 }) => {
   const mapContainerRef = useRef<HTMLDivElement>(null);
@@ -51,24 +66,20 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
   const centerMarkerRef = useRef<maplibregl.Marker | null>(null);
   const onSelectAssetRef = useRef(onSelectAsset);
   onSelectAssetRef.current = onSelectAsset;
+  const diffRef = useRef({ items: diffDiscrepancies, kinds: diffVisibleKinds });
+  diffRef.current = { items: diffDiscrepancies, kinds: diffVisibleKinds };
 
   // Initialize Map
   useEffect(() => {
     if (!mapContainerRef.current) return;
-
-    const bounds: [[number, number], [number, number]] = [
-      [center[0] - 0.012, center[1] - 0.009],
-      [center[0] + 0.012, center[1] + 0.009],
-    ];
 
     const map = new maplibregl.Map({
       container: mapContainerRef.current,
       style: BASEMAP_STYLES[basemap],
       center,
       zoom,
-      minZoom: 13,
+      minZoom: 10,
       maxZoom: 19,
-      maxBounds: bounds,
       fadeDuration: 0,
       attributionControl: false,
       pitchWithRotate: false,
@@ -110,21 +121,28 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
       }
 
       if (networkData && zonesData) {
-        setupMapLayers(map, networkData, zonesData, layerVisibility);
+        setupMapLayers(map, networkData, zonesData, layerVisibility, detectionsData);
         setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.14 });
         setupGhostDiffLayer(map);
         setupTraceLayer(map);
+        setupRouteLayer(map);
+        setupDiffLayer(map);
+        updateDiffLayer(map, diffRef.current.items, diffRef.current.kinds);
         if (ghostDiffFeature) {
           updateGhostDiffFeature(map, ghostDiffFeature);
         }
         if (activeTrace) {
           updateTracePath(map, activeTrace);
         }
+        if (activeRoute) {
+          updateRouteLayer(map, activeRoute);
+        }
       }
     });
 
     // Interaction handlers (exclude zone polygon fills so they never intercept clicks on topology)
     const interactiveLayerIds = [
+      "gt-detections-symbol",
       "gt-nodes-substation",
       "gt-nodes-transformer-post",
       "gt-nodes-pole-transformer",
@@ -136,6 +154,9 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
       "gt-edges-drop",
       "gt-ghost-diff-line",
       "gt-trace-line",
+      "gt-diff-point",
+      "gt-diff-line",
+      "gt-diff-line-ghost",
     ];
 
     map.on("click", (e) => {
@@ -149,29 +170,30 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
 
       if (features.length > 0 && onSelectAssetRef.current) {
         const sorted = [...features].sort((a, b) => {
-          const aPriority = a.layer.id.includes("nodes")
-            ? 0
-            : a.layer.id.includes("clients")
-            ? 1
-            : 2;
-          const bPriority = b.layer.id.includes("nodes")
-            ? 0
-            : b.layer.id.includes("clients")
-            ? 1
-            : 2;
-          return aPriority - bPriority;
+          const priorityFor = (layerId: string) => {
+            if (layerId.includes("detections")) return 0;
+            if (layerId.includes("nodes")) return 1;
+            if (layerId.includes("clients")) return 2;
+            return 3;
+          };
+          return priorityFor(a.layer.id) - priorityFor(b.layer.id);
         });
 
         const feat = sorted[0];
         const props = feat.properties || {};
-        const id = props.id || props.code;
         const layerId = feat.layer.id;
+        const isDiff = layerId.startsWith("gt-diff");
+        const id = isDiff ? props.asset_id : props.id || props.code;
 
-        let type: "node" | "edge" | "client" | "zone" = "node";
-        if (layerId.includes("edges") || layerId.includes("ghost") || layerId.includes("trace")) {
+        let type: "node" | "edge" | "client" | "zone" | "detected" = "node";
+        if (layerId.includes("detections")) {
+          type = "detected";
+        } else if (layerId.includes("edges") || layerId.includes("ghost") || layerId.includes("trace")) {
           type = "edge";
         } else if (layerId.includes("clients")) {
           type = "client";
+        } else if (isDiff && feat.geometry.type !== "Point") {
+          type = "edge";
         }
 
         if (id) {
@@ -224,15 +246,21 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
       }
 
       if (networkData && zonesData) {
-        setupMapLayers(map, networkData, zonesData, layerVisibility);
+        setupMapLayers(map, networkData, zonesData, layerVisibility, detectionsData);
         setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.14 });
         setupGhostDiffLayer(map);
         setupTraceLayer(map);
+        setupRouteLayer(map);
+        setupDiffLayer(map);
+        updateDiffLayer(map, diffRef.current.items, diffRef.current.kinds);
         if (ghostDiffFeature) {
           updateGhostDiffFeature(map, ghostDiffFeature);
         }
         if (activeTrace) {
           updateTracePath(map, activeTrace);
+        }
+        if (activeRoute) {
+          updateRouteLayer(map, activeRoute);
         }
       }
     });
@@ -244,10 +272,10 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
     if (!map || !map.isStyleLoaded()) return;
 
     if (networkData && zonesData) {
-      setupMapLayers(map, networkData, zonesData, layerVisibility);
+      setupMapLayers(map, networkData, zonesData, layerVisibility, detectionsData);
       setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.14 });
     }
-  }, [networkData, zonesData]);
+  }, [networkData, zonesData, detectionsData]);
 
   // Update visibility on changes
   useEffect(() => {
@@ -281,16 +309,27 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
     updateTracePath(map, activeTrace);
   }, [activeTrace]);
 
-  // Update center, zoom, and maxBounds when search location changes
+  // Update Route Layer
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !map.isStyleLoaded()) return;
+
+    updateRouteLayer(map, activeRoute);
+  }, [activeRoute]);
+
+  // Update GIS vs detections diff layer
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !map.isStyleLoaded()) return;
+
+    updateDiffLayer(map, diffDiscrepancies, diffVisibleKinds);
+  }, [diffDiscrepancies, diffVisibleKinds]);
+
+  // Update center and zoom when search location changes
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
 
-    const bounds: [[number, number], [number, number]] = [
-      [center[0] - 0.012, center[1] - 0.009],
-      [center[0] + 0.012, center[1] + 0.009],
-    ];
-    map.setMaxBounds(bounds);
     map.easeTo({ center, zoom, duration: 300 });
     if (centerMarkerRef.current) {
       centerMarkerRef.current.setLngLat(center);

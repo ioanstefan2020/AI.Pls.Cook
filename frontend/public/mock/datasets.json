@@ -1,0 +1,23 @@
+{
+  "active": "ds-legacy-01",
+  "items": [
+    {
+      "dataset_id": "ds-legacy-01",
+      "name": "Legacy GIS (PTAB 7812)",
+      "role": "legacy",
+      "n_nodes": 269,
+      "n_edges": 276,
+      "uploaded_at": "2026-11-14T23:30:00Z",
+      "source_file": "legacy.geojson"
+    },
+    {
+      "dataset_id": "ds-observed-01",
+      "name": "As-Observed (Detecții Mapillary)",
+      "role": "observed",
+      "n_nodes": 212,
+      "n_edges": 0,
+      "uploaded_at": "2026-11-14T23:35:00Z",
+      "source_file": "observed.geojson"
+    }
+  ]
+}

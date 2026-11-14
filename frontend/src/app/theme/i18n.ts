@@ -32,6 +32,11 @@ export const TRANSLATIONS = {
     officialGis: "Stare GIS Oficială",
     proposedAi: "Propunere AI din Dovezi",
     close: "Închide",
+    uploadCompare: "Încarcă GIS",
+    noElementSelected: "Apasă pe un element de pe hartă sau din listă pentru a vedea detaliile.",
+    loadingAsset: "Se încarcă detaliile elementului...",
+    noImageryFound: "Nu există imagini Mapillary asociate acestui element.",
+    goThere: "Mergi acolo (Go there)",
   },
   en: {
     appTitle: "GridTrust",
@@ -64,6 +69,11 @@ export const TRANSLATIONS = {
     officialGis: "Official GIS State",
     proposedAi: "AI Proposal from Evidence",
     close: "Close",
+    uploadCompare: "Upload GIS",
+    noElementSelected: "Click an element on the map or list to view details.",
+    loadingAsset: "Loading asset details...",
+    noImageryFound: "No Mapillary imagery available for this asset.",
+    goThere: "Go there",
   },
 };
 
@@ -88,11 +98,23 @@ export function translateExplanation(text: string, lang: Language): string {
         "Neconcordanță topologică semnalată de contorul inteligent"
       );
     }
+    const detMatch = text.match(/detected in (\d+) images?, best score ([0-9.]+)/i);
+    if (detMatch) {
+      return `Detectat în ${detMatch[1]} imagini, scor maxim ${detMatch[2]}`;
+    }
+    const absentMatch = text.match(/(\d+) images? show no pole within (\d+)\s*m/i);
+    if (absentMatch) {
+      return `${absentMatch[1]} imagini nu arată niciun stâlp pe o rază de ${absentMatch[2]} m`;
+    }
     return text;
   }
   if (lang === "en") {
     if (text.includes("Ordinul de lucru") && text.includes("WO-2291")) {
       return "Work order WO-2291 says the cable was moved";
+    }
+    const roDetMatch = text.match(/Detectat în (\d+) imagini, scor maxim ([0-9.]+)/i);
+    if (roDetMatch) {
+      return `detected in ${roDetMatch[1]} images, best score ${roDetMatch[2]}`;
     }
   }
   return text;

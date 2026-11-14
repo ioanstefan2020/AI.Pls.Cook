@@ -217,4 +217,117 @@ describe("AssetDetailPanel (R-022, R-038, R-044)", () => {
       screen.getByText(/Ordinul de lucru WO-2291 arată că acest cablu a fost relocat în teren/i)
     ).toBeInTheDocument();
   });
+
+  it("R-p1-011 / T-61: renders all attributes including raw file fields (attrs.raw), TechSpec, provenance, detected_asset metadata, and decisions/history", () => {
+    const richDetail: AssetDetailResponse = {
+      ...mockDetail,
+      asset: {
+        ...mockDetail.asset,
+        attrs: {
+          material: "Beton",
+          raw: {
+            "Plecare JT": "F-01",
+            "Secțiune": "150 mm2",
+          },
+        },
+      },
+      detected_asset: {
+        id: "DA-0001",
+        kind: "pole",
+        has_transformer: true,
+        sigma_m: 1.8,
+        score: 0.84,
+        n_images: 3,
+        method: "triangulated",
+        detections: ["DET-1", "DET-2"],
+        images: ["mly:1234567890"],
+        first_seen: "2024-06-01",
+        last_seen: "2025-08-14",
+        matched_asset_id: "E-0451",
+      },
+      discrepancies: [
+        {
+          id: "DISC-01",
+          kind: "moved",
+          asset_id: "E-0451",
+          proposed_change: {
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [26.06512, 44.28051] },
+          },
+          supporting: ["OBS-77"],
+          contradicting: [],
+          confidence: 0.89,
+          lane: "desk",
+          status: "open",
+          impact_clients: 12,
+        },
+      ],
+      decisions: [
+        {
+          id: "DEC-101",
+          discrepancy_id: "DISC-01",
+          actor: "ing. Ionescu",
+          role: "reviewer",
+          outcome: "approve",
+          method: "desk",
+          note: "Confirmat pe baza ortofotoplanului și Mapillary",
+          ts: "2025-08-15T11:20:00Z",
+          prev_hash: "0000aaaa",
+          hash: "9f8e7d6c5b4a3210",
+        },
+      ],
+    };
+
+    render(
+      <AssetDetailPanel
+        detail={richDetail}
+        onClose={vi.fn()}
+        viewerSlot={<div data-testid="viewer-slot">Viewer Content</div>}
+        routeSlot={<div data-testid="route-slot">Route Content</div>}
+      />
+    );
+
+    // Trust coverage & last verified
+    expect(screen.getByText(/Acoperire surse: 3/i)).toBeInTheDocument();
+    expect(screen.getByText(/2025-01-12/i)).toBeInTheDocument();
+
+    // Provenance badges on explanations
+    expect(screen.getAllByText(/work_orders_pdf_llm_synthetic/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/-28 pt/i)).toBeInTheDocument();
+    expect(screen.getByText(/\+12 pt/i)).toBeInTheDocument();
+
+    // TechSpec fields
+    expect(screen.getAllByText(/TS-88812/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/NA2XY 4x150/i)).toBeInTheDocument();
+    expect(screen.getByText(/150 mm²/i)).toBeInTheDocument();
+
+    // Detected asset metadata
+    expect(screen.getByText(/triangulated/i)).toBeInTheDocument();
+    expect(screen.getByText(/±1\.8 m/i)).toBeInTheDocument();
+    expect(screen.getByText(/84%/i)).toBeInTheDocument();
+    expect(screen.getByText(/Transformator pe stâlp: Da/i)).toBeInTheDocument();
+
+    // Attributes & Raw GIS fields
+    expect(screen.getByText("Beton")).toBeInTheDocument();
+    expect(screen.getByText("Plecare JT")).toBeInTheDocument();
+    expect(screen.getByText("F-01")).toBeInTheDocument();
+    expect(screen.getByText("Secțiune")).toBeInTheDocument();
+    expect(screen.getByText("150 mm2")).toBeInTheDocument();
+
+    // Observations (including refuted with line-through), discrepancies, and decisions
+    expect(screen.getAllByText(/OBS-77/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/docs\/wo\/WO-2025-019\.pdf/i)).toBeInTheDocument();
+    const refutedObs = screen.getByText(/Segment infirmat de verificarea la fața locului/i);
+    expect(refutedObs.closest("[data-status='refuted']") || refutedObs).toHaveClass("line-through");
+
+    expect(screen.getByText(/DISC-01/i)).toBeInTheDocument();
+    expect(screen.getByText(/DEC-101/i)).toBeInTheDocument();
+    expect(screen.getByText(/ing\. Ionescu/i)).toBeInTheDocument();
+    expect(screen.getByText(/Confirmat pe baza ortofotoplanului și Mapillary/i)).toBeInTheDocument();
+    expect(screen.getByText(/9f8e7d6c/i)).toBeInTheDocument();
+
+    // Optional slots
+    expect(screen.getByTestId("viewer-slot")).toBeInTheDocument();
+    expect(screen.getByTestId("route-slot")).toBeInTheDocument();
+  });
 });

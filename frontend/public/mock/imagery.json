@@ -1,0 +1,31 @@
+{
+  "image": {
+    "id": "mly:1234567890",
+    "source": "mapillary",
+    "captured_at": "2025-08-14T09:12:00Z",
+    "lon": 26.06512,
+    "lat": 44.28051,
+    "compass_deg": 83.4,
+    "camera_type": "perspective",
+    "hfov_deg": 72.5,
+    "width": 1024,
+    "height": 768,
+    "thumb_path": "data/lake/bronze/imagery/mapillary/thumbs/mly:1234567890.jpg",
+    "sequence_id": "seq-abc",
+    "licence": "CC BY-SA 4.0",
+    "attribution": "Mapillary contributors",
+    "link": "https://www.mapillary.com/app/?pKey=1234567890"
+  },
+  "detections": [
+    {
+      "id": "det:mly:1234567890:0",
+      "image_id": "mly:1234567890",
+      "label": "utility_pole",
+      "score": 0.82,
+      "bbox_px": [512, 140, 548, 700],
+      "detector": "IDEA-Research/grounding-dino-tiny",
+      "bearing_deg": 86.1
+    }
+  ],
+  "thumb_url": "/api/imagery/mly:1234567890.jpg"
+}

@@ -1,0 +1,18 @@
+{
+  "data_mode": "real",
+  "area": {
+    "name": "PTAB 7812",
+    "bbox": [26.0597, 44.2753, 26.0694, 44.2858]
+  },
+  "maps_embed_key": null,
+  "mapillary_enabled": true,
+  "street_view_mode": "link",
+  "depot": {
+    "lon": 26.0651,
+    "lat": 44.2807
+  },
+  "keys": {
+    "mapillary_token_set": true,
+    "google_maps_key_set": false
+  }
+}

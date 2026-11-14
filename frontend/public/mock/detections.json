@@ -1,0 +1,115 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.06540, 44.28060]
+      },
+      "properties": {
+        "id": "DA-0042",
+        "kind": "pole",
+        "has_transformer": true,
+        "geom_m": [583120.4, 301845.2],
+        "sigma_m": 2.8,
+        "score": 0.82,
+        "n_images": 4,
+        "method": "triangulated",
+        "detections": ["det:mly:1234567890:0", "det:mly:1234567999:1"],
+        "images": ["mly:1234567890", "mly:1234567999"],
+        "first_seen": "2024-05-02",
+        "last_seen": "2025-08-14",
+        "matched_asset_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.06512, 44.28051]
+      },
+      "properties": {
+        "id": "DA-0043",
+        "kind": "pole",
+        "has_transformer": false,
+        "geom_m": [583098.1, 301835.4],
+        "sigma_m": 3.1,
+        "score": 0.88,
+        "n_images": 3,
+        "method": "triangulated",
+        "detections": ["det:mly:1234567890:1", "det:mly:1234567901:0"],
+        "images": ["mly:1234567890", "mly:1234567901"],
+        "first_seen": "2024-06-11",
+        "last_seen": "2025-08-14",
+        "matched_asset_id": "N-S-0123"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.06485, 44.28035]
+      },
+      "properties": {
+        "id": "DA-0044",
+        "kind": "street_light",
+        "has_transformer": false,
+        "geom_m": [583076.5, 301817.9],
+        "sigma_m": 3.5,
+        "score": 0.79,
+        "n_images": 2,
+        "method": "triangulated",
+        "detections": ["det:mly:1234567901:1"],
+        "images": ["mly:1234567901"],
+        "first_seen": "2024-07-19",
+        "last_seen": "2025-08-14",
+        "matched_asset_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.06575, 44.28080]
+      },
+      "properties": {
+        "id": "DA-0045",
+        "kind": "distribution_box",
+        "has_transformer": false,
+        "geom_m": [583148.2, 301867.1],
+        "sigma_m": 4.2,
+        "score": 0.75,
+        "n_images": 2,
+        "method": "mapillary_feature",
+        "detections": ["det:mly:1234567999:0"],
+        "images": ["mly:1234567999"],
+        "first_seen": "2024-05-02",
+        "last_seen": "2025-08-14",
+        "matched_asset_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [26.1023, 44.4306]
+      },
+      "properties": {
+        "id": "DA-0046",
+        "kind": "pole",
+        "has_transformer": false,
+        "geom_m": [585139.0, 328468.0],
+        "sigma_m": 2.9,
+        "score": 0.84,
+        "n_images": 3,
+        "method": "triangulated",
+        "detections": ["det:mly:1234567890:0"],
+        "images": ["mly:1234567890"],
+        "first_seen": "2024-09-10",
+        "last_seen": "2025-08-14",
+        "matched_asset_id": null
+      }
+    }
+  ]
+}
