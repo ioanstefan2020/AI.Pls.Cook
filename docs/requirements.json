@@ -1955,14 +1955,18 @@
         "coverage"
       ],
       "umbrella": false,
-      "status": "claimed",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest -o addopts='' -q -p no:warnings tests/api_network/test_config.py tests/gis/test_coverage.py",
+        "probe": "test_config asserts the Mapillary token never appears in /api/config; live make coverage 2026-11-15 with the real token: PTAB 7812 2396 images, 212 poles, 132 street lights (= D-51); live /api/config probe on a running server",
+        "verified_at": "2026-11-14T22:53:41+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.9,
+        "commit": "557a0ea",
+        "output_sha": "9a697e9a44"
       },
       "history": [
         {
@@ -1976,6 +1980,12 @@
           "status": "claimed",
           "by": "agent",
           "note": "/api/config REAL (live probe + tests/api_network/test_config.py); make coverage unit-tested on synthetic tiles; live run pending MAPILLARY_TOKEN in this clone's .env (earlier manual run = D-51)"
+        },
+        {
+          "ts": "2026-11-14T22:53:41+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest -o addopts='' -q -p no:warnings tests/api_network/test_config.py tests/gis/test_coverage.py"
         }
       ]
     },
