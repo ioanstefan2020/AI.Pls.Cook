@@ -4,6 +4,7 @@ Trust comes from TrustProvider (contracts/evidence.py); evidence lists from grid
 from __future__ import annotations
 
 import logging
+import math
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query
@@ -34,7 +35,7 @@ def _bbox(raw: str | None) -> tuple[float, float, float, float] | None:
         a, b, c, d = (float(x) for x in raw.split(","))
     except ValueError as exc:
         raise HTTPException(422, "bbox must be minx,miny,maxx,maxy") from exc
-    if not (a <= c and b <= d):  # also false for NaN
+    if not all(math.isfinite(v) for v in (a, b, c, d)) or not (a <= c and b <= d):
         raise HTTPException(422, "bbox must be minx,miny,maxx,maxy with min <= max")
     return a, b, c, d
 
@@ -44,8 +45,12 @@ def _in_bbox(geom: dict | None, bb: tuple[float, float, float, float] | None) ->
         return True
     if not geom:
         return False
-    coords = [geom["coordinates"]] if geom["type"] == "Point" else geom.get("coordinates", [])
-    return any(bb[0] <= c[0] <= bb[2] and bb[1] <= c[1] <= bb[3] for c in coords)
+    try:
+        from shapely.geometry import box, shape
+
+        return shape(geom).intersects(box(*bb))  # any geometry type; catches lines that cross the bbox
+    except Exception:  # noqa: BLE001 - a broken geometry is just not in the bbox
+        return False
 
 
 def _feature(geom: dict | None, props: dict[str, Any]) -> dict[str, Any]:
@@ -87,7 +92,21 @@ def asset(asset_id: str) -> dict[str, Any]:
     m = get_network()
     a = m.get(asset_id)
     if a is None:
-        raise HTTPException(404, f"unknown asset {asset_id}")
+        client = next((c for c in m.clients() if c.code == asset_id), None)
+        if client is None:
+            raise HTTPException(404, f"unknown asset {asset_id}")
+        ev = evidence_for(asset_id)
+        t = get_trust_provider().trust_for([asset_id]).get(asset_id)
+        return {
+            "asset": client.model_dump(),
+            "asset_type": "client",
+            "techspec": None,
+            "trust": t.model_dump() if t else None,
+            "observations": ev["observations"],
+            "decisions": ev["decisions"],
+            "discrepancies": ev["discrepancies"],
+            **_imagery(asset_id, client.geom),
+        }
     is_edge = isinstance(a, Edge)
     spec = m.techspecs().get(a.spec_code) if is_edge and a.spec_code else None
     t = get_trust_provider().trust_for([asset_id]).get(asset_id)
