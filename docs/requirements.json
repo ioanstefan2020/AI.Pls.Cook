@@ -1992,7 +1992,7 @@
         "gis_upload"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "claimed",
       "evidence": {
         "class": "UNTESTED",
         "check": "",
@@ -2007,6 +2007,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T22:04:43+00:00",
+          "status": "claimed",
+          "by": "agent",
+          "note": "gisio/parse.py+datasets.py, api/gis; tests/gis/test_r_p1_002_gis_upload.py (8); live check on :3902"
         }
       ]
     },
@@ -2179,7 +2185,7 @@
         "osrm"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "claimed",
       "evidence": {
         "class": "UNTESTED",
         "check": "",
@@ -2194,6 +2200,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T22:01:06+00:00",
+          "status": "claimed",
+          "by": "agent",
+          "note": "T-53 backend: GET /api/route/{id}, tests/routing/test_r_p1_008_routing.py 16 passed (mocked HTTP); live OSRM ok, live Overpass unreachable (502/timeouts) so real access point UNTESTED; UI part T-63 open"
         }
       ]
     },
@@ -2202,8 +2214,7 @@
       "text": "Clicking an asset gives its detection photos with boxes and the Street View camera position and heading",
       "source": "ROUND2 H1",
       "tasks": [
-        "T-55",
-        "T-62"
+        "T-55"
       ],
       "keywords": [
         "imagery_api",
@@ -2211,7 +2222,7 @@
         "bbox"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "in-progress",
       "evidence": {
         "class": "UNTESTED",
         "check": "",
@@ -2226,6 +2237,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T22:03:24+00:00",
+          "status": "in-progress",
+          "by": "agent",
+          "note": "T-55 pre-build: imagery/detections endpoints + imagery_for_asset helpers done (backend/gridtrust/api/imagery); /api/assets wiring pending in api/network"
         }
       ]
     },
