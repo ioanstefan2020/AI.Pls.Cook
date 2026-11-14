@@ -33,7 +33,16 @@ Presenter: H1 drives the laptop; H3 holds the phone for step 5. Browser at `http
 Discrepancy ids (D-00xx) come from a fresh `make demo-data` with seed 42; re-check them after any engine or scenario change (filter by asset E-0451 / source mapillary if they shift).
 Do not say "meters report 14 clients vs GIS 11" unless T-24 meter output shows it for that zone.
 
-Fallback if something breaks: switch `DATA_MODE=fixture` (mini town), `LLM_MODE=replay` is always on, recorded video (I-4).
+## Fallback checklist (I-4)
+| failure | what to do | checked |
+|---|---|---|
+| no internet at the venue | `LLM_MODE=replay` is the default (no LLM call on the demo path); basemap tiles need the network: switch the basemap to "Neutru" (no tiles) | replay: yes; offline basemap: TODO p5 V-4 |
+| Docker not running | start Docker Desktop / `sudo systemctl start docker`, then `make demo-data && make demo` | TODO rehearse |
+| port 3001 or 54001 busy | `PORT=3002 make demo-data && PORT=3002 make demo` (DB moves to 54002 with it) | yes (ran on 3096-3098) |
+| real KMZ missing on the demo laptop | nothing to do: DATA_MODE falls back to the fixture town (the scripted cases live there) | yes |
+| a rehearsal left decisions in the DB | `make demo-data` again (resets the demo database) | yes |
+| everything is broken | play the recorded video (record at demo prep, Mon 10:30: the 60-s path on `make demo`) | TODO record |
+
 
 ## Known gaps (updated at each wave end)
 - Wave 0: skeleton, contracts and mocks landed.

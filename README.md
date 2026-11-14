@@ -9,14 +9,16 @@ PPC AI hackathon, Challenge 2: "A digital model of the grid that updates itself 
 Prerequisites: Python 3.12 via [uv](https://docs.astral.sh/uv/), Node 20+ with npm, Docker (PostgreSQL + PostGIS run in a container), GNU make.
 
 ```bash
-cp .env.example .env        # TODO verify: fill keys only if you want live LLM / Mapillary
-make setup                  # TODO verify: uv sync + npm install
-make demo-data && make demo # TODO verify (T-17): builds the demo state, serves UI + API on $PORT
+cp .env.example .env        # keys are optional (live LLM / Mapillary only)
+make setup                  # uv sync + npm install
+make demo-data && make demo # Postgres in Docker, demo state, then UI + API on $PORT
 ```
 
 Then open http://127.0.0.1:3001 (the port is `$PORT`; each team clone gets its own via `python3 tools/team.py port`).
 
-Developer loop (verified 2026-11-14):
+Verified from a clean clone of `dev` on 2026-11-14 (setup + demo-data in about 7 s with warm caches, plus the first `docker pull postgis/postgis:16-3.4`).
+
+Developer loop:
 
 | command | what it does |
 |---|---|
@@ -24,9 +26,10 @@ Developer loop (verified 2026-11-14):
 | `make test` | backend pytest + frontend vitest |
 | `make lint` | ruff check + ruff format --check + `tsc --noEmit` |
 | `make demo` | builds the frontend and serves it together with `/api` in one process on `$PORT` |
-| `make db` | starts PostgreSQL + PostGIS in Docker on `127.0.0.1:$DB_PORT` and migrates (TODO verify, T-20) |
-| `make eval` | precision/recall per discrepancy kind on injected changes, trust AUC (TODO verify, T-42) |
-| `make e2e` | Playwright run of the demo path (TODO verify, p5) |
+| `make db` | starts PostgreSQL + PostGIS in Docker on `127.0.0.1:$DB_PORT` and migrates |
+| `make demo-data` | resets the demo database, builds network, scenario, synthetic evidence, runs the engine |
+| `make eval` | precision/recall per discrepancy kind on injected changes (3 seeds), trust AUC, learned vs default reliability |
+| `make e2e` | Playwright run of the demo path (p5; TODO verify on H1's machine) |
 
 Health check: `curl -s http://127.0.0.1:3001/api/health` returns `{"status":"ok","db":...,"data_mode":...,"llm_mode":"replay"}`.
 
