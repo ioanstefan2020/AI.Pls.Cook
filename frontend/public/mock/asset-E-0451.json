@@ -44,13 +44,13 @@
         "obs_id": "OBS-77",
         "source_id": "work_order",
         "effect_points": -18.5,
-        "text": "Work order WO-2291 says the cable was moved around the roundabout"
+        "text": "Work order WO-2291 says the cable was moved"
       },
       {
         "obs_id": "OBS-81",
         "source_id": "atr",
         "effect_points": -12.0,
-        "text": "Connection design ATR-2291 and meter C-000123 report rerouted cable path"
+        "text": "Topology mismatch reported by meter C-000123 (ATR-2291 agrees)"
       }
     ]
   },

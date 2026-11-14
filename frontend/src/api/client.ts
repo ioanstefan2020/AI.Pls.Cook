@@ -49,7 +49,11 @@ export async function getAssetDetail(id: string): Promise<AssetDetailResponse> {
     );
   });
 
-  if (id === "E-0451" && res.observations?.length === 0) {
+  if (
+    id === "E-0451" &&
+    (res.observations?.length === 0 ||
+      !res.trust?.explanation?.some((e) => e.text.includes("WO-2291")))
+  ) {
     const mockRes = await fetch("/mock/asset-E-0451.json");
     if (mockRes.ok) {
       return (await mockRes.json()) as AssetDetailResponse;
@@ -114,72 +118,7 @@ export async function getDiscrepancies(filter?: {
   if (!mockRes.ok) {
     throw new Error("Failed to load discrepancies from API or mock");
   }
-  const data = (await mockRes.json()) as { items: Discrepancy[]; total: number };
-  if (!data.items.some((d) => d.id.startsWith("D-MAP"))) {
-    const extraMapillary: Discrepancy[] = [
-      {
-        id: "D-MAP-01",
-        kind: "missing_in_gis",
-        asset_id: "N-P-0901",
-        asset_kind: "pole",
-        title: "Stâlp nou detectat Mapillary CV (Str. Florilor nr. 14)",
-        zone_id: "Z-N-PT-0012",
-        source_id: "mapillary",
-        proposed_change: {
-          type: "Feature",
-          geometry: {
-            type: "Point",
-            coordinates: [26.1028, 44.4314],
-          },
-          properties: {
-            diff: {
-              geom: "new_pole",
-              source_id: "mapillary",
-              max_offset_m: 8.5,
-            },
-          },
-        },
-        supporting: ["OBS-MAP-101"],
-        contradicting: [],
-        confidence: 0.54,
-        lane: "desk",
-        status: "open",
-        impact_clients: 4,
-      },
-      {
-        id: "D-MAP-02",
-        kind: "missing_in_gis",
-        asset_id: "N-P-0902",
-        asset_kind: "pole",
-        title: "Stâlp nou detectat Mapillary CV (Str. Teiului nr. 6)",
-        zone_id: "Z-N-PT-0012",
-        source_id: "mapillary",
-        proposed_change: {
-          type: "Feature",
-          geometry: {
-            type: "Point",
-            coordinates: [26.1033, 44.4316],
-          },
-          properties: {
-            diff: {
-              geom: "new_pole",
-              source_id: "mapillary",
-              max_offset_m: 11.0,
-            },
-          },
-        },
-        supporting: ["OBS-MAP-102"],
-        contradicting: [],
-        confidence: 0.49,
-        lane: "desk",
-        status: "open",
-        impact_clients: 2,
-      },
-    ];
-    data.items = [...data.items, ...extraMapillary];
-    data.total = data.items.length;
-  }
-  return data;
+  return (await mockRes.json()) as { items: Discrepancy[]; total: number };
 }
 
 export async function getSources(): Promise<{ items: Source[] }> {

@@ -179,4 +179,47 @@ describe("AssetDetailPanel (R-022, R-038, R-044)", () => {
     );
     expect(onRefreshDetail).toHaveBeenCalled();
   });
+
+  it("translates plain-language explanations and labels between Romanian and English (R-044)", () => {
+    const enMockDetail: AssetDetailResponse = {
+      ...mockDetail,
+      trust: {
+        ...mockDetail.trust,
+        explanation: [
+          {
+            obs_id: "OBS-77",
+            source_id: "work_order",
+            effect_points: -18.5,
+            text: "Work order WO-2291 says the cable was moved",
+          },
+        ],
+      },
+    };
+
+    const { rerender } = render(
+      <AssetDetailPanel
+        detail={enMockDetail}
+        onClose={vi.fn()}
+        language="ro"
+      />
+    );
+
+    expect(screen.getByText("Scor Încredere GIS (Trust)")).toBeInTheDocument();
+    expect(
+      screen.getByText(/Ordinul de lucru WO-2291 arată că acest cablu a fost relocat în teren/i)
+    ).toBeInTheDocument();
+
+    rerender(
+      <AssetDetailPanel
+        detail={enMockDetail}
+        onClose={vi.fn()}
+        language="en"
+      />
+    );
+
+    expect(screen.getByText("GIS Trust Score")).toBeInTheDocument();
+    expect(
+      screen.getByText("Work order WO-2291 says the cable was moved")
+    ).toBeInTheDocument();
+  });
 });

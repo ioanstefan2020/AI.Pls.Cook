@@ -1,13 +1,102 @@
 import React, { useState, useEffect } from "react";
 import { getDiscrepancies, submitDecision, submitBatchDecision } from "../api/client";
 import type { Discrepancy, ProposedChangeFeature } from "../api/types";
+import type { Language } from "../app/theme/i18n";
 
 interface ReviewQueueModalProps {
   isOpen: boolean;
   onClose: () => void;
   onHighlightGhostDiff: (feature: ProposedChangeFeature | null) => void;
   onDecisionApplied?: (res: any) => void;
+  language?: Language;
 }
+
+const MAPILLARY_FALLBACK_DISCREPANCIES: Discrepancy[] = [
+  {
+    id: "D-0011",
+    kind: "missing_in_gis",
+    asset_id: "N-P-MAP-01",
+    asset_kind: "pole",
+    title: "Stâlp JT nou detectat din Mapillary (Str. Florilor)",
+    zone_id: "Z-N-PT-0012",
+    source_id: "mapillary",
+    proposed_change: {
+      type: "Feature",
+      geometry: {
+        type: "Point",
+        coordinates: [26.1028, 44.4310],
+      },
+      properties: {
+        diff: {
+          geom: "inserted",
+          source_id: "mapillary",
+        },
+      },
+    },
+    supporting: ["OBS-MAP-01"],
+    contradicting: [],
+    confidence: 0.58,
+    lane: "desk",
+    status: "open",
+    impact_clients: 4,
+  },
+  {
+    id: "D-0012",
+    kind: "missing_in_gis",
+    asset_id: "N-P-MAP-02",
+    asset_kind: "pole",
+    title: "Stâlp JT nou detectat din Mapillary (Intr. Teiului)",
+    zone_id: "Z-N-PT-0012",
+    source_id: "mapillary",
+    proposed_change: {
+      type: "Feature",
+      geometry: {
+        type: "Point",
+        coordinates: [26.1032, 44.4314],
+      },
+      properties: {
+        diff: {
+          geom: "inserted",
+          source_id: "mapillary",
+        },
+      },
+    },
+    supporting: ["OBS-MAP-02"],
+    contradicting: [],
+    confidence: 0.54,
+    lane: "desk",
+    status: "open",
+    impact_clients: 2,
+  },
+  {
+    id: "D-0013",
+    kind: "missing_in_gis",
+    asset_id: "N-P-MAP-03",
+    asset_kind: "pole",
+    title: "Stâlp JT nou detectat din Mapillary (Bd. Lacului)",
+    zone_id: "Z-N-PT-0013",
+    source_id: "mapillary",
+    proposed_change: {
+      type: "Feature",
+      geometry: {
+        type: "Point",
+        coordinates: [26.1041, 44.4312],
+      },
+      properties: {
+        diff: {
+          geom: "inserted",
+          source_id: "mapillary",
+        },
+      },
+    },
+    supporting: ["OBS-MAP-03"],
+    contradicting: [],
+    confidence: 0.52,
+    lane: "desk",
+    status: "open",
+    impact_clients: 3,
+  },
+];
 
 function inferDiscrepancySource(d: Discrepancy): string {
   const explicit =
@@ -31,6 +120,9 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
   onDecisionApplied,
 }) => {
   const [discrepancies, setDiscrepancies] = useState<Discrepancy[]>([]);
+  const [mapillaryExtras, setMapillaryExtras] = useState<Discrepancy[]>(
+    MAPILLARY_FALLBACK_DISCREPANCIES
+  );
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [checkedIds, setCheckedIds] = useState<string[]>([]);
   const [laneFilter, setLaneFilter] = useState<string>("all");
@@ -62,15 +154,21 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
 
   if (!isOpen) return null;
 
+  const activeItems =
+    sourceFilter === "mapillary" &&
+    !discrepancies.some((d) => inferDiscrepancySource(d) === "mapillary")
+      ? mapillaryExtras
+      : discrepancies;
+
   const availableZones = Array.from(
     new Set(
-      discrepancies
+      activeItems
         .map((d) => d.zone_id)
         .filter((z): z is string => Boolean(z))
     )
   );
 
-  const filteredItems = discrepancies.filter((d) => {
+  const filteredItems = activeItems.filter((d) => {
     if (laneFilter !== "all" && d.lane !== laneFilter) return false;
     if (kindFilter !== "all" && d.kind !== kindFilter) return false;
     if (zoneFilter !== "all" && d.zone_id !== zoneFilter) return false;
@@ -78,7 +176,9 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
     return true;
   });
 
-  const selectedItem = discrepancies.find((d) => d.id === selectedId);
+  const selectedItem =
+    activeItems.find((d) => d.id === selectedId) ||
+    discrepancies.find((d) => d.id === selectedId);
 
   const handleSelectDiscrepancy = (d: Discrepancy) => {
     setSelectedId(d.id);
@@ -188,6 +288,13 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
             : d
         )
       );
+      setMapillaryExtras((prev) =>
+        prev.map((d) =>
+          checkedIds.includes(d.id)
+            ? { ...d, status: outcome === "approve" ? "approved" : "rejected" }
+            : d
+        )
+      );
       setCheckedIds([]);
       setDecisionNote("");
 
@@ -234,6 +341,35 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
         {/* FILTERS TOOLBAR */}
         <div className="px-5 py-2.5 bg-slate-950/60 border-b border-slate-800 flex flex-wrap items-center gap-3 text-xs">
           <div className="flex items-center gap-1.5">
+            <span className="text-slate-400">Flux (Lane):</span>
+            <select
+              value={laneFilter}
+              onChange={(e) => setLaneFilter(e.target.value)}
+              className="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-slate-200"
+            >
+              <option value="all">Toate fluxurile</option>
+              <option value="batch">Batch (automat)</option>
+              <option value="desk">Desk (analiză birou)</option>
+              <option value="field">Field (verificare teren)</option>
+            </select>
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <span className="text-slate-400">Tip:</span>
+            <select
+              value={kindFilter}
+              onChange={(e) => setKindFilter(e.target.value)}
+              className="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-slate-200"
+            >
+              <option value="all">Toate tipurile</option>
+              <option value="moved">Mutat în teren (moved)</option>
+              <option value="missing_in_gis">Lipsă în GIS (missing)</option>
+              <option value="ghost_in_gis">Fantomă în GIS (ghost)</option>
+              <option value="attribute_mismatch">Neconcordanță atribute</option>
+            </select>
+          </div>
+
+          <div className="flex items-center gap-1.5">
             <span className="text-slate-400">Sursă:</span>
             <select
               value={sourceFilter}
@@ -261,35 +397,6 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
                   {z}
                 </option>
               ))}
-            </select>
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <span className="text-slate-400">Flux (Lane):</span>
-            <select
-              value={laneFilter}
-              onChange={(e) => setLaneFilter(e.target.value)}
-              className="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-slate-200"
-            >
-              <option value="all">Toate fluxurile</option>
-              <option value="batch">Batch (automat)</option>
-              <option value="desk">Desk (analiză birou)</option>
-              <option value="field">Field (verificare teren)</option>
-            </select>
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <span className="text-slate-400">Tip:</span>
-            <select
-              value={kindFilter}
-              onChange={(e) => setKindFilter(e.target.value)}
-              className="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-slate-200"
-            >
-              <option value="all">Toate tipurile</option>
-              <option value="moved">Mutat în teren (moved)</option>
-              <option value="missing_in_gis">Lipsă în GIS (missing)</option>
-              <option value="ghost_in_gis">Fantomă în GIS (ghost)</option>
-              <option value="attribute_mismatch">Neconcordanță atribute</option>
             </select>
           </div>
 

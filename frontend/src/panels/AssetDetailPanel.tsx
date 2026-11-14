@@ -1,6 +1,11 @@
 import React, { useState } from "react";
 import type { AssetDetailResponse } from "../api/types";
 import { VerifyButtons } from "./verify/VerifyButtons";
+import {
+  Language,
+  getTranslation,
+  translateExplanation,
+} from "../app/theme/i18n";
 
 const SYNTHETIC_SOURCES = new Set([
   "field_crew",
@@ -19,6 +24,7 @@ interface AssetDetailPanelProps {
   onRequestTrace?: (assetId: string) => void;
   onLocateOnMap?: (coords: [number, number]) => void;
   onRefreshDetail?: () => void;
+  language?: Language;
 }
 
 export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
@@ -26,6 +32,7 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
   onClose,
   onRequestTrace,
   onRefreshDetail,
+  language = "ro",
 }) => {
   const [tab, setTab] = useState<"overview" | "evidence" | "discrepancies" | "attributes">("overview");
   const { asset, asset_type, techspec, trust, observations, decisions, discrepancies } = detail;
@@ -117,7 +124,7 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
                 : "border-transparent text-slate-400 hover:text-slate-200"
             }`}
           >
-            Încredere &amp; Spec
+            {language === "en" ? "Trust & Spec" : "Încredere & Spec"}
           </button>
           <button
             onClick={() => setTab("evidence")}
@@ -127,7 +134,7 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
                 : "border-transparent text-slate-400 hover:text-slate-200"
             }`}
           >
-            <span>Dovezi</span>
+            <span>{language === "en" ? "Evidence" : "Dovezi"}</span>
             <span className="text-[10px] px-1 rounded-full bg-slate-800 text-slate-300">
               {observations.length}
             </span>
@@ -140,7 +147,7 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
                 : "border-transparent text-slate-400 hover:text-slate-200"
             }`}
           >
-            <span>Discrepanțe</span>
+            <span>{language === "en" ? "Discrepancies" : "Discrepanțe"}</span>
             {discrepancies.length > 0 && (
               <span className="text-[10px] px-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
                 {discrepancies.length}
@@ -155,7 +162,7 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
                 : "border-transparent text-slate-400 hover:text-slate-200"
             }`}
           >
-            Atribute
+            {language === "en" ? "Attributes" : "Atribute"}
           </button>
         </div>
 
@@ -166,7 +173,7 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
             <div className="p-3.5 bg-slate-950/80 rounded-xl border border-slate-800 space-y-2.5">
               <div className="flex justify-between items-center">
                 <span className="text-xs font-semibold text-slate-200">
-                  Scor Încredere GIS (Trust)
+                  {getTranslation(language, "trustScore")}
                 </span>
                 <span
                   className={`text-xs px-2.5 py-0.5 rounded-full font-bold uppercase border ${bandBgColor}`}
@@ -182,7 +189,9 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
               </div>
               <div className="flex justify-between items-center text-[11px] text-slate-400 pt-1">
                 <span>
-                  Dovezi independente:{" "}
+                  {language === "en"
+                    ? `${getTranslation(language, "verifiedEvidence")}: `
+                    : "Dovezi independente: "}
                   <strong className="text-slate-200">{trust.coverage}</strong>
                 </span>
                 {trust.last_verified && <span>Verificat: {trust.last_verified}</span>}
@@ -193,7 +202,9 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
             {trust.explanation && trust.explanation.length > 0 && (
               <div>
                 <h4 className="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
-                  Factori De Încredere
+                  {language === "en"
+                    ? getTranslation(language, "factorsExplanations")
+                    : "Factori De Încredere"}
                 </h4>
                 <div className="space-y-1.5">
                   {trust.explanation.map((item, idx) => (
@@ -201,7 +212,9 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
                       key={idx}
                       className="p-2.5 rounded-lg bg-slate-800/60 border border-slate-700/50 flex justify-between items-start gap-2 text-xs"
                     >
-                      <span className="text-slate-300">{item.text}</span>
+                      <span className="text-slate-300">
+                        {translateExplanation(item.text, language)}
+                      </span>
                       <span
                         className={`font-mono font-bold whitespace-nowrap text-xs ${
                           item.effect_points >= 0 ? "text-emerald-400" : "text-red-400"
@@ -219,7 +232,7 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
             {techspec && (
               <div>
                 <h4 className="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
-                  Specificație Tehnică (TechSpec)
+                  {getTranslation(language, "techSpecs")}
                 </h4>
                 <div className="bg-slate-950/80 rounded-lg border border-slate-800 p-2.5 text-xs font-mono space-y-1.5">
                   <div className="flex justify-between border-b border-slate-800 pb-1">
@@ -380,7 +393,7 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
         {tab === "attributes" && (
           <div className="space-y-2">
             <h4 className="text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
-              Atribute GIS Oficiale
+              {getTranslation(language, "gisAttributes")}
             </h4>
             <div className="bg-slate-950/80 rounded-lg border border-slate-800 p-2 text-xs font-mono space-y-1 text-slate-300">
               <div className="flex justify-between border-b border-slate-800 pb-1">

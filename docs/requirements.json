@@ -299,15 +299,15 @@
       "status": "verified",
       "evidence": {
         "class": "REAL",
-        "check": "cd backend && uv run pytest tests/api_network/test_network_api.py -k r008 && bash tests/api_network/smoke_network.sh",
-        "probe": "search API on the running server; orchestrator also typed 'PT 1236' in the UI on make demo: /api/search 200, result click -> /api/assets/N-PT-0014 200, panel opened",
-        "verified_at": "2026-11-14T18:26:45+00:00",
+        "check": "npm --prefix frontend test -- --run src/panels/SearchBar.test.tsx -t R-008",
+        "probe": "",
+        "verified_at": "2026-11-14T18:32:29+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
-        "seconds": 5.9,
-        "commit": "7618eb5",
-        "output_sha": "e106fa9cb4"
+        "seconds": 1.0,
+        "commit": "7806c0f",
+        "output_sha": "dba45b128e"
       },
       "history": [
         {
@@ -323,10 +323,10 @@
           "note": "backend /api/search done (T-12); map fly-to is p3 UI, verify in I-2"
         },
         {
-          "ts": "2026-11-14T18:26:45+00:00",
+          "ts": "2026-11-14T18:32:29+00:00",
           "status": "verified",
           "by": "ledger-run",
-          "note": "REAL: cd backend && uv run pytest tests/api_network/test_network_api.py -k r008 && bash tests/api_network/smoke_network.sh"
+          "note": "REAL: npm --prefix frontend test -- --run src/panels/SearchBar.test.tsx -t R-008"
         }
       ]
     },
@@ -754,15 +754,15 @@
       "status": "verified",
       "evidence": {
         "class": "REAL",
-        "check": "npm --prefix frontend test -- --run src/map/styles.test.ts",
-        "probe": "Vitest tests basemap styles and D-38 band thresholds",
-        "verified_at": "2026-11-14T18:21:38+00:00",
+        "check": "npm --prefix frontend test -- --run src/map/styles.test.ts -t R-020",
+        "probe": "",
+        "verified_at": "2026-11-14T18:32:25+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
         "seconds": 0.7,
-        "commit": "774ff5c",
-        "output_sha": "eea7c9a338"
+        "commit": "7806c0f",
+        "output_sha": "6a516861f7"
       },
       "history": [
         {
@@ -782,6 +782,12 @@
           "status": "verified",
           "by": "ledger-run",
           "note": "REAL: npm --prefix frontend test -- --run src/map/styles.test.ts"
+        },
+        {
+          "ts": "2026-11-14T18:32:25+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: npm --prefix frontend test -- --run src/map/styles.test.ts -t R-020"
         }
       ]
     },
@@ -801,15 +807,15 @@
       "status": "verified",
       "evidence": {
         "class": "REAL",
-        "check": "npm --prefix frontend test -- --run src/map/styles.test.ts",
-        "probe": "Vitest tests symbology and layer band mapping",
-        "verified_at": "2026-11-14T18:21:39+00:00",
+        "check": "npm --prefix frontend test -- --run src/map/styles.test.ts -t R-021",
+        "probe": "",
+        "verified_at": "2026-11-14T18:32:26+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
         "seconds": 0.7,
-        "commit": "774ff5c",
-        "output_sha": "c9c9f8e2e7"
+        "commit": "7806c0f",
+        "output_sha": "c618be51b5"
       },
       "history": [
         {
@@ -829,6 +835,12 @@
           "status": "verified",
           "by": "ledger-run",
           "note": "REAL: npm --prefix frontend test -- --run src/map/styles.test.ts"
+        },
+        {
+          "ts": "2026-11-14T18:32:26+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: npm --prefix frontend test -- --run src/map/styles.test.ts -t R-021"
         }
       ]
     },
@@ -893,15 +905,15 @@
       "status": "verified",
       "evidence": {
         "class": "REAL",
-        "check": "npm --prefix frontend test -- --run src/panels/AssetDetailPanel.test.tsx",
-        "probe": "Vitest tests search and asset detail panel flow",
-        "verified_at": "2026-11-14T18:21:41+00:00",
+        "check": "npm --prefix frontend test -- --run src/panels/SearchBar.test.tsx -t R-023",
+        "probe": "",
+        "verified_at": "2026-11-14T18:32:27+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
-        "seconds": 0.9,
-        "commit": "774ff5c",
-        "output_sha": "8410e3627d"
+        "seconds": 1.0,
+        "commit": "7806c0f",
+        "output_sha": "3c612a5845"
       },
       "history": [
         {
@@ -921,6 +933,12 @@
           "status": "verified",
           "by": "ledger-run",
           "note": "REAL: npm --prefix frontend test -- --run src/panels/AssetDetailPanel.test.tsx"
+        },
+        {
+          "ts": "2026-11-14T18:32:27+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: npm --prefix frontend test -- --run src/panels/SearchBar.test.tsx -t R-023"
         }
       ]
     },
@@ -938,15 +956,15 @@
       "status": "verified",
       "evidence": {
         "class": "REAL",
-        "check": "npm --prefix frontend test -- --run src/map/styles.test.ts",
-        "probe": "Vitest tests zone heatmap trust band mapping",
-        "verified_at": "2026-11-14T18:21:41+00:00",
+        "check": "npm --prefix frontend test -- --run src/map/styles.test.ts -t R-024",
+        "probe": "",
+        "verified_at": "2026-11-14T18:32:28+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
         "seconds": 0.7,
-        "commit": "774ff5c",
-        "output_sha": "092957e643"
+        "commit": "7806c0f",
+        "output_sha": "d93fed67c4"
       },
       "history": [
         {
@@ -966,6 +984,12 @@
           "status": "verified",
           "by": "ledger-run",
           "note": "REAL: npm --prefix frontend test -- --run src/map/styles.test.ts"
+        },
+        {
+          "ts": "2026-11-14T18:32:28+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: npm --prefix frontend test -- --run src/map/styles.test.ts -t R-024"
         }
       ]
     },

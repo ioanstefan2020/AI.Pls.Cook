@@ -386,6 +386,7 @@ export const App: React.FC = () => {
             detail={selectedAssetDetail}
             onClose={() => setSelectedAssetDetail(null)}
             onRequestTrace={handleRequestTrace}
+            language={language}
           />
         )}
 
@@ -395,6 +396,7 @@ export const App: React.FC = () => {
           onClose={() => setIsReviewQueueOpen(false)}
           onHighlightGhostDiff={setGhostDiffFeature}
           onDecisionApplied={handleDecisionApplied}
+          language={language}
         />
 
         {/* DASHBOARD MODAL COMPONENT */}

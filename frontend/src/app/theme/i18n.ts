@@ -75,12 +75,25 @@ export function getTranslation(lang: Language, key: keyof typeof TRANSLATIONS.ro
 export function translateExplanation(text: string, lang: Language): string {
   if (lang === "ro") {
     if (text.includes("Work order") && text.includes("moved")) {
-      return text.replace("Work order", "Ordinul de lucru").replace("says the cable was moved", "arată că acest cablu a fost relocat în teren");
+      return text
+        .replace("Work order", "Ordinul de lucru")
+        .replace(
+          /says the cable was moved.*/i,
+          "arată că acest cablu a fost relocat în teren"
+        );
     }
     if (text.includes("Topology mismatch")) {
-      return text.replace("Topology mismatch reported by meter", "Neconcordanță topologică semnalată de contorul inteligent");
+      return text.replace(
+        "Topology mismatch reported by meter",
+        "Neconcordanță topologică semnalată de contorul inteligent"
+      );
     }
     return text;
+  }
+  if (lang === "en") {
+    if (text.includes("Ordinul de lucru") && text.includes("WO-2291")) {
+      return "Work order WO-2291 says the cable was moved";
+    }
   }
   return text;
 }
