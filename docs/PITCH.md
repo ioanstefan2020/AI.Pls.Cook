@@ -28,7 +28,7 @@ human decision -> Beta update of source reliability -> re-score
 ## 5. Real vs synthetic (20 s), say it plainly
 - Real: the imagery (Mapillary, PPC PTAB 7812 area: 2396 images, 212 utility-pole and 132 street-light features counted 2026-11-14, D-51), our detections, the PPC KMZ, routes on OpenStreetMap roads.
 - Constructed: the "legacy" GIS file is the as-observed map with documented edits (moved, deleted, ghost, attribute), so `make eval-real` can score us against known truth. Say so.
-- Round 1 numbers below are on synthetic evidence; round 2 numbers come only from `make eval-real` (TODO: run after T-73, replace this line).
+- Round 1 numbers below are on synthetic evidence. Round 2: `make eval-real` exists but its numbers are NOT valid yet (scored outside the engine, hard-coded cases; docs/DEMO.md known gaps). Use no round 2 percentage on a slide until it scores the engine's own discrepancies.
 
 ## 6. What is next (20 s)
 - Plug in real WFM work orders and the AMI meter feed (the round 1 engine already fuses them); drive a camera on PPC's own crew vehicles instead of relying on public imagery; pilot on one locality.
