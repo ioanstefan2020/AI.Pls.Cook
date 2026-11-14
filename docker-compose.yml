@@ -1,0 +1,24 @@
+# GridTrust database (D-36, owner p2). `make db` starts it and runs the migration.
+# Bound to localhost only; the credentials are local development values, not secrets.
+# Two clones on one machine get separate containers and volumes (compose project = folder name)
+# and separate ports (DB_PORT = 54000 + PORT - 3000, set by the Makefile).
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: gridtrust
+      POSTGRES_PASSWORD: gridtrust
+      POSTGRES_DB: gridtrust
+    ports:
+      - "127.0.0.1:${DB_PORT:-54001}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gridtrust -d gridtrust"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  pgdata:
