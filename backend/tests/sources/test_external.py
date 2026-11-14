@@ -1,5 +1,9 @@
 """R-041 OSM power features and Mapillary utility-pole detections become observations with licence."""
 
+from pathlib import Path
+
+import yaml
+
 from gridtrust.sources.external.mapillary import MAPILLARY_LICENCE, MapillaryAdapter
 from gridtrust.sources.external.osm import OSM_LICENCE, OSMAdapter
 from gridtrust.sources.models import Observation
@@ -73,3 +77,35 @@ def test_r041_mapillary_detections_adapter():
     # Must note licence
     assert MAPILLARY_LICENCE in obs.raw_ref.snippet
     assert obs.value["licence"] == MAPILLARY_LICENCE
+
+
+def test_r041_read_fixture_files():
+    repo_root = Path(__file__).resolve().parents[3]
+    sources_cfg_path = repo_root / "config" / "sources.yaml"
+    cfg = yaml.safe_load(sources_cfg_path.read_text(encoding="utf-8"))
+    registered_ids = {s["id"] for s in cfg.get("sources", [])}
+
+    assert "osm" in registered_ids
+    assert "mapillary" in registered_ids
+
+    # 1. OSM fixture
+    osm_path = repo_root / "data" / "fixtures" / "mini" / "osm_overpass.json"
+    osm_adapter = OSMAdapter()
+    osm_obs = list(osm_adapter.read(str(osm_path)))
+    assert len(osm_obs) == 3
+    for obs in osm_obs:
+        assert obs.source_id in registered_ids
+        assert obs.raw_ref is not None
+        assert OSM_LICENCE in obs.raw_ref.snippet
+        assert obs.geom is not None
+
+    # 2. Mapillary fixture
+    map_path = repo_root / "data" / "fixtures" / "mini" / "mapillary_detections.geojson"
+    map_adapter = MapillaryAdapter()
+    map_obs = list(map_adapter.read(str(map_path)))
+    assert len(map_obs) == 2
+    for obs in map_obs:
+        assert obs.source_id in registered_ids
+        assert obs.raw_ref is not None
+        assert MAPILLARY_LICENCE in obs.raw_ref.snippet
+        assert obs.geom is not None

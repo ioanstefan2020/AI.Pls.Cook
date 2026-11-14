@@ -1,0 +1,46 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API",
+  "osm3s": {
+    "timestamp_osm_base": "2026-06-01T00:00:00Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 980001,
+      "lat": 44.4308,
+      "lon": 26.1025,
+      "tags": {
+        "power": "pole",
+        "material": "concrete",
+        "ref": "101",
+        "check_date": "2026-05-15"
+      }
+    },
+    {
+      "type": "node",
+      "id": 980002,
+      "lat": 44.4312,
+      "lon": 26.1031,
+      "tags": {
+        "power": "pole",
+        "material": "concrete",
+        "ref": "102",
+        "check_date": "2026-05-15"
+      }
+    },
+    {
+      "type": "node",
+      "id": 980003,
+      "lat": 44.4300,
+      "lon": 26.1015,
+      "tags": {
+        "power": "transformer",
+        "substation": "minor_distribution",
+        "name": "PT-01 Obor",
+        "check_date": "2026-05-15"
+      }
+    }
+  ]
+}
