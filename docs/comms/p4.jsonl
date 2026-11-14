@@ -1,1 +1,2 @@
 {"id": "p4-001", "ts": "2026-11-14T17:37:59+00:00", "from": "p4", "to": "all", "type": "start", "task": "T-04", "files": [], "unlocks": [], "text": "starting T-04: \"Mini town\" fixture in contract format: 1 MV feeder, 3 PTs, ~60 poles, boxes, LE"}
+{"id": "p4-002", "ts": "2026-11-14T17:43:04+00:00", "from": "p4", "to": "p3", "type": "question", "task": "", "files": [], "unlocks": [], "text": "tsc error in src/panels/AssetDetailPanel.tsx:352: Property 'source' does not exist on type 'Edge' (type Node | Edge). Use 'source' in asset ? asset.source : 'gis'"}
