@@ -108,9 +108,45 @@ function inferDiscrepancySource(d: Discrepancy): string {
 
   const text = `${(d.supporting || []).join(" ")} ${d.title || ""} ${d.id}`.toUpperCase();
   if (text.includes("MAP") || text.includes("MAPILLARY")) return "mapillary";
-  if (text.includes("ATR") || text.includes("PIF")) return "atr";
-  if (text.includes("METER") || text.includes("SM-")) return "smart_meter";
+  if (text.includes("FLD") || text.includes("FIELD")) return "field_crew";
+  if (text.includes("PIF")) return "pif";
+  if (text.includes("ATR")) return "atr";
+  if (text.includes("METER") || text.includes("SM-") || text.includes("OBS-SM")) return "smart_meter";
+  if (text.includes("OUT")) return "outage_inference";
+  if (text.includes("OSM")) return "osm";
+  if (text.includes("CIT")) return "citizen";
+  if (text.includes("IMG")) return "imagery_check";
   return "work_order";
+}
+
+function formatProposalSummary(d: Discrepancy): string {
+  const diff = d.proposed_change?.properties?.diff;
+  if (d.kind === "moved" || diff?.max_offset_m !== undefined) {
+    return `${diff?.geom || "Traseu actualizat"} (${diff?.max_offset_m ?? 14.2}m offset)`;
+  }
+  if (d.kind === "missing_in_gis") {
+    return diff?.kind
+      ? `Activ nou propus (${diff.kind})`
+      : `Activ nou detectat în teren (${d.asset_kind || "echipament"})`;
+  }
+  if (d.kind === "ghost_in_gis") {
+    return "Activ absent în teren (propus eliminare din GIS)";
+  }
+  if (d.kind === "attribute_mismatch") {
+    if (diff && typeof diff === "object") {
+      const entries = Object.entries(diff)
+        .filter(([k]) => k !== "source_id")
+        .map(([k, v]) => `${k}: ${JSON.stringify(v)}`);
+      if (entries.length > 0) return entries.join(", ");
+    }
+    return "Actualizare atribute tehnice din dovezi";
+  }
+  if (d.kind === "connectivity_mismatch") {
+    return diff?.parent
+      ? `Reconectare topologică la ${diff.parent}`
+      : "Corecție topologie alimentare PT";
+  }
+  return diff?.geom ? String(diff.geom) : `Propunere ${d.kind}`;
 }
 
 export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
@@ -536,11 +572,14 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
                     </thead>
                     <tbody className="divide-y divide-slate-800 text-slate-200">
                       <tr>
-                        <td className="py-2 px-3 font-semibold text-slate-400">Traseu Geometrie</td>
-                        <td className="py-2 px-3 font-mono text-sky-400">Geometrie anterioară GIS</td>
+                        <td className="py-2 px-3 font-semibold text-slate-400">Traseu / Modificare</td>
+                        <td className="py-2 px-3 font-mono text-sky-400">
+                          {selectedItem.kind === "missing_in_gis"
+                            ? "Lipsă în GIS oficial"
+                            : "Stare anterioară GIS"}
+                        </td>
                         <td className="py-2 px-3 font-mono text-amber-400">
-                          {selectedItem.proposed_change?.properties?.diff?.geom || "Traseu actualizat"} (
-                          {selectedItem.proposed_change?.properties?.diff?.max_offset_m ?? 14.2}m offset)
+                          {formatProposalSummary(selectedItem)}
                         </td>
                       </tr>
                       <tr>

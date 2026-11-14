@@ -101,7 +101,13 @@ export const DashboardModal: React.FC<DashboardModalProps> = ({ isOpen, onClose 
       const [kpiRes, sourcesRes, changesRes, evalRes, n1Res] = await Promise.all([
         getKPIs(),
         getSources(),
-        fetch("/mock/changes.json").then((r) => r.json()).catch(() => ({ feed: [], snapshots: [] })),
+        fetch("/api/changes")
+          .then((r) => (r.ok ? r.json() : fetch("/mock/changes.json").then((r2) => r2.json())))
+          .catch(() =>
+            fetch("/mock/changes.json")
+              .then((r2) => r2.json())
+              .catch(() => ({ feed: [], snapshots: [] }))
+          ),
         fetch("/api/eval")
           .then((r) => (r.ok ? r.json() : fetch("/mock/eval.json").then((r2) => r2.json())))
           .catch(() =>
@@ -270,22 +276,40 @@ export const DashboardModal: React.FC<DashboardModalProps> = ({ isOpen, onClose 
                     Discrepanțe după Tipul Detectat
                   </h3>
                   <div className="space-y-2.5 text-xs">
-                    {Object.entries(kpis.by_kind).map(([k, v]) => (
-                      <div key={k} className="space-y-1">
-                        <div className="flex justify-between text-slate-300">
-                          <span className="capitalize">{k.replace(/_/g, " ")}</span>
-                          <span className="font-mono font-semibold text-white">{v}</span>
-                        </div>
-                        <div className="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
-                          <div
-                            className="bg-indigo-500 h-full rounded-full"
-                            style={{
-                              width: `${Math.min(100, (v / (kpis.open_discrepancies || 1)) * 100)}%`,
-                            }}
-                          />
-                        </div>
+                    {Object.entries(kpis.by_kind)
+                      .filter(([k]) => k !== "stale")
+                      .map(([k, v]) => {
+                        const nonStaleTotal =
+                          Object.entries(kpis.by_kind)
+                            .filter(([key]) => key !== "stale")
+                            .reduce((acc, [, val]) => acc + val, 0) ||
+                          kpis.open_discrepancies ||
+                          1;
+                        return (
+                          <div key={k} className="space-y-1">
+                            <div className="flex justify-between text-slate-300">
+                              <span className="capitalize">{k.replace(/_/g, " ")}</span>
+                              <span className="font-mono font-semibold text-white">{v}</span>
+                            </div>
+                            <div className="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                              <div
+                                className="bg-indigo-500 h-full rounded-full"
+                                style={{
+                                  width: `${Math.min(100, (v / nonStaleTotal) * 100)}%`,
+                                }}
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
+                    {kpis.by_kind.stale !== undefined && (
+                      <div className="pt-2 mt-2 border-t border-slate-800 flex justify-between items-center text-[11px] text-slate-400">
+                        <span>Active vechi nevalidate (&gt;5 ani &bull; stale):</span>
+                        <span className="font-mono font-semibold text-slate-300">
+                          {kpis.by_kind.stale}
+                        </span>
                       </div>
-                    ))}
+                    )}
                   </div>
                 </div>
               </div>
