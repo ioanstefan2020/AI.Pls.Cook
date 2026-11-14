@@ -13,10 +13,17 @@ from __future__ import annotations
 
 import argparse
 import importlib
+import math
 import os
 import sys
 import time
 from pathlib import Path
+from typing import Any
+
+from pyproj import Transformer
+
+from gridtrust.contracts.evidence import Observation, RawRef
+from gridtrust.contracts.network import NetworkModel, load_network
 
 REPO = Path(__file__).resolve().parents[2]
 LAKE = REPO / "data" / "lake"
@@ -76,7 +83,6 @@ def build(seed: int = 42, mode: str | None = None, skip_db: bool = False) -> dic
         _say("lake", "skipped (--no-db)")
         return summary
 
-    from gridtrust.contracts.evidence import Observation
     from gridtrust.lake import add_observations, get_observations
 
     fresh = _reset_server_db()
@@ -87,6 +93,11 @@ def build(seed: int = 42, mode: str | None = None, skip_db: bool = False) -> dic
         res = add_observations([Observation.model_validate(o.model_dump()) for o in obs])
         summary["stored"] = len(res.get("ids", []))
         _say("lake", f"{summary['stored']} observations stored in Postgres")
+        layer = demo_observations(load_network(str(GOLD)))
+        if layer:
+            add_observations(layer)
+            summary["demo_layer"] = summarize(layer)
+            _say("script", f"demo script layer: {summary['demo_layer']}")
 
     # 4. engine (p2): optional until it lands
     try:
@@ -100,6 +111,169 @@ def build(seed: int = 42, mode: str | None = None, skip_db: bool = False) -> dic
 
     _say("done", f"in {time.time() - t0:.1f}s")
     return summary
+
+
+# --- demo script layer -----------------------------------------------------------------------------
+# Demo script layer (T-17): a few hand-placed SYNTHETIC observations so the 60-second script has its cases.
+#
+# Added by `make demo-data` after p4's generated evidence. Every observation is synthetic (its source is
+# flagged synthetic in config/sources.yaml) and carries provenance. The cases (docs/DEMO.md):
+#   A. E-0451: work order WO-2291 + connection file say the LES cable was moved 14.2 m (roundabout).
+#   B. Five FALSE Mapillary "new pole" detections in an empty spot: a reviewer batch-rejects them.
+#   C. Fresh field checks agreeing with the GIS across one zone, so it shows green.
+#   D. Several recent field and citizen reports contradicting assets in the demo zone, so it shows red.
+# Only fixture-town ids are used; on a network without them the layer adds nothing.
+
+DEMO_ZONE = "Z-N-PT-0012"  # red zone with E-0451
+GREEN_ZONE = "Z-N-PT-0014"
+RED_ZONE_MOVES = 12  # roundabout works (WO-2291 area): field survey finds LV routes moved
+_TO_M = Transformer.from_crs("EPSG:4326", "EPSG:3844", always_xy=True)
+_TO_DEG = Transformer.from_crs("EPSG:3844", "EPSG:4326", always_xy=True)
+
+
+def _shift_line(coords: list[list[float]], offset_m: float) -> list[list[float]]:
+    """Keep both ends, push the interior to the right of travel by offset_m (a rerouted cable)."""
+    pts = [_TO_M.transform(c[0], c[1]) for c in coords]
+    (x0, y0), (x1, y1) = pts[0], pts[-1]
+    dx, dy = x1 - x0, y1 - y0
+    n = math.hypot(dx, dy) or 1.0
+    nx, ny = dy / n, -dx / n
+    mids = pts[1:-1] or [((x0 + x1) / 2, (y0 + y1) / 2)]
+    moved = [(x + nx * offset_m, y + ny * offset_m) for x, y in mids]
+    out = [pts[0], *moved, pts[-1]]
+    return [[round(v, 7) for v in _TO_DEG.transform(x, y)] for x, y in out]
+
+
+def _offset_point(lon: float, lat: float, dx: float, dy: float) -> list[float]:
+    x, y = _TO_M.transform(lon, lat)
+    return [round(v, 7) for v in _TO_DEG.transform(x + dx, y + dy)]
+
+
+def _ref(uri: str, snippet: str, page: int | None = 1, photo: str | None = None) -> RawRef:
+    return RawRef(uri=uri, page=page, snippet=snippet, photo=photo)
+
+
+def demo_observations(model: NetworkModel) -> list[Observation]:
+    obs: list[Observation] = []
+    e451 = model.get("E-0451")
+    if e451 is None:
+        return obs
+
+    # A. the scripted move
+    route = _shift_line(e451.geom["coordinates"], 14.2)
+    line = {"type": "LineString", "coordinates": route}
+    obs.append(
+        Observation(
+            source_id="work_order",
+            lineage_id="WO-2291",
+            observed_at="2026-10-25T10:00:00+03:00",
+            target_asset_id="E-0451",
+            geom=line,
+            claim="position",
+            value={"route": "proposed", "offset_m": 14.2},
+            extractor_confidence=0.86,
+            position_sigma_m=3.0,
+            raw_ref=_ref(
+                "data/fixtures/mini/docs/WO-2291.txt",
+                "cablu LES mutat pe partea dreapta a sensului giratoriu, traseu modificat cu 14.2 metri",
+            ),
+        )
+    )
+    obs.append(
+        Observation(
+            source_id="atr",
+            lineage_id="PRJ-1044",
+            observed_at="2026-09-02T09:00:00+03:00",
+            target_asset_id="E-0451",
+            geom=line,
+            claim="position",
+            value={"route": "proposed", "offset_m": 14.2},
+            extractor_confidence=0.9,
+            position_sigma_m=3.0,
+            raw_ref=_ref(
+                "data/fixtures/mini/docs/ATR-1044.txt", "traseu racord pe partea dreapta a sensului giratoriu"
+            ),
+        )
+    )
+
+    # B. false Mapillary poles in an empty spot ~60-90 m off the network of zone 0013
+    pt13 = model.get("N-PT-0013")
+    if pt13 is not None:
+        lon, lat = pt13.geom["coordinates"][:2]
+        for i in range(5):
+            obs.append(
+                Observation(
+                    source_id="mapillary",
+                    lineage_id=f"MLY-DET-{i + 1:03d}",
+                    observed_at=f"2026-11-0{i + 1}T12:00:00+02:00",
+                    geom={"type": "Point", "coordinates": _offset_point(lon, lat, -70 - 9 * i, 60 + 7 * i)},
+                    claim="exists",
+                    value={"kind": "pole", "object_value": "object--support--utility-pole"},
+                    extractor_confidence=0.55,
+                    raw_ref=_ref(
+                        f"mapillary://map_features/demo-{i + 1}", "utility pole detected (synthetic)", None
+                    ),
+                )
+            )
+
+    # C. a fresh field survey of the green zone confirms each asset: exists, position, attribute, parent
+    def check(a, claim: str, value: dict[str, Any], text: str) -> Observation:
+        return Observation(
+            source_id="field_crew",
+            lineage_id=f"FC-1110-{a.id}",
+            observed_at="2026-11-10T11:00:00+02:00",
+            target_asset_id=a.id,
+            geom=a.geom,
+            claim=claim,
+            value=value,
+            position_sigma_m=2.0 if claim == "position" else None,
+            raw_ref=_ref("field://survey/2026-11-10", text, None),
+        )
+
+    for a in [*model.nodes(), *model.edges()]:
+        if model.zone_of(a.id) != GREEN_ZONE:
+            continue
+        obs.append(check(a, "exists", {"kind": a.kind}, f"verificat in teren: {a.kind} conform GIS"))
+        obs.append(check(a, "position", {"route": "as_gis"}, "pozitie verificata, conform GIS"))
+        attr = next(((k, v) for k, v in a.attrs.items() if isinstance(v, (str, int, float))), None)
+        if attr:
+            obs.append(
+                check(a, "attribute", {"attribute": attr[0], "value": attr[1]}, f"{attr[0]} = {attr[1]}")
+            )
+        path = model.upstream_path(a.id)
+        if path:
+            obs.append(check(a, "connectivity", {"parent": path[-1]}, f"alimentat din {path[-1]}"))
+    # D. a recent field survey in the demo zone finds several LV cables off their GIS route (red zone)
+    moved = [
+        e
+        for e in model.edges()
+        if model.zone_of(e.id) == DEMO_ZONE and e.kind != "service_drop" and e.id != "E-0451"
+    ][:RED_ZONE_MOVES]
+    for i, e in enumerate(moved):
+        off = 6.0 + (i % 5)
+        obs.append(
+            Observation(
+                source_id="field_crew",
+                lineage_id=f"FC-1105-{e.id}",
+                observed_at="2026-11-05T10:00:00+02:00",
+                target_asset_id=e.id,
+                geom={"type": "LineString", "coordinates": _shift_line(e.geom["coordinates"], off)},
+                claim="position",
+                value={"route": "proposed", "offset_m": off},
+                position_sigma_m=2.0,
+                raw_ref=_ref(
+                    "field://survey/2026-11-05", f"traseu real deviat cu {off:.0f} m fata de GIS", None
+                ),
+            )
+        )
+    return obs
+
+
+def summarize(obs: list[Observation]) -> dict[str, Any]:
+    out: dict[str, int] = {}
+    for o in obs:
+        out[o.source_id] = out.get(o.source_id, 0) + 1
+    return out
 
 
 def main() -> None:
