@@ -1470,13 +1470,13 @@
         "class": "REAL",
         "check": "cd backend && uv run pytest tests/sources/test_external.py",
         "probe": "parses OSM power features and Mapillary utility-pole detections into observations with licence noted",
-        "verified_at": "2026-11-14T17:56:53+00:00",
+        "verified_at": "2026-11-14T18:09:34+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
         "seconds": 0.2,
-        "commit": "6281dac",
-        "output_sha": "9d4cf5c5a9"
+        "commit": "837a76e",
+        "output_sha": "7a8e5c89a5"
       },
       "history": [
         {
