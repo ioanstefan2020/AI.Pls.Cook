@@ -152,3 +152,8 @@ def topology() -> dict[str, Any]:
     from gridtrust.network.topology import validate
 
     return validate(get_network())
+
+
+from gridtrust.api.network.trace import router as _trace_router  # noqa: E402
+
+router.include_router(_trace_router)

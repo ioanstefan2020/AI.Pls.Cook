@@ -69,3 +69,9 @@ def test_r008_search_by_id_code_pod_address(client):
 def test_r005_topology_report_endpoint(client):
     r = client.get("/api/topology").json()
     assert r["counts"]["zones"] == 3 and r["broken_edges"] == [] and "loops" in r
+
+
+def test_r033_trace_endpoint(client):
+    r = client.get("/api/trace/N-SP-0123").json()
+    assert r["pt_id"] == "N-PT-0012" and r["path"][-1] == "N-PT-0012"
+    assert client.get("/api/trace/NOPE").status_code == 404
