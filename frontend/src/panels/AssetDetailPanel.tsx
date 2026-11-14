@@ -128,7 +128,7 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
       : null);
 
   return (
-    <aside className="w-full bg-white rounded-[28px] border border-[#E5E5EA] p-6 sm:p-7 shadow-[0_12px_36px_rgba(0,0,0,0.06)] text-[#1D1D1F] flex flex-col justify-between">
+    <aside className="w-full max-h-[82vh] lg:max-h-none overflow-y-auto bg-white rounded-[24px] sm:rounded-[28px] border border-[#E5E5EA] p-5 sm:p-7 shadow-[0_12px_36px_rgba(0,0,0,0.06)] text-[#1D1D1F] flex flex-col justify-between">
       <div className="space-y-4">
         {/* 1. HEADER */}
         <div className="flex items-start justify-between pb-3 border-b border-[#E5E5EA]">

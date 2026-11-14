@@ -4,6 +4,7 @@ import { MapLibreMap } from "../map/MapLibreMap";
 import { BasemapMode } from "../map/styles";
 import { SearchBar } from "../panels/SearchBar";
 import { AssetDetailPanel } from "../panels/AssetDetailPanel";
+import { StateBanner } from "./theme/StateBanner";
 import { ReviewQueueModal } from "../review/ReviewQueueModal";
 import { DashboardModal } from "../dashboard/DashboardModal";
 import { UploadComparePanel } from "../upload/UploadComparePanel";
@@ -174,6 +175,7 @@ export const App: React.FC = () => {
   const [hasSearched, setHasSearched] = useState<boolean>(false);
   const [searchedLabel, setSearchedLabel] = useState<string>("");
   const [loadingMap, setLoadingMap] = useState<boolean>(false);
+  const [loadingDetail, setLoadingDetail] = useState<boolean>(false);
   const [rawNetworkData, setRawNetworkData] = useState<NetworkResponse | null>(null);
   const [networkData, setNetworkData] = useState<NetworkResponse | null>(null);
   const [zonesData, setZonesData] = useState<ZonesResponse | null>(null);
@@ -337,11 +339,14 @@ export const App: React.FC = () => {
   // When a topology element or detected asset is clicked on the map or in the compact list below the map
   const handleSelectAsset = async (id: string) => {
     setSelectedAssetId(id);
+    setLoadingDetail(true);
     try {
       const detail = await getAssetDetail(id);
       setSelectedAssetDetail(detail);
     } catch (err) {
       console.error("Failed to load asset detail", err);
+    } finally {
+      setLoadingDetail(false);
     }
   };
 
@@ -810,7 +815,12 @@ export const App: React.FC = () => {
 
             {/* TOPOLOGY ELEMENT DETAILS APPEAR ONLY AFTER CLICKING */}
             <div className="lg:col-span-5 xl:col-span-4 w-full min-w-0 flex justify-center lg:justify-end">
-              {selectedAssetDetail ? (
+              {loadingDetail ? (
+                <StateBanner
+                  variant="loading"
+                  title="Se încarcă detaliile elementului..."
+                />
+              ) : selectedAssetDetail ? (
                 <AssetDetailPanel
                   detail={selectedAssetDetail}
                   onClose={() => {
@@ -831,12 +841,11 @@ export const App: React.FC = () => {
                   mapsEmbedKey={appConfig?.maps_embed_key}
                 />
               ) : (
-                <div className="w-full bg-white border border-[#E5E5EA] rounded-[28px] p-7 text-sm text-[#6E6E73] shadow-[0_12px_34px_rgba(0,0,0,0.04)] leading-relaxed">
-                  <p className="font-semibold text-[#1D1D1F] text-base mb-2">
-                    Inspecție element sau detecție
-                  </p>
-                  Apasă pe un element GIS sau pe o detecție din cameră (📷 DA-*) de pe hartă ori din lista de sub hartă pentru a deschide fișa tehnică, imaginile Mapillary și nivelul de încredere.
-                </div>
+                <StateBanner
+                  variant="empty"
+                  title="Inspecție element sau detecție"
+                  description="Apasă pe un element GIS sau pe o detecție din cameră (📷 DA-*) de pe hartă ori din lista de sub hartă pentru a deschide fișa tehnică, imaginile Mapillary și nivelul de încredere."
+                />
               )}
             </div>
           </div>
