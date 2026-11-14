@@ -10,6 +10,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from gridtrust.api import discover_routers
+from gridtrust.api.config import router as config_router
 
 REPO = Path(__file__).resolve().parents[2]
 DIST = REPO / "frontend" / "dist"
@@ -62,6 +63,7 @@ def health() -> dict:
 
 for _r in discover_routers():
     app.include_router(_r, prefix="/api")
+app.include_router(config_router, prefix="/api")
 
 
 if DIST.is_dir():

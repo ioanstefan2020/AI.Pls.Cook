@@ -7,8 +7,13 @@ DB_PORT ?= $(shell echo $$(( 54000 + $(PORT) - 3000 )))
 DATABASE_URL ?= postgresql://gridtrust:gridtrust@127.0.0.1:$(DB_PORT)/gridtrust
 export DB_PORT DATABASE_URL
 UV := cd backend && uv run
+# Keys (D-46): MAPILLARY_TOKEN, GOOGLE_MAPS_API_KEY in .env (gitignored, never committed); exported to the API and tools.
+ifneq (,$(wildcard .env))
+include .env
+export $(shell sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\)=.*/\1/p' .env)
+endif
 
-.PHONY: setup db db-down dev api web test lint build demo demo-data e2e eval clean-check
+.PHONY: setup db db-down dev api web test lint build demo demo-data e2e eval coverage clean-check
 
 setup: ## install backend + frontend deps
 	cd backend && uv sync
@@ -65,6 +70,9 @@ e2e: frontend/node_modules
 
 eval: backend/.venv db
 	$(UV) python -m gridtrust.evaluation
+
+coverage: backend/.venv ## T-50: Mapillary images + pole/street-light features in the demo area and 2 neighbours
+	$(UV) python -m gridtrust.gisio.coverage
 
 clean-check: ## real data must never be tracked
 	@test -z "$$(git ls-files data/raw data/lake)" && echo "ok: no data/raw or data/lake in git"
