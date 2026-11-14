@@ -230,14 +230,18 @@
         "assets"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/api_network/test_network_api.py && bash tests/api_network/smoke_network.sh",
+        "probe": "running make demo server answers /api/network, /api/zones (polygons), /api/assets/E-0451 with TechSpec; trust values come from the FakeTrustProvider until T-22",
+        "verified_at": "2026-11-14T18:12:33+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 1.8,
+        "commit": "2ebfc0b",
+        "output_sha": "39932a2cd2"
       },
       "history": [
         {
@@ -245,6 +249,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T18:12:33+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/api_network/test_network_api.py && bash tests/api_network/smoke_network.sh"
         }
       ]
     },
@@ -260,7 +270,7 @@
         "search"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "claimed",
       "evidence": {
         "class": "UNTESTED",
         "check": "",
@@ -275,6 +285,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T18:12:40+00:00",
+          "status": "claimed",
+          "by": "agent",
+          "note": "backend /api/search done (T-12); map fly-to is p3 UI, verify in I-2"
         }
       ]
     },

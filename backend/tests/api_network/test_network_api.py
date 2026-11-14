@@ -1,0 +1,66 @@
+"""R-007 network API (layers, asset detail with TechSpec, zones) and R-008 search, on the fixture town."""
+
+import pytest
+from fastapi.testclient import TestClient
+
+from gridtrust.main import app
+from gridtrust.network.store import reload_network
+
+
+@pytest.fixture(scope="module")
+def client(monkeypatch_module):
+    monkeypatch_module.setenv("NETWORK_DIR", "data/fixtures/mini")
+    reload_network()
+    yield TestClient(app)
+    reload_network()
+
+
+@pytest.fixture(scope="module")
+def monkeypatch_module():
+    mp = pytest.MonkeyPatch()
+    yield mp
+    mp.undo()
+
+
+def test_r007_network_layers_geojson(client):
+    d = client.get("/api/network").json()
+    assert set(d) == {"nodes", "edges", "clients"}
+    assert len(d["nodes"]["features"]) == 122 and len(d["edges"]["features"]) == 124
+    p = next(f for f in d["edges"]["features"] if f["properties"]["id"] == "E-0451")["properties"]
+    assert {"trust", "band", "coverage", "synthetic_evidence", "from_node", "zone_id"} <= set(p)
+    assert "geom" not in p and p["zone_id"] == "Z-N-PT-0012"
+
+
+def test_r007_network_layer_and_bbox_filter(client):
+    d = client.get("/api/network?layers=nodes&bbox=0,0,1,1").json()
+    assert d["nodes"]["features"] == [] and d["edges"]["features"] == []
+    assert client.get("/api/network?bbox=bad").status_code == 422
+
+
+def test_r007_asset_detail_with_techspec_and_trust(client):
+    d = client.get("/api/assets/E-0451").json()
+    assert d["asset_type"] == "edge" and d["asset"]["id"] == "E-0451"
+    assert d["techspec"] is not None and d["techspec"]["spec_code"] == d["asset"]["spec_code"]
+    assert d["trust"]["asset_id"] == "E-0451" and d["trust"]["band"] in ("green", "amber", "red", "grey")
+    assert d["observations"] == [] or isinstance(d["observations"], list)
+    assert client.get("/api/assets/N-PT-0012").json()["asset_type"] == "node"
+    assert client.get("/api/assets/NOPE").status_code == 404
+
+
+def test_r007_zones_polygons_counts_trust(client):
+    fc = client.get("/api/zones").json()
+    ids = [f["properties"]["id"] for f in fc["features"]]
+    assert ids == ["Z-N-PT-0012", "Z-N-PT-0013", "Z-N-PT-0014"]
+    z = fc["features"][0]
+    assert z["geometry"]["type"] == "Polygon"
+    assert z["properties"]["n_clients"] > 0 and z["properties"]["n_assets"] > 40
+    assert z["properties"]["trust"] is not None and z["properties"]["name"]
+
+
+def test_r008_search_by_id_code_pod_address(client):
+    assert client.get("/api/search?q=N-PT-0012").json()["results"][0]["id"] == "N-PT-0012"
+    assert client.get("/api/search?q=e-0451").json()["results"][0]["id"] == "E-0451"
+    r = client.get("/api/search?q=C-000123").json()["results"]
+    assert r and r[0]["kind"] == "service_point" and r[0]["geom"]["type"] == "Point"
+    assert len(client.get("/api/search?q=N-").json()["results"]) == 20
+    assert client.get("/api/search?q=").json() == {"results": []}

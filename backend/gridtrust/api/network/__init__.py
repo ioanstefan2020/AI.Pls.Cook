@@ -1,5 +1,146 @@
-"""Network routes (p1): /api/network, /assets/{id}, /zones, /search, /trace. Filled in T-12/T-13."""
+"""Network routes (p1, T-12): /api/network, /assets/{id}, /zones, /search (CONTRACTS.md section 3).
+Trust comes from TrustProvider (contracts/evidence.py); evidence lists from gridtrust.network.store."""
 
-from fastapi import APIRouter
+from __future__ import annotations
+
+from typing import Any
+
+from fastapi import APIRouter, HTTPException, Query
+
+from gridtrust.contracts.evidence import get_trust_provider, load_sources
+from gridtrust.contracts.network import Edge, Node
+from gridtrust.network.store import evidence_for, get_network
+from gridtrust.network.zones import zones_for
 
 router = APIRouter(tags=["network"])
+
+_LAYERS = ("nodes", "edges", "clients")
+
+
+def _synthetic_sources() -> set[str]:
+    try:
+        return {sid for sid, s in load_sources().items() if s.synthetic}
+    except Exception:  # config missing in a test env: nothing is known to be synthetic
+        return set()
+
+
+def _bbox(raw: str | None) -> tuple[float, float, float, float] | None:
+    if not raw:
+        return None
+    try:
+        a, b, c, d = (float(x) for x in raw.split(","))
+    except ValueError as exc:
+        raise HTTPException(422, "bbox must be minx,miny,maxx,maxy") from exc
+    return a, b, c, d
+
+
+def _in_bbox(geom: dict | None, bb: tuple[float, float, float, float] | None) -> bool:
+    if bb is None:
+        return True
+    if not geom:
+        return False
+    coords = [geom["coordinates"]] if geom["type"] == "Point" else geom.get("coordinates", [])
+    return any(bb[0] <= c[0] <= bb[2] and bb[1] <= c[1] <= bb[3] for c in coords)
+
+
+def _feature(geom: dict | None, props: dict[str, Any]) -> dict[str, Any]:
+    return {"type": "Feature", "geometry": geom, "properties": props}
+
+
+@router.get("/network")
+def network(layers: str = "nodes,edges,clients", bbox: str | None = None) -> dict[str, Any]:
+    want = [x for x in layers.split(",") if x in _LAYERS]
+    bb = _bbox(bbox)
+    m = get_network()
+    out: dict[str, Any] = {k: {"type": "FeatureCollection", "features": []} for k in _LAYERS}
+    assets: list[Node | Edge] = []
+    if "nodes" in want:
+        assets += [n for n in m.nodes() if _in_bbox(n.geom, bb)]
+    if "edges" in want:
+        assets += [e for e in m.edges() if _in_bbox(e.geom, bb)]
+    trust = get_trust_provider().trust_for([a.id for a in assets])
+    synth = _synthetic_sources()
+    for a in assets:
+        t = trust.get(a.id)
+        props = a.model_dump(exclude={"geom"})
+        props.update(
+            trust=t.score if t else None,
+            band=t.band if t else "grey",
+            coverage=t.coverage if t else 0,
+            synthetic_evidence=bool(t and any(x.source_id in synth for x in t.explanation)),
+        )
+        out["nodes" if isinstance(a, Node) else "edges"]["features"].append(_feature(a.geom, props))
+    if "clients" in want:
+        for c in m.clients():
+            if _in_bbox(c.geom, bb):
+                out["clients"]["features"].append(_feature(c.geom, c.model_dump(exclude={"geom"})))
+    return out
+
+
+@router.get("/assets/{asset_id}")
+def asset(asset_id: str) -> dict[str, Any]:
+    m = get_network()
+    a = m.get(asset_id)
+    if a is None:
+        raise HTTPException(404, f"unknown asset {asset_id}")
+    is_edge = isinstance(a, Edge)
+    spec = m.techspecs().get(a.spec_code) if is_edge and a.spec_code else None
+    t = get_trust_provider().trust_for([asset_id]).get(asset_id)
+    ev = evidence_for(asset_id)
+    return {
+        "asset": a.model_dump(),
+        "asset_type": "edge" if is_edge else "node",
+        "techspec": spec.model_dump() if spec else None,
+        "trust": t.model_dump() if t else None,
+        "observations": ev["observations"],
+        "decisions": ev["decisions"],
+        "discrepancies": ev["discrepancies"],
+    }
+
+
+@router.get("/zones")
+def zones() -> dict[str, Any]:
+    zs = zones_for(get_network())
+    zt = get_trust_provider().zone_trust([z.id for z in zs])
+    feats = []
+    for z in zs:
+        props = z.model_dump(exclude={"geom"})
+        t = zt.get(z.id) or {}
+        for k in ("trust", "coverage", "band", "weakest_asset_id"):
+            if k in t:
+                props[k] = t[k]
+        feats.append(_feature(z.geom, props))
+    return {"type": "FeatureCollection", "features": feats}
+
+
+@router.get("/search")
+def search(q: str = Query("", max_length=100)) -> dict[str, Any]:
+    needle = q.strip().lower()
+    if not needle:
+        return {"results": []}
+    m = get_network()
+    results: list[dict[str, Any]] = []
+    seen: set[str] = set()
+
+    def add(id_: str, kind: str, label: str, geom: dict | None) -> None:
+        if id_ not in seen and len(results) < 20:
+            seen.add(id_)
+            results.append({"id": id_, "kind": kind, "label": label, "geom": geom})
+
+    for n in m.nodes():
+        if any(needle in (v or "").lower() for v in (n.id, n.code, n.name)):
+            add(n.id, n.kind, n.name or n.code or n.id, n.geom)
+    for e in m.edges():
+        if needle in e.id.lower() or needle in (e.spec_code or "").lower():
+            mid = e.geom["coordinates"][len(e.geom["coordinates"]) // 2]
+            add(e.id, e.kind, e.id, {"type": "Point", "coordinates": mid})
+    for c in m.clients():
+        if any(needle in (v or "").lower() for v in (c.code, c.pod, c.address)) and c.node_id:
+            n = m.get(c.node_id)
+            add(
+                c.node_id,
+                "service_point",
+                f"{c.address or c.code} ({c.code})",
+                c.geom or (n.geom if n else None),
+            )
+    return {"results": results}
