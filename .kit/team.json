@@ -41,7 +41,8 @@
         "backend/tests/engine/**",
         "backend/gridtrust/evaluation/**",
         "backend/tests/evaluation/**",
-        "config/sources.yaml"
+        "config/sources.yaml",
+        "frontend/src/app/App.tsx"
       ],
       "human": "H1",
       "tool": "claude"
