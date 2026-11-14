@@ -8,6 +8,7 @@ import sys
 from typing import Annotated, Any
 
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from fastapi.responses import Response
 
 from gridtrust.gisio import datasets
 
@@ -53,3 +54,24 @@ if "pytest" not in sys.modules and not os.environ.get("NETWORK_DIR"):
             log.info("GIS dataset %s restored as the active network", ds)
     except Exception as exc:  # noqa: BLE001 - a broken registry must not stop the API
         log.warning("active GIS dataset not restored: %s", exc)
+
+
+@router.get("/export/observed.geojson")
+def export_observed_geojson() -> dict[str, Any]:
+    """T-52: the as-observed map, 100% from DetectedAssets (empty until T-81 output exists)."""
+    from gridtrust.api.imagery.store import load_detected_assets
+    from gridtrust.gisio.export_observed import to_geojson
+
+    return to_geojson(load_detected_assets())
+
+
+@router.get("/export/observed.kml")
+def export_observed_kml() -> Response:
+    from gridtrust.api.imagery.store import load_detected_assets
+    from gridtrust.gisio.export_observed import to_kml
+
+    return Response(
+        to_kml(load_detected_assets()),
+        media_type="application/vnd.google-earth.kml+xml",
+        headers={"Content-Disposition": 'attachment; filename="observed.kml"'},
+    )

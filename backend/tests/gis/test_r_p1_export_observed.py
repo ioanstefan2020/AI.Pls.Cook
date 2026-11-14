@@ -45,3 +45,21 @@ def test_kml_is_valid_and_reads_back_with_our_kml_reader():
     ET.fromstring(kml)  # well-formed
     pms = read_kml_bytes(kml.encode())
     assert len(pms) == 2
+
+
+def test_export_routes_serve_detected_assets(tmp_path, monkeypatch):
+    import json
+
+    from fastapi.testclient import TestClient
+
+    from gridtrust.main import app
+
+    p = tmp_path / "detected_assets.json"
+    p.write_text(json.dumps([DA]))
+    monkeypatch.setenv("DETECTED_ASSETS_PATH", str(p))
+    c = TestClient(app)
+    fc = c.get("/api/export/observed.geojson").json()
+    assert [f["properties"]["id"] for f in fc["features"]] == ["DA-0042"]
+    r = c.get("/api/export/observed.kml")
+    assert r.status_code == 200 and "kml" in r.headers["content-type"]
+    assert len(read_kml_bytes(r.content)) == 1
