@@ -311,14 +311,18 @@
         "source"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "uv run --project backend pytest -q backend/tests/engine/test_r010_evidence_contracts.py -k R010",
+        "probe": "runs the R-010 tests: contract examples of CONTRACTS.md round-trip, registry and trust config loaded from the real YAML files",
+        "verified_at": "2026-11-14T17:57:45+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.5,
+        "commit": "96b8b0e",
+        "output_sha": "3ce2c3c479"
       },
       "history": [
         {
@@ -326,6 +330,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T17:57:45+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: uv run --project backend pytest -q backend/tests/engine/test_r010_evidence_contracts.py -k R010"
         }
       ]
     },
