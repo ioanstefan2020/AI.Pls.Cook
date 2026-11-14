@@ -174,6 +174,13 @@ def get_discrepancies_route(
         if source_id:
             item["source_id"] = source_id
         items.append(item)
+    items.sort(
+        key=lambda it: (
+            1 if it.get("asset_kind") == "street_light" else 0,
+            -it.get("confidence", 0.0),
+            it.get("id", ""),
+        )
+    )
     return {"items": items, "total": len(items)}
 
 
