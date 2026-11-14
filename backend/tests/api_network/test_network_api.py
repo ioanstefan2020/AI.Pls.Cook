@@ -80,3 +80,12 @@ def test_r033_trace_endpoint(client):
 def test_r007_inverted_or_nan_bbox_422(client):
     assert client.get("/api/network?bbox=2,2,1,1").status_code == 422
     assert client.get("/api/network?bbox=nan,0,1,1").status_code == 422
+
+
+def test_t55_asset_has_imagery_fields_even_without_detections(client):
+    """T-55 / R-p1-009: /api/assets/{id} gains imagery[] and street_view (empty/null without imagery)."""
+    from gridtrust.network.store import get_network
+
+    aid = next(iter(get_network().nodes())).id
+    body = client.get(f"/api/assets/{aid}").json()
+    assert isinstance(body["imagery"], list) and "street_view" in body
