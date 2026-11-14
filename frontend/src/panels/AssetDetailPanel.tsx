@@ -349,7 +349,7 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
 
       {/* FOOTER */}
       <div className="pt-3 border-t border-slate-800 text-[11px] text-slate-400 flex justify-between items-center">
-        <span>Sursă: {asset.source || "gis"}</span>
+        <span>Sursă: {"source" in asset ? (asset as any).source || "gis" : "gis"}</span>
         <span className="text-slate-400 font-mono">{asset.zone_id || ""}</span>
       </div>
     </aside>
