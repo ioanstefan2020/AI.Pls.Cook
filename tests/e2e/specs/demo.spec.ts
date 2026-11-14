@@ -66,12 +66,32 @@ test.describe("GridTrust 60-second demo (docs/PLAN.md)", () => {
     expect(pageErrors).toEqual([]);
   });
 
-  test.fixme(
-    "Step 1b: Dashboard KPIs and change feed use live /api/kpis and /api/changes without mock fallback (requires T-25)",
-    async () => {
-      // Blocked until /api/kpis and /api/changes land in p2 T-25 (currently 404).
-    }
-  );
+  test("Step 1b: Dashboard KPIs and change feed use live /api/kpis and /api/changes", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const kpisPromise = page.waitForResponse(
+      (res) => res.url().includes("/api/kpis") && res.request().method() === "GET"
+    );
+    const changesPromise = page.waitForResponse(
+      (res) => res.url().includes("/api/changes") && res.request().method() === "GET"
+    );
+
+    await page.getByRole("button", { name: /Dashboard/i }).click();
+
+    const [kpisRes, changesRes] = await Promise.all([kpisPromise, changesPromise]);
+    expect(kpisRes.status()).toBe(200);
+    const kpisJson = await kpisRes.json();
+    expect(kpisJson.n_assets).toBeGreaterThan(0);
+    expect(kpisJson.n_zones).toBe(3);
+    expect(kpisJson.open_discrepancies).toBeGreaterThan(0);
+
+    expect(changesRes.status()).toBe(200);
+    const changesJson = await changesRes.json();
+    expect(changesJson).toHaveProperty("feed");
+    expect(changesJson).toHaveProperty("snapshots");
+  });
 
   test("Step 2: Search and inspect real assets via /api/search and /api/assets/{id}", async ({
     page,
@@ -170,38 +190,167 @@ test.describe("GridTrust 60-second demo (docs/PLAN.md)", () => {
     ).toHaveAttribute("href", /google\.com\/maps\/dir\/\?api=1&destination=/);
   });
 
-  test.fixme(
-    "Step 3: Review Queue loads live /api/discrepancies and approves D-0007 via POST /api/discrepancies/{id}/decision, updating zone trust and reliability (requires T-23, T-25)",
-    async () => {
-      // Blocked until /api/discrepancies, POST /api/discrepancies/{id}/decision, and TrustEngine rescore land (T-23, T-25).
-    }
-  );
+  test("Step 3: Review Queue loads live /api/discrepancies and approves moved decision via POST /api/discrepancies/{id}/decision", async ({
+    page,
+  }) => {
+    await page.goto("/");
 
-  test.fixme(
-    "Step 3b: Approved decision exports GeoJSON FeatureCollection with provenance via /api/export/changeset (requires T-15, T-23)",
-    async () => {
-      // Blocked until /api/export/changeset lands in p2 (T-15, T-23).
-    }
-  );
+    const discrepanciesPromise = page.waitForResponse(
+      (res) => res.url().includes("/api/discrepancies") && res.request().method() === "GET"
+    );
+    await page.getByRole("button", { name: /Revizuire AI/i }).click();
 
-  test.fixme(
-    "Step 4: Batch-reject false Mapillary poles drops Mapillary reliability and updates /api/changes (requires T-23, T-25, T-45)",
-    async () => {
-      // Blocked until batch-decision backend and live /api/changes + Mapillary discrepancies land (T-23, T-25, T-45).
-    }
-  );
+    const discrepanciesRes = await discrepanciesPromise;
+    expect(discrepanciesRes.status()).toBe(200);
+    const discrepanciesJson = await discrepanciesRes.json();
+    expect(discrepanciesJson.items.length).toBeGreaterThan(0);
 
-  test.fixme(
-    "Step 5: /field shows priority tasks from /api/fieldwork, traces house to PT, and photo report updates laptop trust (requires T-14, T-20, T-23)",
-    async () => {
-      // Blocked until /api/fieldwork (T-14) and TrustEngine rescore (T-23) land.
-    }
-  );
+    // Filter by kind "moved"
+    const selects = page.locator("select");
+    const kindSelect = selects.nth(1);
+    await kindSelect.selectOption("moved");
 
-  test.fixme(
-    "Step 6: make eval / /api/eval prints precision/recall per kind and trust AUC (requires T-42)",
-    async () => {
-      // Blocked until /api/eval HTTP endpoint is wired (CLI make eval is T-42).
+    // Select the first item in the list
+    const firstItem = page.locator("tbody tr").first();
+    await firstItem.click();
+
+    // Verify approve button is visible
+    const approveBtn = page.getByRole("button", { name: /Aprobă/i });
+    await expect(approveBtn).toBeVisible();
+
+    const decisionPromise = page.waitForResponse(
+      (res) => res.url().includes("/decision") && res.request().method() === "POST"
+    );
+    await approveBtn.click();
+
+    const decisionRes = await decisionPromise;
+    expect([200, 409]).toContain(decisionRes.status());
+    if (decisionRes.status() === 200) {
+      const decisionJson = await decisionRes.json();
+      expect(decisionJson.decision.outcome).toBe("approve");
+      expect(decisionJson.decision.hash).toBeTruthy();
+      expect(decisionJson.assets_changed).toBeGreaterThanOrEqual(1);
     }
-  );
+
+    await expect(page.getByText(/Decizie înregistrată!/i)).toBeVisible();
+  });
+
+  test("Step 3b: Approved decision exports GeoJSON FeatureCollection with provenance via /api/export/changeset", async ({
+    request,
+  }) => {
+    const res = await request.get("/api/export/changeset");
+    expect(res.status()).toBe(200);
+    const json = await res.json();
+    expect(json.type).toBe("FeatureCollection");
+    expect(Array.isArray(json.features)).toBe(true);
+    expect(json.features.length).toBeGreaterThanOrEqual(1);
+
+    const feat = json.features[0];
+    expect(feat).toHaveProperty("geometry");
+    expect(feat.properties).toHaveProperty("asset_id");
+    expect(feat.properties).toHaveProperty("decision_id");
+    expect(feat.properties).toHaveProperty("provenance");
+  });
+
+  test("Step 4: Batch-reject false Mapillary poles drops Mapillary reliability and records decisions", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    await page.getByRole("button", { name: /Revizuire AI/i }).click();
+
+    // Select source filter "mapillary" (3rd select: 0=lane, 1=kind, 2=source, 3=zone)
+    const selects = page.locator("select");
+    const sourceSelect = selects.nth(2);
+    await sourceSelect.selectOption("mapillary");
+
+    // Select all filtered items via "Selectează toate filtrate"
+    const selectAllBtn = page.getByRole("button", { name: /Selectează toate filtrate/i });
+    await selectAllBtn.click();
+
+    const rejectBatchBtn = page.getByRole("button", { name: /Respinge Selectate/i });
+    await expect(rejectBatchBtn).toBeVisible();
+
+    const batchPromise = page.waitForResponse(
+      (res) => res.url().includes("/batch-decision") && res.request().method() === "POST"
+    );
+    await rejectBatchBtn.click();
+
+    const batchRes = await batchPromise;
+    expect([200, 409]).toContain(batchRes.status());
+    if (batchRes.status() === 200) {
+      const batchJson = await batchRes.json();
+      expect(batchJson.decisions.length).toBeGreaterThan(0);
+      expect(batchJson.decisions.every((d: { outcome: string }) => d.outcome === "reject")).toBe(true);
+    }
+
+    await expect(page.getByText(/Batch Respins/i)).toBeVisible();
+  });
+
+  test("Step 5: /field shows priority tasks from /api/fieldwork, traces house to PT, and submits photo report", async ({
+    page,
+  }) => {
+    const fieldworkPromise = page.waitForResponse(
+      (res) => res.url().includes("/api/fieldwork") && res.request().method() === "GET"
+    );
+
+    await page.goto("/#field");
+
+    const fieldworkRes = await fieldworkPromise;
+    expect(fieldworkRes.status()).toBe(200);
+    const fieldworkJson = await fieldworkRes.json();
+    expect(fieldworkJson.groups.length).toBeGreaterThanOrEqual(1);
+
+    // Verify task list visible
+    await expect(page.getByText(/GridTrust Field/i)).toBeVisible();
+    await expect(page.getByText("N-PT-0012").first()).toBeVisible();
+
+    // Click Trace PT on the first task in list
+    const traceBtn = page.getByRole("button", { name: /Trace PT/i }).first();
+    await traceBtn.click();
+    await expect(page.getByText(/Traseu Rețea & Navigație Alimentare/i)).toBeVisible();
+    await expect(page.getByText(fieldworkJson.groups[0].pt_id).first()).toBeVisible();
+
+    // Switch to Photo report tab via bottom nav
+    await page.locator("nav").getByRole("button", { name: "Foto" }).click();
+    await expect(page.getByText(/Transmite Raport Foto din Teren/i)).toBeVisible();
+
+    const photoPromise = page.waitForResponse(
+      (res) => res.url().includes("/api/observations") && res.request().method() === "POST"
+    );
+    await page.getByRole("button", { name: /Trimite Raport Foto către Dispecerat/i }).click();
+
+    const photoRes = await photoPromise;
+    expect(photoRes.status()).toBe(200);
+    const photoJson = await photoRes.json();
+    expect(photoJson).toHaveProperty("ids");
+    expect(photoJson.ids.length).toBeGreaterThan(0);
+
+    await expect(page.getByText(/Raport foto transmis cu succes/i)).toBeVisible();
+  });
+
+  test("Step 6: make eval / /api/eval prints precision/recall per kind and trust AUC", async ({
+    request,
+  }) => {
+    const res = await request.get("/api/eval");
+    expect(res.status()).toBe(200);
+    const json = await res.json();
+
+    expect(json.synthetic).toBe(true);
+    expect(json.trust_auc).toBeGreaterThanOrEqual(0.80);
+    expect(json).toHaveProperty("per_kind");
+
+    for (const kind of [
+      "moved",
+      "missing_in_gis",
+      "ghost_in_gis",
+      "attribute_mismatch",
+      "connectivity_mismatch",
+    ]) {
+      expect(json.per_kind).toHaveProperty(kind);
+      expect(json.per_kind[kind].precision).toBeGreaterThanOrEqual(0.70);
+      expect(json.per_kind[kind].recall).toBeGreaterThanOrEqual(0.60);
+      expect(json.per_kind[kind].n).toBeGreaterThanOrEqual(5);
+    }
+  });
 });

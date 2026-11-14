@@ -1701,14 +1701,18 @@
         "demo_path"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
+        "class": "REAL",
+        "check": "PORT=3005 cd tests/e2e && npx playwright test specs/demo.spec.ts",
         "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "verified_at": "2026-11-14T20:08:53+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 10.3,
+        "commit": "9c6923d",
+        "output_sha": "94c88ca6cb"
       },
       "history": [
         {
@@ -1716,6 +1720,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T20:08:53+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: PORT=3005 cd tests/e2e && npx playwright test specs/demo.spec.ts"
         }
       ]
     },

@@ -80,7 +80,8 @@
         "data/fixtures/**",
         "data/cache/llm/**",
         "frontend/src/field/**",
-        "backend/gridtrust/api/evaluation/**"
+        "backend/gridtrust/api/evaluation/**",
+        "tests/e2e/**"
       ],
       "human": "H4",
       "tool": "agy"
