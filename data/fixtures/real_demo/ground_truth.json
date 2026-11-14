@@ -1,0 +1,168 @@
+[
+  {
+    "mutation_id": "MUT-001",
+    "kind": "move",
+    "asset_id": "N-P-0001",
+    "expected_discrepancy_kind": "moved",
+    "observed_feature_id": "mly:feat:1708012821334088",
+    "before": {
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598332,
+          44.2854392
+        ]
+      }
+    },
+    "after": {
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599716,
+          44.2854918
+        ]
+      },
+      "offset_m": 12.5
+    }
+  },
+  {
+    "mutation_id": "MUT-002",
+    "kind": "move",
+    "asset_id": "N-P-0002",
+    "expected_discrepancy_kind": "moved",
+    "observed_feature_id": "mly:feat:1127565739837002",
+    "before": {
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599834,
+          44.2857809
+        ]
+      }
+    },
+    "after": {
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599176,
+          44.2859073
+        ]
+      },
+      "offset_m": 15.0
+    }
+  },
+  {
+    "mutation_id": "MUT-003",
+    "kind": "move",
+    "asset_id": "N-P-0003",
+    "expected_discrepancy_kind": "moved",
+    "observed_feature_id": "mly:feat:1610134163895895",
+    "before": {
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603106,
+          44.2855237
+        ]
+      }
+    },
+    "after": {
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0604721,
+          44.2854081
+        ]
+      },
+      "offset_m": 18.2
+    }
+  },
+  {
+    "mutation_id": "MUT-004",
+    "kind": "missing_in_gis",
+    "asset_id": "N-P-0004",
+    "expected_discrepancy_kind": "missing_in_gis",
+    "observed_feature_id": "mly:feat:2405136156562810",
+    "coords": [
+      26.060257,
+      44.2855237
+    ],
+    "notes": "Pole detected by imagery but omitted from legacy GIS records"
+  },
+  {
+    "mutation_id": "MUT-005",
+    "kind": "missing_in_gis",
+    "asset_id": "N-P-0005",
+    "expected_discrepancy_kind": "missing_in_gis",
+    "observed_feature_id": "mly:feat:206746867948480",
+    "coords": [
+      26.0602462,
+      44.2855544
+    ],
+    "notes": "Pole detected by imagery but omitted from legacy GIS records"
+  },
+  {
+    "mutation_id": "MUT-006",
+    "kind": "missing_in_gis",
+    "asset_id": "N-P-0006",
+    "expected_discrepancy_kind": "missing_in_gis",
+    "observed_feature_id": "mly:feat:206992101257290",
+    "coords": [
+      26.0599834,
+      44.2855774
+    ],
+    "notes": "Pole detected by imagery but omitted from legacy GIS records"
+  },
+  {
+    "mutation_id": "MUT-007",
+    "kind": "ghost_in_gis",
+    "asset_id": "N-P-GHOST-01",
+    "expected_discrepancy_kind": "ghost_in_gis",
+    "coords": [
+      26.0605435,
+      44.2859364
+    ],
+    "notes": "Legacy GIS records obsolete or retired pole not found in field imagery"
+  },
+  {
+    "mutation_id": "MUT-008",
+    "kind": "ghost_in_gis",
+    "asset_id": "N-P-GHOST-02",
+    "expected_discrepancy_kind": "ghost_in_gis",
+    "coords": [
+      26.0592266,
+      44.2858588
+    ],
+    "notes": "Legacy GIS records obsolete or retired pole not found in field imagery"
+  },
+  {
+    "mutation_id": "MUT-009",
+    "kind": "attribute_change",
+    "asset_id": "N-P-0010",
+    "attribute": "has_transformer",
+    "expected_discrepancy_kind": "attribute_mismatch",
+    "legacy_value": false,
+    "observed_value": true,
+    "notes": "Pole has step-down transformer detected in imagery but unrecorded in legacy GIS"
+  },
+  {
+    "mutation_id": "MUT-010",
+    "kind": "attribute_change",
+    "asset_id": "N-P-0011",
+    "attribute": "material",
+    "expected_discrepancy_kind": "attribute_mismatch",
+    "legacy_value": "wood",
+    "observed_value": "concrete",
+    "notes": "Pole material modernized to spun concrete but legacy GIS still lists wood"
+  },
+  {
+    "mutation_id": "MUT-011",
+    "kind": "attribute_change",
+    "asset_id": "N-P-0012",
+    "attribute": "voltage",
+    "expected_discrepancy_kind": "attribute_mismatch",
+    "legacy_value": "MV",
+    "observed_value": "LV",
+    "notes": "Voltage class mismatch: GIS classified as MV branch, field is LV distribution"
+  }
+]
