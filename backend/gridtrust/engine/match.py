@@ -152,6 +152,9 @@ def _gis_attribute(idx: _Index, asset_id: str, name: str) -> tuple[bool, Any]:
     a = idx.assets[asset_id]
     if name in a.attrs:
         return True, a.attrs[name]
+    raw = a.attrs.get("raw")
+    if isinstance(raw, dict) and name in raw:
+        return True, raw[name]
     spec_code = getattr(a, "spec_code", None)
     spec = idx.specs.get(spec_code) if spec_code else None
     if spec is not None and name in type(spec).model_fields and name != "spec_code":

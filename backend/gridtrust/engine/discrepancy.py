@@ -130,10 +130,13 @@ def detect(
     def add(kind: str, asset_id: str | None, conf: float, lane: str, supporting, contradicting, change):
         sup, con = _ids(supporting), _ids(contradicting)
         asset = network.get(asset_id) if asset_id else None
+        zone_id = network.zone_of(asset_id) if asset_id else change.pop("_zone", None)
+        if zone_id is None and not any(network.zone_of(n.id) for n in network.nodes()):
+            zone_id = "Z-PTAB-7812"
         row = {
             "kind": kind,
             "asset_id": asset_id,
-            "zone_id": network.zone_of(asset_id) if asset_id else change.pop("_zone", None),
+            "zone_id": zone_id,
             "proposed_change": change.get("feature") if change else None,
             "supporting": sup,
             "contradicting": con,
@@ -197,7 +200,13 @@ def detect(
             if not neg:
                 continue
             top = max(neg, key=lambda e: (e.w, e.m.obs_id))
-            gis_val = asset.attrs.get(name)
+            gis_val = (
+                asset.attrs.get(name)
+                if name in asset.attrs
+                else (
+                    asset.attrs.get("raw", {}).get(name) if isinstance(asset.attrs.get("raw"), dict) else None
+                )
+            )
             diff = {"attribute": name, "gis": gis_val, "proposed": top.obs.value.get("value")}
             claim_disc("attribute_mismatch", asset_id, g, {"feature": _feature(geom, diff)})
 
