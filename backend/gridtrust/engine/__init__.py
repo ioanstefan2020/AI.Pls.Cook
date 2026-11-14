@@ -5,7 +5,12 @@ from __future__ import annotations
 from collections import Counter
 from typing import Any
 
-__all__ = ["run_all"]
+from gridtrust.engine.imagery import (
+    build_imagery_observations,
+    sync_imagery_observations,
+)
+
+__all__ = ["build_imagery_observations", "run_all", "sync_imagery_observations"]
 
 
 def run_all(database: str | None = None) -> dict[str, Any]:
