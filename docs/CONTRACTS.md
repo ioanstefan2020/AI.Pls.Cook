@@ -255,5 +255,5 @@ Coverage (p2 T-82): `absent` claims only for a GIS asset with at least 2 camera 
 `router ∈ osrm | straight_line` (fallback when OSRM is unreachable; then `route` is the straight segment and `duration_s` null).
 
 ### Config for the UI (producer p1 T-50)
-`GET /api/config` → `{"data_mode":"real","area":{"name":"PTAB 7812","bbox":[26.0597,44.2753,26.0694,44.2858]},"maps_embed_key":"<public key or null>","mapillary_enabled":true,"street_view_mode":"link","depot":{"lon":26.0651,"lat":44.2807}}`. The Maps Embed key is a browser key restricted by HTTP referrer; it is the only key ever sent to the browser. The Mapillary token never leaves the server.
+`GET /api/config` → `{"data_mode":"real","area":{"name":"PTAB 7812","bbox":[26.0597,44.2753,26.0694,44.2858]},"maps_embed_key":"<public key or null>","mapillary_enabled":true,"street_view_mode":"embed","depot":{"lon":26.0651,"lat":44.2807}}`. The Maps Embed key is a browser key restricted by HTTP referrer; it is the only key ever sent to the browser. The Mapillary token never leaves the server.
 Street View iframe (p3 T-62): `https://www.google.com/maps/embed/v1/streetview?key=<maps_embed_key>&location=<lat>,<lon>&heading=<h>&pitch=<p>&fov=<f>` (format to confirm in docs/research/imagery.md).

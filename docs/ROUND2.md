@@ -95,6 +95,10 @@ H2 no longer runs p5. Humans: H1 keys, mentors and integration; H2 checks detect
 - OSRM demo server: non-commercial, max 1 request/s, no SLA: T-53 caches every route and falls back to a straight line.
 - Google: Street View images are never downloaded or analysed. The 2019 terms also forbid using Google map services together with a non-Google map in one app (3.2.4(e)); current wording not fetched (UNVERIFIED). Hence `street_view_mode` (D-49).
 
+## 6c. Coverage check (T-50 first run, 2026-11-14 ~23:55, by p1)
+- Mapillary vector tiles (`tiles.mapillary.com/maps/vtp/mly1_public/2/14/9378/5939`, `.../mly_map_feature_point/...`) work with the team token: inside the PPC PTAB 7812 bbox there are **2396 images in 17 sequences** and **212 utility-pole + 132 street-light map features** (decoded with mapbox-vector-tile). The PPC area is the demo area.
+- Graph API bbox search (`/images?bbox=`, `/map_features?bbox=`) returns `{"data":[]}` everywhere (even Paris and Bucharest centre), and lookups by id answer 400 "missing permissions". So: (1) H1 must enable READ access for the app in the Mapillary developer dashboard (or create a new app with read access) and re-test; (2) T-70 discovers images and features from the vector tiles (z14, extent 4096, properties: image id, compass_angle, captured_at, is_pano, sequence_id; feature id + value), then fetches details/thumbnails/detections by id.
+
 ## 7. Risks and the task that retires each
 | risk | retired by |
 |---|---|
