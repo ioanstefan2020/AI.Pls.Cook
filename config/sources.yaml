@@ -24,3 +24,5 @@ sources:
      prior: 0.55, half_life_days: 1825, position_sigma_m: 10, lineage_rule: "OSM element id"}
   - {id: citizen, kind: citizen_report, label: "Citizen report", synthetic: true,
      prior: 0.40, half_life_days: 180, position_sigma_m: 20, lineage_rule: "report id"}
+  - {id: imagery_detection, kind: imagery_detection, label: "AI Imagery Detection (Mapillary / own photos)", synthetic: false,
+     prior: 0.82, half_life_days: 730, position_sigma_m: 3, lineage_rule: "detected asset id"}

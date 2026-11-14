@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import threading
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -306,6 +307,19 @@ def rebuild(database: str | None = None, now: datetime | None = None) -> dict[st
             seed_sources(database)
             sources = get_sources(database)
         observations = get_observations(database=database)
+        if os.getenv("DATA_MODE") == "real":
+            from gridtrust.engine.imagery import build_imagery_observations
+
+            # Real mode: non-synthetic sources only (imagery, photos, human decisions)
+            non_synthetic = [
+                o for o in observations if sources.get(o.source_id) and not sources[o.source_id].synthetic
+            ]
+            has_imagery = any(o.source_id == "imagery_detection" for o in non_synthetic)
+            if not has_imagery:
+                imagery_obs = build_imagery_observations(network=network)
+                non_synthetic.extend(imagery_obs)
+            observations = non_synthetic
+
         matches = match_observations(network, observations, sources, cfg)
         detected = detect(network, observations, matches, sources, cfg, ts_now)
 

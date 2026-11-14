@@ -144,6 +144,7 @@ def test_R010_source_registry_has_priors_half_life_sigma_lineage_synthetic():
         "mapillary": (0.60, 1095, 8),
         "osm": (0.55, 1825, 10),
         "citizen": (0.40, 180, 20),
+        "imagery_detection": (0.82, 730, 3),
     }
     assert set(sources) == set(expected)
     for sid, (prior, half_life, sigma) in expected.items():
