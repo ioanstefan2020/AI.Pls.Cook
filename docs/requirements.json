@@ -342,14 +342,18 @@
         "demo-data"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "bash backend/tests/api_network/smoke_demo_data.sh",
+        "probe": "runs make demo-data (network, scenario, evidence, Postgres, engine) then make demo; zones carry engine trust (not the 70 fake) and discrepancies are open. Fixture fallback: the real KMZ is not on this machine",
+        "verified_at": "2026-11-14T19:03:20+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 8.2,
+        "commit": "ef715e9",
+        "output_sha": "e50157953e"
       },
       "history": [
         {
@@ -357,6 +361,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T19:03:20+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: bash backend/tests/api_network/smoke_demo_data.sh"
         }
       ]
     },
