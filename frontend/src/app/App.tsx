@@ -374,6 +374,8 @@ export const App: React.FC = () => {
     setSelectedAssetDetail(null);
     setHasSearched(true);
     loadAreaAround(targetCenter, result.label);
+    // An asset (not a zone/area) opens its panel right away: the demo searches a pole by id.
+    if (result.kind !== "zone" && result.id) void handleSelectAsset(result.id);
   };
 
   // Trace request handler
@@ -527,7 +529,7 @@ export const App: React.FC = () => {
           })) || []),
           ...(networkData?.nodes.features.map((n) => ({
             id: n.properties.id,
-            name: n.properties.name || n.properties.code,
+            name: n.properties.name || n.properties.code || n.properties.id,
             band: n.properties.band || "grey",
             isDetected: false,
           })) || []),
