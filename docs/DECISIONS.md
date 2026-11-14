@@ -57,6 +57,7 @@
 | D-53 | D-50 street view (amends D-50) | Google Street View = deep link only, no Google key, no embed; imagery analysed = Mapillary (CC BY-SA) and own photos only | 2026-11-15 | human H2 |
 | D-54 | done criterion | a task is done after a review by a STRONGER model than the writer (Hydrogen->Argon, Astra medium->Astra high, Sonnet->Opus) against the real data path (no mocks, no hardcoded results), no blocker/high open; critical-path tasks also get a second-vendor review when quota allows; no end batch review | 2026-11-15 | human H2 |
 | D-55 | merge rights (amends D-45) | anyone merges their own PR into dev after make test + make lint green and the D-53 verdict is recorded in the PR; p1 no longer gates merges; main is still moved only by p1 | 2026-11-15 | human H2 |
+| D-56 | p1 takes over engine/imagery.py + evaluation real path: remove hard-coded demo answers (N-P-0010..12, DA-0183, GHOST in id), honest eval-real | H1: take it over yourself; p2's fix read the answer key | 2026-11-15 | human |
 
 ## Kit changes
 

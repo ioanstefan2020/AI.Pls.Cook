@@ -36,7 +36,12 @@
         "backend/gridtrust/routing/**",
         "backend/tests/gis/**",
         "backend/tests/imagery_api/**",
-        "backend/tests/routing/**"
+        "backend/tests/routing/**",
+        "backend/gridtrust/engine/**",
+        "backend/tests/engine/**",
+        "backend/gridtrust/evaluation/**",
+        "backend/tests/evaluation/**",
+        "config/sources.yaml"
       ],
       "human": "H1",
       "tool": "claude"
