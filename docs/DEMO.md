@@ -25,12 +25,13 @@ Presenter: H1 drives the laptop; H3 holds the phone for step 5. Browser at `http
 |---|---|---|---|
 | 0-8 | Dashboard | H1 points at zone bands + KPIs | "Every transformer zone gets a trust score. PT 1236 was surveyed last week: green (90). PT 1234 is our weakest zone (54)." |
 | 8-20 | Map: zone Z-N-PT-0012 -> cable E-0451 -> panel | H1 clicks the zone, then the red cable | "Why red (47)? Work order WO-2291 says the cable was moved 14 m around the roundabout; the connection file PRJ-1044 agrees; the GIS still has the 2019 route." |
-| 20-32 | Review queue: D-0046 (moved, 79%), ghost diff | H1 opens it; GIS solid, proposed dashed; Approve | "The AI only proposes. A reviewer approves, the decision is hash-chained, the cable goes to 62 and work orders gain reliability (0.750 -> 0.762)." |
-| 32-42 | Review queue, Source = mapillary | H1 selects D-0028, D-0029, D-0030, Reject | "These pole detections were wrong. Reject, and Mapillary's reliability drops from 0.60 to 0.52, so its next claims weigh less." |
+| 20-32 | Review queue, filter zone Z-N-PT-0012 + kind moved: the E-0451 item (79%), ghost diff | H1 opens it; GIS solid, proposed dashed; Approve | "The AI only proposes. A reviewer approves, the decision is hash-chained, the cable goes to 62 and work orders gain reliability (0.750 -> 0.762)." |
+| 32-42 | Review queue, Source = mapillary | H1 selects the 3 mapillary items, Reject | "These pole detections were wrong. Reject, and Mapillary's reliability drops from 0.60 to 0.52, so its next claims weigh less." |
 | 42-52 | Phone, `/field` | H3 taps a house | "In the field: which transformer feeds this house, how far, and if trust is low, which post to check first. A photo becomes evidence." |
 | 52-60 | Dashboard eval card or terminal `make eval` | H1 | "On injected changes with known truth: precision 81-100%, recall 80-100% per change type, n=10-11 each, three seeds. Evidence is synthetic, and labelled so." |
 
-Discrepancy ids (D-00xx) come from a fresh `make demo-data` with seed 42; re-check them after any engine or scenario change (filter by asset E-0451 / source mapillary if they shift).
+Discrepancy ids shift between modes (overlay with the real KMZ: E-0451 = D-0040, mapillary = D-0023..25; fixture only: D-0046, D-0028..30): always pick by filter, never by id.
+Optional 10 s if time allows: search "PTAB" -> the real PPC sample (PTAB 7812, 269 nodes, 4 feeders) ingested from PPC's KMZ, its zone `Z-N-S-PT-0001` with synthetic evidence.
 Do not say "meters report 14 clients vs GIS 11" unless T-24 meter output shows it for that zone.
 
 ## Fallback checklist (I-4)

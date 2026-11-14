@@ -99,16 +99,16 @@
       "umbrella": false,
       "status": "verified",
       "evidence": {
-        "class": "FAKE-ONLY",
-        "check": "cd backend && uv run pytest tests/ingest/test_profile.py",
-        "probe": "profiler run on a synthetic KMZ shaped like the PPC sample (folders, HTML tables, MultiGeometry LES); real-file run pending, so FAKE-ONLY",
-        "verified_at": "2026-11-14T18:09:17+00:00",
+        "class": "REAL",
+        "check": "cd backend && test -f ../data/raw/ppc_sample/Retea_JT_PTAB_7812.kmz && uv run python -m gridtrust.ingest.profile ../data/raw/ppc_sample/Retea_JT_PTAB_7812.kmz | grep -q 'Post de transformare (1)' && uv run pytest tests/ingest/test_profile.py",
+        "probe": "profiler run on the real PPC KMZ (data/raw, gitignored): 8 folders, 530 placemarks, fields and null rates; mapping config verified against it",
+        "verified_at": "2026-11-14T19:48:59+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
-        "seconds": 0.2,
-        "commit": "837a76e",
-        "output_sha": "1c0e8b37f2"
+        "seconds": 0.9,
+        "commit": "5c3491d",
+        "output_sha": "cbc6c25485"
       },
       "history": [
         {
@@ -122,6 +122,12 @@
           "status": "verified",
           "by": "ledger-run",
           "note": "FAKE-ONLY: cd backend && uv run pytest tests/ingest/test_profile.py"
+        },
+        {
+          "ts": "2026-11-14T19:48:59+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && test -f ../data/raw/ppc_sample/Retea_JT_PTAB_7812.kmz && uv run python -m gridtrust.ingest.profile ../data/raw/ppc_sample/Retea_JT_PTAB_7812.kmz | grep -q 'Post de transformare (1)' && uv run pytest tests/ingest/test_profile.py"
         }
       ]
     },
@@ -140,16 +146,16 @@
       "umbrella": false,
       "status": "verified",
       "evidence": {
-        "class": "FAKE-ONLY",
-        "check": "cd backend && uv run pytest tests/ingest/test_sample_ingest.py tests/api_network/test_qa_e2e_ingest_serve.py",
-        "probe": "ingest CLI on a synthetic KMZ shaped like the PPC sample, then a real uvicorn serves it; real KMZ not on this machine yet",
-        "verified_at": "2026-11-14T18:20:02+00:00",
+        "class": "REAL",
+        "check": "cd backend && test -f ../data/raw/ppc_sample/Retea_JT_PTAB_7812.kmz && uv run python -m gridtrust.ingest --mode sample --sample data/raw/ppc_sample/Retea_JT_PTAB_7812.kmz --out data/lake/gold/real_check | grep -q 'transformer_post=1' && uv run python -m gridtrust.network.topology ../data/lake/gold/real_check | grep -q '\"ok\": true' && uv run pytest tests/ingest/test_sample_ingest.py",
+        "probe": "real PPC KMZ ingested into the contract network (269 nodes, 276 edges, 1 component, ok topology) plus the unit tests",
+        "verified_at": "2026-11-14T19:49:01+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
-        "seconds": 1.4,
-        "commit": "b5baab6",
-        "output_sha": "29ae3bbb79"
+        "seconds": 2.0,
+        "commit": "5c3491d",
+        "output_sha": "faf3068ba1"
       },
       "history": [
         {
@@ -169,6 +175,12 @@
           "status": "verified",
           "by": "ledger-run",
           "note": "FAKE-ONLY: cd backend && uv run pytest tests/ingest/test_sample_ingest.py tests/api_network/test_qa_e2e_ingest_serve.py"
+        },
+        {
+          "ts": "2026-11-14T19:49:01+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && test -f ../data/raw/ppc_sample/Retea_JT_PTAB_7812.kmz && uv run python -m gridtrust.ingest --mode sample --sample data/raw/ppc_sample/Retea_JT_PTAB_7812.kmz --out data/lake/gold/real_check | grep -q 'transformer_post=1' && uv run python -m gridtrust.network.topology ../data/lake/gold/real_check | grep -q '\"ok\": true' && uv run pytest tests/ingest/test_sample_ingest.py"
         }
       ]
     },
