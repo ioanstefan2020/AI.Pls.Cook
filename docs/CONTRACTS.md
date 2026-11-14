@@ -234,7 +234,7 @@ Coverage (p2 T-82): `absent` claims only for a GIS asset with at least 2 camera 
 ### GIS datasets (producer p1 T-51)
 - `POST /api/gis/upload` multipart `file` (.kmz | .kml | .geojson, max 50 MB), `name`, `role` (`legacy` | `observed` | `reference`) → `{"dataset_id":"ds-legacy-01","name":"Legacy GIS (demo)","n_nodes":212,"n_edges":0,"warnings":[]}`
 - `GET /api/gis/datasets` → `{"active":"ds-legacy-01","items":[{"dataset_id","name","role","n_nodes","n_edges","uploaded_at","source_file"}]}`
-- `POST /api/gis/datasets/{id}/activate` → `{"active":"ds-legacy-01","rebuild_ms":1840,"open_discrepancies":17}`. The active dataset is the NetworkModel the engine compares the evidence against. Every raw file attribute survives in `Node.attrs` / `Edge.attrs` (key `raw` = dict of the original fields).
+- `POST /api/gis/datasets/{id}/activate` → `{"active":"ds-legacy-01","rebuild_ms":1840,"open_discrepancies":17,"warnings":[]}` (rebuild failed, e.g. no DB: the network still switches, `open_discrepancies` null, reason in `warnings`). The active dataset is the NetworkModel the engine compares the evidence against. Every raw file attribute survives in `Node.attrs` / `Edge.attrs` (key `raw` = dict of the original fields).
 - `GET /api/export/observed.geojson` | `.kml` (p1 T-52) → FeatureCollection of DetectedAssets as GIS features (`properties`: id, kind, has_transformer, sigma_m, score, n_images, method, last_seen, `source:"imagery"`).
 
 ### Imagery API (producer p1 T-55; data from p2's detection store)
