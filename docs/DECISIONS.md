@@ -53,6 +53,7 @@
 | D-49 | D-48 UI base | round 2 UI builds on feat/minimal-ui (merged in dev 4c9b159); round 1 saved as tag round1-final | 2026-11-14 | human |
 | D-50 | D-49 street_view_mode | embed: Google Street View iframe (Maps Embed API) inside the app panel; link mode stays as fallback when no key; human accepted the terms risk | 2026-11-14 | human |
 | D-51 | D-50 demo area | PPC PTAB 7812 bbox: 2396 Mapillary images, 212 utility-pole and 132 street-light features (vector tiles, 2026-11-14) | 2026-11-14 | T-50 p1 |
+| D-52 | I-5: promote dev->main despite red tests and invalid eval-real | human: promote anyway, gaps documented in DEMO.md | 2026-11-15 | human |
 
 ## Kit changes
 
