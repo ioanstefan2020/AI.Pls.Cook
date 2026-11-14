@@ -126,9 +126,20 @@ def build_real(skip_db: bool = False) -> dict:
 
         build_legacy_scenario()
 
-    from gridtrust.gisio.datasets import activate, add_dataset
+    from gridtrust.gisio.datasets import activate, add_dataset, load_registry
 
-    ds_res = add_dataset("legacy.geojson", legacy_geojson.read_bytes(), "PPC PTAB 7812 Legacy", "legacy")
+    # Reuse the demo legacy dataset on reruns instead of registering a new copy each time.
+    prev = next(
+        (
+            it
+            for it in load_registry()["items"]
+            if it["name"] == "PPC PTAB 7812 Legacy" and it["role"] == "legacy"
+        ),
+        None,
+    )
+    ds_res = prev or add_dataset(
+        "legacy.geojson", legacy_geojson.read_bytes(), "PPC PTAB 7812 Legacy", "legacy"
+    )
     ds_id = ds_res["dataset_id"]
     nodes_cnt = ds_res["n_nodes"]
     edges_cnt = ds_res["n_edges"]
