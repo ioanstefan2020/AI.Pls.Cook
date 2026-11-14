@@ -28,10 +28,21 @@ human decision -> Beta update of source reliability -> re-score
 ## 5. Real vs synthetic (20 s), say it plainly
 - Real: the imagery (Mapillary, PPC PTAB 7812 area: 2396 images, 212 utility-pole and 132 street-light features counted 2026-11-14, D-51), our detections, the PPC KMZ, routes on OpenStreetMap roads.
 - Constructed: the "legacy" GIS file is the as-observed map with documented edits (moved, deleted, ghost, attribute), so `make eval-real` can score us against known truth. Say so.
-- Round 1 numbers below are on synthetic evidence. Round 2: `make eval-real` exists but its numbers are NOT valid yet (scored outside the engine, hard-coded cases; docs/DEMO.md known gaps). Use no round 2 percentage on a slide until it scores the engine's own discrepancies.
+- Round 1 numbers below are on synthetic evidence. Round 2 numbers come only from `make eval-real` (section below), which scores the engine's own output.
 
 ## 6. What is next (20 s)
 - Plug in real WFM work orders and the AMI meter feed (the round 1 engine already fuses them); drive a camera on PPC's own crew vehicles instead of relying on public imagery; pilot on one locality.
+
+## Round 2 measured numbers (`make eval-real`, p1, 2026-11-15 ~01:10; engine output on the documented legacy edits)
+| what | result | say it like this |
+|---|---|---|
+| moved poles | 2 of 3 found, 0 false alarms | "two of three moved poles flagged, no false alarm" |
+| poles missing from the GIS | 2 of 3 found, 0 false alarms | same |
+| ghost poles (in GIS, not on the street) | 0 of 2 | "only where a camera actually passed; these two were off the camera route" |
+| attribute edits (material, voltage, transformer) | 0 of 3 | "not visible to the detector yet; that is what our own photos and field checks are for" |
+| detector precision, hand-checked sample | 93.3% (28/30) | only if H2/H4 confirm they ticked detector_sample.csv by eye |
+| real PPC KMZ (116 poles) confirmed by a detection within 10 m | 11 of the 13 poles on the camera route (84.6%); 9.5% of all, because public imagery covers one road | "where a camera drove, 11 of 13 PPC poles are confirmed within 10 m" |
+The legacy file is constructed (as-observed map + documented edits); say so. n is small (3/3/2/3): no percentages on slides for the discrepancy kinds, use counts.
 
 ## Round 1 measured numbers (from `make eval`, run by p1 on 2026-11-14 18:43; synthetic evidence, seeds 42, 101, 2024)
 | change type | precision | recall | n |
