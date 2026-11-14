@@ -2205,14 +2205,18 @@
         "export_observed"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/gis/test_r_p1_export_observed.py",
+        "probe": "GET /api/export/observed.geojson and .kml serve real triangulated/detected assets",
+        "verified_at": "2026-11-14T22:26:16+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 1.0,
+        "commit": "3406248",
+        "output_sha": "43816c15a5"
       },
       "history": [
         {
@@ -2220,6 +2224,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T22:26:16+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/gis/test_r_p1_export_observed.py"
         }
       ]
     },
