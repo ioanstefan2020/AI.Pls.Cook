@@ -1,6 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { MapLibreMap } from "../map/MapLibreMap";
 import { BasemapMode } from "../map/styles";
+import { LegendLayerControl } from "../map/LegendLayerControl";
+import {
+  LayerVisibilityState,
+  DEFAULT_LAYER_VISIBILITY,
+} from "../map/layers";
 import { getNetwork, getZones, getAssetDetail, searchAssets } from "../api/client";
 import type {
   NetworkResponse,
@@ -11,6 +16,9 @@ import type {
 
 export const App: React.FC = () => {
   const [basemap, setBasemap] = useState<BasemapMode>("streets");
+  const [layerVisibility, setLayerVisibility] = useState<LayerVisibilityState>(
+    DEFAULT_LAYER_VISIBILITY
+  );
   const [networkData, setNetworkData] = useState<NetworkResponse | null>(null);
   const [zonesData, setZonesData] = useState<ZonesResponse | null>(null);
   const [selectedAssetId, setSelectedAssetId] = useState<string | null>(null);
@@ -34,6 +42,13 @@ export const App: React.FC = () => {
     }
     loadData();
   }, []);
+
+  const handleToggleLayer = (layerKey: keyof LayerVisibilityState) => {
+    setLayerVisibility((prev) => ({
+      ...prev,
+      [layerKey]: !prev[layerKey],
+    }));
+  };
 
   // When asset is selected, fetch asset detail
   const handleSelectAsset = async (id: string) => {
@@ -159,51 +174,18 @@ export const App: React.FC = () => {
               basemap={basemap}
               networkData={networkData}
               zonesData={zonesData}
+              layerVisibility={layerVisibility}
               onSelectAsset={handleSelectAsset}
               selectedAssetId={selectedAssetId}
             />
           )}
 
-          {/* LEGEND OVERLAY */}
-          <div className="absolute bottom-6 left-6 bg-slate-900/90 backdrop-blur border border-slate-700/80 rounded-lg p-3 text-xs shadow-lg space-y-2 pointer-events-auto">
-            <div className="font-semibold text-slate-300 border-b border-slate-700 pb-1">
-              Legendă &amp; Tensiune
-            </div>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-slate-400">
-              <div className="flex items-center gap-1.5">
-                <span className="w-3 h-1 bg-purple-500 rounded"></span>
-                <span>ÎT (110 kV)</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="w-3 h-1 bg-red-500 rounded"></span>
-                <span>MT (20 kV)</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="w-3 h-1 bg-blue-500 rounded"></span>
-                <span>JT (0.4 kV)</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="w-3 h-1 border-t-2 border-dashed border-blue-400"></span>
-                <span>LES subteran</span>
-              </div>
-            </div>
-            <div className="font-semibold text-slate-300 border-b border-slate-700 pt-1 pb-1">
-              Nivel Încredere (Trust)
-            </div>
-            <div className="flex items-center gap-3 text-slate-400">
-              <div className="flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                <span>&ge; 80%</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                <span>50-79%</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-500"></span>
-                <span>&lt; 50%</span>
-              </div>
-            </div>
+          {/* LEGEND & LAYER TOGGLES CONTROL */}
+          <div className="absolute bottom-6 left-6 z-10 pointer-events-auto">
+            <LegendLayerControl
+              visibility={layerVisibility}
+              onToggleLayer={handleToggleLayer}
+            />
           </div>
         </div>
 

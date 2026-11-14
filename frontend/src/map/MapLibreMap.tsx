@@ -2,13 +2,20 @@ import React, { useEffect, useRef } from "react";
 import maplibregl, { Map as MapLibreInstance } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { BASEMAP_STYLES, BasemapMode, createHatchPatternImage } from "./styles";
-import { setupMapLayers } from "./layers";
+import {
+  setupMapLayers,
+  updateLayerVisibility,
+  LayerVisibilityState,
+  DEFAULT_LAYER_VISIBILITY,
+} from "./layers";
+import { registerAllMapIcons } from "./icons";
 import type { NetworkResponse, ZonesResponse } from "../api/types";
 
 interface MapLibreMapProps {
   basemap: BasemapMode;
   networkData: NetworkResponse | null;
   zonesData: ZonesResponse | null;
+  layerVisibility?: LayerVisibilityState;
   onSelectAsset?: (id: string, type: "node" | "edge" | "client" | "zone") => void;
   selectedAssetId?: string | null;
   center?: [number, number];
@@ -19,6 +26,7 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
   basemap,
   networkData,
   zonesData,
+  layerVisibility = DEFAULT_LAYER_VISIBILITY,
   onSelectAsset,
   selectedAssetId,
   center = [26.1025, 44.4308], // Bucharest coordinates near sample area
@@ -41,16 +49,25 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
     map.addControl(new maplibregl.NavigationControl(), "top-right");
 
     map.on("load", () => {
+      // Register custom programmatic icons
+      try {
+        registerAllMapIcons(map);
+      } catch (err) {
+        console.warn("Could not register map icons", err);
+      }
+
       // Add grey hatch pattern for unverified/no evidence
       try {
         const hatchImg = createHatchPatternImage();
-        map.addImage("gt-hatch-grey", hatchImg);
+        if (!map.hasImage("gt-hatch-grey")) {
+          map.addImage("gt-hatch-grey", hatchImg);
+        }
       } catch (err) {
         console.warn("Could not register hatch pattern image", err);
       }
 
       if (networkData && zonesData) {
-        setupMapLayers(map, networkData, zonesData);
+        setupMapLayers(map, networkData, zonesData, layerVisibility);
       }
     });
 
@@ -58,6 +75,7 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
     const interactiveLayerIds = [
       "gt-nodes-substation",
       "gt-nodes-transformer-post",
+      "gt-nodes-pole-transformer",
       "gt-nodes-pole",
       "gt-nodes-box",
       "gt-edges-lea",
@@ -114,6 +132,12 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
 
     map.once("style.load", () => {
       try {
+        registerAllMapIcons(map);
+      } catch (err) {
+        // ignore
+      }
+
+      try {
         const hatchImg = createHatchPatternImage();
         if (!map.hasImage("gt-hatch-grey")) {
           map.addImage("gt-hatch-grey", hatchImg);
@@ -123,7 +147,7 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
       }
 
       if (networkData && zonesData) {
-        setupMapLayers(map, networkData, zonesData);
+        setupMapLayers(map, networkData, zonesData, layerVisibility);
       }
     });
   }, [basemap]);
@@ -134,9 +158,17 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
     if (!map || !map.isStyleLoaded()) return;
 
     if (networkData && zonesData) {
-      setupMapLayers(map, networkData, zonesData);
+      setupMapLayers(map, networkData, zonesData, layerVisibility);
     }
   }, [networkData, zonesData]);
+
+  // Update visibility on changes
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !map.isStyleLoaded()) return;
+
+    updateLayerVisibility(map, layerVisibility);
+  }, [layerVisibility]);
 
   return (
     <div className="relative w-full h-full min-h-[500px]">

@@ -2,10 +2,37 @@ import type { Map as MapLibreMap } from "maplibre-gl";
 import type { NetworkResponse, ZonesResponse } from "../api/types";
 import { VOLTAGE_COLORS, TRUST_COLORS } from "./styles";
 
+export interface LayerVisibilityState {
+  zones: boolean;
+  hvLines: boolean;
+  mvLines: boolean;
+  lvLines: boolean;
+  substations: boolean;
+  transformers: boolean;
+  poles: boolean;
+  boxes: boolean;
+  clients: boolean;
+  ghostDiff: boolean;
+}
+
+export const DEFAULT_LAYER_VISIBILITY: LayerVisibilityState = {
+  zones: true,
+  hvLines: true,
+  mvLines: true,
+  lvLines: true,
+  substations: true,
+  transformers: true,
+  poles: true,
+  boxes: true,
+  clients: true,
+  ghostDiff: true,
+};
+
 export function setupMapLayers(
   map: MapLibreMap,
   networkData: NetworkResponse,
-  zonesData: ZonesResponse
+  zonesData: ZonesResponse,
+  visibility: LayerVisibilityState = DEFAULT_LAYER_VISIBILITY
 ) {
   // 1. ZONES
   if (!map.getSource("gt-zones")) {
@@ -14,21 +41,24 @@ export function setupMapLayers(
       data: zonesData as any,
     });
 
-    // Zones fill
+    // Zones fill with trust colours (or grey hatch for no evidence)
     map.addLayer({
       id: "gt-zones-fill",
       type: "fill",
       source: "gt-zones",
+      layout: {
+        visibility: visibility.zones ? "visible" : "none",
+      },
       paint: {
         "fill-color": [
           "match",
           ["get", "band"],
           "green",
-          "rgba(34, 197, 94, 0.15)",
+          "rgba(34, 197, 94, 0.18)",
           "amber",
-          "rgba(245, 158, 11, 0.20)",
+          "rgba(245, 158, 11, 0.22)",
           "red",
-          "rgba(239, 68, 68, 0.25)",
+          "rgba(239, 68, 68, 0.28)",
           "rgba(148, 163, 184, 0.15)", // grey default
         ],
       },
@@ -39,6 +69,9 @@ export function setupMapLayers(
       id: "gt-zones-line",
       type: "line",
       source: "gt-zones",
+      layout: {
+        visibility: visibility.zones ? "visible" : "none",
+      },
       paint: {
         "line-color": [
           "match",
@@ -66,12 +99,17 @@ export function setupMapLayers(
       data: networkData.edges as any,
     });
 
-    // LEA (Overhead lines) - Solid lines
+    // LEA (Overhead lines) - Solid lines, width interpolated by section_mm2
     map.addLayer({
       id: "gt-edges-lea",
       type: "line",
       source: "gt-edges",
       filter: ["==", ["get", "kind"], "overhead_line"],
+      layout: {
+        "line-cap": "round",
+        "line-join": "round",
+        visibility: visibility.mvLines ? "visible" : "none",
+      },
       paint: {
         "line-color": [
           "match",
@@ -87,23 +125,32 @@ export function setupMapLayers(
         "line-width": [
           "interpolate",
           ["linear"],
-          ["zoom"],
-          12,
-          1.5,
+          ["coalesce", ["get", "section_mm2", ["get", "attrs"]], 50],
           16,
+          1.5,
+          50,
+          2.5,
+          95,
           3.5,
-          19,
-          5.0,
+          150,
+          4.5,
+          240,
+          6.0,
         ],
       },
     });
 
-    // LES (Underground cables) - Dashed lines
+    // LES (Underground cables) - Dashed lines, line-dasharray: [2, 2], width by section_mm2
     map.addLayer({
       id: "gt-edges-les",
       type: "line",
       source: "gt-edges",
       filter: ["==", ["get", "kind"], "underground_cable"],
+      layout: {
+        "line-cap": "butt",
+        "line-join": "round",
+        visibility: visibility.lvLines ? "visible" : "none",
+      },
       paint: {
         "line-color": [
           "match",
@@ -120,26 +167,31 @@ export function setupMapLayers(
         "line-width": [
           "interpolate",
           ["linear"],
-          ["zoom"],
-          12,
-          1.5,
+          ["coalesce", ["get", "section_mm2", ["get", "attrs"]], 70],
           16,
-          3.0,
-          19,
+          2.0,
+          70,
+          3.2,
+          150,
           4.5,
+          240,
+          6.0,
         ],
       },
     });
 
-    // Service drop
+    // Service drop (thin grey line)
     map.addLayer({
       id: "gt-edges-drop",
       type: "line",
       source: "gt-edges",
       filter: ["==", ["get", "kind"], "service_drop"],
+      layout: {
+        visibility: visibility.lvLines ? "visible" : "none",
+      },
       paint: {
         "line-color": "#94a3b8",
-        "line-width": 1.2,
+        "line-width": 1.5,
       },
     });
   } else {
@@ -153,70 +205,96 @@ export function setupMapLayers(
       data: networkData.nodes as any,
     });
 
-    // Substation: large square / circle
+    // Substation: large purple square icon
     map.addLayer({
       id: "gt-nodes-substation",
-      type: "circle",
+      type: "symbol",
       source: "gt-nodes",
       filter: ["==", ["get", "kind"], "substation"],
-      paint: {
-        "circle-radius": 10,
-        "circle-color": VOLTAGE_COLORS.HV,
-        "circle-stroke-width": 3,
-        "circle-stroke-color": "#ffffff",
+      layout: {
+        "icon-image": "gt-icon-substation",
+        "icon-size": 0.85,
+        "icon-allow-overlap": true,
+        visibility: visibility.substations ? "visible" : "none",
       },
     });
 
     // Transformer post: square red outline
     map.addLayer({
       id: "gt-nodes-transformer-post",
-      type: "circle",
+      type: "symbol",
       source: "gt-nodes",
       filter: ["==", ["get", "kind"], "transformer_post"],
-      paint: {
-        "circle-radius": 7,
-        "circle-color": "#ffffff",
-        "circle-stroke-width": 3,
-        "circle-stroke-color": VOLTAGE_COLORS.MV,
+      layout: {
+        "icon-image": "gt-icon-transformer-post",
+        "icon-size": 0.85,
+        "icon-allow-overlap": true,
+        visibility: visibility.transformers ? "visible" : "none",
       },
     });
 
-    // Poles
+    // Pole transformer
+    map.addLayer({
+      id: "gt-nodes-pole-transformer",
+      type: "symbol",
+      source: "gt-nodes",
+      filter: ["==", ["get", "kind"], "pole_transformer"],
+      layout: {
+        "icon-image": "gt-icon-pole-transformer",
+        "icon-size": 0.85,
+        "icon-allow-overlap": true,
+        visibility: visibility.transformers ? "visible" : "none",
+      },
+    });
+
+    // Poles (small circle, concrete grey/wood brown/metal black)
     map.addLayer({
       id: "gt-nodes-pole",
-      type: "circle",
+      type: "symbol",
       source: "gt-nodes",
       filter: ["==", ["get", "kind"], "pole"],
-      paint: {
-        "circle-radius": 4,
-        "circle-color": "#64748b",
-        "circle-stroke-width": 1.5,
-        "circle-stroke-color": "#ffffff",
+      layout: {
+        "icon-image": [
+          "case",
+          ["==", ["get", "material", ["get", "attrs"]], "wood"],
+          "gt-icon-pole-wood",
+          ["==", ["get", "material", ["get", "attrs"]], "metal"],
+          "gt-icon-pole-metal",
+          "gt-icon-pole-concrete",
+        ],
+        "icon-size": 0.75,
+        "icon-allow-overlap": true,
+        visibility: visibility.poles ? "visible" : "none",
       },
     });
 
-    // Distribution boxes
+    // Distribution / branch boxes
     map.addLayer({
       id: "gt-nodes-box",
-      type: "circle",
+      type: "symbol",
       source: "gt-nodes",
       filter: [
         "in",
         ["get", "kind"],
         ["literal", ["distribution_box", "branch_box"]],
       ],
-      paint: {
-        "circle-radius": 5,
-        "circle-color": "#0ea5e9",
-        "circle-stroke-width": 1.5,
-        "circle-stroke-color": "#ffffff",
+      layout: {
+        "icon-image": [
+          "case",
+          ["==", ["get", "kind"], "branch_box"],
+          "gt-icon-branch-box",
+          "gt-icon-dist-box",
+        ],
+        "icon-size": 0.8,
+        "icon-allow-overlap": true,
+        visibility: visibility.boxes ? "visible" : "none",
       },
     });
   } else {
     (map.getSource("gt-nodes") as any).setData(networkData.nodes);
   }
 
-  // 4. CLIENTS
+  // 4. CLIENTS (dot: consumer blue, prosumer green, producer orange)
   if (!map.getSource("gt-clients")) {
     map.addSource("gt-clients", {
       type: "geojson",
@@ -225,34 +303,45 @@ export function setupMapLayers(
 
     map.addLayer({
       id: "gt-clients-dot",
-      type: "circle",
+      type: "symbol",
       source: "gt-clients",
-      paint: {
-        "circle-radius": [
-          "interpolate",
-          ["linear"],
-          ["zoom"],
-          13,
-          2.5,
-          16,
-          4.5,
-          19,
-          6.0,
+      layout: {
+        "icon-image": [
+          "case",
+          ["==", ["get", "type"], "prosumer"],
+          "gt-icon-client-prosumer",
+          ["==", ["get", "type"], "producer"],
+          "gt-icon-client-producer",
+          "gt-icon-client-consumer",
         ],
-        "circle-color": [
-          "match",
-          ["get", "type"],
-          "prosumer",
-          "#10b981", // green
-          "producer",
-          "#f97316", // orange
-          "#3b82f6", // consumer blue
-        ],
-        "circle-stroke-width": 1,
-        "circle-stroke-color": "#ffffff",
+        "icon-size": 0.8,
+        "icon-allow-overlap": true,
+        visibility: visibility.clients ? "visible" : "none",
       },
     });
   } else {
     (map.getSource("gt-clients") as any).setData(networkData.clients);
+  }
+}
+
+export function updateLayerVisibility(map: MapLibreMap, visibility: LayerVisibilityState) {
+  const layerMap: Record<string, boolean> = {
+    "gt-zones-fill": visibility.zones,
+    "gt-zones-line": visibility.zones,
+    "gt-edges-lea": visibility.mvLines,
+    "gt-edges-les": visibility.lvLines,
+    "gt-edges-drop": visibility.lvLines,
+    "gt-nodes-substation": visibility.substations,
+    "gt-nodes-transformer-post": visibility.transformers,
+    "gt-nodes-pole-transformer": visibility.transformers,
+    "gt-nodes-pole": visibility.poles,
+    "gt-nodes-box": visibility.boxes,
+    "gt-clients-dot": visibility.clients,
+  };
+
+  for (const [id, isVisible] of Object.entries(layerMap)) {
+    if (map.getLayer(id)) {
+      map.setLayoutProperty(id, "visibility", isVisible ? "visible" : "none");
+    }
   }
 }
