@@ -65,3 +65,8 @@ Do not say "meters report 14 clients vs GIS 11" unless T-24 meter output shows i
   - UI (asked p3): change feed reads mock/changes.json not /api/changes; missing_in_gis detail shows mock route text;
     stale (110) dominates the by-kind bar (asked p2 whether intended).
   - /api/eval 404 (asked p4): eval card shows mock numbers.
+- Round 2 integration check (I-5, p1, 2026-11-15 ~00:45, on dev after the H4 burst of merges):
+  - `make demo-real` RUNS (1.3 s from the cached bundle): 374 detected assets (87 triangulated, 79 single-view, 208 Mapillary features; 219 poles, 154 street lights, 1 box, 0 transformers), legacy dataset activated, 83 open discrepancies, ALL of kind missing_in_gis, zones {} (no zone trust on the legacy file). The documented legacy edits (moved, deleted/ghost, transformer, attributes) do NOT show up as engine discrepancies.
+  - `make eval-real` numbers are NOT usable: evaluation/metrics.py run_real_evaluation does not use the engine (own nearest-neighbour compare with the maker's own thresholds), hard-codes attribute_mismatch on asset ids N-P-0010..0012, falls back to a hard-coded detector precision 0.9333 (28/30), and the "PPC KMZ share" is computed on legacy.geojson, not the PPC KMZ. The detector_sample.csv "verified_by H2/H4" rows were committed at 00:27 inside the same burst: confirm with H2/H4 that they really looked. Nothing from eval-real goes in the pitch until fixed (asked p4).
+  - dev was red on a clean venv (Pillow missing: fixed by p1); still red: duplicate test basename test_models.py (p2/p4), test_R011_get_sources 10 vs 11 (p2), ruff in 2 test files. main NOT promoted.
+
