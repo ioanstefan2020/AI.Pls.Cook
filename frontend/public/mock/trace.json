@@ -1,0 +1,25 @@
+{
+  "asset_id": "N-SP-0123",
+  "pt_id": "N-PT-0012",
+  "path": ["N-SP-0123", "E-0901", "N-CD-0031", "E-0451", "N-PT-0012"],
+  "geom": {
+    "type": "LineString",
+    "coordinates": [
+      [26.1021, 44.4305],
+      [26.1025, 44.4308],
+      [26.1030, 44.4311],
+      [26.1033, 44.4313]
+    ]
+  },
+  "length_m": 240.5,
+  "path_trust": 48.0,
+  "candidates": [
+    {
+      "pt_id": "N-PT-0013",
+      "rank": 1,
+      "reasons": ["network distance 310 m", "9 meters report to it"],
+      "nav_url": "https://www.google.com/maps/dir/?api=1&destination=44.4311,26.1040"
+    }
+  ],
+  "nav_url": "https://www.google.com/maps/dir/?api=1&destination=44.4305,26.1021"
+}

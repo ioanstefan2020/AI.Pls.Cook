@@ -1,0 +1,80 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.1000, 44.4290],
+            [26.1050, 44.4290],
+            [26.1050, 44.4330],
+            [26.1000, 44.4330],
+            [26.1000, 44.4290]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "Z-N-PT-0012",
+        "name": "PT 1234 Str. Florilor",
+        "n_assets": 84,
+        "n_clients": 37,
+        "trust": 62.5,
+        "coverage": 2,
+        "band": "amber",
+        "weakest_asset_id": "E-0451"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.1030, 44.4300],
+            [26.1070, 44.4300],
+            [26.1070, 44.4340],
+            [26.1030, 44.4340],
+            [26.1030, 44.4300]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "Z-N-PT-0013",
+        "name": "PT 1235 Str. Teilor",
+        "n_assets": 65,
+        "n_clients": 42,
+        "trust": 88.0,
+        "coverage": 3,
+        "band": "green",
+        "weakest_asset_id": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.1060, 44.4280],
+            [26.1090, 44.4280],
+            [26.1090, 44.4300],
+            [26.1060, 44.4300],
+            [26.1060, 44.4280]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "Z-N-PT-0099",
+        "name": "PT 1299 Fara Dovezi",
+        "n_assets": 12,
+        "n_clients": 5,
+        "trust": null,
+        "coverage": 0,
+        "band": "grey",
+        "weakest_asset_id": null
+      }
+    }
+  ]
+}

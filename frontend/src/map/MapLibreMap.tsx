@@ -1,0 +1,146 @@
+import React, { useEffect, useRef } from "react";
+import maplibregl, { Map as MapLibreInstance } from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
+import { BASEMAP_STYLES, BasemapMode, createHatchPatternImage } from "./styles";
+import { setupMapLayers } from "./layers";
+import type { NetworkResponse, ZonesResponse } from "../api/types";
+
+interface MapLibreMapProps {
+  basemap: BasemapMode;
+  networkData: NetworkResponse | null;
+  zonesData: ZonesResponse | null;
+  onSelectAsset?: (id: string, type: "node" | "edge" | "client" | "zone") => void;
+  selectedAssetId?: string | null;
+  center?: [number, number];
+  zoom?: number;
+}
+
+export const MapLibreMap: React.FC<MapLibreMapProps> = ({
+  basemap,
+  networkData,
+  zonesData,
+  onSelectAsset,
+  selectedAssetId,
+  center = [26.1025, 44.4308], // Bucharest coordinates near sample area
+  zoom = 15,
+}) => {
+  const mapContainerRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<MapLibreInstance | null>(null);
+
+  // Initialize Map
+  useEffect(() => {
+    if (!mapContainerRef.current) return;
+
+    const map = new maplibregl.Map({
+      container: mapContainerRef.current,
+      style: BASEMAP_STYLES[basemap],
+      center,
+      zoom,
+    });
+
+    map.addControl(new maplibregl.NavigationControl(), "top-right");
+
+    map.on("load", () => {
+      // Add grey hatch pattern for unverified/no evidence
+      try {
+        const hatchImg = createHatchPatternImage();
+        map.addImage("gt-hatch-grey", hatchImg);
+      } catch (err) {
+        console.warn("Could not register hatch pattern image", err);
+      }
+
+      if (networkData && zonesData) {
+        setupMapLayers(map, networkData, zonesData);
+      }
+    });
+
+    // Interaction handlers
+    const interactiveLayerIds = [
+      "gt-nodes-substation",
+      "gt-nodes-transformer-post",
+      "gt-nodes-pole",
+      "gt-nodes-box",
+      "gt-edges-lea",
+      "gt-edges-les",
+      "gt-edges-drop",
+      "gt-clients-dot",
+      "gt-zones-fill",
+    ];
+
+    map.on("click", (e) => {
+      const features = map.queryRenderedFeatures(e.point, {
+        layers: interactiveLayerIds.filter((id) => map.getLayer(id)),
+      });
+
+      if (features.length > 0 && onSelectAsset) {
+        const feat = features[0];
+        const props = feat.properties || {};
+        const id = props.id || props.code;
+        const layerId = feat.layer.id;
+
+        let type: "node" | "edge" | "client" | "zone" = "node";
+        if (layerId.includes("edges")) type = "edge";
+        else if (layerId.includes("clients")) type = "client";
+        else if (layerId.includes("zones")) type = "zone";
+
+        if (id) {
+          onSelectAsset(id, type);
+        }
+      }
+    });
+
+    // Pointer cursor on hover
+    map.on("mousemove", (e) => {
+      const features = map.queryRenderedFeatures(e.point, {
+        layers: interactiveLayerIds.filter((id) => map.getLayer(id)),
+      });
+      map.getCanvas().style.cursor = features.length > 0 ? "pointer" : "";
+    });
+
+    mapRef.current = map;
+
+    return () => {
+      map.remove();
+      mapRef.current = null;
+    };
+  }, []);
+
+  // Handle Basemap Switch
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    map.setStyle(BASEMAP_STYLES[basemap]);
+
+    map.once("style.load", () => {
+      try {
+        const hatchImg = createHatchPatternImage();
+        if (!map.hasImage("gt-hatch-grey")) {
+          map.addImage("gt-hatch-grey", hatchImg);
+        }
+      } catch (err) {
+        // ignore
+      }
+
+      if (networkData && zonesData) {
+        setupMapLayers(map, networkData, zonesData);
+      }
+    });
+  }, [basemap]);
+
+  // Update Data Layers when data changes
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !map.isStyleLoaded()) return;
+
+    if (networkData && zonesData) {
+      setupMapLayers(map, networkData, zonesData);
+    }
+  }, [networkData, zonesData]);
+
+  return (
+    <div className="relative w-full h-full min-h-[500px]">
+      <div ref={mapContainerRef} className="w-full h-full absolute inset-0" />
+    </div>
+  );
+};

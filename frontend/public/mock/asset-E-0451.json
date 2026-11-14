@@ -1,0 +1,116 @@
+{
+  "asset": {
+    "id": "E-0451",
+    "kind": "underground_cable",
+    "voltage": "LV",
+    "from_node": "N-PT-0012",
+    "to_node": "N-CD-0031",
+    "geom": {
+      "type": "LineString",
+      "coordinates": [
+        [26.1021, 44.4305],
+        [26.1025, 44.4308],
+        [26.1030, 44.4311]
+      ]
+    },
+    "geom_m": [585123.4, 328456.7],
+    "length_m": 96.4,
+    "attrs": {
+      "section_mm2": 150,
+      "material": "Al",
+      "conductor_type": "NA2XBY",
+      "install_year": 2008
+    },
+    "spec_code": "TS-88812",
+    "zone_id": "Z-N-PT-0012",
+    "gis_last_update": "2019-03-11"
+  },
+  "asset_type": "edge",
+  "techspec": {
+    "spec_code": "TS-88812",
+    "material": "Al",
+    "length_m": 96.0,
+    "section_mm2": 150,
+    "updated_at": "2021-06-01"
+  },
+  "trust": {
+    "asset_id": "E-0451",
+    "score": 41.0,
+    "band": "red",
+    "coverage": 3,
+    "last_verified": "2026-10-25",
+    "explanation": [
+      {
+        "obs_id": "OBS-77",
+        "source_id": "work_order",
+        "effect_points": -18.5,
+        "text": "Work order WO-2291 says the cable was moved"
+      },
+      {
+        "obs_id": "OBS-81",
+        "source_id": "smart_meter",
+        "effect_points": -12.0,
+        "text": "Topology mismatch reported by meter C-000123"
+      }
+    ]
+  },
+  "observations": [
+    {
+      "id": "OBS-77",
+      "source_id": "work_order",
+      "lineage_id": "WO-2291",
+      "observed_at": "2026-10-25T10:00:00+03:00",
+      "ingested_at": "2026-11-14T20:00:00+02:00",
+      "target_asset_id": "E-0451",
+      "geom": {
+        "type": "LineString",
+        "coordinates": [
+          [26.1021, 44.4305],
+          [26.1026, 44.4312],
+          [26.1030, 44.4311]
+        ]
+      },
+      "claim": "position",
+      "value": { "route": "proposed" },
+      "extractor_confidence": 0.86,
+      "raw_ref": {
+        "uri": "data/fixtures/mini/docs/WO-2291.txt",
+        "page": 1,
+        "snippet": "cablu LES mutat pe partea dreapta a sensului giratoriu",
+        "photo": null
+      }
+    }
+  ],
+  "decisions": [],
+  "discrepancies": [
+    {
+      "id": "D-0007",
+      "kind": "moved",
+      "asset_id": "E-0451",
+      "zone_id": "Z-N-PT-0012",
+      "proposed_change": {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [26.1021, 44.4305],
+            [26.1026, 44.4312],
+            [26.1030, 44.4311]
+          ]
+        },
+        "properties": {
+          "diff": {
+            "geom": "rerouted",
+            "max_offset_m": 14.2
+          }
+        }
+      },
+      "supporting": ["OBS-77"],
+      "contradicting": [],
+      "confidence": 0.82,
+      "lane": "desk",
+      "status": "open",
+      "impact_clients": 37
+    }
+  ]
+}

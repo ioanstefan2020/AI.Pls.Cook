@@ -1,0 +1,17 @@
+{
+  "seed": 42,
+  "generated_at": "2026-11-14T19:00:00+02:00",
+  "per_kind": {
+    "moved": {
+      "precision": 0.94,
+      "recall": 0.91,
+      "n": 10
+    }
+  },
+  "trust_auc": 0.95,
+  "reliability": {
+    "default_err": 0.16,
+    "learned_err": 0.04
+  },
+  "synthetic": true
+}

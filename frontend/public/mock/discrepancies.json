@@ -1,0 +1,36 @@
+{
+  "items": [
+    {
+      "id": "D-0007",
+      "kind": "moved",
+      "asset_id": "E-0451",
+      "asset_kind": "underground_cable",
+      "title": "Cablu LES mutat în teren față de traseul GIS",
+      "zone_id": "Z-N-PT-0012",
+      "proposed_change": {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [26.1021, 44.4305],
+            [26.1026, 44.4312],
+            [26.1030, 44.4311]
+          ]
+        },
+        "properties": {
+          "diff": {
+            "geom": "rerouted",
+            "max_offset_m": 14.2
+          }
+        }
+      },
+      "supporting": ["OBS-77", "OBS-81"],
+      "contradicting": [],
+      "confidence": 0.82,
+      "lane": "desk",
+      "status": "open",
+      "impact_clients": 37
+    }
+  ],
+  "total": 1
+}

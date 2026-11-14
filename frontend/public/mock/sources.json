@@ -1,0 +1,49 @@
+{
+  "items": [
+    {
+      "id": "work_order",
+      "kind": "work_order",
+      "label": "Closed work orders (WFM)",
+      "synthetic": true,
+      "prior": 0.75,
+      "alpha": 7.5,
+      "beta": 2.5,
+      "half_life_days": 730,
+      "position_sigma_m": 30,
+      "mean": 0.762,
+      "ci90": [0.56, 0.91],
+      "n_obs": 42,
+      "n_decisions": 3
+    },
+    {
+      "id": "smart_meter",
+      "kind": "smart_meter",
+      "label": "Smart meters AMR/AMI",
+      "synthetic": true,
+      "prior": 0.85,
+      "alpha": 17.0,
+      "beta": 3.0,
+      "half_life_days": 180,
+      "position_sigma_m": 5,
+      "mean": 0.845,
+      "ci90": [0.72, 0.93],
+      "n_obs": 128,
+      "n_decisions": 10
+    },
+    {
+      "id": "field_inspection",
+      "kind": "field_inspection",
+      "label": "Ground field inspections",
+      "synthetic": false,
+      "prior": 0.95,
+      "alpha": 19.0,
+      "beta": 1.0,
+      "half_life_days": 365,
+      "position_sigma_m": 2,
+      "mean": 0.941,
+      "ci90": [0.88, 0.98],
+      "n_obs": 15,
+      "n_decisions": 5
+    }
+  ]
+}

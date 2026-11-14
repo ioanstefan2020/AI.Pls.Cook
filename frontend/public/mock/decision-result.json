@@ -1,0 +1,31 @@
+{
+  "decision": {
+    "id": "DEC-0003",
+    "discrepancy_id": "D-0007",
+    "actor": "costin",
+    "role": "reviewer",
+    "outcome": "approve",
+    "method": "desk",
+    "note": "Aprobat conform ordin de lucru WO-2291",
+    "ts": "2026-11-14T19:30:00+02:00",
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "hash": "a83b1234567890abcdef1234567890abcdef1234567890abcdef1234567890ab"
+  },
+  "sources_changed": [
+    {
+      "id": "work_order",
+      "mean_before": 0.750,
+      "mean_after": 0.762
+    }
+  ],
+  "assets_changed": 1,
+  "zones_changed": [
+    {
+      "id": "Z-N-PT-0012",
+      "trust_before": 41.0,
+      "trust_after": 63.2,
+      "band_before": "red",
+      "band_after": "amber"
+    }
+  ]
+}

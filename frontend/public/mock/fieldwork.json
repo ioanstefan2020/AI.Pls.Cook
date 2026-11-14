@@ -1,0 +1,20 @@
+{
+  "groups": [
+    {
+      "pt_id": "N-PT-0012",
+      "priority": 12.4,
+      "tasks": [
+        {
+          "discrepancy_id": "D-0007",
+          "asset_id": "E-0451",
+          "kind": "moved",
+          "geom": {
+            "type": "Point",
+            "coordinates": [26.1026, 44.4312]
+          }
+        }
+      ]
+    }
+  ],
+  "visit_order": ["N-PT-0012"]
+}

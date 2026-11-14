@@ -1,0 +1,43 @@
+{
+  "results": [
+    {
+      "id": "N-PT-0012",
+      "kind": "transformer_post",
+      "label": "PT 1234 Str. Florilor",
+      "geom": {
+        "type": "Point",
+        "coordinates": [26.1021, 44.4305]
+      }
+    },
+    {
+      "id": "N-PT-0013",
+      "kind": "transformer_post",
+      "label": "PT 1235 Str. Teilor",
+      "geom": {
+        "type": "Point",
+        "coordinates": [26.1040, 44.4311]
+      }
+    },
+    {
+      "id": "E-0451",
+      "kind": "underground_cable",
+      "label": "LES 0.4kV PT 1234 -> CD 31",
+      "geom": {
+        "type": "LineString",
+        "coordinates": [
+          [26.1021, 44.4305],
+          [26.1030, 44.4311]
+        ]
+      }
+    },
+    {
+      "id": "C-000123",
+      "kind": "client",
+      "label": "Prosumator Str. Florilor 12 (POD-RO-000123)",
+      "geom": {
+        "type": "Point",
+        "coordinates": [26.1033, 44.4313]
+      }
+    }
+  ]
+}

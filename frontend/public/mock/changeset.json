@@ -1,0 +1,29 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [26.1021, 44.4305],
+          [26.1026, 44.4312],
+          [26.1030, 44.4311]
+        ]
+      },
+      "properties": {
+        "op": "update",
+        "asset_id": "E-0451",
+        "discrepancy_id": "D-0007",
+        "decision_id": "DEC-0003",
+        "provenance": [
+          {
+            "source_id": "work_order",
+            "uri": "data/fixtures/mini/docs/WO-2291.txt",
+            "snippet": "cablu LES mutat pe partea dreapta a sensului giratoriu"
+          }
+        ]
+      }
+    }
+  ]
+}

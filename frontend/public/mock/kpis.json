@@ -1,0 +1,16 @@
+{
+  "n_assets": 812,
+  "n_zones": 5,
+  "zones_by_band": {
+    "green": 3,
+    "amber": 1,
+    "red": 0,
+    "grey": 1
+  },
+  "open_discrepancies": 1,
+  "by_kind": {
+    "moved": 1,
+    "missing_in_gis": 0
+  },
+  "pct_verified_365d": 0.34
+}

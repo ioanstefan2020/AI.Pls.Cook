@@ -599,14 +599,18 @@
         "basemap"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
+        "class": "MOCKED",
+        "check": "python3 frontend/src/map/verify_R_020.py",
         "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "verified_at": "2026-11-14T17:29:09+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.0,
+        "commit": "d568f85",
+        "output_sha": "edb75a32b4"
       },
       "history": [
         {
@@ -614,6 +618,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T17:29:09+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "MOCKED: python3 frontend/src/map/verify_R_020.py"
         }
       ]
     },
