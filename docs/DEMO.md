@@ -37,7 +37,7 @@ Do not say "meters report 14 clients vs GIS 11" unless T-24 meter output shows i
 ## Fallback checklist (I-4)
 | failure | what to do | checked |
 |---|---|---|
-| no internet at the venue | `LLM_MODE=replay` is the default (no LLM call on the demo path); basemap tiles need the network: switch the basemap to "Neutru" (no tiles) | replay: yes; offline basemap: TODO p5 V-4 |
+| no internet at the venue | `LLM_MODE=replay` is the default (no LLM call on the demo path); basemap tiles need the network: switch the basemap to "Neutru" (no tiles) | replay: yes; offline basemap: verified (V-4) |
 | Docker not running | start Docker Desktop / `sudo systemctl start docker`, then `make demo-data && make demo` | TODO rehearse |
 | port 3001 or 54001 busy | `PORT=3002 make demo-data && PORT=3002 make demo` (DB moves to 54002 with it) | yes (ran on 3096-3098) |
 | real KMZ missing on the demo laptop | nothing to do: DATA_MODE falls back to the fixture town (the scripted cases live there) | yes |

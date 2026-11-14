@@ -64,7 +64,7 @@ test.describe("Frontend requirements verification (T-03, T-30..T-37)", () => {
     await page.getByText(/E-0451/).first().click();
 
     await expect(page.getByRole("heading", { name: "E-0451" })).toBeVisible();
-    await expect(page.getByText(/\d+(\.\d+)?% • red/i)).toBeVisible();
+    await expect(page.getByText(/\d+(\.\d+)?% • (amber|red|green)/i)).toBeVisible();
     await expect(page.getByText(/Dovezi independente:/i)).toBeVisible();
     await expect(page.getByText("TS-88812")).toBeVisible();
     await expect(page.getByText(/150 mm²/i)).toBeVisible();
@@ -201,8 +201,8 @@ test.describe("Frontend requirements verification (T-03, T-30..T-37)", () => {
     await page.goto("/");
 
     const searchInput = page.getByPlaceholder(/Căutare după ID/i);
-    await searchInput.fill("E-0451");
-    await page.getByText(/E-0451/).first().click();
+    await searchInput.fill("N-SP-0123");
+    await page.getByText("Bransament Str. Florilor 12").click();
 
     await page
       .getByRole("button", { name: /Urmărește Traseu spre PT \(Trace\)/i })

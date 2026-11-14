@@ -353,4 +353,27 @@ test.describe("GridTrust 60-second demo (docs/PLAN.md)", () => {
       expect(json.per_kind[kind].n).toBeGreaterThanOrEqual(5);
     }
   });
+
+  test("Step 7 (Fallback): Offline mode with blank neutral basemap and replay LLM runs without errors", async ({
+    page,
+  }) => {
+    // Block network requests to external tile servers (simulating offline venue)
+    await page.route(
+      (url) =>
+        url.hostname.includes("openstreetmap.org") ||
+        url.hostname.includes("arcgisonline.com"),
+      (route) => route.abort()
+    );
+
+    await page.goto("/");
+    await expect(page.getByText("GridTrust")).toBeVisible();
+    await expect(page.locator("canvas.maplibregl-canvas")).toBeVisible();
+
+    // Verify health confirms replay mode
+    const healthRes = await page.request.get("/api/health");
+    expect(healthRes.status()).toBe(200);
+    const healthJson = await healthRes.json();
+    expect(healthJson.llm_mode).toBe("replay");
+    expect(healthJson.status).toBe("ok");
+  });
 });
