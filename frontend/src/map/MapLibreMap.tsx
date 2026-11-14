@@ -10,7 +10,8 @@ import {
 } from "./layers";
 import { registerAllMapIcons } from "./icons";
 import { setupZoneHeatmapLayer, toggleZoneHeatmap } from "./heatmap/ZoneHeatmap";
-import type { NetworkResponse, ZonesResponse } from "../api/types";
+import { setupGhostDiffLayer, updateGhostDiffFeature } from "../review/GhostDiffLayer";
+import type { NetworkResponse, ZonesResponse, ProposedChangeFeature } from "../api/types";
 
 interface MapLibreMapProps {
   basemap: BasemapMode;
@@ -18,6 +19,7 @@ interface MapLibreMapProps {
   zonesData: ZonesResponse | null;
   layerVisibility?: LayerVisibilityState;
   heatmapEnabled?: boolean;
+  ghostDiffFeature?: ProposedChangeFeature | null;
   onSelectAsset?: (id: string, type: "node" | "edge" | "client" | "zone") => void;
   selectedAssetId?: string | null;
   center?: [number, number];
@@ -30,6 +32,7 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
   zonesData,
   layerVisibility = DEFAULT_LAYER_VISIBILITY,
   heatmapEnabled = true,
+  ghostDiffFeature = null,
   onSelectAsset,
   selectedAssetId,
   center = [26.1025, 44.4308], // Bucharest coordinates near sample area
@@ -72,6 +75,10 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
       if (networkData && zonesData) {
         setupMapLayers(map, networkData, zonesData, layerVisibility);
         setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.6 });
+        setupGhostDiffLayer(map);
+        if (ghostDiffFeature) {
+          updateGhostDiffFeature(map, ghostDiffFeature);
+        }
       }
     });
 
@@ -89,6 +96,7 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
       "gt-zones-fill",
       "gt-zones-heatmap-fill",
       "gt-zones-hatch-layer",
+      "gt-ghost-diff-line",
     ];
 
     map.on("click", (e) => {
@@ -103,7 +111,7 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
         const layerId = feat.layer.id;
 
         let type: "node" | "edge" | "client" | "zone" = "node";
-        if (layerId.includes("edges")) type = "edge";
+        if (layerId.includes("edges") || layerId.includes("ghost")) type = "edge";
         else if (layerId.includes("clients")) type = "client";
         else if (layerId.includes("zones")) type = "zone";
 
@@ -155,6 +163,10 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
       if (networkData && zonesData) {
         setupMapLayers(map, networkData, zonesData, layerVisibility);
         setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.6 });
+        setupGhostDiffLayer(map);
+        if (ghostDiffFeature) {
+          updateGhostDiffFeature(map, ghostDiffFeature);
+        }
       }
     });
   }, [basemap]);
@@ -185,6 +197,14 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
 
     toggleZoneHeatmap(map, heatmapEnabled);
   }, [heatmapEnabled]);
+
+  // Update Ghost Diff Feature
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !map.isStyleLoaded()) return;
+
+    updateGhostDiffFeature(map, ghostDiffFeature);
+  }, [ghostDiffFeature]);
 
   return (
     <div className="relative w-full h-full min-h-[500px]">

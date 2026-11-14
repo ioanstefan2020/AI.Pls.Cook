@@ -5,6 +5,7 @@ import { LegendLayerControl } from "../map/LegendLayerControl";
 import { SearchBar } from "../panels/SearchBar";
 import { AssetDetailPanel } from "../panels/AssetDetailPanel";
 import { HeatmapToggle } from "../map/heatmap/HeatmapToggle";
+import { ReviewQueueModal } from "../review/ReviewQueueModal";
 import {
   LayerVisibilityState,
   DEFAULT_LAYER_VISIBILITY,
@@ -15,11 +16,14 @@ import type {
   ZonesResponse,
   AssetDetailResponse,
   SearchResultItem,
+  ProposedChangeFeature,
 } from "../api/types";
 
 export const App: React.FC = () => {
   const [basemap, setBasemap] = useState<BasemapMode>("streets");
   const [heatmapEnabled, setHeatmapEnabled] = useState(true);
+  const [isReviewQueueOpen, setIsReviewQueueOpen] = useState(false);
+  const [ghostDiffFeature, setGhostDiffFeature] = useState<ProposedChangeFeature | null>(null);
   const [layerVisibility, setLayerVisibility] = useState<LayerVisibilityState>(
     DEFAULT_LAYER_VISIBILITY
   );
@@ -77,6 +81,22 @@ export const App: React.FC = () => {
     }
   };
 
+  // Live recoloring after a decision is approved
+  const handleDecisionApplied = async (decisionResult: any) => {
+    // Reload updated network and zones to reflect live trust recoloring
+    try {
+      const [updatedNet, updatedZones] = await Promise.all([getNetwork(), getZones()]);
+      setNetworkData(updatedNet);
+      setZonesData(updatedZones);
+      if (selectedAssetId) {
+        const updatedDetail = await getAssetDetail(selectedAssetId);
+        setSelectedAssetDetail(updatedDetail);
+      }
+    } catch (err) {
+      console.error("Failed to refresh data after decision", err);
+    }
+  };
+
   return (
     <div className="flex flex-col h-screen w-screen bg-slate-900 text-slate-100 overflow-hidden font-sans">
       {/* HEADER */}
@@ -96,8 +116,21 @@ export const App: React.FC = () => {
         {/* SEARCH BAR COMPONENT */}
         <SearchBar onSelectResult={handleSelectSearchResult} />
 
-        {/* CONTROLS: HEATMAP TOGGLE & BASEMAP SELECTOR */}
+        {/* CONTROLS: REVIEW QUEUE, HEATMAP, BASEMAP */}
         <div className="flex items-center space-x-2.5">
+          {/* REVIEW QUEUE BUTTON */}
+          <button
+            onClick={() => setIsReviewQueueOpen(true)}
+            className="px-3 py-1 rounded-md text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1.5 transition-colors shadow-sm"
+            title="Deschide coada de revizuire a discrepanțelor"
+          >
+            <span>⚖️</span>
+            <span>Revizuire AI</span>
+            <span className="bg-indigo-800 text-indigo-200 text-[10px] px-1.5 py-0.2 rounded-full font-mono">
+              1
+            </span>
+          </button>
+
           <HeatmapToggle enabled={heatmapEnabled} onToggle={setHeatmapEnabled} />
 
           <div className="flex bg-slate-950/80 p-0.5 rounded-lg border border-slate-700 text-xs">
@@ -150,6 +183,7 @@ export const App: React.FC = () => {
               zonesData={zonesData}
               layerVisibility={layerVisibility}
               heatmapEnabled={heatmapEnabled}
+              ghostDiffFeature={ghostDiffFeature}
               onSelectAsset={handleSelectAsset}
               selectedAssetId={selectedAssetId}
               center={mapCenter}
@@ -173,6 +207,14 @@ export const App: React.FC = () => {
             onClose={() => setSelectedAssetDetail(null)}
           />
         )}
+
+        {/* REVIEW QUEUE MODAL COMPONENT */}
+        <ReviewQueueModal
+          isOpen={isReviewQueueOpen}
+          onClose={() => setIsReviewQueueOpen(false)}
+          onHighlightGhostDiff={setGhostDiffFeature}
+          onDecisionApplied={handleDecisionApplied}
+        />
       </div>
     </div>
   );

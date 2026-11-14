@@ -819,14 +819,18 @@
         "queue"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
+        "class": "MOCKED",
+        "check": "python3 frontend/src/review/verify_R_025.py",
         "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "verified_at": "2026-11-14T17:37:20+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.0,
+        "commit": "58bea9d",
+        "output_sha": "adaab8fdbf"
       },
       "history": [
         {
@@ -834,6 +838,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T17:37:20+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "MOCKED: python3 frontend/src/review/verify_R_025.py"
         }
       ]
     },
@@ -849,14 +859,18 @@
         "diff"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
+        "class": "MOCKED",
+        "check": "python3 frontend/src/review/verify_R_026.py",
         "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "verified_at": "2026-11-14T17:37:20+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.0,
+        "commit": "58bea9d",
+        "output_sha": "b4ceebf0c2"
       },
       "history": [
         {
@@ -864,6 +878,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T17:37:20+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "MOCKED: python3 frontend/src/review/verify_R_026.py"
         }
       ]
     },
