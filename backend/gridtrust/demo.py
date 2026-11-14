@@ -113,6 +113,58 @@ def build(seed: int = 42, mode: str | None = None, skip_db: bool = False) -> dic
     return summary
 
 
+def build_real(skip_db: bool = False) -> dict:
+    """Build the real-imagery demo state from cache (T-54, R-p1-013)."""
+    t0 = time.time()
+    summary: dict = {"mode": "real"}
+
+    # 1. Real legacy GIS network
+    legacy_geojson = REPO / "data" / "fixtures" / "real_demo" / "legacy.geojson"
+    if not legacy_geojson.exists():
+        _say("legacy", "generating legacy GIS from fixtures...")
+        from gridtrust.scenarios.legacy_maker import build_legacy_scenario
+
+        build_legacy_scenario()
+
+    from gridtrust.gisio.datasets import add_dataset, activate
+
+    ds_res = add_dataset("legacy.geojson", legacy_geojson.read_bytes(), "PPC PTAB 7812 Legacy", "legacy")
+    ds_id = ds_res["dataset_id"]
+    _say("network", f"registered legacy dataset {ds_id} ({ds_res['n_nodes']} nodes, {ds_res['n_edges']} edges)")
+
+    # 2. Triangulate detections from cached bronze/fixtures if needed
+    from gridtrust.detection.triangulate import main as run_triangulate
+
+    out_detected = LAKE / "gold" / "detected_assets.geojson"
+    if not out_detected.exists():
+        run_triangulate([])
+    _say("detection", f"detected assets ready at {out_detected.relative_to(REPO)}")
+
+    # 3. Reset DB and ingest real observations
+    if not skip_db:
+        _reset_server_db()
+        from gridtrust.engine.imagery import sync_imagery_observations
+        from gridtrust.network import store
+
+        net = store.get_network()
+        n_obs = sync_imagery_observations(network=net)
+        _say("lake", f"stored {n_obs} real imagery observations in Postgres")
+
+    # 4. Activate dataset & run engine in real mode
+    os.environ["DATA_MODE"] = "real"
+    act_res = activate(ds_id)
+    _say("activate", f"activated {ds_id}: open_discrepancies={act_res.get('open_discrepancies')}")
+
+    from gridtrust.engine import run_all
+
+    engine_res = run_all(database=None)
+    summary["engine"] = engine_res
+    _say("engine", f"done: {summary['engine']}")
+
+    _say("done", f"real demo state ready in {time.time() - t0:.1f}s")
+    return summary
+
+
 # --- demo script layer -----------------------------------------------------------------------------
 # Demo script layer (T-17): a few hand-placed SYNTHETIC observations so the 60-second script has its cases.
 #
@@ -277,13 +329,17 @@ def summarize(obs: list[Observation]) -> dict[str, Any]:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Build the demo state (make demo-data).")
+    ap = argparse.ArgumentParser(description="Build the demo state (make demo-data / make demo-real).")
+    ap.add_argument("--real", action="store_true", help="build real-data demo state from cache (T-54, R-p1-013)")
     ap.add_argument("--seed", type=int, default=int(os.environ.get("DEMO_SEED", "42")))
     ap.add_argument("--mode", choices=["overlay", "sample", "fixture"], default=None)
     ap.add_argument("--no-db", action="store_true", help="stop before writing to Postgres")
     a = ap.parse_args()
     try:
-        build(a.seed, a.mode, a.no_db)
+        if a.real:
+            build_real(a.no_db)
+        else:
+            build(a.seed, a.mode, a.no_db)
     except Exception as exc:  # one clear line for the presenter, full trace for the developer
         _say("FAILED", f"{type(exc).__name__}: {exc}")
         raise SystemExit(1) from exc

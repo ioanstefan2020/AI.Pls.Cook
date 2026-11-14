@@ -65,6 +65,9 @@ demo: backend/.venv build db ## built frontend + /api in one process on $(PORT)
 demo-data: backend/.venv db ## T-17: ingest + scenario + evidence + engine (fixture fallback)
 	$(UV) python -m gridtrust.demo
 
+demo-real: backend/.venv db ## T-54: real-imagery demo from cached bundle in data/fixtures/real_demo/
+	$(UV) python -m gridtrust.demo --real
+
 e2e: frontend/node_modules
 	cd tests/e2e && npx playwright test
 

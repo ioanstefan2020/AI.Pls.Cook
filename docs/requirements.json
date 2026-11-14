@@ -2477,14 +2477,18 @@
         "bundle"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "make demo-real",
+        "probe": "make demo-real registers real legacy GIS, triangulates detected assets, seeds real imagery observations in Postgres, activates dataset, and runs real engine",
+        "verified_at": "2026-11-14T22:37:08+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 3.0,
+        "commit": "7398198",
+        "output_sha": "10b1e68235"
       },
       "history": [
         {
@@ -2492,6 +2496,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T22:37:08+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: make demo-real"
         }
       ]
     },
