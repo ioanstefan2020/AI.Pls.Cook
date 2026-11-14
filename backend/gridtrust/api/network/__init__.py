@@ -31,6 +31,8 @@ def _bbox(raw: str | None) -> tuple[float, float, float, float] | None:
         a, b, c, d = (float(x) for x in raw.split(","))
     except ValueError as exc:
         raise HTTPException(422, "bbox must be minx,miny,maxx,maxy") from exc
+    if not (a <= c and b <= d):  # also false for NaN
+        raise HTTPException(422, "bbox must be minx,miny,maxx,maxy with min <= max")
     return a, b, c, d
 
 

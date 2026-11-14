@@ -66,7 +66,7 @@ def validate(model: NetworkModel) -> dict[str, Any]:
         "voltage_hierarchy_breaks": hierarchy,
         "lv_without_zone": no_zone_lv,
         "component_sizes": sorted((len(c) for c in comps), reverse=True)[:10],
-        "ok": not (orphans or broken or self_loops or hierarchy),
+        "ok": g.number_of_nodes() > 0 and not (orphans or broken or self_loops or hierarchy),
     }
 
 

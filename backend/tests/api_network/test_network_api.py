@@ -75,3 +75,8 @@ def test_r033_trace_endpoint(client):
     r = client.get("/api/trace/N-SP-0123").json()
     assert r["pt_id"] == "N-PT-0012" and r["path"][-1] == "N-PT-0012"
     assert client.get("/api/trace/NOPE").status_code == 404
+
+
+def test_r007_inverted_or_nan_bbox_422(client):
+    assert client.get("/api/network?bbox=2,2,1,1").status_code == 422
+    assert client.get("/api/network?bbox=nan,0,1,1").status_code == 422

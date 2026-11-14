@@ -48,7 +48,7 @@ if DIST.is_dir():
 
     @app.get("/{full_path:path}", include_in_schema=False)
     def spa(full_path: str) -> FileResponse:
-        if full_path.startswith("api/"):
+        if full_path == "api" or full_path.startswith("api/"):
             raise HTTPException(status_code=404)
         target = DIST / full_path
         if full_path and target.is_file() and DIST in target.resolve().parents:

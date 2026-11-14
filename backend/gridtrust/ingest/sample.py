@@ -221,4 +221,8 @@ def ingest_kml(
                 geom={"type": "Point", "coordinates": [round(lon + dlon, 7), round(lat + dlat, 7)]},
             )
         )
+    if not any(n.kind == "transformer_post" for n in nodes):
+        raise ValueError(
+            f"no transformer post found in {path}: check the file and config/sample_mapping.yaml"
+        )
     return {"nodes": nodes, "edges": edges, "clients": clients, "techspecs": list(specs.values())}
