@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Smooth Apple-style squircle background -->
+  <rect width="64" height="64" rx="16" fill="#1D1D1F" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5" />
+
+  <!-- Subtle inner circuit ring / bus halo -->
+  <circle cx="32" cy="32" r="14" stroke="#0071E3" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="3 3" />
+
+  <!-- PCB-style 45°/90° circuit traces connecting outer terminal nodes to central power core -->
+  <g stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top-left circuit trace -->
+    <path d="M16 17 H23 L28 22" />
+    <!-- Top-right circuit trace -->
+    <path d="M48 17 H41 L36 22" />
+    <!-- Bottom circuit trace -->
+    <path d="M32 45 V51" />
+    <!-- Side horizontal micro-traces -->
+    <path d="M13 32 H19" stroke-opacity="0.55" />
+    <path d="M45 32 H51" stroke-opacity="0.55" />
+  </g>
+
+  <!-- Outer circuit terminal nodes -->
+  <circle cx="13.5" cy="17" r="3" fill="#1D1D1F" stroke="#FFFFFF" stroke-width="2.4" />
+  <circle cx="50.5" cy="17" r="3" fill="#1D1D1F" stroke="#FFFFFF" stroke-width="2.4" />
+  <circle cx="32" cy="53.5" r="3" fill="#0071E3" stroke="#FFFFFF" stroke-width="2.2" />
+
+  <!-- Central PPC-blue energy bolt / power core -->
+  <path
+    d="M34.5 17 L23.5 33 H32 L29.5 47 L40.5 31 H32 L34.5 17 Z"
+    fill="#0071E3"
+    stroke="#FFFFFF"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+  />
+</svg>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import logoSvg from "./logo.svg";
 import { MapLibreMap } from "../map/MapLibreMap";
 import { BasemapMode } from "../map/styles";
 import { SearchBar } from "../panels/SearchBar";
@@ -66,30 +67,15 @@ const QUICK_SEARCH_ITEMS: Array<{ label: string; item: SearchResultItem }> = [
 const GridTrustLogo: React.FC<{ size?: "sm" | "lg" }> = ({ size = "sm" }) => {
   const isLg = size === "lg";
   return (
-    <div
+    <img
+      src={logoSvg}
+      alt="GridTrust PPC Circuit Logo"
       className={`${
         isLg
           ? "w-16 h-16 rounded-[18px] shadow-[0_10px_28px_rgba(0,0,0,0.14)]"
           : "w-8 h-8 rounded-[10px] shadow-sm"
-      } bg-[#1D1D1F] flex items-center justify-center shrink-0 border border-white/10`}
-    >
-      <svg
-        className={isLg ? "w-8 h-8 text-white" : "w-4 h-4 text-white"}
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <circle cx="6" cy="6" r="2.2" fill="currentColor" />
-        <circle cx="18" cy="6" r="2.2" fill="currentColor" />
-        <circle cx="12" cy="18" r="2.2" fill="#0071E3" stroke="white" strokeWidth="1.5" />
-        <path d="M8 6h8" />
-        <path d="M7.2 7.8L10.8 16" />
-        <path d="M16.8 7.8L13.2 16" />
-      </svg>
-    </div>
+      } shrink-0 select-none`}
+    />
   );
 };
 
