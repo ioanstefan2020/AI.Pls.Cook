@@ -3,6 +3,7 @@ Trust comes from TrustProvider (contracts/evidence.py); evidence lists from grid
 
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query
@@ -11,6 +12,8 @@ from gridtrust.contracts.evidence import get_trust_provider, load_sources
 from gridtrust.contracts.network import Edge, Node
 from gridtrust.network.store import evidence_for, get_network
 from gridtrust.network.zones import zones_for
+
+log = logging.getLogger(__name__)
 
 router = APIRouter(tags=["network"])
 
@@ -97,7 +100,23 @@ def asset(asset_id: str) -> dict[str, Any]:
         "observations": ev["observations"],
         "decisions": ev["decisions"],
         "discrepancies": ev["discrepancies"],
+        **_imagery(asset_id, a.geom),
     }
+
+
+def _imagery(asset_id: str, geom: dict | None) -> dict[str, Any]:
+    """T-55 additive fields: imagery[] (best first, max 8) + street_view; empty when no detection is near."""
+    try:
+        from shapely.geometry import shape
+
+        from gridtrust.api.imagery.store import imagery_for_asset
+
+        pt = shape(geom).interpolate(0.5, normalized=True) if geom and geom.get("type") != "Point" else None
+        lon, lat = (pt.x, pt.y) if pt is not None else (geom["coordinates"][:2] if geom else (None, None))
+        return imagery_for_asset(asset_id, lon=lon, lat=lat)
+    except Exception:  # noqa: BLE001 - imagery must never break the asset panel
+        log.warning("imagery lookup failed for %s", asset_id, exc_info=True)
+        return {"imagery": [], "street_view": None}
 
 
 @router.get("/zones")

@@ -132,6 +132,8 @@ def test_e2e_asset_detail(server):
         "observations",
         "decisions",
         "discrepancies",
+        "imagery",  # additive, CONTRACTS.md section 5 (T-55)
+        "street_view",
     }
     assert _json("/api/assets/N-S-PT-0001")["asset_type"] == "node"
     s, ct, _ = _get("/api/assets/NOPE")
