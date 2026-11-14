@@ -13,7 +13,7 @@ include .env
 export $(shell sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\)=.*/\1/p' .env)
 endif
 
-.PHONY: setup db db-down dev api web test lint build demo demo-data e2e eval coverage clean-check
+.PHONY: setup db db-down dev api web test lint build demo demo-data e2e eval coverage roads clean-check
 
 setup: ## install backend + frontend deps
 	cd backend && uv sync
@@ -73,6 +73,9 @@ eval: backend/.venv db
 
 coverage: backend/.venv ## T-50: Mapillary images + pole/street-light features in the demo area and 2 neighbours
 	$(UV) python -m gridtrust.gisio.coverage
+
+roads: backend/.venv ## T-53: cache OSM roads (Overpass) for the active network + demo area, for offline routing
+	$(UV) python -m gridtrust.routing.prefetch
 
 clean-check: ## real data must never be tracked
 	@test -z "$$(git ls-files data/raw data/lake)" && echo "ok: no data/raw or data/lake in git"

@@ -205,3 +205,12 @@ def test_overpass_failure_backs_off(fake, monkeypatch):
     assert ways == [] and "Overpass failed" in warnings[0]
     ways, warnings = roads.load_roads(bbox)
     assert ways == [] and warnings and len(fake.calls) == 1  # no second call within RETRY_AFTER_S
+
+
+def test_prefetch_tiles_cover_network_and_area():
+    """R-p1-008: `make roads` prefetch covers every asset tile plus the demo area."""
+    from gridtrust.routing import prefetch, roads
+
+    ts = prefetch.tiles()
+    assert ts and len(ts) == len(set(ts))
+    assert roads.tile_bbox(26.0651, 44.2807) in ts  # depot / PTAB 7812
