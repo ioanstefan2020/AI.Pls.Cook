@@ -44,13 +44,13 @@
         "obs_id": "OBS-77",
         "source_id": "work_order",
         "effect_points": -18.5,
-        "text": "Work order WO-2291 says the cable was moved"
+        "text": "Work order WO-2291 says the cable was moved around the roundabout"
       },
       {
         "obs_id": "OBS-81",
-        "source_id": "smart_meter",
+        "source_id": "atr",
         "effect_points": -12.0,
-        "text": "Topology mismatch reported by meter C-000123"
+        "text": "Connection design ATR-2291 agrees with rerouted cable path"
       }
     ]
   },
@@ -70,6 +70,8 @@
           [26.1030, 44.4311]
         ]
       },
+      "position_sigma_m": 3.0,
+      "status": "active",
       "claim": "position",
       "value": { "route": "proposed" },
       "extractor_confidence": 0.86,
@@ -77,6 +79,33 @@
         "uri": "data/fixtures/mini/docs/WO-2291.txt",
         "page": 1,
         "snippet": "cablu LES mutat pe partea dreapta a sensului giratoriu",
+        "photo": null
+      }
+    },
+    {
+      "id": "OBS-81",
+      "source_id": "atr",
+      "lineage_id": "WO-2291",
+      "observed_at": "2026-10-25T10:00:00+03:00",
+      "ingested_at": "2026-11-14T20:00:00+02:00",
+      "target_asset_id": "E-0451",
+      "geom": {
+        "type": "LineString",
+        "coordinates": [
+          [26.1021, 44.4305],
+          [26.1026, 44.4312],
+          [26.1030, 44.4311]
+        ]
+      },
+      "position_sigma_m": 2.0,
+      "status": "active",
+      "claim": "position",
+      "value": { "route": "proposed" },
+      "extractor_confidence": 0.90,
+      "raw_ref": {
+        "uri": "data/fixtures/mini/docs/ATR-2291.txt",
+        "page": 1,
+        "snippet": "traseu proiectat LES ocolire sens giratoriu",
         "photo": null
       }
     }
@@ -105,7 +134,7 @@
           }
         }
       },
-      "supporting": ["OBS-77"],
+      "supporting": ["OBS-77", "OBS-81"],
       "contradicting": [],
       "confidence": 0.82,
       "lane": "desk",

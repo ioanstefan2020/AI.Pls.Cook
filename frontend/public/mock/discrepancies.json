@@ -30,7 +30,88 @@
       "lane": "desk",
       "status": "open",
       "impact_clients": 37
+    },
+    {
+      "id": "D-0011",
+      "kind": "missing_in_gis",
+      "asset_id": "N-P-MAP-01",
+      "asset_kind": "pole",
+      "title": "Stâlp JT nou detectat din Mapillary (Str. Florilor)",
+      "zone_id": "Z-N-PT-0012",
+      "proposed_change": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [26.1028, 44.4310]
+        },
+        "properties": {
+          "diff": {
+            "geom": "inserted",
+            "source_id": "mapillary"
+          }
+        }
+      },
+      "supporting": ["OBS-MAP-01"],
+      "contradicting": [],
+      "confidence": 0.58,
+      "lane": "desk",
+      "status": "open",
+      "impact_clients": 4
+    },
+    {
+      "id": "D-0012",
+      "kind": "missing_in_gis",
+      "asset_id": "N-P-MAP-02",
+      "asset_kind": "pole",
+      "title": "Stâlp JT nou detectat din Mapillary (Intr. Teiului)",
+      "zone_id": "Z-N-PT-0012",
+      "proposed_change": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [26.1032, 44.4314]
+        },
+        "properties": {
+          "diff": {
+            "geom": "inserted",
+            "source_id": "mapillary"
+          }
+        }
+      },
+      "supporting": ["OBS-MAP-02"],
+      "contradicting": [],
+      "confidence": 0.54,
+      "lane": "desk",
+      "status": "open",
+      "impact_clients": 2
+    },
+    {
+      "id": "D-0013",
+      "kind": "missing_in_gis",
+      "asset_id": "N-P-MAP-03",
+      "asset_kind": "pole",
+      "title": "Stâlp JT nou detectat din Mapillary (Bd. Lacului)",
+      "zone_id": "Z-N-PT-0013",
+      "proposed_change": {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [26.1041, 44.4312]
+        },
+        "properties": {
+          "diff": {
+            "geom": "inserted",
+            "source_id": "mapillary"
+          }
+        }
+      },
+      "supporting": ["OBS-MAP-03"],
+      "contradicting": [],
+      "confidence": 0.52,
+      "lane": "desk",
+      "status": "open",
+      "impact_clients": 3
     }
   ],
-  "total": 1
+  "total": 4
 }

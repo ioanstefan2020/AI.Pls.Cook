@@ -173,6 +173,7 @@ export interface Discrepancy {
   asset_kind?: string;
   title?: string;
   zone_id?: string;
+  source_id?: string;
   proposed_change: ProposedChangeFeature;
   supporting: string[];
   contradicting: string[];
@@ -180,6 +181,23 @@ export interface Discrepancy {
   lane: DiscrepancyLane;
   status: DiscrepancyStatus;
   impact_clients: number;
+}
+
+export interface DecisionResultResponse {
+  decision: Decision;
+  sources_changed: Array<{
+    id: string;
+    mean_before: number;
+    mean_after: number;
+  }>;
+  assets_changed: number;
+  zones_changed: Array<{
+    id: string;
+    trust_before: number;
+    trust_after: number;
+    band_before: TrustBand;
+    band_after: TrustBand;
+  }>;
 }
 
 export interface Decision {

@@ -2,6 +2,17 @@ import React, { useState } from "react";
 import type { AssetDetailResponse } from "../api/types";
 import { VerifyButtons } from "./verify/VerifyButtons";
 
+const SYNTHETIC_SOURCES = new Set([
+  "field_crew",
+  "pif",
+  "work_order",
+  "smart_meter",
+  "outage_inference",
+  "atr",
+  "mapillary",
+  "citizen",
+]);
+
 interface AssetDetailPanelProps {
   detail: AssetDetailResponse;
   onClose: () => void;
@@ -48,13 +59,18 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
         {/* PANEL HEADER */}
         <div className="flex items-start justify-between pb-3 border-b border-slate-700">
           <div>
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1.5 flex-wrap">
               <span className="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">
                 {asset_type} &bull; {asset.voltage || "LV"}
               </span>
               <span className="text-xs font-semibold text-indigo-400 capitalize">
                 {asset.kind.replace("_", " ")}
               </span>
+              {Boolean(asset.attrs && asset.attrs.synthetic_link) && (
+                <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                  Legătură sintetică PT
+                </span>
+              )}
             </div>
             <h2 className="text-base font-bold text-white mt-1 leading-snug">
               {(asset as any).name || (asset as any).code || asset.id}
@@ -252,7 +268,7 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
                         <span className={`font-semibold ${isRefuted ? "line-through text-slate-400" : "text-indigo-300"}`}>
                           {obs.source_id}
                         </span>
-                        {obs.source_id.includes("synthetic") && (
+                        {(SYNTHETIC_SOURCES.has(obs.source_id) || obs.source_id.includes("synthetic")) && (
                           <span className="px-1 py-0.2 bg-amber-500/20 text-amber-300 text-[10px] rounded border border-amber-500/30">
                             synthetic
                           </span>
@@ -381,7 +397,7 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
               </div>
               <div className="flex justify-between border-b border-slate-800 pb-1">
                 <span className="text-slate-400">Ultimul update GIS:</span>
-                <span>{asset.gis_last_update || "Necunoscut"}</span>
+                <span>{asset.gis_last_update || "Necunoscut (date unknown • prior 0.6)"}</span>
               </div>
               {asset.attrs &&
                 Object.entries(asset.attrs).map(([k, v]) => (

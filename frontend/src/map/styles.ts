@@ -1,6 +1,14 @@
 import type { StyleSpecification } from "maplibre-gl";
+import type { TrustBand } from "../api/types";
 
 export type BasemapMode = "streets" | "satellite" | "blank";
+
+export function scoreToBand(score?: number | null, coverage?: number | null): TrustBand {
+  if (score == null || (coverage != null && coverage <= 0)) return "grey";
+  if (score >= 80) return "green";
+  if (score > 50) return "amber";
+  return "red";
+}
 
 export const BASEMAP_STYLES: Record<BasemapMode, StyleSpecification> = {
   streets: {

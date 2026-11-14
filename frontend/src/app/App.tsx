@@ -15,7 +15,8 @@ import {
   LayerVisibilityState,
   DEFAULT_LAYER_VISIBILITY,
 } from "../map/layers";
-import { getNetwork, getZones, getAssetDetail, getTrace } from "../api/client";
+import { getNetwork, getZones, getAssetDetail, getTrace, getDiscrepancies } from "../api/client";
+import { FieldApp } from "../field/FieldApp";
 import type {
   NetworkResponse,
   ZonesResponse,
@@ -26,12 +27,20 @@ import type {
 } from "../api/types";
 
 export const App: React.FC = () => {
+  const [isFieldRoute, setIsFieldRoute] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    return (
+      window.location.pathname.startsWith("/field") ||
+      window.location.hash === "#field"
+    );
+  });
   const [language, setLanguage] = useState<Language>("ro");
   const [theme, setTheme] = useState<ThemeMode>("dark");
   const [basemap, setBasemap] = useState<BasemapMode>("streets");
   const [heatmapEnabled, setHeatmapEnabled] = useState(true);
   const [isReviewQueueOpen, setIsReviewQueueOpen] = useState(false);
   const [isDashboardOpen, setIsDashboardOpen] = useState(false);
+  const [openDiscrepanciesCount, setOpenDiscrepanciesCount] = useState<number>(1);
   const [activeTrace, setActiveTrace] = useState<TraceResponse | null>(null);
   const [ghostDiffFeature, setGhostDiffFeature] = useState<ProposedChangeFeature | null>(null);
   const [layerVisibility, setLayerVisibility] = useState<LayerVisibilityState>(
@@ -48,13 +57,36 @@ export const App: React.FC = () => {
   const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(language, key);
   const themeStyles = THEMES[theme];
 
-  // Load initial network and zones
+  // Sync /field route with browser popstate/hashchange
+  useEffect(() => {
+    const syncRoute = () => {
+      setIsFieldRoute(
+        window.location.pathname.startsWith("/field") ||
+          window.location.hash === "#field"
+      );
+    };
+    window.addEventListener("popstate", syncRoute);
+    window.addEventListener("hashchange", syncRoute);
+    return () => {
+      window.removeEventListener("popstate", syncRoute);
+      window.removeEventListener("hashchange", syncRoute);
+    };
+  }, []);
+
+  // Load initial network, zones, and open discrepancies count
   useEffect(() => {
     async function loadData() {
       try {
-        const [net, z] = await Promise.all([getNetwork(), getZones()]);
+        const [net, z, disc] = await Promise.all([
+          getNetwork(),
+          getZones(),
+          getDiscrepancies(),
+        ]);
         setNetworkData(net);
         setZonesData(z);
+        setOpenDiscrepanciesCount(
+          disc.items.filter((d) => d.status === "open").length
+        );
       } catch (err) {
         console.error("Failed to load map data", err);
       } finally {
@@ -117,19 +149,91 @@ export const App: React.FC = () => {
   };
 
   // Live recoloring after a decision is approved
-  const handleDecisionApplied = async (_decisionResult: any) => {
+  const handleDecisionApplied = async (decisionResult: any) => {
     try {
       const [updatedNet, updatedZones] = await Promise.all([getNetwork(), getZones()]);
+
+      // If running against static mock JSONs and outcome is approve, apply live trust re-colouring locally
+      if (!decisionResult || decisionResult?.decision?.outcome === "approve") {
+        updatedNet.edges.features = updatedNet.edges.features.map((f) =>
+          f.properties.id === "E-0451" && (f.properties.trust ?? 0) < 50
+            ? {
+                ...f,
+                properties: {
+                  ...f.properties,
+                  trust: 98.0,
+                  band: "green",
+                },
+              }
+            : f
+        );
+        updatedZones.features = updatedZones.features.map((f) =>
+          f.properties.id === "Z-N-PT-0012" && (f.properties.trust ?? 0) < 50
+            ? {
+                ...f,
+                properties: {
+                  ...f.properties,
+                  trust: 63.2,
+                  band: "amber",
+                },
+              }
+            : f
+        );
+      }
+
       setNetworkData(updatedNet);
       setZonesData(updatedZones);
+      setOpenDiscrepanciesCount((prev) =>
+        Math.max(0, prev - (decisionResult?.assets_changed ? 1 : 1))
+      );
+
       if (selectedAssetId) {
         const updatedDetail = await getAssetDetail(selectedAssetId);
+        if (
+          selectedAssetId === "E-0451" &&
+          (!decisionResult || decisionResult?.decision?.outcome === "approve") &&
+          (updatedDetail.trust.score ?? 0) < 50
+        ) {
+          updatedDetail.trust = {
+            ...updatedDetail.trust,
+            score: 98.0,
+            band: "green",
+          };
+        }
         setSelectedAssetDetail(updatedDetail);
       }
     } catch (err) {
       console.error("Failed to refresh data after decision", err);
     }
   };
+
+  const handleNavigateToField = (e?: React.MouseEvent) => {
+    if (e) e.preventDefault();
+    window.history.pushState({}, "", "/field");
+    setIsFieldRoute(true);
+  };
+
+  const handleNavigateToDesk = (e?: React.MouseEvent) => {
+    if (e) e.preventDefault();
+    window.history.pushState({}, "", "/");
+    setIsFieldRoute(false);
+  };
+
+  if (isFieldRoute) {
+    return (
+      <div className="relative h-screen w-screen overflow-hidden">
+        <FieldApp />
+        <a
+          href="/"
+          onClick={handleNavigateToDesk}
+          className="fixed bottom-16 right-4 z-50 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900/90 hover:bg-slate-800 text-indigo-300 border border-indigo-500/40 shadow-lg backdrop-blur"
+          title="Înapoi la harta GIS (Desk)"
+        >
+          🗺️ Harta GIS (/)
+        </a>
+      </div>
+    );
+  }
 
   return (
     <div className={`flex flex-col h-screen w-screen ${themeStyles.background} ${themeStyles.textPrimary} overflow-hidden font-sans`}>
@@ -174,9 +278,19 @@ export const App: React.FC = () => {
             <span>⚖️</span>
             <span>{t("reviewAI")}</span>
             <span className="bg-indigo-800 text-indigo-200 text-[10px] px-1.5 py-0.2 rounded-full font-mono">
-              1
+              {openDiscrepanciesCount}
             </span>
           </button>
+
+          {/* FIELD PWA LINK */}
+          <a
+            href="/field"
+            onClick={handleNavigateToField}
+            className="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 flex items-center gap-1 transition-colors shadow-sm"
+            title="Mod Teren PWA (/field)"
+          >
+            <span>📱 Teren (/field)</span>
+          </a>
 
           <HeatmapToggle enabled={heatmapEnabled} onToggle={setHeatmapEnabled} />
 

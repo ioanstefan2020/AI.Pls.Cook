@@ -12,7 +12,7 @@ export const TracePanel: React.FC<TracePanelProps> = ({
   onClose,
   onSelectCandidatePt,
 }) => {
-  const isLowTrust = trace.path_trust < 50;
+  const isLowTrust = trace.path_trust <= 50;
 
   return (
     <div className="absolute top-20 right-6 z-30 w-80 md:w-96 bg-slate-900/95 backdrop-blur-md border border-cyan-500/50 rounded-2xl p-4 shadow-2xl text-slate-100 space-y-3 pointer-events-auto">
@@ -64,7 +64,7 @@ export const TracePanel: React.FC<TracePanelProps> = ({
             className={`font-mono font-bold px-2 py-0.5 rounded text-[11px] ${
               trace.path_trust >= 80
                 ? "bg-emerald-500/20 text-emerald-400"
-                : trace.path_trust >= 50
+                : trace.path_trust > 50
                 ? "bg-amber-500/20 text-amber-400"
                 : "bg-red-500/20 text-red-400 border border-red-500/40"
             }`}
@@ -77,7 +77,7 @@ export const TracePanel: React.FC<TracePanelProps> = ({
             className={`h-full ${
               trace.path_trust >= 80
                 ? "bg-emerald-500"
-                : trace.path_trust >= 50
+                : trace.path_trust > 50
                 ? "bg-amber-500"
                 : "bg-red-500"
             }`}

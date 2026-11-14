@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { getDiscrepancies, submitDecision } from "../api/client";
+import { getDiscrepancies, submitDecision, submitBatchDecision } from "../api/client";
 import type { Discrepancy, ProposedChangeFeature } from "../api/types";
 
 interface ReviewQueueModalProps {
@@ -7,6 +7,21 @@ interface ReviewQueueModalProps {
   onClose: () => void;
   onHighlightGhostDiff: (feature: ProposedChangeFeature | null) => void;
   onDecisionApplied?: (res: any) => void;
+}
+
+function inferDiscrepancySource(d: Discrepancy): string {
+  const explicit =
+    d.source_id ||
+    (d as any).source ||
+    d.proposed_change?.properties?.diff?.source_id ||
+    d.proposed_change?.properties?.source_id;
+  if (explicit) return String(explicit);
+
+  const text = `${(d.supporting || []).join(" ")} ${d.title || ""} ${d.id}`.toUpperCase();
+  if (text.includes("MAP") || text.includes("MAPILLARY")) return "mapillary";
+  if (text.includes("ATR") || text.includes("PIF")) return "atr";
+  if (text.includes("METER") || text.includes("SM-")) return "smart_meter";
+  return "work_order";
 }
 
 export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
@@ -17,8 +32,11 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
 }) => {
   const [discrepancies, setDiscrepancies] = useState<Discrepancy[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [checkedIds, setCheckedIds] = useState<string[]>([]);
   const [laneFilter, setLaneFilter] = useState<string>("all");
   const [kindFilter, setKindFilter] = useState<string>("all");
+  const [zoneFilter, setZoneFilter] = useState<string>("all");
+  const [sourceFilter, setSourceFilter] = useState<string>("all");
   const [decisionNote, setDecisionNote] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
@@ -44,9 +62,19 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
 
   if (!isOpen) return null;
 
+  const availableZones = Array.from(
+    new Set(
+      discrepancies
+        .map((d) => d.zone_id)
+        .filter((z): z is string => Boolean(z))
+    )
+  );
+
   const filteredItems = discrepancies.filter((d) => {
     if (laneFilter !== "all" && d.lane !== laneFilter) return false;
     if (kindFilter !== "all" && d.kind !== kindFilter) return false;
+    if (zoneFilter !== "all" && d.zone_id !== zoneFilter) return false;
+    if (sourceFilter !== "all" && inferDiscrepancySource(d) !== sourceFilter) return false;
     return true;
   });
 
@@ -55,6 +83,24 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
   const handleSelectDiscrepancy = (d: Discrepancy) => {
     setSelectedId(d.id);
     onHighlightGhostDiff(d.proposed_change);
+  };
+
+  const handleToggleCheck = (id: string, e: React.MouseEvent | React.ChangeEvent) => {
+    e.stopPropagation();
+    setCheckedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const handleSelectAllFiltered = () => {
+    const filteredIds = filteredItems.map((d) => d.id);
+    const allSelected =
+      filteredIds.length > 0 && filteredIds.every((id) => checkedIds.includes(id));
+    if (allSelected) {
+      setCheckedIds((prev) => prev.filter((id) => !filteredIds.includes(id)));
+    } else {
+      setCheckedIds((prev) => Array.from(new Set([...prev, ...filteredIds])));
+    }
   };
 
   const handleAction = async (outcome: "approve" | "reject" | "field_check") => {
@@ -71,8 +117,13 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
         note: decisionNote || `Decizie ${outcome} din coada de revizuire`,
       });
 
+      const srcInfo =
+        res.sources_changed && res.sources_changed.length > 0
+          ? ` (${res.sources_changed[0].id}: ${(res.sources_changed[0].mean_before * 100).toFixed(1)}% → ${(res.sources_changed[0].mean_after * 100).toFixed(1)}%)`
+          : "";
+
       setStatusMessage(
-        `Decizie înregistrată! ${res.assets_changed} active actualizate live.`
+        `Decizie înregistrată! ${res.assets_changed} active actualizate live${srcInfo}.`
       );
 
       // Re-colour and notify map
@@ -82,12 +133,70 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
 
       // Remove or update item status locally
       setDiscrepancies((prev) =>
-        prev.map((d) => (d.id === selectedItem.id ? { ...d, status: outcome === "approve" ? "approved" : "rejected" } : d))
+        prev.map((d) =>
+          d.id === selectedItem.id
+            ? {
+                ...d,
+                status:
+                  outcome === "approve"
+                    ? "approved"
+                    : outcome === "reject"
+                    ? "rejected"
+                    : "field_check",
+              }
+            : d
+        )
       );
       setDecisionNote("");
     } catch (err) {
       console.error("Failed to submit decision", err);
       setStatusMessage("Eroare la aplicarea deciziei.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleBatchAction = async (outcome: "approve" | "reject") => {
+    if (checkedIds.length === 0) return;
+    setIsSubmitting(true);
+    setStatusMessage(null);
+
+    try {
+      const res = await submitBatchDecision(checkedIds, {
+        outcome,
+        method: "desk",
+        actor: "costin",
+        role: "reviewer",
+        note:
+          decisionNote ||
+          `Batch ${outcome} (${checkedIds.length} propuneri) din coada de revizuire`,
+      });
+
+      const srcInfo =
+        res.sources_changed && res.sources_changed.length > 0
+          ? ` Fiabilitate ${res.sources_changed[0].id}: ${(res.sources_changed[0].mean_before * 100).toFixed(1)}% → ${(res.sources_changed[0].mean_after * 100).toFixed(1)}%.`
+          : "";
+
+      setStatusMessage(
+        `Batch ${outcome === "reject" ? "Respins" : "Aprobat"} (${checkedIds.length} elemente)!${srcInfo}`
+      );
+
+      setDiscrepancies((prev) =>
+        prev.map((d) =>
+          checkedIds.includes(d.id)
+            ? { ...d, status: outcome === "approve" ? "approved" : "rejected" }
+            : d
+        )
+      );
+      setCheckedIds([]);
+      setDecisionNote("");
+
+      if (onDecisionApplied) {
+        onDecisionApplied(res);
+      }
+    } catch (err) {
+      console.error("Failed to submit batch decision", err);
+      setStatusMessage("Eroare la aplicarea deciziei batch.");
     } finally {
       setIsSubmitting(false);
     }
@@ -123,8 +232,39 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
         </div>
 
         {/* FILTERS TOOLBAR */}
-        <div className="px-5 py-2.5 bg-slate-950/60 border-b border-slate-800 flex items-center gap-4 text-xs">
-          <div className="flex items-center gap-2">
+        <div className="px-5 py-2.5 bg-slate-950/60 border-b border-slate-800 flex flex-wrap items-center gap-3 text-xs">
+          <div className="flex items-center gap-1.5">
+            <span className="text-slate-400">Sursă:</span>
+            <select
+              value={sourceFilter}
+              onChange={(e) => setSourceFilter(e.target.value)}
+              className="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-slate-200"
+            >
+              <option value="all">Toate sursele</option>
+              <option value="work_order">Ordine de lucru (work_order)</option>
+              <option value="mapillary">Mapillary CV (mapillary)</option>
+              <option value="atr">ATR / PIF (atr)</option>
+              <option value="smart_meter">Smart Meter (smart_meter)</option>
+            </select>
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <span className="text-slate-400">Zonă:</span>
+            <select
+              value={zoneFilter}
+              onChange={(e) => setZoneFilter(e.target.value)}
+              className="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-slate-200"
+            >
+              <option value="all">Toate zonele</option>
+              {availableZones.map((z) => (
+                <option key={z} value={z}>
+                  {z}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="flex items-center gap-1.5">
             <span className="text-slate-400">Flux (Lane):</span>
             <select
               value={laneFilter}
@@ -138,8 +278,8 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
             </select>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="text-slate-400">Tip Discrepanță:</span>
+          <div className="flex items-center gap-1.5">
+            <span className="text-slate-400">Tip:</span>
             <select
               value={kindFilter}
               onChange={(e) => setKindFilter(e.target.value)}
@@ -153,38 +293,105 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
             </select>
           </div>
 
+          <button
+            type="button"
+            onClick={handleSelectAllFiltered}
+            className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] font-medium"
+          >
+            Selectează toate filtrate
+          </button>
+
           <span className="text-slate-400 font-mono ml-auto">
             {filteredItems.length} propuneri
           </span>
         </div>
 
+        {/* BATCH ACTION BAR */}
+        {checkedIds.length > 0 && (
+          <div className="px-5 py-2 bg-indigo-950/70 border-b border-indigo-700/60 flex items-center justify-between text-xs">
+            <span className="font-semibold text-indigo-200">
+              ☑️ {checkedIds.length} propuneri selectate pentru acțiune în lot (Batch)
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                disabled={isSubmitting}
+                onClick={() => handleBatchAction("reject")}
+                className="px-3 py-1 rounded bg-red-600 hover:bg-red-500 text-white font-semibold shadow-sm transition-colors"
+              >
+                Respinge Selectate (Batch Reject)
+              </button>
+              <button
+                type="button"
+                disabled={isSubmitting}
+                onClick={() => handleBatchAction("approve")}
+                className="px-3 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-semibold shadow-sm transition-colors"
+              >
+                Aprobă Selectate (Batch Approve)
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* CONTENT SPLIT: LIST & COMPARISON */}
         <div className="flex-1 flex overflow-hidden">
           {/* LIST OF DISCREPANCIES */}
           <div className="w-1/3 border-r border-slate-800 overflow-y-auto divide-y divide-slate-800/80">
-            {filteredItems.map((d) => (
-              <div
-                key={d.id}
-                onClick={() => handleSelectDiscrepancy(d)}
-                className={`p-3 cursor-pointer transition-colors ${
-                  selectedId === d.id ? "bg-indigo-950/50 border-l-4 border-indigo-500" : "hover:bg-slate-850"
-                }`}
-              >
-                <div className="flex justify-between items-center mb-1">
-                  <span className="text-xs font-bold text-amber-300">{d.kind}</span>
-                  <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-900 text-slate-300">
-                    {(d.confidence * 100).toFixed(0)}% încredere
-                  </span>
+            {filteredItems.map((d) => {
+              const src = inferDiscrepancySource(d);
+              const isChecked = checkedIds.includes(d.id);
+              return (
+                <div
+                  key={d.id}
+                  onClick={() => handleSelectDiscrepancy(d)}
+                  className={`p-3 cursor-pointer transition-colors ${
+                    selectedId === d.id
+                      ? "bg-indigo-950/50 border-l-4 border-indigo-500"
+                      : "hover:bg-slate-850"
+                  }`}
+                >
+                  <div className="flex justify-between items-center mb-1">
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        checked={isChecked}
+                        onChange={(e) => handleToggleCheck(d.id, e)}
+                        onClick={(e) => e.stopPropagation()}
+                        className="rounded border-slate-600 bg-slate-900 text-indigo-500 focus:ring-0 cursor-pointer"
+                      />
+                      <span className="text-xs font-bold text-amber-300">{d.kind}</span>
+                      <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                        {src}
+                      </span>
+                    </div>
+                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-900 text-slate-300">
+                      {(d.confidence * 100).toFixed(0)}% încredere
+                    </span>
+                  </div>
+                  <div className="text-xs text-slate-200 font-medium truncate">
+                    {d.title || d.asset_id}
+                  </div>
+                  <div className="text-[11px] text-slate-400 mt-1 flex justify-between items-center">
+                    <span>Activ: {d.asset_id}</span>
+                    <span>
+                      {d.status !== "open" ? (
+                        <span
+                          className={`px-1.5 py-0.2 rounded font-mono text-[10px] ${
+                            d.status === "approved"
+                              ? "bg-emerald-500/20 text-emerald-300"
+                              : "bg-red-500/20 text-red-300"
+                          }`}
+                        >
+                          {d.status}
+                        </span>
+                      ) : (
+                        `Impact: ${d.impact_clients} clienți`
+                      )}
+                    </span>
+                  </div>
                 </div>
-                <div className="text-xs text-slate-200 font-medium truncate">
-                  {d.title || d.asset_id}
-                </div>
-                <div className="text-[11px] text-slate-400 mt-1 flex justify-between">
-                  <span>Activ: {d.asset_id}</span>
-                  <span>Impact: {d.impact_clients} clienți</span>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* DETAIL & GIS-VS-PROPOSED COMPARISON */}

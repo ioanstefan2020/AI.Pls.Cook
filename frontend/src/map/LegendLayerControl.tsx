@@ -144,11 +144,11 @@ export const LegendLayerControl: React.FC<LegendLayerControlProps> = ({
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                <span>50-79% (Galben)</span>
+                <span>51–79% (Galben)</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-red-500"></span>
-                <span>&lt; 50% (Roșu)</span>
+                <span>&le; 50% (Roșu)</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-slate-400 border border-dashed border-slate-600"></span>

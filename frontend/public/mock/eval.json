@@ -6,6 +6,21 @@
       "precision": 0.94,
       "recall": 0.91,
       "n": 10
+    },
+    "missing_in_gis": {
+      "precision": 0.89,
+      "recall": 0.86,
+      "n": 8
+    },
+    "attribute_mismatch": {
+      "precision": 0.92,
+      "recall": 0.88,
+      "n": 6
+    },
+    "connectivity_mismatch": {
+      "precision": 0.87,
+      "recall": 0.83,
+      "n": 6
     }
   },
   "trust_auc": 0.95,

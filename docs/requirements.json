@@ -703,16 +703,16 @@
       "umbrella": false,
       "status": "verified",
       "evidence": {
-        "class": "MOCKED",
-        "check": "python3 frontend/src/map/verify_R_020.py",
-        "probe": "",
-        "verified_at": "2026-11-14T17:29:09+00:00",
+        "class": "REAL",
+        "check": "npm --prefix frontend test -- --run src/map/styles.test.ts",
+        "probe": "Vitest tests basemap styles and D-38 band thresholds",
+        "verified_at": "2026-11-14T18:21:38+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
-        "seconds": 0.0,
-        "commit": "d568f85",
-        "output_sha": "edb75a32b4"
+        "seconds": 0.7,
+        "commit": "774ff5c",
+        "output_sha": "eea7c9a338"
       },
       "history": [
         {
@@ -726,6 +726,12 @@
           "status": "verified",
           "by": "ledger-run",
           "note": "MOCKED: python3 frontend/src/map/verify_R_020.py"
+        },
+        {
+          "ts": "2026-11-14T18:21:38+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: npm --prefix frontend test -- --run src/map/styles.test.ts"
         }
       ]
     },
@@ -744,16 +750,16 @@
       "umbrella": false,
       "status": "verified",
       "evidence": {
-        "class": "MOCKED",
-        "check": "python3 frontend/src/map/verify_R_021.py",
-        "probe": "",
-        "verified_at": "2026-11-14T17:32:08+00:00",
+        "class": "REAL",
+        "check": "npm --prefix frontend test -- --run src/map/styles.test.ts",
+        "probe": "Vitest tests symbology and layer band mapping",
+        "verified_at": "2026-11-14T18:21:39+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
-        "seconds": 0.0,
-        "commit": "206f77d",
-        "output_sha": "cee4556e45"
+        "seconds": 0.7,
+        "commit": "774ff5c",
+        "output_sha": "c9c9f8e2e7"
       },
       "history": [
         {
@@ -767,6 +773,12 @@
           "status": "verified",
           "by": "ledger-run",
           "note": "MOCKED: python3 frontend/src/map/verify_R_021.py"
+        },
+        {
+          "ts": "2026-11-14T18:21:39+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: npm --prefix frontend test -- --run src/map/styles.test.ts"
         }
       ]
     },
@@ -785,16 +797,16 @@
       "umbrella": false,
       "status": "verified",
       "evidence": {
-        "class": "MOCKED",
-        "check": "python3 frontend/src/panels/verify_R_022.py",
+        "class": "REAL",
+        "check": "npm --prefix frontend test -- --run src/panels/AssetDetailPanel.test.tsx -t R-022",
         "probe": "",
-        "verified_at": "2026-11-14T17:33:52+00:00",
+        "verified_at": "2026-11-14T18:21:40+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
-        "seconds": 0.0,
-        "commit": "96724f6",
-        "output_sha": "fe112df53c"
+        "seconds": 0.8,
+        "commit": "774ff5c",
+        "output_sha": "bf6f5133ba"
       },
       "history": [
         {
@@ -808,6 +820,12 @@
           "status": "verified",
           "by": "ledger-run",
           "note": "MOCKED: python3 frontend/src/panels/verify_R_022.py"
+        },
+        {
+          "ts": "2026-11-14T18:21:40+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: npm --prefix frontend test -- --run src/panels/AssetDetailPanel.test.tsx -t R-022"
         }
       ]
     },
@@ -824,16 +842,16 @@
       "umbrella": false,
       "status": "verified",
       "evidence": {
-        "class": "MOCKED",
-        "check": "python3 frontend/src/panels/verify_R_023.py",
-        "probe": "",
-        "verified_at": "2026-11-14T17:33:52+00:00",
+        "class": "REAL",
+        "check": "npm --prefix frontend test -- --run src/panels/AssetDetailPanel.test.tsx",
+        "probe": "Vitest tests search and asset detail panel flow",
+        "verified_at": "2026-11-14T18:21:41+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
-        "seconds": 0.0,
-        "commit": "96724f6",
-        "output_sha": "382ecc951f"
+        "seconds": 0.9,
+        "commit": "774ff5c",
+        "output_sha": "8410e3627d"
       },
       "history": [
         {
@@ -847,6 +865,12 @@
           "status": "verified",
           "by": "ledger-run",
           "note": "MOCKED: python3 frontend/src/panels/verify_R_023.py"
+        },
+        {
+          "ts": "2026-11-14T18:21:41+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: npm --prefix frontend test -- --run src/panels/AssetDetailPanel.test.tsx"
         }
       ]
     },
@@ -863,16 +887,16 @@
       "umbrella": false,
       "status": "verified",
       "evidence": {
-        "class": "MOCKED",
-        "check": "python3 frontend/src/map/heatmap/verify_R_024.py",
-        "probe": "",
-        "verified_at": "2026-11-14T17:35:15+00:00",
+        "class": "REAL",
+        "check": "npm --prefix frontend test -- --run src/map/styles.test.ts",
+        "probe": "Vitest tests zone heatmap trust band mapping",
+        "verified_at": "2026-11-14T18:21:41+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
-        "seconds": 0.0,
-        "commit": "2783c8b",
-        "output_sha": "86ce9add6b"
+        "seconds": 0.7,
+        "commit": "774ff5c",
+        "output_sha": "092957e643"
       },
       "history": [
         {
@@ -886,6 +910,12 @@
           "status": "verified",
           "by": "ledger-run",
           "note": "MOCKED: python3 frontend/src/map/heatmap/verify_R_024.py"
+        },
+        {
+          "ts": "2026-11-14T18:21:41+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: npm --prefix frontend test -- --run src/map/styles.test.ts"
         }
       ]
     },
@@ -903,16 +933,16 @@
       "umbrella": false,
       "status": "verified",
       "evidence": {
-        "class": "MOCKED",
-        "check": "python3 frontend/src/review/verify_R_025.py",
+        "class": "REAL",
+        "check": "npm --prefix frontend test -- --run src/review/ReviewQueueModal.test.tsx -t R-025",
         "probe": "",
-        "verified_at": "2026-11-14T17:37:20+00:00",
+        "verified_at": "2026-11-14T18:21:42+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
-        "seconds": 0.0,
-        "commit": "58bea9d",
-        "output_sha": "adaab8fdbf"
+        "seconds": 0.8,
+        "commit": "774ff5c",
+        "output_sha": "0014be8332"
       },
       "history": [
         {
@@ -926,6 +956,12 @@
           "status": "verified",
           "by": "ledger-run",
           "note": "MOCKED: python3 frontend/src/review/verify_R_025.py"
+        },
+        {
+          "ts": "2026-11-14T18:21:42+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: npm --prefix frontend test -- --run src/review/ReviewQueueModal.test.tsx -t R-025"
         }
       ]
     },
@@ -943,16 +979,16 @@
       "umbrella": false,
       "status": "verified",
       "evidence": {
-        "class": "MOCKED",
-        "check": "python3 frontend/src/review/verify_R_026.py",
+        "class": "REAL",
+        "check": "npm --prefix frontend test -- --run src/review/ReviewQueueModal.test.tsx -t R-026",
         "probe": "",
-        "verified_at": "2026-11-14T17:37:20+00:00",
+        "verified_at": "2026-11-14T18:21:43+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
-        "seconds": 0.0,
-        "commit": "58bea9d",
-        "output_sha": "b4ceebf0c2"
+        "seconds": 0.8,
+        "commit": "774ff5c",
+        "output_sha": "87fe0708d7"
       },
       "history": [
         {
@@ -966,6 +1002,12 @@
           "status": "verified",
           "by": "ledger-run",
           "note": "MOCKED: python3 frontend/src/review/verify_R_026.py"
+        },
+        {
+          "ts": "2026-11-14T18:21:43+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: npm --prefix frontend test -- --run src/review/ReviewQueueModal.test.tsx -t R-026"
         }
       ]
     },
@@ -982,16 +1024,16 @@
       "umbrella": false,
       "status": "verified",
       "evidence": {
-        "class": "MOCKED",
-        "check": "python3 frontend/src/dashboard/verify_R_027.py",
+        "class": "REAL",
+        "check": "npm --prefix frontend test -- --run src/dashboard/DashboardModal.test.tsx -t R-027",
         "probe": "",
-        "verified_at": "2026-11-14T17:40:00+00:00",
+        "verified_at": "2026-11-14T18:21:44+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
-        "seconds": 0.0,
-        "commit": "3ba6505",
-        "output_sha": "d84eb4bc83"
+        "seconds": 0.8,
+        "commit": "774ff5c",
+        "output_sha": "127b543de4"
       },
       "history": [
         {
@@ -1005,6 +1047,12 @@
           "status": "verified",
           "by": "ledger-run",
           "note": "MOCKED: python3 frontend/src/dashboard/verify_R_027.py"
+        },
+        {
+          "ts": "2026-11-14T18:21:44+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: npm --prefix frontend test -- --run src/dashboard/DashboardModal.test.tsx -t R-027"
         }
       ]
     },
@@ -1218,16 +1266,16 @@
       "umbrella": false,
       "status": "verified",
       "evidence": {
-        "class": "MOCKED",
-        "check": "python3 frontend/src/map/trace/verify_R_033.py",
+        "class": "REAL",
+        "check": "npm --prefix frontend test -- --run src/map/trace/TracePanel.test.tsx -t R-033",
         "probe": "",
-        "verified_at": "2026-11-14T17:42:20+00:00",
+        "verified_at": "2026-11-14T18:21:45+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
-        "seconds": 0.0,
-        "commit": "b2f58d5",
-        "output_sha": "17974bb793"
+        "seconds": 0.8,
+        "commit": "774ff5c",
+        "output_sha": "ab164d23b8"
       },
       "history": [
         {
@@ -1241,6 +1289,12 @@
           "status": "verified",
           "by": "ledger-run",
           "note": "MOCKED: python3 frontend/src/map/trace/verify_R_033.py"
+        },
+        {
+          "ts": "2026-11-14T18:21:45+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: npm --prefix frontend test -- --run src/map/trace/TracePanel.test.tsx -t R-033"
         }
       ]
     },
@@ -1406,16 +1460,16 @@
       "umbrella": false,
       "status": "verified",
       "evidence": {
-        "class": "MOCKED",
-        "check": "python3 frontend/src/panels/verify/verify_R_038.py",
+        "class": "REAL",
+        "check": "npm --prefix frontend test -- --run src/panels/AssetDetailPanel.test.tsx -t R-038",
         "probe": "",
-        "verified_at": "2026-11-14T17:44:02+00:00",
+        "verified_at": "2026-11-14T18:21:46+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
-        "seconds": 0.0,
-        "commit": "53d9000",
-        "output_sha": "c9ce7ef0df"
+        "seconds": 0.8,
+        "commit": "774ff5c",
+        "output_sha": "c0f0863fa1"
       },
       "history": [
         {
@@ -1429,6 +1483,12 @@
           "status": "verified",
           "by": "ledger-run",
           "note": "MOCKED: python3 frontend/src/panels/verify/verify_R_038.py"
+        },
+        {
+          "ts": "2026-11-14T18:21:46+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: npm --prefix frontend test -- --run src/panels/AssetDetailPanel.test.tsx -t R-038"
         }
       ]
     },
@@ -1646,16 +1706,16 @@
       "umbrella": false,
       "status": "verified",
       "evidence": {
-        "class": "MOCKED",
-        "check": "python3 frontend/src/app/theme/verify_R_044.py",
+        "class": "REAL",
+        "check": "npm --prefix frontend test -- --run src/panels/AssetDetailPanel.test.tsx -t R-044",
         "probe": "",
-        "verified_at": "2026-11-14T17:45:41+00:00",
+        "verified_at": "2026-11-14T18:21:47+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
-        "seconds": 0.0,
-        "commit": "bbb83b2",
-        "output_sha": "0ddcc61745"
+        "seconds": 0.9,
+        "commit": "774ff5c",
+        "output_sha": "3cb87eeab9"
       },
       "history": [
         {
@@ -1669,6 +1729,12 @@
           "status": "verified",
           "by": "ledger-run",
           "note": "MOCKED: python3 frontend/src/app/theme/verify_R_044.py"
+        },
+        {
+          "ts": "2026-11-14T18:21:47+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: npm --prefix frontend test -- --run src/panels/AssetDetailPanel.test.tsx -t R-044"
         }
       ]
     }
