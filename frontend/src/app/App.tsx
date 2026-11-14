@@ -796,6 +796,8 @@ export const App: React.FC = () => {
                   }}
                   onRequestTrace={handleRequestTrace}
                   language="ro"
+                  streetViewMode={appConfig?.street_view_mode}
+                  mapsEmbedKey={appConfig?.maps_embed_key}
                 />
               ) : (
                 <div className="w-full bg-white border border-[#E5E5EA] rounded-[28px] p-7 text-sm text-[#6E6E73] shadow-[0_12px_34px_rgba(0,0,0,0.04)] leading-relaxed">

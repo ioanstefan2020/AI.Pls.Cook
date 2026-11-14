@@ -1,6 +1,7 @@
 import React from "react";
 import type { AssetDetailResponse } from "../api/types";
 import { VerifyButtons } from "./verify/VerifyButtons";
+import { ImageryViewer } from "../imagery/ImageryViewer";
 import { Language, translateExplanation } from "../app/theme/i18n";
 
 const KIND_LABELS: Record<string, string> = {
@@ -24,6 +25,8 @@ interface AssetDetailPanelProps {
   language?: Language;
   viewerSlot?: React.ReactNode;
   routeSlot?: React.ReactNode;
+  streetViewMode?: "embed" | "link";
+  mapsEmbedKey?: string | null;
 }
 
 function formatAttrValue(val: unknown): string {
@@ -40,6 +43,8 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
   onRefreshDetail,
   viewerSlot,
   routeSlot,
+  streetViewMode,
+  mapsEmbedKey,
 }) => {
   const {
     asset,
@@ -474,7 +479,18 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
         )}
 
         {/* 9. OPTIONAL SLOTS FOR VIEWER (T-62) AND ROUTE (T-63) */}
-        {viewerSlot && <div>{viewerSlot}</div>}
+        <div>
+          {viewerSlot ?? (
+            <ImageryViewer
+              assetId={asset.id}
+              imagery={detail.imagery}
+              streetView={detail.street_view}
+              fallbackCoordinates={assetCoords}
+              streetViewMode={streetViewMode}
+              mapsEmbedKey={mapsEmbedKey}
+            />
+          )}
+        </div>
         {routeSlot && <div>{routeSlot}</div>}
 
         {/* 10. ACȚIUNI RAPIDE */}
