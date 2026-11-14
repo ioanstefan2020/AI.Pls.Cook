@@ -2274,14 +2274,18 @@
         "real_map"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
+        "class": "REAL",
+        "check": "npm --prefix frontend test -- --run src/panels/AssetDetailPanel.test.tsx -t R-p1-011",
         "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "verified_at": "2026-11-14T22:26:55+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.7,
+        "commit": "955114d",
+        "output_sha": "a9b7f1f5e5"
       },
       "history": [
         {
@@ -2289,6 +2293,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T22:26:55+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: npm --prefix frontend test -- --run src/panels/AssetDetailPanel.test.tsx -t R-p1-011"
         }
       ]
     },
