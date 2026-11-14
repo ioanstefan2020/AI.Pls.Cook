@@ -681,14 +681,18 @@
         "evidence"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
+        "class": "MOCKED",
+        "check": "python3 frontend/src/panels/verify_R_022.py",
         "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "verified_at": "2026-11-14T17:33:52+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.0,
+        "commit": "96724f6",
+        "output_sha": "fe112df53c"
       },
       "history": [
         {
@@ -696,6 +700,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T17:33:52+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "MOCKED: python3 frontend/src/panels/verify_R_022.py"
         }
       ]
     },
@@ -710,14 +720,18 @@
         "searchbar"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
+        "class": "MOCKED",
+        "check": "python3 frontend/src/panels/verify_R_023.py",
         "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "verified_at": "2026-11-14T17:33:52+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.0,
+        "commit": "96724f6",
+        "output_sha": "382ecc951f"
       },
       "history": [
         {
@@ -725,6 +739,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T17:33:52+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "MOCKED: python3 frontend/src/panels/verify_R_023.py"
         }
       ]
     },
