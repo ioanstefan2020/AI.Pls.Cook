@@ -8,7 +8,6 @@ from datetime import UTC, datetime
 import pytest
 
 from gridtrust.contracts.evidence import Observation, RawRef, load_sources, load_trust_config
-from gridtrust.contracts.network import Node
 from gridtrust.db import connect
 from gridtrust.engine import review, service
 from gridtrust.engine.discrepancy import detect

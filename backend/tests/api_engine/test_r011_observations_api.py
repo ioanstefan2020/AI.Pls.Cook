@@ -83,7 +83,7 @@ def test_R011_photo_checks_type_size_and_magic(client):
 
 def test_R011_get_sources(client):
     items = client.get("/api/sources").json()["items"]
-    assert len(items) == 10
+    assert len(items) == 11
     wo = next(i for i in items if i["id"] == "work_order")
     assert set(wo) >= {
         "id",
