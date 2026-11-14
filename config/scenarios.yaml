@@ -17,14 +17,21 @@ mutations:
   # client_moved_pt -> connectivity_mismatch
   # lea_to_les -> attribute_mismatch
   # attribute_change -> attribute_mismatch
+  #
+  # Counts configured so each discrepancy kind has n >= 10:
+  # moved: 10 (move: 10)
+  # missing_in_gis: 11 (insert_pole: 6, new_prosumer_branch: 5)
+  # ghost_in_gis: 10 (removed_asset: 10)
+  # connectivity_mismatch: 10 (client_moved_pt: 10)
+  # attribute_mismatch: 11 (lea_to_les: 5, attribute_change: 6)
   counts_per_seed:
-    move: 2
-    insert_pole: 1
-    lea_to_les: 1
-    new_prosumer_branch: 1
-    removed_asset: 1
-    client_moved_pt: 1
-    attribute_change: 1
+    move: 10
+    insert_pole: 6
+    new_prosumer_branch: 5
+    removed_asset: 10
+    client_moved_pt: 10
+    lea_to_les: 5
+    attribute_change: 6
 
 noise_knobs:
   move:

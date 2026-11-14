@@ -4,6 +4,7 @@ Computes:
 1. Precision and recall per discrepancy kind (match on asset_id + kind)
 2. Trust AUC (Area Under ROC Curve) separating mutated vs clean assets
 3. Reliability distance to hidden true values (default vs learned error)
+4. Multi-seed averaging across seeds
 """
 
 from __future__ import annotations
@@ -143,7 +144,7 @@ def generate_eval_report(
         f"# GridTrust Evaluation Report (Seed {seed})",
         "",
         "## 1. Discrepancy Detection Performance",
-        "| Discrepancy Kind | Precision | Recall | Ground Truth | Detected |",
+        "| Discrepancy Kind | Precision | Recall | Sample Size (n) | Detected |",
         "|---|---|---|---|---|",
     ]
     for k, v in pr.items():
@@ -159,6 +160,93 @@ def generate_eval_report(
             f"- Default prior MAE to true values: `{rel['default_err']:.4f}`",
             f"- Learned Beta MAE to true values: `{rel['learned_err']:.4f}`",
             f"- Error reduction: `{(1.0 - rel['learned_err'] / (rel['default_err'] or 1.0)):.2%}`",
+        ]
+    )
+
+    (out / "report.md").write_text("\n".join(md_lines), encoding="utf-8")
+    return report_data
+
+
+def generate_multi_seed_eval_report(
+    seed_reports: list[dict[str, Any]],
+    output_dir: Path | str,
+) -> dict[str, Any]:
+    out = Path(output_dir)
+    out.mkdir(parents=True, exist_ok=True)
+
+    if not seed_reports:
+        raise ValueError("seed_reports cannot be empty")
+
+    seeds = [r["seed"] for r in seed_reports]
+    num_seeds = len(seed_reports)
+
+    kinds = [
+        "moved",
+        "missing_in_gis",
+        "ghost_in_gis",
+        "attribute_mismatch",
+        "connectivity_mismatch",
+    ]
+
+    per_kind_avg: dict[str, dict[str, float | int]] = {}
+    for k in kinds:
+        prec = sum(r["per_kind"][k]["precision"] for r in seed_reports) / num_seeds
+        rec = sum(r["per_kind"][k]["recall"] for r in seed_reports) / num_seeds
+        tp = sum(r["per_kind"][k]["tp"] for r in seed_reports) / num_seeds
+        fp = sum(r["per_kind"][k]["fp"] for r in seed_reports) / num_seeds
+        fn = sum(r["per_kind"][k]["fn"] for r in seed_reports) / num_seeds
+        n = sum(r["per_kind"][k]["n"] for r in seed_reports) / num_seeds
+
+        per_kind_avg[k] = {
+            "precision": round(prec, 4),
+            "recall": round(rec, 4),
+            "tp": round(tp, 1),
+            "fp": round(fp, 1),
+            "fn": round(fn, 1),
+            "n": round(n, 1) if n % 1 != 0 else int(n),
+        }
+
+    auc_avg = round(sum(r["trust_auc"] for r in seed_reports) / num_seeds, 4)
+    def_err_avg = round(sum(r["reliability"]["default_err"] for r in seed_reports) / num_seeds, 4)
+    learn_err_avg = round(sum(r["reliability"]["learned_err"] for r in seed_reports) / num_seeds, 4)
+
+    err_reduction = (1.0 - learn_err_avg / (def_err_avg or 1.0)) if def_err_avg else 0.0
+
+    report_data = {
+        "seeds": seeds,
+        "seed_count": num_seeds,
+        "per_kind": per_kind_avg,
+        "trust_auc": auc_avg,
+        "reliability": {
+            "default_err": def_err_avg,
+            "learned_err": learn_err_avg,
+        },
+        "per_seed_reports": seed_reports,
+        "synthetic": True,
+    }
+
+    (out / "report.json").write_text(json.dumps(report_data, indent=2), encoding="utf-8")
+
+    md_lines = [
+        f"# GridTrust Multi-Seed Evaluation Report (Averaged over {num_seeds} seeds: {seeds})",
+        "",
+        "## 1. Discrepancy Detection Performance",
+        "| Discrepancy Kind | Precision | Recall | Sample Size (n) | Avg Detected |",
+        "|---|---|---|---|---|",
+    ]
+    for k, v in per_kind_avg.items():
+        total_det = v["tp"] + v["fp"]
+        md_lines.append(f"| {k} | {v['precision']:.2%} | {v['recall']:.2%} | {v['n']} | {total_det:.1f} |")
+
+    md_lines.extend(
+        [
+            "",
+            f"## 2. Trust Separation (ROC AUC): **{auc_avg:.4f}**",
+            "",
+            "## 3. Source Reliability Convergence",
+            f"- Default prior MAE to true values: `{def_err_avg:.4f}`",
+            f"- Learned Beta MAE to true values: `{learn_err_avg:.4f}`",
+            f"- Error reduction: `{err_reduction:.2%}`",
         ]
     )
 

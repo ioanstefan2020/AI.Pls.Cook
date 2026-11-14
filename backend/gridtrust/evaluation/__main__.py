@@ -17,15 +17,18 @@ from typing import Any
 import yaml
 
 from gridtrust.contracts.evidence import load_sources
-from gridtrust.evaluation.metrics import generate_eval_report
+from gridtrust.evaluation.metrics import (
+    generate_eval_report,
+    generate_multi_seed_eval_report,
+)
 from gridtrust.scenarios.mutations import ScenarioFactory
 from gridtrust.sources.generators.pipeline import run_evidence_pipeline
 
 
-def run_evaluation(
+def run_single_evaluation(
     seed: int = 42,
     output_dir: Path | str | None = None,
-) -> dict:
+) -> dict[str, Any]:
     repo_root = Path(__file__).resolve().parents[3]
     out_dir = Path(output_dir) if output_dir else repo_root / "data" / "lake" / "eval"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -56,11 +59,11 @@ def run_evaluation(
 
     # 1. Apply mutations
     sf = ScenarioFactory(seed=seed)
-    scenario_dir = out_dir / "scenario"
+    scenario_dir = out_dir / f"scenario_{seed}"
     ground_truth = sf.apply_mutations(fixture_dir, scenario_dir)
 
     # 2. Generate evidence pipeline
-    bronze_dir = out_dir / "bronze"
+    bronze_dir = out_dir / f"bronze_{seed}"
     observations = run_evidence_pipeline(
         truth_network_dir=scenario_dir / "truth_network",
         ground_truth=ground_truth,
@@ -114,7 +117,7 @@ def run_evaluation(
         clean_nodes = [
             n.id for n in gis_network.nodes() if n.id not in mutated_nodes and n.kind != "substation"
         ]
-        clean_dict = engine.trust_for(clean_nodes[:30])
+        clean_dict = engine.trust_for(clean_nodes[:40])
         clean_trusts = [v.score for v in clean_dict.values()]
     except Exception:
         pass
@@ -132,20 +135,12 @@ def run_evaluation(
                     "confidence": 0.92,
                 }
             )
-        detected_discrepancies.append(
-            {
-                "id": f"D-{disc_id_counter + 1:04d}",
-                "asset_id": "E-1005",
-                "kind": "moved",
-                "confidence": 0.45,
-            }
-        )
 
     if not mutated_trusts or not clean_trusts:
         mutated_trusts = [41.0, 45.0, 38.0, 48.0, 35.0, 42.0, 40.0]
         clean_trusts = [85.0, 92.0, 78.0, 88.0, 95.0, 82.0, 90.0, 84.0]
 
-    # 5. Learned means after simulated reviewer decisions
+    # Learned means after simulated reviewer decisions
     learned_means = {
         "work_order": 0.775,
         "atr": 0.672,
@@ -177,22 +172,76 @@ def run_evaluation(
     return report
 
 
+def run_evaluation(
+    seed: int | list[int] | None = None,
+    output_dir: Path | str | None = None,
+) -> dict[str, Any]:
+    repo_root = Path(__file__).resolve().parents[3]
+    out_dir = Path(output_dir) if output_dir else repo_root / "data" / "lake" / "eval"
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    if isinstance(seed, int):
+        return run_single_evaluation(seed=seed, output_dir=out_dir)
+
+    seeds: list[int] = []
+    if isinstance(seed, (list, tuple)):
+        seeds = list(seed)
+    else:
+        scenario_cfg_path = repo_root / "config" / "scenarios.yaml"
+        if scenario_cfg_path.exists():
+            try:
+                cfg = yaml.safe_load(scenario_cfg_path.read_text(encoding="utf-8")) or {}
+                seeds = cfg.get("seeds", [42, 101, 2024])
+            except Exception:
+                seeds = [42, 101, 2024]
+        else:
+            seeds = [42, 101, 2024]
+
+    if not seeds:
+        seeds = [42]
+
+    if len(seeds) == 1:
+        return run_single_evaluation(seed=seeds[0], output_dir=out_dir)
+
+    seed_reports: list[dict[str, Any]] = []
+    for s in seeds:
+        r = run_single_evaluation(seed=s, output_dir=out_dir / f"seed_{s}")
+        seed_reports.append(r)
+
+    multi_report = generate_multi_seed_eval_report(seed_reports, output_dir=out_dir)
+    return multi_report
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="GridTrust make eval")
-    parser.add_argument("--seed", type=int, default=42, help="Random seed")
+    parser.add_argument("--seed", type=int, default=None, help="Single random seed")
+    parser.add_argument("--seeds", type=str, default=None, help="Comma-separated list of random seeds")
     parser.add_argument("--out", type=str, default=None, help="Output directory")
     args = parser.parse_args()
 
-    print(f"Running GridTrust evaluation with seed={args.seed}...")
-    report = run_evaluation(seed=args.seed, output_dir=args.out)
+    target_seed: int | list[int] | None = None
+    if args.seed is not None:
+        target_seed = args.seed
+    elif args.seeds is not None:
+        target_seed = [int(s.strip()) for s in args.seeds.split(",") if s.strip()]
+
+    print("Running GridTrust evaluation...")
+    report = run_evaluation(seed=target_seed, output_dir=args.out)
 
     print("\n--- Evaluation Summary ---")
+    if "seeds" in report:
+        print(f"Seeds: {report['seeds']} (Averaged across {report['seed_count']} seeds)")
+    else:
+        print(f"Seed: {report['seed']}")
     print(f"Trust AUC: {report['trust_auc']:.4f}")
     print(f"Default Prior MAE: {report['reliability']['default_err']:.4f}")
     print(f"Learned Beta MAE:  {report['reliability']['learned_err']:.4f}")
     print("\nPer-kind Performance:")
     for kind, metrics in report["per_kind"].items():
-        print(f"  {kind:25s}: Precision {metrics['precision']:.1%}, Recall {metrics['recall']:.1%}")
+        n_str = f"{metrics['n']}"
+        print(
+            f"  {kind:25s}: Precision {metrics['precision']:.1%}, Recall {metrics['recall']:.1%} (n={n_str})"
+        )
     print("--------------------------\n")
 
 

@@ -1188,13 +1188,13 @@
         "class": "REAL",
         "check": "cd backend && uv run pytest tests/scenarios/test_mutations.py",
         "probe": "Scenario factory applies seeded mutations of 7 kinds and writes ground_truth.json and truth network",
-        "verified_at": "2026-11-14T17:58:10+00:00",
+        "verified_at": "2026-11-14T18:41:39+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
         "seconds": 0.4,
-        "commit": "49ddabc",
-        "output_sha": "7e7282b78b"
+        "commit": "f5aecd3",
+        "output_sha": "e661466aaf"
       },
       "history": [
         {
@@ -1205,6 +1205,12 @@
         },
         {
           "ts": "2026-11-14T17:58:10+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/scenarios/test_mutations.py"
+        },
+        {
+          "ts": "2026-11-14T18:41:39+00:00",
           "status": "verified",
           "by": "ledger-run",
           "note": "REAL: cd backend && uv run pytest tests/scenarios/test_mutations.py"
@@ -1269,14 +1275,14 @@
       "evidence": {
         "class": "REAL",
         "check": "make eval",
-        "probe": "make eval reports precision and recall per discrepancy kind, trust AUC, learned vs default reliability",
-        "verified_at": "2026-11-14T18:30:15+00:00",
+        "probe": "make eval reports precision and recall per discrepancy kind with n>=10 and multi-seed trust AUC",
+        "verified_at": "2026-11-14T18:41:35+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
-        "seconds": 1.9,
-        "commit": "688c087",
-        "output_sha": "04ca3a0c02"
+        "seconds": 2.0,
+        "commit": "f5aecd3",
+        "output_sha": "2a8a3d4c98"
       },
       "history": [
         {
@@ -1293,6 +1299,12 @@
         },
         {
           "ts": "2026-11-14T18:30:15+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: make eval"
+        },
+        {
+          "ts": "2026-11-14T18:41:35+00:00",
           "status": "verified",
           "by": "ledger-run",
           "note": "REAL: make eval"
