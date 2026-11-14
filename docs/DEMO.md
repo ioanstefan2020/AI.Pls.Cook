@@ -34,16 +34,16 @@ Discrepancy ids shift between modes (overlay with the real KMZ: E-0451 = D-0040,
 Optional 10 s if time allows: search "PTAB" -> the real PPC sample (PTAB 7812, 269 nodes, 4 feeders) ingested from PPC's KMZ, its zone `Z-N-S-PT-0001` with synthetic evidence.
 Do not say "meters report 14 clients vs GIS 11" unless T-24 meter output shows it for that zone.
 
-## Round 2 demo script (I-5, 2026-11-15; API checked, UI steps TODO verify: p3 round 2 UI T-60..T-64 not landed yet)
+## Round 2 demo script (I-5, 2026-11-15; checked in a headless browser on `make demo-real && make demo`, :3001, ~02:30)
 Before: `make demo-real && make demo` (add `ROUTING_OFFLINE=1` on stage after `make roads` has filled the cache).
 
 | t (s) | screen | what | the sentence | status |
 |---|---|---|---|---|
-| 0-10 | map of PTAB 7812 | legacy GIS (362 poles) + 374 detected assets (camera badge) | "Left: the GIS PPC has. Camera badges: what 35 street-level photos and Mapillary actually saw." | API yes, UI TODO verify |
-| 10-30 | click a pole flagged missing/moved | panel: attributes, trust, explanation; Detection tab = Mapillary photo with box; Street View tab at the same spot | "Three photos, a pole 11 m east of where the GIS has it." | API yes (`imagery[]`, `street_view`); UI TODO verify |
-| 30-40 | "Go there" | route to the road access point, distance, Google Maps link | "A crew knows where to park." | API yes (OSRM live / straight line offline); UI TODO verify |
-| 40-55 | review queue | approve a missing pole; reject a false detection, imagery reliability drops | "The AI proposes; a human decides." | API: 83 missing_in_gis only; moved/ghost not produced yet |
-| 55-70 | upload | drop the real PPC KMZ, activate: the comparison reruns | "Any GIS file, in seconds." | API yes (269 nodes / 276 edges, activate ~0.7 s); UI TODO verify |
+| 0-10 | map of PTAB 7812 | legacy GIS (362 poles) + 374 detected assets (camera badge) | "Left: the GIS PPC has. Camera badges: what 35 street-level photos and Mapillary actually saw." | yes: map + 354 camera markers + legacy poles |
+| 10-30 | click a pole flagged missing/moved | panel: attributes, trust, explanation; Detection tab = Mapillary photo with box; Street View tab at the same spot | "Three photos, a pole 11 m east of where the GIS has it." | yes on DA-0001: Mapillary photo with box, 85%, 1/4, street-level, attribution (pick a detected asset, not a zone chip) |
+| 30-40 | "Go there" | route to the road access point, distance, Google Maps link | "A crew knows where to park." | yes: OSRM 705 m / 74 s + Google Maps link; ~6 s while Overpass is down (make roads not filled yet) |
+| 40-55 | review queue | approve a missing pole; reject a false detection, imagery reliability drops | "The AI proposes; a human decides." | queue works (approve/reject buttons), but all 83 items are missing_in_gis (street lights first) |
+| 55-70 | upload | drop the real PPC KMZ, activate: the comparison reruns | "Any GIS file, in seconds." | dialog works: datasets list, Activate, counts (83/0/0/0); PPC KMZ drop not yet clicked |
 | 70-80 | numbers | none until eval-real scores the engine | "" | blocked (known gaps) |
 
 
