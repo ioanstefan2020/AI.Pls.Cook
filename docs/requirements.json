@@ -2111,14 +2111,18 @@
         "detected_asset"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/detection/test_triangulate.py",
+        "probe": "Exact ray intersection, clustering, transformer detection, and single-view fallback tested and passing",
+        "verified_at": "2026-11-14T22:23:25+00:00",
+        "verified_by": "ledger-run",
+        "note": "Triangulation and clustering passing 7/7 unit tests",
+        "exit": 0,
+        "seconds": 0.6,
+        "commit": "bf27660",
+        "output_sha": "f3e3bad1d7"
       },
       "history": [
         {
@@ -2126,6 +2130,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T22:23:25+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/detection/test_triangulate.py"
         }
       ]
     },
