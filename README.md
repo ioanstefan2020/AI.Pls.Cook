@@ -33,6 +33,28 @@ Developer loop:
 
 Health check: `curl -s http://127.0.0.1:3001/api/health` returns `{"status":"ok","db":...,"data_mode":...,"llm_mode":"replay"}`.
 
+## Round 2: real imagery (PPC PTAB 7812 area)
+
+```bash
+make demo-real   # cached bundle (data/fixtures/real_demo): detections -> as-observed map -> legacy GIS uploaded + activated -> engine
+make demo        # then open http://127.0.0.1:$PORT
+```
+Run by p1 on 2026-11-15 on `dev`: `make demo-real` finishes in about 1.3 s: 374 detected assets (219 poles, 154 street lights, 1 box), legacy dataset `ds-legacy-01` (362 poles) active, 83 open discrepancies. Checked on a running API: `/api/detections` (374), `/api/discrepancies` (83), `/api/assets/<id>` with `imagery[]` + `street_view` (275 of 362 legacy poles have a photo), `/api/route/<id>`, `/api/export/observed.kml`.
+
+| command / endpoint | what it does |
+|---|---|
+| `make coverage` | counts Mapillary images and pole/street-light features in the demo area and 2 neighbours (needs `MAPILLARY_TOKEN`) |
+| `make roads` | caches OSM roads (Overpass) for offline routing; rerun when Overpass is at capacity |
+| `make eval-real` | runs, but its numbers are NOT valid yet (see docs/DEMO.md known gaps) |
+| `POST /api/gis/upload`, `GET /api/gis/datasets`, `POST /api/gis/datasets/{id}/activate` | upload a .kmz/.kml/.geojson and make it the network the engine compares against (raw attributes kept) |
+| `GET /api/route/{asset_id}?from=lon,lat` | route to the nearest road access point (OSRM, straight-line fallback) + Google Maps link |
+| `GET /api/imagery/{image_id}`, `/api/imagery/{image_id}.jpg`, `/api/detections?bbox=` | detection photos, boxes and detected assets |
+| `GET /api/export/observed.geojson` / `.kml` | the as-observed map, 100% from detections |
+| `GET /api/config` | demo area, depot, `street_view_mode`, which keys are set (never the Mapillary token) |
+
+Known limits (2026-11-15): the engine reports only `missing_in_gis` on the demo legacy file (moved/ghost/attribute edits not detected yet); 0 pole transformers detected; Overpass was down, so the access point on real roads is untested (falls back to the asset position).
+Licences: imagery from Mapillary contributors (CC BY-SA 4.0, attribution + link on every photo); roads from OpenStreetMap (ODbL); Google Street View only embedded, never downloaded or analysed.
+
 ## Environment variables
 
 Names only; values go in `.env`, which is gitignored. See `.env.example`.
@@ -44,7 +66,12 @@ Names only; values go in `.env`, which is gitignored. See `.env.example`.
 | `DATA_MODE` | `fixture` (committed mini town) or `sample` (ingested PPC sample) |
 | `LLM_MODE` | `replay` (demo default: reads `data/cache/llm/`, no network) or `live` |
 | `GEMINI_API_KEY` | only for `LLM_MODE=live` document parsing |
-| `MAPILLARY_TOKEN` | optional street-level detections |
+| `MAPILLARY_TOKEN` | server-only: imagery fetch and `make coverage` |
+| `GOOGLE_MAPS_API_KEY` | browser key restricted by HTTP referrer, for the Street View embed; without it the UI shows an "Open Street View" link |
+| `STREET_VIEW_MODE` | `link` forces the link fallback |
+| `AREA_NAME`, `AREA_BBOX`, `DEPOT` | override the demo area (`minx,miny,maxx,maxy`) and the depot (`lon,lat`) |
+| `ROUTING_OFFLINE` | `1`: routing uses only the cache (stage without network) |
+| `GIS_DATASETS_DIR`, `DETECTED_ASSETS_PATH`, `IMAGERY_BRONZE_DIR` | where uploads, detected assets and imagery live (defaults under data/lake, gitignored) |
 
 ## Demo (60 seconds)
 
