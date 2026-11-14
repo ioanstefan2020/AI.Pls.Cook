@@ -1,0 +1,28 @@
+# Trust model weights and thresholds (owner p2). Formulas: docs/ref/MASTER-PLAN.md section 8 + 8.1.
+# GIS prior per claim: p0 = prior_base + prior_gain * exp(-age_days / prior_decay_days)
+prior_base: 0.5
+prior_gain: 0.4
+prior_decay_days: 1095
+prior_unknown_date: 0.6      # no gis_last_update: flag "date unknown"
+prior_missing_in_gis: 0.6    # prior that the GIS is complete where evidence reports an unmapped asset
+prior_verified: 0.9          # a claim re-based by an approve or a field reject
+pseudo_count: 10             # alpha0 = pseudo_count * prior, beta0 = pseudo_count * (1 - prior)
+# Evidence weight: w = clip(logit(r), weight_min, weight_max) * exp(-dt / half_life) * extractor_confidence
+weight_min: 0.0              # never negative: a source at r <= 0.5 cannot move trust
+weight_max: 3.0
+claim_weights: {exists: 0.4, connectivity: 0.3, position: 0.2, attribute: 0.1}
+band_green_min: 80
+band_red_max: 50             # red when exists or connectivity <= this WITH contradicting evidence; also score < this
+coverage_window_days: 365    # grey when no active lineage inside this window
+stale_days: 1825
+min_move_m: 1.0              # mentors: ignore anything under 1 m
+sigma_factor: 2.0            # moved iff distance > max(min_move_m, sigma_factor * sigma_eff)
+criticality: {transformer_post: 5, pole_transformer: 5, substation: 5, mv_edge: 3, lv_edge: 2,
+              distribution_box: 2, branch_box: 2, switch: 2, pole: 1, service_point: 1, client: 1}
+batch_min_conf: 0.9
+batch_min_lineages: 2
+field_max_conf: 0.5
+strong_weight: 1.0           # two opposite observations both at w >= this: lane field
+learn_desk: 0.5
+learn_field: 1.0
+credible_interval: 0.9

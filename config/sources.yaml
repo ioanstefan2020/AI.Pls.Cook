@@ -1,0 +1,26 @@
+# Source registry (owner p2). Priors are design defaults from MASTER-PLAN section 8; reliability is
+# learned from reviewer decisions as Beta(alpha, beta) starting at alpha0 = 10*prior, beta0 = 10*(1-prior).
+# synthetic: true = generated evidence, the UI labels it. Add a source: one entry here + one adapter file.
+# position_sigma_m null = the source says nothing about position. An observation may carry its own
+# position_sigma_m (asset-linked work order, surveyed route), which overrides the value here.
+sources:
+  - {id: field_crew, kind: field_report, label: "Field crew report (on site, photo)", synthetic: true,
+     prior: 0.90, half_life_days: 730, position_sigma_m: 5, lineage_rule: "one report = one lineage"}
+  - {id: pif, kind: pif, label: "PIF / reception report (as-built)", synthetic: true,
+     prior: 0.85, half_life_days: 1825, position_sigma_m: 2, lineage_rule: "project id (shared with the ATR of the same project)"}
+  - {id: work_order, kind: work_order, label: "Closed work orders (WFM)", synthetic: true,
+     prior: 0.75, half_life_days: 730, position_sigma_m: 30, lineage_rule: "work order number"}
+  - {id: smart_meter, kind: meter_registry, label: "Smart-meter registry (meter to PT)", synthetic: true,
+     prior: 0.80, half_life_days: 180, position_sigma_m: null, lineage_rule: "meter id"}
+  - {id: imagery_check, kind: imagery_check, label: "Human imagery check (Street View / satellite)", synthetic: false,
+     prior: 0.80, half_life_days: 730, position_sigma_m: 3, lineage_rule: "one check = one lineage"}
+  - {id: outage_inference, kind: outage_inference, label: "Outage co-occurrence inference", synthetic: true,
+     prior: 0.70, half_life_days: 90, position_sigma_m: null, lineage_rule: "outage event id"}
+  - {id: atr, kind: atr, label: "ATR / connection design (as-designed)", synthetic: true,
+     prior: 0.65, half_life_days: 365, position_sigma_m: 2, lineage_rule: "project id (shared with the PIF of the same project)"}
+  - {id: mapillary, kind: mapillary, label: "Mapillary detection", synthetic: true,
+     prior: 0.60, half_life_days: 1095, position_sigma_m: 8, lineage_rule: "map feature id"}
+  - {id: osm, kind: osm, label: "OpenStreetMap power feature", synthetic: false,
+     prior: 0.55, half_life_days: 1825, position_sigma_m: 10, lineage_rule: "OSM element id"}
+  - {id: citizen, kind: citizen_report, label: "Citizen report", synthetic: true,
+     prior: 0.40, half_life_days: 180, position_sigma_m: 20, lineage_rule: "report id"}
