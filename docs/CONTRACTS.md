@@ -140,6 +140,8 @@ Routers are auto-discovered: each package `backend/gridtrust/api/<name>/__init__
 | GET | /api/zones | p1 (+p2 trust) | p3 | mock/zones.json |
 | GET | /api/search?q= | p1 | p3, p4 | mock/search.json |
 | GET | /api/trace/{id} | p1 | p3, p4 | mock/trace.json |
+| GET | /api/topology | p1 | p3 (optional), p5 | none: `{"counts":{...},"orphans":[],"dangles":[],"loops":[[...]],"broken_edges":[],"self_loops":[],"voltage_hierarchy_breaks":[],"lv_without_zone":[],"component_sizes":[],"ok":true}` |
+| GET | /api/n1 | p1 | p3 (optional, NICE) | none: `{"substations":[],"supplied_pts":[],"unsupplied_pts":[],"ties":[],"faults":[{"edge_id","zones_lost":[],"zones_restorable":[],"zones_unserved":[],"clients_lost":0}],"summary":"radial: ...","names":{}}` |
 | GET | /api/fieldwork?near=lon,lat | p2 (T-14) | p4 | mock/fieldwork.json |
 | GET | /api/export/changeset | p2 (T-15) | judges, p1 | mock/changeset.json |
 | POST | /api/observations | p2 | p4 (field), generators | echo the body with an id |
