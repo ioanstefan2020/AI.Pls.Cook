@@ -14,6 +14,8 @@ CASES = {
     "discrepancy_attribute": {"attribute": "material", "gis_value": "Al", "evidence_value": "Cu"},
     "discrepancy_connectivity": {"gis_parent": "A", "evidence_parent": "B"},
     "discrepancy_stale": {"years": 6},
+    "imagery_detected": {"n_images": 3, "confidence": 0.88},
+    "imagery_absent": {"n_cameras": 2},
     "band": {"band": "green"},
 }
 

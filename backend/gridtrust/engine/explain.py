@@ -17,6 +17,8 @@ TEMPLATES = {
             "Conexiunea diferă: GIS indică {gis_parent}, iar dovada indică {evidence_parent}."
         ),
         "discrepancy_stale": "Datele GIS sunt vechi de {years} ani și nu au dovezi recente.",
+        "imagery_detected": "Detectat în imagini ({n_images} cadre, siguranță {confidence:.0%}).",
+        "imagery_absent": "Verificat în {n_cameras} cadre stradale; stâlpul nu a fost detectat.",
         "band": "Categoria de încredere este {band}.",
     },
     "en": {
@@ -36,6 +38,8 @@ TEMPLATES = {
             "The connection differs: GIS says {gis_parent}, while the evidence says {evidence_parent}."
         ),
         "discrepancy_stale": "The GIS data is {years} years old and has no recent evidence.",
+        "imagery_detected": "Detected in imagery ({n_images} frames, confidence {confidence:.0%}).",
+        "imagery_absent": "Checked across {n_cameras} street-view frames; pole was not detected.",
         "band": "The trust band is {band}.",
     },
 }
