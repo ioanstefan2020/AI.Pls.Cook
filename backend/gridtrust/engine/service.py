@@ -82,45 +82,52 @@ def _sync_discrepancies(conn, detected: list[Discrepancy]) -> list[Discrepancy]:
                   confidence, lane, status, impact_clients
            from gold.discrepancies order by id"""
     ).fetchall()
-    decided = [r for r in existing if r["status"] in DECIDED_STATUSES]
-    used_ids = {r["id"] for r in decided}
+    all_existing_ids = {r["id"] for r in existing}
     max_num = max(
-        (int(i[2:]) for i in used_ids if i.startswith("D-") and i[2:].isdigit()),
+        (int(i[2:]) for i in all_existing_ids if i.startswith("D-") and i[2:].isdigit()),
         default=0,
     )
     counter = [max_num + 1]
+    used_ids = {r["id"] for r in existing if r["status"] in DECIDED_STATUSES}
 
-    fc_by_key = {}
-    fc_missing = []
-    for r in decided:
-        if r["status"] != "field_check":
+    reusable_by_key = {}
+    reusable_missing = []
+    for r in existing:
+        if r["status"] in ("approved", "rejected"):
             continue
         k = _field_check_key(r["kind"], r["asset_id"], r["proposed_change"])
         if k is not None:
-            fc_by_key[k] = r
+            reusable_by_key[k] = r
         elif r["kind"] == "missing_in_gis":
-            fc_missing.append(r)
+            reusable_missing.append(r)
 
     resolved: list[Discrepancy] = []
     for d in detected:
         did: str | None = None
         status = d.status
         k = _field_check_key(d.kind, d.asset_id, d.proposed_change)
-        if k is not None and k in fc_by_key:
-            did = fc_by_key[k]["id"]
-            status = "field_check"
+        if k is not None and k in reusable_by_key:
+            prev = reusable_by_key.pop(k)
+            did = prev["id"]
+            used_ids.add(did)
+            if prev["status"] == "field_check":
+                status = "field_check"
         elif d.kind == "missing_in_gis":
             sup = set(d.supporting)
-            match_fc = next((r for r in fc_missing if set(r["supporting"]) & sup), None)
-            if match_fc is not None:
-                did = match_fc["id"]
-                status = "field_check"
+            match_prev = next((r for r in reusable_missing if set(r["supporting"]) & sup), None)
+            if match_prev is not None:
+                reusable_missing.remove(match_prev)
+                did = match_prev["id"]
+                used_ids.add(did)
+                if match_prev["status"] == "field_check":
+                    status = "field_check"
         if did is None:
-            if d.id not in used_ids:
+            if d.id not in used_ids and d.id not in all_existing_ids:
                 did = d.id
                 used_ids.add(did)
             else:
-                did = _next_disc_id(used_ids, counter)
+                did = _next_disc_id(used_ids | all_existing_ids, counter)
+                used_ids.add(did)
         resolved.append(d.model_copy(update={"id": did, "status": status}))
 
     active_ids = [d.id for d in resolved]

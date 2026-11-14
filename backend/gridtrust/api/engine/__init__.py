@@ -160,15 +160,19 @@ def get_discrepancies_route(
     with connect() as conn:
         rows = conn.execute(sql, args).fetchall()
 
+    obs_source = {o.id: o.source_id for o in state.observations if o.id}
     items: list[dict[str, Any]] = []
     for r in rows:
         d = Discrepancy(**r)
         asset = state.network.get(d.asset_id) if d.asset_id else None
         diff = (d.proposed_change or {}).get("properties", {}).get("diff", {})
         asset_kind = asset.kind if asset is not None else (diff.get("add") or "asset")
+        source_id = next((obs_source[oid] for oid in d.supporting if oid in obs_source), None)
         item = d.model_dump()
         item["asset_kind"] = asset_kind
         item["title"] = _discrepancy_title(d, asset_kind, diff)
+        if source_id:
+            item["source_id"] = source_id
         items.append(item)
     return {"items": items, "total": len(items)}
 

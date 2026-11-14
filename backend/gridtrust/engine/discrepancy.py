@@ -238,17 +238,19 @@ def detect(
         add("missing_in_gis", None, conf, _lane(conf, cl, cl, False, cfg), cl, [], change)
 
     # stale: old GIS record and no counting observation in the coverage window
+    covered_assets: set[str] = set()
+    for m in matches:
+        o = by_id.get(m.obs_id)
+        if m.asset_id and o and o.status in ("active", "accepted"):
+            if 0 <= (now - _ts(o.observed_at)).total_seconds() / 86400 <= cfg.coverage_window_days:
+                covered_assets.add(m.asset_id)
     for asset in sorted([*network.nodes(), *network.edges()], key=lambda a: a.id):
         if not asset.gis_last_update:
             continue
         age_days = (now - _ts(asset.gis_last_update)).total_seconds() / 86400
         if age_days <= cfg.stale_days:
             continue
-        covered = any(
-            0 <= (now - _ts(e.obs.observed_at)).total_seconds() / 86400 <= cfg.coverage_window_days
-            for e in per_asset.get(asset.id, [])
-        )
-        if covered:
+        if asset.id in covered_assets:
             continue
         add("stale", asset.id, 1 - p0_of(asset.id), "field", [], [], {})
 
