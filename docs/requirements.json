@@ -2269,14 +2269,18 @@
         "osrm"
       ],
       "umbrella": false,
-      "status": "claimed",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
+        "class": "REAL",
+        "check": "npm --prefix frontend test -- --run src/map/route/RouteControl.test.tsx -t R-p1-008",
         "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "verified_at": "2026-11-14T22:51:01+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 1.0,
+        "commit": "cda4e55",
+        "output_sha": "0072e1c14b"
       },
       "history": [
         {
@@ -2296,6 +2300,12 @@
           "status": "claimed",
           "by": "agent",
           "note": "API REAL (QA: live OSRM, offline e2e, 30 tests); access point on real OSM roads UNTESTED (Overpass 502/timeouts 2026-11-15 00:00-01:00); UI part = p3 T-63; T-54 must prefetch the road cache for offline demo"
+        },
+        {
+          "ts": "2026-11-14T22:51:01+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: npm --prefix frontend test -- --run src/map/route/RouteControl.test.tsx -t R-p1-008"
         }
       ]
     },
@@ -2315,15 +2325,15 @@
       "status": "verified",
       "evidence": {
         "class": "REAL",
-        "check": "cd backend && uv run pytest tests/imagery_api/test_imagery_api.py",
-        "probe": "GET /api/imagery/{id}, /api/detections, and /api/assets {id} imagery[] + street_view serve real detection photos and heading",
-        "verified_at": "2026-11-14T22:33:18+00:00",
+        "check": "npm --prefix frontend test -- --run src/imagery/ImageryViewer.test.tsx -t R-p1-009",
+        "probe": "",
+        "verified_at": "2026-11-14T22:51:03+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
         "seconds": 1.1,
-        "commit": "e2d0b4f",
-        "output_sha": "a273d7fd77"
+        "commit": "cda4e55",
+        "output_sha": "f903ad524c"
       },
       "history": [
         {
@@ -2343,6 +2353,12 @@
           "status": "verified",
           "by": "ledger-run",
           "note": "REAL: cd backend && uv run pytest tests/imagery_api/test_imagery_api.py"
+        },
+        {
+          "ts": "2026-11-14T22:51:03+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: npm --prefix frontend test -- --run src/imagery/ImageryViewer.test.tsx -t R-p1-009"
         }
       ]
     },
@@ -2401,14 +2417,18 @@
         "real_map"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
+        "class": "REAL",
+        "check": "npm --prefix frontend test -- --run src/panels/AssetDetailPanel.test.tsx -t R-p1-011",
         "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "verified_at": "2026-11-14T22:51:04+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 1.1,
+        "commit": "cda4e55",
+        "output_sha": "a8d7ca35aa"
       },
       "history": [
         {
@@ -2416,6 +2436,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T22:51:04+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: npm --prefix frontend test -- --run src/panels/AssetDetailPanel.test.tsx -t R-p1-011"
         }
       ]
     },
@@ -2436,15 +2462,15 @@
       "status": "verified",
       "evidence": {
         "class": "REAL",
-        "check": "cd backend && uv run pytest tests/scenarios/test_legacy_maker.py",
-        "probe": "Generates legacy GIS map with documented moved, missing, ghost, and attribute differences against detected Mapillary features",
-        "verified_at": "2026-11-14T22:27:30+00:00",
+        "check": "npm --prefix frontend test -- --run src/upload/UploadComparePanel.test.tsx src/upload/DiffLayer.test.ts -t R-p1-012",
+        "probe": "",
+        "verified_at": "2026-11-14T22:51:05+00:00",
         "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
-        "seconds": 0.5,
-        "commit": "ec3cbe5",
-        "output_sha": "58cb24cc9a"
+        "seconds": 1.2,
+        "commit": "cda4e55",
+        "output_sha": "66afc9b7b9"
       },
       "history": [
         {
@@ -2458,6 +2484,12 @@
           "status": "verified",
           "by": "ledger-run",
           "note": "REAL: cd backend && uv run pytest tests/scenarios/test_legacy_maker.py"
+        },
+        {
+          "ts": "2026-11-14T22:51:05+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: npm --prefix frontend test -- --run src/upload/UploadComparePanel.test.tsx src/upload/DiffLayer.test.ts -t R-p1-012"
         }
       ]
     },
