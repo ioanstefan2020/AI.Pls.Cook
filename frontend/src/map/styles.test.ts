@@ -1,4 +1,5 @@
 import { BASEMAP_STYLES, VOLTAGE_COLORS, TRUST_COLORS, scoreToBand } from "./styles";
+import { DEFAULT_LAYER_VISIBILITY, setupMapLayers, updateLayerVisibility } from "./layers";
 
 describe("Map styles and colors", () => {
   test("R-020: defines all three basemap modes (streets, satellite, blank)", () => {
@@ -27,4 +28,48 @@ describe("Map styles and colors", () => {
     expect(scoreToBand(null, 0)).toBe("grey");
     expect(scoreToBand(70, 0)).toBe("grey");
   });
+
+  test("R-p1-011 / T-60: configures real-data GIS and detected asset layers with independent visibility toggles", () => {
+    expect(DEFAULT_LAYER_VISIBILITY.gisAssets).toBe(true);
+    expect(DEFAULT_LAYER_VISIBILITY.detectedAssets).toBe(true);
+
+    const sources: Record<string, any> = {};
+    const layers: Record<string, any> = {};
+    const layoutUpdates: Record<string, any> = {};
+    const mockMap = {
+      getSource: (id: string) => sources[id],
+      addSource: (id: string, def: any) => {
+        sources[id] = { ...def, setData: () => {} };
+      },
+      addLayer: (def: any) => {
+        layers[def.id] = def;
+      },
+      getLayer: (id: string) => layers[id],
+      setLayoutProperty: (id: string, prop: string, val: any) => {
+        layoutUpdates[`${id}.${prop}`] = val;
+      },
+    };
+
+    const emptyFc = { type: "FeatureCollection" as const, features: [] };
+    setupMapLayers(
+      mockMap as any,
+      { nodes: emptyFc, edges: emptyFc, clients: emptyFc },
+      emptyFc,
+      DEFAULT_LAYER_VISIBILITY,
+      emptyFc
+    );
+
+    expect(sources["gt-detections"]).toBeDefined();
+    expect(layers["gt-detections-sigma"]).toBeDefined();
+    expect(layers["gt-detections-symbol"]).toBeDefined();
+
+    updateLayerVisibility(mockMap as any, {
+      ...DEFAULT_LAYER_VISIBILITY,
+      gisAssets: false,
+      detectedAssets: true,
+    });
+    expect(layoutUpdates["gt-nodes-pole.visibility"]).toBe("none");
+    expect(layoutUpdates["gt-detections-symbol.visibility"]).toBe("visible");
+  });
 });
+

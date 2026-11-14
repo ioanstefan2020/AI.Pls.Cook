@@ -1,0 +1,21 @@
+{
+  "asset_id": "N-S-0123",
+  "access_point": {
+    "type": "Point",
+    "coordinates": [26.06531, 44.28049]
+  },
+  "access_distance_m": 7.5,
+  "route": {
+    "type": "LineString",
+    "coordinates": [
+      [26.0651, 44.2807],
+      [26.0652, 44.2806],
+      [26.06531, 44.28049]
+    ]
+  },
+  "distance_m": 512.0,
+  "duration_s": 95,
+  "router": "osrm",
+  "nav_url": "https://www.google.com/maps/dir/?api=1&destination=44.28049,26.06531",
+  "street_view_url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=44.28051,26.06512&heading=86"
+}

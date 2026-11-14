@@ -1,8 +1,10 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
-import type { NetworkResponse, ZonesResponse } from "../api/types";
+import type { NetworkResponse, ZonesResponse, DetectionsResponse } from "../api/types";
 import { VOLTAGE_COLORS, TRUST_COLORS } from "./styles";
 
 export interface LayerVisibilityState {
+  gisAssets: boolean;
+  detectedAssets: boolean;
   zones: boolean;
   hvLines: boolean;
   mvLines: boolean;
@@ -16,6 +18,8 @@ export interface LayerVisibilityState {
 }
 
 export const DEFAULT_LAYER_VISIBILITY: LayerVisibilityState = {
+  gisAssets: true,
+  detectedAssets: true,
   zones: true,
   hvLines: true,
   mvLines: true,
@@ -32,8 +36,12 @@ export function setupMapLayers(
   map: MapLibreMap,
   networkData: NetworkResponse,
   zonesData: ZonesResponse,
-  visibility: LayerVisibilityState = DEFAULT_LAYER_VISIBILITY
+  visibility: LayerVisibilityState = DEFAULT_LAYER_VISIBILITY,
+  detectionsData?: DetectionsResponse | null
 ) {
+  const gisOn = visibility.gisAssets !== false;
+  const detectedOn = visibility.detectedAssets !== false;
+
   // 1. ZONES
   if (!map.getSource("gt-zones")) {
     map.addSource("gt-zones", {
@@ -47,7 +55,7 @@ export function setupMapLayers(
       type: "fill",
       source: "gt-zones",
       layout: {
-        visibility: visibility.zones ? "visible" : "none",
+        visibility: gisOn && visibility.zones ? "visible" : "none",
       },
       paint: {
         "fill-color": [
@@ -70,7 +78,7 @@ export function setupMapLayers(
       type: "line",
       source: "gt-zones",
       layout: {
-        visibility: visibility.zones ? "visible" : "none",
+        visibility: gisOn && visibility.zones ? "visible" : "none",
       },
       paint: {
         "line-color": [
@@ -108,7 +116,7 @@ export function setupMapLayers(
       layout: {
         "line-cap": "round",
         "line-join": "round",
-        visibility: visibility.mvLines ? "visible" : "none",
+        visibility: gisOn && visibility.mvLines ? "visible" : "none",
       },
       paint: {
         "line-color": [
@@ -149,7 +157,7 @@ export function setupMapLayers(
       layout: {
         "line-cap": "butt",
         "line-join": "round",
-        visibility: visibility.lvLines ? "visible" : "none",
+        visibility: gisOn && visibility.lvLines ? "visible" : "none",
       },
       paint: {
         "line-color": [
@@ -187,7 +195,7 @@ export function setupMapLayers(
       source: "gt-edges",
       filter: ["==", ["get", "kind"], "service_drop"],
       layout: {
-        visibility: visibility.lvLines ? "visible" : "none",
+        visibility: gisOn && visibility.lvLines ? "visible" : "none",
       },
       paint: {
         "line-color": "#94a3b8",
@@ -215,7 +223,7 @@ export function setupMapLayers(
         "icon-image": "gt-icon-substation",
         "icon-size": 0.85,
         "icon-allow-overlap": true,
-        visibility: visibility.substations ? "visible" : "none",
+        visibility: gisOn && visibility.substations ? "visible" : "none",
       },
     });
 
@@ -229,7 +237,7 @@ export function setupMapLayers(
         "icon-image": "gt-icon-transformer-post",
         "icon-size": 0.85,
         "icon-allow-overlap": true,
-        visibility: visibility.transformers ? "visible" : "none",
+        visibility: gisOn && visibility.transformers ? "visible" : "none",
       },
     });
 
@@ -243,7 +251,7 @@ export function setupMapLayers(
         "icon-image": "gt-icon-pole-transformer",
         "icon-size": 0.85,
         "icon-allow-overlap": true,
-        visibility: visibility.transformers ? "visible" : "none",
+        visibility: gisOn && visibility.transformers ? "visible" : "none",
       },
     });
 
@@ -264,7 +272,7 @@ export function setupMapLayers(
         ],
         "icon-size": 0.75,
         "icon-allow-overlap": true,
-        visibility: visibility.poles ? "visible" : "none",
+        visibility: gisOn && visibility.poles ? "visible" : "none",
       },
     });
 
@@ -287,7 +295,7 @@ export function setupMapLayers(
         ],
         "icon-size": 0.8,
         "icon-allow-overlap": true,
-        visibility: visibility.boxes ? "visible" : "none",
+        visibility: gisOn && visibility.boxes ? "visible" : "none",
       },
     });
   } else {
@@ -316,27 +324,93 @@ export function setupMapLayers(
         ],
         "icon-size": 0.8,
         "icon-allow-overlap": true,
-        visibility: visibility.clients ? "visible" : "none",
+        visibility: gisOn && visibility.clients ? "visible" : "none",
       },
     });
   } else {
     (map.getSource("gt-clients") as any).setData(networkData.clients);
   }
+
+  // 5. DETECTED ASSETS (camera detections from Mapillary / AI)
+  const detectionsGeoJson = detectionsData ?? {
+    type: "FeatureCollection" as const,
+    features: [],
+  };
+
+  if (!map.getSource("gt-detections")) {
+    map.addSource("gt-detections", {
+      type: "geojson",
+      data: detectionsGeoJson as any,
+    });
+
+    map.addLayer({
+      id: "gt-detections-sigma",
+      type: "circle",
+      source: "gt-detections",
+      layout: {
+        visibility: detectedOn ? "visible" : "none",
+      },
+      paint: {
+        "circle-radius": [
+          "interpolate",
+          ["linear"],
+          ["coalesce", ["get", "sigma_m"], 2.5],
+          1.0,
+          10,
+          3.0,
+          16,
+          6.0,
+          24,
+        ],
+        "circle-color": "rgba(0, 113, 227, 0.14)",
+        "circle-stroke-color": "rgba(0, 113, 227, 0.45)",
+        "circle-stroke-width": 1.5,
+      },
+    });
+
+    map.addLayer({
+      id: "gt-detections-symbol",
+      type: "symbol",
+      source: "gt-detections",
+      layout: {
+        "icon-image": [
+          "case",
+          ["==", ["get", "has_transformer"], true],
+          "gt-icon-detected-transformer",
+          ["==", ["get", "kind"], "street_light"],
+          "gt-icon-detected-light",
+          ["==", ["get", "kind"], "distribution_box"],
+          "gt-icon-detected-box",
+          "gt-icon-detected-pole",
+        ],
+        "icon-size": 0.9,
+        "icon-allow-overlap": true,
+        visibility: detectedOn ? "visible" : "none",
+      },
+    });
+  } else {
+    (map.getSource("gt-detections") as any).setData(detectionsGeoJson);
+  }
 }
 
 export function updateLayerVisibility(map: MapLibreMap, visibility: LayerVisibilityState) {
+  const gisOn = visibility.gisAssets !== false;
+  const detectedOn = visibility.detectedAssets !== false;
+
   const layerMap: Record<string, boolean> = {
-    "gt-zones-fill": visibility.zones,
-    "gt-zones-line": visibility.zones,
-    "gt-edges-lea": visibility.mvLines,
-    "gt-edges-les": visibility.lvLines,
-    "gt-edges-drop": visibility.lvLines,
-    "gt-nodes-substation": visibility.substations,
-    "gt-nodes-transformer-post": visibility.transformers,
-    "gt-nodes-pole-transformer": visibility.transformers,
-    "gt-nodes-pole": visibility.poles,
-    "gt-nodes-box": visibility.boxes,
-    "gt-clients-dot": visibility.clients,
+    "gt-zones-fill": gisOn && visibility.zones,
+    "gt-zones-line": gisOn && visibility.zones,
+    "gt-edges-lea": gisOn && visibility.mvLines,
+    "gt-edges-les": gisOn && visibility.lvLines,
+    "gt-edges-drop": gisOn && visibility.lvLines,
+    "gt-nodes-substation": gisOn && visibility.substations,
+    "gt-nodes-transformer-post": gisOn && visibility.transformers,
+    "gt-nodes-pole-transformer": gisOn && visibility.transformers,
+    "gt-nodes-pole": gisOn && visibility.poles,
+    "gt-nodes-box": gisOn && visibility.boxes,
+    "gt-clients-dot": gisOn && visibility.clients,
+    "gt-detections-sigma": detectedOn,
+    "gt-detections-symbol": detectedOn,
   };
 
   for (const [id, isVisible] of Object.entries(layerMap)) {

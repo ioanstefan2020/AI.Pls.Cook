@@ -201,6 +201,78 @@ export function createClientIcon(type: "consumer" | "prosumer" | "producer", siz
   return ctx.getImageData(0, 0, size, size);
 }
 
+// 8. Detected Asset (camera-triangulated pole / transformer / street light / distribution box)
+export function createDetectedAssetIcon(
+  kind: "pole" | "pole_transformer" | "street_light" | "distribution_box",
+  size = 30
+): ImageData {
+  const [, ctx] = createCanvas(size, size);
+  const half = size / 2;
+
+  // Outer cyan/blue camera detection badge
+  ctx.fillStyle = "#ffffff";
+  ctx.strokeStyle = "#0071E3";
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.arc(half, half, half - 4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  if (kind === "pole_transformer") {
+    // Red/amber transformer triangle inside
+    ctx.fillStyle = "#ef4444";
+    ctx.strokeStyle = "#f59e0b";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(half, 7);
+    ctx.lineTo(size - 8, size - 8);
+    ctx.lineTo(8, size - 8);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  } else if (kind === "street_light") {
+    // Amber street light glow dot
+    ctx.fillStyle = "#f59e0b";
+    ctx.beginPath();
+    ctx.arc(half, half, 5.5, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (kind === "distribution_box") {
+    // Sky-blue diamond inside
+    ctx.fillStyle = "#0ea5e9";
+    ctx.beginPath();
+    ctx.moveTo(half, 8);
+    ctx.lineTo(size - 8, half);
+    ctx.lineTo(half, size - 8);
+    ctx.lineTo(8, half);
+    ctx.closePath();
+    ctx.fill();
+  } else {
+    // Detected pole core
+    ctx.fillStyle = "#0071E3";
+    ctx.beginPath();
+    ctx.arc(half, half, 5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Top-right camera lens badge dot (#1D1D1F with white lens dot)
+  const badgeX = size - 6;
+  const badgeY = 6;
+  ctx.fillStyle = "#1D1D1F";
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(badgeX, badgeY, 4.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = "#06B6D4";
+  ctx.beginPath();
+  ctx.arc(badgeX, badgeY, 1.8, 0, Math.PI * 2);
+  ctx.fill();
+
+  return ctx.getImageData(0, 0, size, size);
+}
+
 export function registerAllMapIcons(map: { addImage: (id: string, img: ImageData) => void; hasImage: (id: string) => boolean }) {
   const icons: Record<string, ImageData> = {
     "gt-icon-substation": createSubstationIcon(),
@@ -216,6 +288,10 @@ export function registerAllMapIcons(map: { addImage: (id: string, img: ImageData
     "gt-icon-client-consumer": createClientIcon("consumer"),
     "gt-icon-client-prosumer": createClientIcon("prosumer"),
     "gt-icon-client-producer": createClientIcon("producer"),
+    "gt-icon-detected-pole": createDetectedAssetIcon("pole"),
+    "gt-icon-detected-transformer": createDetectedAssetIcon("pole_transformer"),
+    "gt-icon-detected-light": createDetectedAssetIcon("street_light"),
+    "gt-icon-detected-box": createDetectedAssetIcon("distribution_box"),
   };
 
   for (const [id, data] of Object.entries(icons)) {

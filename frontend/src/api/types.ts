@@ -294,6 +294,151 @@ export interface TraceResponse {
   nav_url?: string;
 }
 
+export interface AssetImageryItem {
+  image_id: string;
+  thumb_url: string;
+  bbox_px: [number, number, number, number];
+  label: string;
+  score: number;
+  captured_at: string;
+  compass_deg: number;
+  attribution: string;
+  link?: string | null;
+}
+
+export interface StreetViewTarget {
+  lat: number;
+  lon: number;
+  heading: number;
+  pitch?: number;
+  fov?: number;
+}
+
+export type DetectedAssetKind = "pole" | "street_light" | "distribution_box";
+
+export type DetectedAssetMethod = "triangulated" | "mapillary_feature" | "single_view";
+
+export interface DetectedAssetProperties {
+  id: string;
+  kind: DetectedAssetKind;
+  has_transformer: boolean;
+  geom_m?: [number, number];
+  sigma_m: number;
+  score: number;
+  n_images: number;
+  method: DetectedAssetMethod;
+  detections: string[];
+  images: string[];
+  first_seen: string;
+  last_seen: string;
+  matched_asset_id?: string | null;
+}
+
+export interface DetectedAssetFeature {
+  type: "Feature";
+  geometry: GeoPoint;
+  properties: DetectedAssetProperties;
+}
+
+export interface DetectionsResponse {
+  type: "FeatureCollection";
+  features: DetectedAssetFeature[];
+}
+
+export interface AppConfigResponse {
+  data_mode: "real" | "fixture" | string;
+  area: {
+    name: string;
+    bbox: [number, number, number, number];
+  };
+  maps_embed_key: string | null;
+  mapillary_enabled: boolean;
+  street_view_mode: "embed" | "link";
+  depot: {
+    lon: number;
+    lat: number;
+  };
+  keys?: {
+    mapillary_token_set: boolean;
+    google_maps_key_set: boolean;
+  };
+}
+
+export interface ImageRecord {
+  id: string;
+  source: "mapillary" | "own_photo" | string;
+  captured_at: string;
+  lon: number;
+  lat: number;
+  compass_deg: number;
+  camera_type: "perspective" | "spherical" | "fisheye" | string;
+  hfov_deg: number | null;
+  width: number;
+  height: number;
+  thumb_path: string;
+  sequence_id?: string | null;
+  licence: string;
+  attribution: string;
+  link: string | null;
+}
+
+export interface Detection2D {
+  id: string;
+  image_id: string;
+  label: "utility_pole" | "pole_transformer" | "street_light" | "distribution_box" | string;
+  score: number;
+  bbox_px: [number, number, number, number];
+  detector: string;
+  bearing_deg: number;
+}
+
+export interface ImageryMetadataResponse {
+  image: ImageRecord;
+  detections: Detection2D[];
+  thumb_url: string;
+}
+
+export interface RouteResponse {
+  asset_id: string;
+  access_point: GeoPoint;
+  access_distance_m: number;
+  route: GeoLineString;
+  distance_m: number;
+  duration_s: number | null;
+  router: "osrm" | "straight_line" | string;
+  nav_url: string;
+  street_view_url?: string;
+}
+
+export interface GisDatasetItem {
+  dataset_id: string;
+  name: string;
+  role: "legacy" | "observed" | "reference" | string;
+  n_nodes: number;
+  n_edges: number;
+  uploaded_at: string;
+  source_file: string;
+}
+
+export interface GisDatasetsResponse {
+  active: string | null;
+  items: GisDatasetItem[];
+}
+
+export interface GisUploadResponse {
+  dataset_id: string;
+  name: string;
+  n_nodes: number;
+  n_edges: number;
+  warnings: string[];
+}
+
+export interface GisActivateResponse {
+  active: string;
+  rebuild_ms: number;
+  open_discrepancies: number;
+}
+
 export interface AssetDetailResponse {
   asset: Node | Edge;
   asset_type: "node" | "edge";
@@ -302,6 +447,9 @@ export interface AssetDetailResponse {
   observations: Observation[];
   decisions: Decision[];
   discrepancies: Discrepancy[];
+  imagery?: AssetImageryItem[];
+  street_view?: StreetViewTarget | null;
+  detected_asset?: DetectedAssetProperties | null;
 }
 
 export interface KPIResponse {

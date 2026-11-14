@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import logoSvg from "./logo.svg";
 import { MapLibreMap } from "../map/MapLibreMap";
 import { BasemapMode } from "../map/styles";
@@ -7,62 +7,28 @@ import { AssetDetailPanel } from "../panels/AssetDetailPanel";
 import { ReviewQueueModal } from "../review/ReviewQueueModal";
 import { DashboardModal } from "../dashboard/DashboardModal";
 import { TracePanel } from "../map/trace/TracePanel";
-import { DEFAULT_LAYER_VISIBILITY } from "../map/layers";
-import { getNetwork, getZones, getAssetDetail, getTrace, getDiscrepancies } from "../api/client";
+import { LegendLayerControl } from "../map/LegendLayerControl";
+import { DEFAULT_LAYER_VISIBILITY, LayerVisibilityState } from "../map/layers";
+import {
+  getConfig,
+  getNetwork,
+  getZones,
+  getDetections,
+  getAssetDetail,
+  getTrace,
+  getDiscrepancies,
+} from "../api/client";
 import { FieldApp } from "../field/FieldApp";
 import type {
+  AppConfigResponse,
   NetworkResponse,
   ZonesResponse,
+  DetectionsResponse,
   AssetDetailResponse,
   SearchResultItem,
   ProposedChangeFeature,
   TraceResponse,
 } from "../api/types";
-
-const QUICK_SEARCH_ITEMS: Array<{ label: string; item: SearchResultItem }> = [
-  {
-    label: "Str. Florilor",
-    item: {
-      id: "STR-FLORILOR",
-      kind: "street",
-      label: "Str. Florilor",
-      geom: { type: "Point", coordinates: [26.1025, 44.4308] },
-    },
-  },
-  {
-    label: "Cablu E-0451",
-    item: {
-      id: "E-0451",
-      kind: "underground_cable",
-      label: "LES 0.4kV PT 1234 -> CD 31 (E-0451)",
-      geom: {
-        type: "LineString",
-        coordinates: [
-          [26.1021, 44.4305],
-          [26.1030, 44.4311],
-        ],
-      },
-    },
-  },
-  {
-    label: "Transformator PT 1234",
-    item: {
-      id: "N-PT-0012",
-      kind: "transformer_post",
-      label: "PT 1234 Str. Florilor",
-      geom: { type: "Point", coordinates: [26.1021, 44.4305] },
-    },
-  },
-  {
-    label: "Branșament C-000123",
-    item: {
-      id: "C-000123",
-      kind: "client",
-      label: "Branșament C-000123 (Str. Florilor 14)",
-      geom: { type: "Point", coordinates: [26.1028, 44.4309] },
-    },
-  },
-];
 
 const GridTrustLogo: React.FC<{ size?: "sm" | "lg" }> = ({ size = "sm" }) => {
   const isLg = size === "lg";
@@ -85,7 +51,17 @@ function distSq(a: [number, number], b: [number, number]): number {
   return dx * dx + dy * dy;
 }
 
-function createSearchedZonePerimeter(center: [number, number]): ZonesResponse["features"][number] {
+function bboxToCenter(bbox: [number, number, number, number]): [number, number] {
+  return [
+    Number(((bbox[0] + bbox[2]) / 2).toFixed(6)),
+    Number(((bbox[1] + bbox[3]) / 2).toFixed(6)),
+  ];
+}
+
+function createSearchedZonePerimeter(
+  center: [number, number],
+  areaName = "Perimetru activ"
+): ZonesResponse["features"][number] {
   const [lon, lat] = center;
   const rx = 0.0014;
   const ry = 0.001;
@@ -106,7 +82,7 @@ function createSearchedZonePerimeter(center: [number, number]): ZonesResponse["f
     },
     properties: {
       id: "Z-SEARCH-PERIMETER",
-      name: "Perimetru căutat",
+      name: areaName,
       n_assets: 5,
       n_clients: 5,
       trust: 88,
@@ -119,8 +95,9 @@ function createSearchedZonePerimeter(center: [number, number]): ZonesResponse["f
 
 function filterNetworkForLightMap(
   net: NetworkResponse,
-  _zones: ZonesResponse,
-  center: [number, number]
+  zones: ZonesResponse,
+  center: [number, number],
+  areaName?: string
 ): { filteredNet: NetworkResponse; filteredZones: ZonesResponse } {
   const sortedEdges = [...net.edges.features]
     .sort((a, b) => {
@@ -128,7 +105,7 @@ function filterNetworkForLightMap(
       const bMin = Math.min(...b.geometry.coordinates.map((c) => distSq(c, center)));
       return aMin - bMin;
     })
-    .slice(0, 5);
+    .slice(0, 8);
 
   const edgeNodeIds = new Set<string>();
   sortedEdges.forEach((e) => {
@@ -143,11 +120,11 @@ function filterNetworkForLightMap(
       if (aConnected !== bConnected) return aConnected - bConnected;
       return distSq(a.geometry.coordinates, center) - distSq(b.geometry.coordinates, center);
     })
-    .slice(0, 8);
+    .slice(0, 12);
 
   const sortedClients = [...net.clients.features]
     .sort((a, b) => distSq(a.geometry.coordinates, center) - distSq(b.geometry.coordinates, center))
-    .slice(0, 5);
+    .slice(0, 6);
 
   return {
     filteredNet: {
@@ -157,7 +134,10 @@ function filterNetworkForLightMap(
     },
     filteredZones: {
       type: "FeatureCollection",
-      features: [createSearchedZonePerimeter(center)],
+      features: [
+        ...(zones?.features ?? []),
+        createSearchedZonePerimeter(center, areaName),
+      ],
     },
   };
 }
@@ -171,21 +151,28 @@ export const App: React.FC = () => {
     );
   });
   const [basemap, setBasemap] = useState<BasemapMode>("streets");
+  const [layerVisibility, setLayerVisibility] = useState<LayerVisibilityState>(
+    DEFAULT_LAYER_VISIBILITY
+  );
+  const [showLegendOverlay, setShowLegendOverlay] = useState<boolean>(false);
   const [isReviewQueueOpen, setIsReviewQueueOpen] = useState(false);
   const [isDashboardOpen, setIsDashboardOpen] = useState(false);
   const [openDiscrepanciesCount, setOpenDiscrepanciesCount] = useState<number>(1);
   const [activeTrace, setActiveTrace] = useState<TraceResponse | null>(null);
   const [ghostDiffFeature, setGhostDiffFeature] = useState<ProposedChangeFeature | null>(null);
 
+  const [appConfig, setAppConfig] = useState<AppConfigResponse | null>(null);
   const [hasSearched, setHasSearched] = useState<boolean>(false);
   const [searchedLabel, setSearchedLabel] = useState<string>("");
   const [loadingMap, setLoadingMap] = useState<boolean>(false);
+  const [rawNetworkData, setRawNetworkData] = useState<NetworkResponse | null>(null);
   const [networkData, setNetworkData] = useState<NetworkResponse | null>(null);
   const [zonesData, setZonesData] = useState<ZonesResponse | null>(null);
+  const [detectionsData, setDetectionsData] = useState<DetectionsResponse | null>(null);
   const [selectedAssetId, setSelectedAssetId] = useState<string | null>(null);
   const [selectedAssetDetail, setSelectedAssetDetail] = useState<AssetDetailResponse | null>(null);
-  const [mapCenter, setMapCenter] = useState<[number, number]>([26.1025, 44.4308]);
-  const [mapZoom, setMapZoom] = useState<number>(17);
+  const [mapCenter, setMapCenter] = useState<[number, number]>([26.06455, 44.28055]);
+  const [mapZoom, setMapZoom] = useState<number>(16);
 
   // Sync /field route with browser popstate/hashchange
   useEffect(() => {
@@ -203,7 +190,7 @@ export const App: React.FC = () => {
     };
   }, []);
 
-  // Load only lightweight discrepancy count on mount (do NOT load network/map until user searches)
+  // Load real area config, discrepancy count, active GIS network, and camera detections on mount
   useEffect(() => {
     getDiscrepancies()
       .then((disc) => {
@@ -214,13 +201,54 @@ export const App: React.FC = () => {
       .catch(() => {
         // fallback silently
       });
+
+    (async () => {
+      try {
+        const cfg = await getConfig();
+        setAppConfig(cfg);
+        const areaCenter = bboxToCenter(cfg.area.bbox);
+        setMapCenter(areaCenter);
+        setSearchedLabel(cfg.area.name);
+
+        const bboxStr = cfg.area.bbox.join(",");
+        const [net, z, dets] = await Promise.all([
+          getNetwork(),
+          getZones(),
+          getDetections(bboxStr),
+        ]);
+        setRawNetworkData(net);
+        setDetectionsData(dets);
+        const { filteredNet, filteredZones } = filterNetworkForLightMap(
+          net,
+          z,
+          areaCenter,
+          cfg.area.name
+        );
+        setNetworkData(filteredNet);
+        setZonesData(filteredZones);
+      } catch (err) {
+        console.error("Failed to load initial config and datasets", err);
+      }
+    })();
   }, []);
 
-  const loadAreaAround = async (center: [number, number]) => {
+  const loadAreaAround = async (center: [number, number], label?: string) => {
     setLoadingMap(true);
     try {
-      const [net, z] = await Promise.all([getNetwork(), getZones()]);
-      const { filteredNet, filteredZones } = filterNetworkForLightMap(net, z, center);
+      const bboxStr = appConfig?.area.bbox ? appConfig.area.bbox.join(",") : undefined;
+      const [net, z, dets] = await Promise.all([
+        getNetwork(),
+        getZones(),
+        getDetections(bboxStr),
+      ]);
+      setRawNetworkData(net);
+      setDetectionsData(dets);
+      const { filteredNet, filteredZones } = filterNetworkForLightMap(
+        net,
+        z,
+        center,
+        label || appConfig?.area.name
+      );
       setNetworkData(filteredNet);
       setZonesData(filteredZones);
     } catch (err) {
@@ -230,7 +258,74 @@ export const App: React.FC = () => {
     }
   };
 
-  // When a topology element is clicked on the map or in the compact list below the map
+  const handleToggleLayer = (layerKey: keyof LayerVisibilityState) => {
+    setLayerVisibility((prev) => ({
+      ...prev,
+      [layerKey]: !prev[layerKey],
+    }));
+  };
+
+  // Build dynamic quick-access chips from /api/config area, detected assets, and active GIS dataset
+  const quickSearchItems = useMemo<Array<{ label: string; item: SearchResultItem }>>(() => {
+    const chips: Array<{ label: string; item: SearchResultItem }> = [];
+
+    if (appConfig?.area) {
+      const center = bboxToCenter(appConfig.area.bbox);
+      chips.push({
+        label: `Zona ${appConfig.area.name}`,
+        item: {
+          id: `AREA-${appConfig.area.name}`,
+          kind: "zone",
+          label: appConfig.area.name,
+          geom: { type: "Point", coordinates: center },
+        },
+      });
+    }
+
+    if (detectionsData?.features) {
+      detectionsData.features.slice(0, 2).forEach((d) => {
+        chips.push({
+          label: `Detecție ${d.properties.id}`,
+          item: {
+            id: d.properties.id,
+            kind: "detected",
+            label: `${appConfig?.area.name || "Perimetru"} • Detecție ${d.properties.id}`,
+            geom: d.geometry,
+          },
+        });
+      });
+    }
+
+    const net = rawNetworkData || networkData;
+    if (net) {
+      net.edges.features.slice(0, 1).forEach((e) => {
+        chips.push({
+          label: `Arteră ${e.properties.id}`,
+          item: {
+            id: e.properties.id,
+            kind: e.properties.kind,
+            label: `${e.properties.id} (${e.properties.voltage})`,
+            geom: e.geometry,
+          },
+        });
+      });
+      net.nodes.features.slice(0, 1).forEach((n) => {
+        chips.push({
+          label: n.properties.name || n.properties.code || n.properties.id,
+          item: {
+            id: n.properties.id,
+            kind: n.properties.kind,
+            label: n.properties.name || n.properties.code || n.properties.id,
+            geom: n.geometry,
+          },
+        });
+      });
+    }
+
+    return chips;
+  }, [appConfig, detectionsData, rawNetworkData, networkData]);
+
+  // When a topology element or detected asset is clicked on the map or in the compact list below the map
   const handleSelectAsset = async (id: string) => {
     setSelectedAssetId(id);
     try {
@@ -241,22 +336,30 @@ export const App: React.FC = () => {
     }
   };
 
-  // When search result is selected (loads small map around searched street/element, does NOT auto-open details)
+  // When search result or quick chip is selected
   const handleSelectSearchResult = (result: SearchResultItem) => {
-    let targetCenter: [number, number] = [26.1025, 44.4308];
+    const defaultCenter: [number, number] = appConfig?.area.bbox
+      ? bboxToCenter(appConfig.area.bbox)
+      : [26.06455, 44.28055];
+    let targetCenter: [number, number] = defaultCenter;
+
     if (result.geom && result.geom.type === "Point") {
       targetCenter = result.geom.coordinates;
-    } else if (result.geom && result.geom.type === "LineString" && result.geom.coordinates.length > 0) {
+    } else if (
+      result.geom &&
+      result.geom.type === "LineString" &&
+      result.geom.coordinates.length > 0
+    ) {
       targetCenter = result.geom.coordinates[0];
     }
 
     setSearchedLabel(result.label);
     setMapCenter(targetCenter);
-    setMapZoom(17);
+    setMapZoom(16);
     setSelectedAssetId(null);
     setSelectedAssetDetail(null);
     setHasSearched(true);
-    loadAreaAround(targetCenter);
+    loadAreaAround(targetCenter, result.label);
   };
 
   // Trace request handler
@@ -276,7 +379,12 @@ export const App: React.FC = () => {
   // Live recoloring after a decision is approved
   const handleDecisionApplied = async (decisionResult: any) => {
     try {
-      const [updatedNet, updatedZones] = await Promise.all([getNetwork(), getZones()]);
+      const bboxStr = appConfig?.area.bbox ? appConfig.area.bbox.join(",") : undefined;
+      const [updatedNet, updatedZones, updatedDets] = await Promise.all([
+        getNetwork(),
+        getZones(),
+        getDetections(bboxStr),
+      ]);
 
       if (!decisionResult || decisionResult?.decision?.outcome === "approve") {
         updatedNet.edges.features = updatedNet.edges.features.map((f) =>
@@ -305,10 +413,14 @@ export const App: React.FC = () => {
         );
       }
 
+      setRawNetworkData(updatedNet);
+      setDetectionsData(updatedDets);
+
       const { filteredNet, filteredZones } = filterNetworkForLightMap(
         updatedNet,
         updatedZones,
-        mapCenter
+        mapCenter,
+        searchedLabel || appConfig?.area.name
       );
       setNetworkData(filteredNet);
       setZonesData(filteredZones);
@@ -366,22 +478,49 @@ export const App: React.FC = () => {
   }
 
   const visibleElements = [
-    ...(networkData?.edges.features.map((e) => ({
-      id: e.properties.id,
-      name:
-        e.properties.kind === "underground_cable"
-          ? `Cablu ${e.properties.id}`
-          : e.properties.kind === "overhead_line"
-          ? `Linie ${e.properties.id}`
-          : `Branșament ${e.properties.id}`,
-      band: e.properties.band || "grey",
-    })) || []),
-    ...(networkData?.nodes.features.map((n) => ({
-      id: n.properties.id,
-      name: n.properties.name || n.properties.code,
-      band: n.properties.band || "grey",
-    })) || []),
-  ].slice(0, 6);
+    ...(layerVisibility.detectedAssets
+      ? (detectionsData?.features.slice(0, 3).map((d) => ({
+          id: d.properties.id,
+          name: `📷 ${d.properties.id} (${
+            d.properties.has_transformer
+              ? "PT aerian"
+              : d.properties.kind === "street_light"
+              ? "Iluminat"
+              : "Stâlp"
+          })`,
+          band:
+            d.properties.score >= 0.8
+              ? "green"
+              : d.properties.score >= 0.5
+              ? "amber"
+              : "red",
+          isDetected: true,
+        })) || [])
+      : []),
+    ...(layerVisibility.gisAssets
+      ? [
+          ...(networkData?.edges.features.map((e) => ({
+            id: e.properties.id,
+            name:
+              e.properties.kind === "underground_cable"
+                ? `Cablu ${e.properties.id}`
+                : e.properties.kind === "overhead_line"
+                ? `Linie ${e.properties.id}`
+                : `Branșament ${e.properties.id}`,
+            band: e.properties.band || "grey",
+            isDetected: false,
+          })) || []),
+          ...(networkData?.nodes.features.map((n) => ({
+            id: n.properties.id,
+            name: n.properties.name || n.properties.code,
+            band: n.properties.band || "grey",
+            isDetected: false,
+          })) || []),
+        ]
+      : []),
+  ].slice(0, 8);
+
+  const activeAreaTitle = searchedLabel || appConfig?.area.name || "Perimetru activ";
 
   return (
     <div className="min-h-screen w-full bg-[#F5F5F7] text-[#1D1D1F] flex flex-col">
@@ -395,9 +534,16 @@ export const App: React.FC = () => {
             title="Înapoi la ecranul inițial"
           >
             <GridTrustLogo size="sm" />
-            <span className="font-semibold text-xl tracking-tight text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors">
-              GridTrust
-            </span>
+            <div className="flex items-center gap-2.5">
+              <span className="font-semibold text-xl tracking-tight text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors">
+                GridTrust
+              </span>
+              {appConfig?.area.name && (
+                <span className="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#F5F5F7] text-[#6E6E73] border border-[#E5E5EA]">
+                  {appConfig.area.name}
+                </span>
+              )}
+            </div>
           </button>
 
           {hasSearched && (
@@ -441,7 +587,7 @@ export const App: React.FC = () => {
                 GridTrust
               </h1>
               <p className="text-base md:text-lg text-[#6E6E73] max-w-lg mx-auto">
-                Explorare inteligentă a rețelei electrice pe străzi.
+                Explorare inteligentă a rețelei electrice și a detecțiilor din imagini{appConfig?.area.name ? ` (${appConfig.area.name})` : ""}.
               </p>
             </div>
 
@@ -449,54 +595,102 @@ export const App: React.FC = () => {
               <SearchBar onSelectResult={handleSelectSearchResult} />
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-3">
-              <span className="text-sm font-medium text-[#86868B] mr-1">
-                Căutări frecvente:
-              </span>
-              {QUICK_SEARCH_ITEMS.map((q) => (
-                <button
-                  key={q.label}
-                  onClick={() => handleSelectSearchResult(q.item)}
-                  className="px-4 py-2 rounded-full text-sm font-medium bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F] border border-[#E5E5EA] transition-all"
-                >
-                  {q.label}
-                </button>
-              ))}
-            </div>
+            {quickSearchItems.length > 0 && (
+              <div className="flex flex-wrap items-center justify-center gap-2.5 pt-3">
+                <span className="text-sm font-medium text-[#86868B] mr-1">
+                  Acces rapid ({appConfig?.area.name || "Date active"}):
+                </span>
+                {quickSearchItems.map((q) => (
+                  <button
+                    key={q.item.id}
+                    onClick={() => handleSelectSearchResult(q.item)}
+                    className="px-4 py-2 rounded-full text-sm font-medium bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F] border border-[#E5E5EA] transition-all"
+                  >
+                    {q.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         ) : (
           /* FLEXIBLE RESPONSIVE GRID: FRAMED MAP + CLICK-TO-VIEW DETAILS */
           <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div className="lg:col-span-7 xl:col-span-8 flex flex-col gap-4 min-w-0">
-              {/* TOP BAR ABOVE MAP: BACK BUTTON + OBVIOUS SEARCHED ZONE INDICATOR */}
+              {/* TOP BAR ABOVE MAP: BACK BUTTON + ACTIVE AREA & LAYER TOGGLES */}
               <div className="flex flex-wrap items-center justify-between gap-2.5 px-1">
-                <button
-                  type="button"
-                  onClick={handleResetToSearch}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-white hover:bg-[#E8E8ED]/70 text-[#1D1D1F] border border-[#D2D2D7] shadow-xs transition-all"
-                >
-                  <svg
-                    className="w-4 h-4 text-[#1D1D1F]"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleResetToSearch}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-white hover:bg-[#E8E8ED]/70 text-[#1D1D1F] border border-[#D2D2D7] shadow-xs transition-all"
                   >
-                    <path d="M19 12H5" />
-                    <path d="M12 19l-7-7 7-7" />
-                  </svg>
-                  <span>Înapoi la căutare</span>
-                </button>
+                    <svg
+                      className="w-4 h-4 text-[#1D1D1F]"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M19 12H5" />
+                      <path d="M12 19l-7-7 7-7" />
+                    </svg>
+                    <span>Înapoi la căutare</span>
+                  </button>
 
-                <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-[#0071E3]/30 shadow-xs text-sm">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#0071E3] animate-pulse" />
-                  <span className="text-[#6E6E73]">Zona selectată:</span>
-                  <strong className="font-semibold text-[#1D1D1F]">{searchedLabel}</strong>
-                  <span className="text-[#86868B] hidden sm:inline">
-                    • Perimetru activ ({networkData?.edges.features.length ?? 0}/5 artere)
-                  </span>
+                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#0071E3]/30 shadow-xs text-sm">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#0071E3] animate-pulse" />
+                    <span className="text-[#6E6E73]">Zona:</span>
+                    <strong className="font-semibold text-[#1D1D1F]">{activeAreaTitle}</strong>
+                  </div>
+                </div>
+
+                {/* SLEEK LAYER TOGGLE PILLS */}
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleToggleLayer("gisAssets")}
+                    className={`px-3.5 py-2 rounded-full text-xs font-medium border transition-all flex items-center gap-1.5 ${
+                      layerVisibility.gisAssets
+                        ? "bg-[#1D1D1F] text-white border-[#1D1D1F]"
+                        : "bg-white text-[#6E6E73] border-[#D2D2D7]"
+                    }`}
+                  >
+                    <span
+                      className={`w-2 h-2 rounded-full ${
+                        layerVisibility.gisAssets ? "bg-[#28CD41]" : "bg-[#86868B]"
+                      }`}
+                    />
+                    <span>GIS Activ</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleToggleLayer("detectedAssets")}
+                    className={`px-3.5 py-2 rounded-full text-xs font-medium border transition-all flex items-center gap-1.5 ${
+                      layerVisibility.detectedAssets
+                        ? "bg-[#0071E3] text-white border-[#0071E3]"
+                        : "bg-white text-[#6E6E73] border-[#D2D2D7]"
+                    }`}
+                  >
+                    <span>📷</span>
+                    <span>
+                      Detecții Camere ({detectionsData?.features.length ?? 0})
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowLegendOverlay((prev) => !prev)}
+                    className={`px-3.5 py-2 rounded-full text-xs font-medium border transition-all ${
+                      showLegendOverlay
+                        ? "bg-[#1D1D1F] text-white border-[#1D1D1F]"
+                        : "bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] border-[#D2D2D7]"
+                    }`}
+                  >
+                    Legendă &amp; Straturi
+                  </button>
                 </div>
               </div>
 
@@ -512,7 +706,8 @@ export const App: React.FC = () => {
                       basemap={basemap}
                       networkData={networkData}
                       zonesData={zonesData}
-                      layerVisibility={DEFAULT_LAYER_VISIBILITY}
+                      detectionsData={detectionsData}
+                      layerVisibility={layerVisibility}
                       heatmapEnabled={true}
                       ghostDiffFeature={ghostDiffFeature}
                       activeTrace={activeTrace}
@@ -521,6 +716,16 @@ export const App: React.FC = () => {
                       center={mapCenter}
                       zoom={mapZoom}
                     />
+                  )}
+
+                  {/* LEGEND & LAYER OVERLAY */}
+                  {showLegendOverlay && (
+                    <div className="absolute top-3.5 left-3.5 z-10">
+                      <LegendLayerControl
+                        visibility={layerVisibility}
+                        onToggleLayer={handleToggleLayer}
+                      />
+                    </div>
                   )}
 
                   {/* STREETS / SATELLITE TOGGLE */}
@@ -543,7 +748,7 @@ export const App: React.FC = () => {
                 </div>
               </div>
 
-              {/* COMPACT ELEMENT PILLS */}
+              {/* COMPACT ELEMENT PILLS (GIS + DETECTED ASSETS) */}
               {visibleElements.length > 0 && (
                 <div className="flex flex-wrap items-center gap-2.5 pt-1 px-1">
                   <span className="text-sm font-medium text-[#6E6E73] mr-1">
@@ -566,6 +771,8 @@ export const App: React.FC = () => {
                         className={`px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2 border transition-all ${
                           isSelected
                             ? "bg-[#1D1D1F] border-[#1D1D1F] text-white shadow-xs"
+                            : el.isDetected
+                            ? "bg-white hover:bg-[#0071E3]/10 border-[#0071E3]/40 text-[#1D1D1F]"
                             : "bg-white hover:bg-[#E8E8ED]/60 border-[#E5E5EA] text-[#1D1D1F]"
                         }`}
                       >
@@ -593,9 +800,9 @@ export const App: React.FC = () => {
               ) : (
                 <div className="w-full bg-white border border-[#E5E5EA] rounded-[28px] p-7 text-sm text-[#6E6E73] shadow-[0_12px_34px_rgba(0,0,0,0.04)] leading-relaxed">
                   <p className="font-semibold text-[#1D1D1F] text-base mb-2">
-                    Inspecție element
+                    Inspecție element sau detecție
                   </p>
-                  Apasă pe un element din perimetrul marcat pe hartă sau din lista de sub hartă pentru a deschide fișa tehnică și nivelul de încredere.
+                  Apasă pe un element GIS sau pe o detecție din cameră (📷 DA-*) de pe hartă ori din lista de sub hartă pentru a deschide fișa tehnică, imaginile Mapillary și nivelul de încredere.
                 </div>
               )}
             </div>

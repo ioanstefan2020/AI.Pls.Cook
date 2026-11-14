@@ -9,6 +9,17 @@ import type {
   KPIResponse,
   DecisionResultResponse,
   N1ReportResponse,
+  AppConfigResponse,
+  DetectionsResponse,
+  ImageryMetadataResponse,
+  RouteResponse,
+  GisDatasetsResponse,
+  GisUploadResponse,
+  GisActivateResponse,
+  AssetImageryItem,
+  StreetViewTarget,
+  NodeKind,
+  TrustBand,
 } from "./types";
 
 async function fetchWithMockFallback<T>(apiPath: string, mockPath: string): Promise<T> {
@@ -26,6 +37,134 @@ async function fetchWithMockFallback<T>(apiPath: string, mockPath: string): Prom
     throw new Error(`Failed to load data from ${apiPath} or ${mockPath}`);
   }
   return (await mockRes.json()) as T;
+}
+
+export async function getConfig(): Promise<AppConfigResponse> {
+  return fetchWithMockFallback<AppConfigResponse>("/api/config", "/mock/config.json");
+}
+
+export async function getDetections(bbox?: string): Promise<DetectionsResponse> {
+  const url = bbox
+    ? `/api/detections?bbox=${encodeURIComponent(bbox)}`
+    : "/api/detections";
+  return fetchWithMockFallback<DetectionsResponse>(url, "/mock/detections.json");
+}
+
+export async function getImageryMetadata(imageId: string): Promise<ImageryMetadataResponse> {
+  return fetchWithMockFallback<ImageryMetadataResponse>(
+    `/api/imagery/${encodeURIComponent(imageId)}`,
+    "/mock/imagery.json"
+  );
+}
+
+export async function getRoute(
+  assetId: string,
+  fromLonLat?: [number, number]
+): Promise<RouteResponse> {
+  const query = fromLonLat ? `?from=${fromLonLat[0]},${fromLonLat[1]}` : "";
+  return fetchWithMockFallback<RouteResponse>(
+    `/api/route/${encodeURIComponent(assetId)}${query}`,
+    "/mock/route.json"
+  );
+}
+
+export async function getGisDatasets(): Promise<GisDatasetsResponse> {
+  return fetchWithMockFallback<GisDatasetsResponse>("/api/gis/datasets", "/mock/datasets.json");
+}
+
+export async function uploadGisDataset(
+  file: File,
+  name?: string,
+  role: "legacy" | "observed" | "reference" = "legacy"
+): Promise<GisUploadResponse> {
+  const formData = new FormData();
+  formData.append("file", file);
+  if (name) {
+    formData.append("name", name);
+  }
+  formData.append("role", role);
+
+  try {
+    const res = await fetch("/api/gis/upload", {
+      method: "POST",
+      body: formData,
+    });
+    if (res.ok && (res.headers.get("content-type") || "").includes("application/json")) {
+      return (await res.json()) as GisUploadResponse;
+    }
+  } catch (err) {
+    // fallback in mock mode
+  }
+
+  return {
+    dataset_id: `ds-${role}-${Date.now().toString().slice(-4)}`,
+    name: name || file.name,
+    n_nodes: 212,
+    n_edges: role === "observed" ? 0 : 185,
+    warnings: [],
+  };
+}
+
+export async function activateGisDataset(datasetId: string): Promise<GisActivateResponse> {
+  try {
+    const res = await fetch(`/api/gis/datasets/${encodeURIComponent(datasetId)}/activate`, {
+      method: "POST",
+    });
+    if (res.ok && (res.headers.get("content-type") || "").includes("application/json")) {
+      return (await res.json()) as GisActivateResponse;
+    }
+  } catch (err) {
+    // fallback in mock mode
+  }
+
+  return {
+    active: datasetId,
+    rebuild_ms: 420,
+    open_discrepancies: 17,
+  };
+}
+
+function extractAssetLonLat(detail: AssetDetailResponse): [number, number] {
+  const geom: any = detail.asset?.geom;
+  if (geom?.type === "Point" && Array.isArray(geom.coordinates)) {
+    return [Number(geom.coordinates[0]) || 26.06512, Number(geom.coordinates[1]) || 44.28051];
+  }
+  if (geom?.type === "LineString" && Array.isArray(geom.coordinates) && geom.coordinates.length > 0) {
+    const mid = geom.coordinates[Math.floor(geom.coordinates.length / 2)];
+    if (Array.isArray(mid)) {
+      return [Number(mid[0]) || 26.06512, Number(mid[1]) || 44.28051];
+    }
+  }
+  return [26.06512, 44.28051];
+}
+
+function ensureMockImageryAndStreetView(detail: AssetDetailResponse): AssetDetailResponse {
+  const [lon, lat] = extractAssetLonLat(detail);
+  const defaultImagery: AssetImageryItem[] = [
+    {
+      image_id: "mly:1234567890",
+      thumb_url: "/api/imagery/mly:1234567890.jpg",
+      bbox_px: [512, 140, 548, 700],
+      label: detail.asset.kind === "pole_transformer" ? "pole_transformer" : "utility_pole",
+      score: 0.82,
+      captured_at: "2025-08-14T09:12:00Z",
+      compass_deg: 83.4,
+      attribution: "Mapillary contributors (CC BY-SA 4.0)",
+      link: "https://www.mapillary.com/app/?pKey=1234567890",
+    },
+  ];
+  const defaultStreetView: StreetViewTarget = {
+    lat,
+    lon,
+    heading: 86.1,
+    pitch: 5,
+    fov: 70,
+  };
+  return {
+    ...detail,
+    imagery: detail.imagery && detail.imagery.length > 0 ? detail.imagery : defaultImagery,
+    street_view: detail.street_view ?? defaultStreetView,
+  };
 }
 
 export async function getNetwork(bbox?: string): Promise<NetworkResponse> {
@@ -49,7 +188,12 @@ export async function getAssetDetail(id: string): Promise<AssetDetailResponse> {
       ) {
         const mockRes = await fetch("/mock/asset-E-0451.json");
         if (mockRes.ok) {
-          return (await mockRes.json()) as AssetDetailResponse;
+          const mockData = (await mockRes.json()) as AssetDetailResponse;
+          return ensureMockImageryAndStreetView({
+            ...mockData,
+            imagery: data.imagery ?? mockData.imagery,
+            street_view: data.street_view ?? mockData.street_view,
+          });
         }
       }
       return data;
@@ -58,10 +202,137 @@ export async function getAssetDetail(id: string): Promise<AssetDetailResponse> {
     // API offline, continue to mock lookup
   }
 
+  // Check if this is a DetectedAsset (DA-*) or matches a detection in detections.json
+  try {
+    const dets = await getDetections();
+    const detFeat = dets.features.find(
+      (f) => f.properties.id === id || f.properties.matched_asset_id === id
+    );
+    if (detFeat && (id.startsWith("DA-") || detFeat.properties.id === id)) {
+      const p = detFeat.properties;
+      const [lon, lat] = detFeat.geometry.coordinates;
+      const scorePct = Math.round(p.score * 100);
+      const band: TrustBand = scorePct >= 80 ? "green" : scorePct >= 50 ? "amber" : "red";
+      const nodeKind: NodeKind =
+        p.kind === "pole" && p.has_transformer
+          ? "pole_transformer"
+          : p.kind === "distribution_box"
+          ? "distribution_box"
+          : "pole";
+      const label =
+        p.kind === "pole" && p.has_transformer
+          ? "pole_transformer"
+          : p.kind === "street_light"
+          ? "street_light"
+          : p.kind === "distribution_box"
+          ? "distribution_box"
+          : "utility_pole";
+
+      const imagery: AssetImageryItem[] = (p.images.length > 0 ? p.images : ["mly:1234567890"]).map(
+        (imgId, idx) => ({
+          image_id: imgId,
+          thumb_url: `/api/imagery/${imgId}.jpg`,
+          bbox_px: [512, 140, 548, 700],
+          label,
+          score: Number(Math.max(0.5, p.score - idx * 0.03).toFixed(2)),
+          captured_at: `${p.last_seen}T09:12:00Z`,
+          compass_deg: 83.4 + idx * 12,
+          attribution: "Mapillary contributors (CC BY-SA 4.0)",
+          link: imgId.startsWith("mly:")
+            ? `https://www.mapillary.com/app/?pKey=${imgId.slice(4)}`
+            : null,
+        })
+      );
+
+      const snippet = `detected in ${p.n_images} images, best score ${p.score.toFixed(2)}`;
+
+      return {
+        asset: {
+          id: p.id,
+          kind: nodeKind,
+          voltage: "LV",
+          geom: detFeat.geometry,
+          geom_m: p.geom_m,
+          code: p.id,
+          name: `Detecție ${p.id} (${p.kind}${p.has_transformer ? " + trafo" : ""})`,
+          source: "imagery_detection",
+          gis_last_update: p.last_seen,
+          trust: scorePct,
+          band,
+          coverage: p.n_images,
+          attrs: {
+            detected_kind: p.kind,
+            has_transformer: p.has_transformer,
+            sigma_m: p.sigma_m,
+            method: p.method,
+            n_images: p.n_images,
+            first_seen: p.first_seen,
+            last_seen: p.last_seen,
+            matched_asset_id: p.matched_asset_id ?? null,
+          },
+        },
+        asset_type: "node",
+        techspec: null,
+        trust: {
+          asset_id: p.id,
+          score: scorePct,
+          band,
+          coverage: p.n_images,
+          last_verified: p.last_seen,
+          explanation: [
+            {
+              obs_id: `OBS-${p.id}-1`,
+              source_id: "imagery_detection",
+              effect_points: Math.round((p.score - 0.5) * 40),
+              text: `Observat prin triangulare Mapillary (${snippet}, σ=${p.sigma_m}m).`,
+            },
+          ],
+        },
+        observations: [
+          {
+            id: `OBS-${p.id}-1`,
+            source_id: "imagery_detection",
+            observed_at: `${p.last_seen}T09:12:00Z`,
+            ingested_at: `${p.last_seen}T10:00:00Z`,
+            target_asset_id: p.id,
+            geom: detFeat.geometry,
+            claim: "exists",
+            value: {
+              kind: p.kind,
+              has_transformer: p.has_transformer,
+              method: p.method,
+            },
+            extractor_confidence: p.score,
+            position_sigma_m: p.sigma_m,
+            status: "active",
+            raw_ref: {
+              photo: p.images[0] || "mly:1234567890",
+              snippet,
+            },
+          },
+        ],
+        decisions: [],
+        discrepancies: [],
+        imagery,
+        street_view: {
+          lat,
+          lon,
+          heading: 86.1,
+          pitch: 5,
+          fov: 70,
+        },
+        detected_asset: p,
+      };
+    }
+  } catch (err) {
+    // continue to GIS mock lookup
+  }
+
   if (id === "E-0451") {
     const mockRes = await fetch("/mock/asset-E-0451.json");
     if (mockRes.ok) {
-      return (await mockRes.json()) as AssetDetailResponse;
+      const data = (await mockRes.json()) as AssetDetailResponse;
+      return ensureMockImageryAndStreetView(data);
     }
   }
 
@@ -81,7 +352,7 @@ export async function getAssetDetail(id: string): Promise<AssetDetailResponse> {
         const props = feat.properties || {};
         const band = props.band ?? "amber";
         const score = props.trust ?? 75;
-        return {
+        return ensureMockImageryAndStreetView({
           asset: {
             ...props,
             id: props.id || props.code || id,
@@ -122,7 +393,7 @@ export async function getAssetDetail(id: string): Promise<AssetDetailResponse> {
           observations: [],
           decisions: [],
           discrepancies: [],
-        };
+        });
       }
     }
   } catch (err) {
@@ -130,7 +401,8 @@ export async function getAssetDetail(id: string): Promise<AssetDetailResponse> {
   }
 
   const fallbackRes = await fetch("/mock/asset-E-0451.json");
-  return (await fallbackRes.json()) as AssetDetailResponse;
+  const fallbackData = (await fallbackRes.json()) as AssetDetailResponse;
+  return ensureMockImageryAndStreetView(fallbackData);
 }
 
 export async function searchAssets(query: string): Promise<SearchResponse> {
