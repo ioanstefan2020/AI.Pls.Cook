@@ -1,7 +1,8 @@
 import React from "react";
-import type { AssetDetailResponse } from "../api/types";
+import type { AssetDetailResponse, RouteResponse } from "../api/types";
 import { VerifyButtons } from "./verify/VerifyButtons";
 import { ImageryViewer } from "../imagery/ImageryViewer";
+import { RouteControl } from "../map/route/RouteControl";
 import { Language, translateExplanation } from "../app/theme/i18n";
 
 const KIND_LABELS: Record<string, string> = {
@@ -25,6 +26,8 @@ interface AssetDetailPanelProps {
   language?: Language;
   viewerSlot?: React.ReactNode;
   routeSlot?: React.ReactNode;
+  activeRoute?: RouteResponse | null;
+  onRouteLoaded?: (route: RouteResponse | null) => void;
   streetViewMode?: "embed" | "link";
   mapsEmbedKey?: string | null;
 }
@@ -43,6 +46,8 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
   onRefreshDetail,
   viewerSlot,
   routeSlot,
+  activeRoute,
+  onRouteLoaded,
   streetViewMode,
   mapsEmbedKey,
 }) => {
@@ -491,7 +496,15 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
             />
           )}
         </div>
-        {routeSlot && <div>{routeSlot}</div>}
+        <div>
+          {routeSlot ?? (
+            <RouteControl
+              assetId={asset.id}
+              activeRoute={activeRoute}
+              onRouteLoaded={onRouteLoaded}
+            />
+          )}
+        </div>
 
         {/* 10. ACȚIUNI RAPIDE */}
         <div className="space-y-3">

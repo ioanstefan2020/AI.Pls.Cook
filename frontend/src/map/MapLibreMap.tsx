@@ -12,12 +12,14 @@ import { registerAllMapIcons } from "./icons";
 import { setupZoneHeatmapLayer, toggleZoneHeatmap } from "./heatmap/ZoneHeatmap";
 import { setupGhostDiffLayer, updateGhostDiffFeature } from "../review/GhostDiffLayer";
 import { setupTraceLayer, updateTracePath } from "./trace/TraceLayer";
+import { setupRouteLayer, updateRouteLayer } from "./route/RouteLayer";
 import type {
   NetworkResponse,
   ZonesResponse,
   ProposedChangeFeature,
   TraceResponse,
   DetectionsResponse,
+  RouteResponse,
 } from "../api/types";
 
 interface MapLibreMapProps {
@@ -29,6 +31,7 @@ interface MapLibreMapProps {
   heatmapEnabled?: boolean;
   ghostDiffFeature?: ProposedChangeFeature | null;
   activeTrace?: TraceResponse | null;
+  activeRoute?: RouteResponse | null;
   onSelectAsset?: (id: string, type?: "node" | "edge" | "client" | "zone" | "detected") => void;
   selectedAssetId?: string | null;
   center?: [number, number];
@@ -44,6 +47,7 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
   heatmapEnabled = true,
   ghostDiffFeature = null,
   activeTrace = null,
+  activeRoute = null,
   onSelectAsset,
   selectedAssetId,
   center = [26.06455, 44.28055],
@@ -111,11 +115,15 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
         setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.14 });
         setupGhostDiffLayer(map);
         setupTraceLayer(map);
+        setupRouteLayer(map);
         if (ghostDiffFeature) {
           updateGhostDiffFeature(map, ghostDiffFeature);
         }
         if (activeTrace) {
           updateTracePath(map, activeTrace);
+        }
+        if (activeRoute) {
+          updateRouteLayer(map, activeRoute);
         }
       }
     });
@@ -224,11 +232,15 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
         setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.14 });
         setupGhostDiffLayer(map);
         setupTraceLayer(map);
+        setupRouteLayer(map);
         if (ghostDiffFeature) {
           updateGhostDiffFeature(map, ghostDiffFeature);
         }
         if (activeTrace) {
           updateTracePath(map, activeTrace);
+        }
+        if (activeRoute) {
+          updateRouteLayer(map, activeRoute);
         }
       }
     });
@@ -276,6 +288,14 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
 
     updateTracePath(map, activeTrace);
   }, [activeTrace]);
+
+  // Update Route Layer
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !map.isStyleLoaded()) return;
+
+    updateRouteLayer(map, activeRoute);
+  }, [activeRoute]);
 
   // Update center and zoom when search location changes
   useEffect(() => {

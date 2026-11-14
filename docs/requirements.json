@@ -2179,14 +2179,18 @@
         "osrm"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
+        "class": "REAL",
+        "check": "npm --prefix frontend test -- --run src/map/route/RouteControl.test.tsx -t R-p1-008",
         "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "verified_at": "2026-11-14T22:37:10+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.7,
+        "commit": "ddd3ff0",
+        "output_sha": "b7f9902187"
       },
       "history": [
         {
@@ -2194,6 +2198,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T22:37:10+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: npm --prefix frontend test -- --run src/map/route/RouteControl.test.tsx -t R-p1-008"
         }
       ]
     },

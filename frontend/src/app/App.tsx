@@ -28,6 +28,7 @@ import type {
   SearchResultItem,
   ProposedChangeFeature,
   TraceResponse,
+  RouteResponse,
 } from "../api/types";
 
 const GridTrustLogo: React.FC<{ size?: "sm" | "lg" }> = ({ size = "sm" }) => {
@@ -159,6 +160,7 @@ export const App: React.FC = () => {
   const [isDashboardOpen, setIsDashboardOpen] = useState(false);
   const [openDiscrepanciesCount, setOpenDiscrepanciesCount] = useState<number>(1);
   const [activeTrace, setActiveTrace] = useState<TraceResponse | null>(null);
+  const [activeRoute, setActiveRoute] = useState<RouteResponse | null>(null);
   const [ghostDiffFeature, setGhostDiffFeature] = useState<ProposedChangeFeature | null>(null);
 
   const [appConfig, setAppConfig] = useState<AppConfigResponse | null>(null);
@@ -459,6 +461,7 @@ export const App: React.FC = () => {
     setSelectedAssetId(null);
     setSelectedAssetDetail(null);
     setActiveTrace(null);
+    setActiveRoute(null);
   };
 
   if (isFieldRoute) {
@@ -711,6 +714,7 @@ export const App: React.FC = () => {
                       heatmapEnabled={true}
                       ghostDiffFeature={ghostDiffFeature}
                       activeTrace={activeTrace}
+                      activeRoute={activeRoute}
                       onSelectAsset={handleSelectAsset}
                       selectedAssetId={selectedAssetId}
                       center={mapCenter}
@@ -793,8 +797,16 @@ export const App: React.FC = () => {
                   onClose={() => {
                     setSelectedAssetDetail(null);
                     setSelectedAssetId(null);
+                    setActiveRoute(null);
                   }}
                   onRequestTrace={handleRequestTrace}
+                  activeRoute={activeRoute}
+                  onRouteLoaded={(r) => {
+                    setActiveRoute(r);
+                    if (r?.access_point?.coordinates) {
+                      setMapCenter(r.access_point.coordinates);
+                    }
+                  }}
                   language="ro"
                   streetViewMode={appConfig?.street_view_mode}
                   mapsEmbedKey={appConfig?.maps_embed_key}
