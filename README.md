@@ -29,7 +29,7 @@ Developer loop:
 | `make db` | starts PostgreSQL + PostGIS in Docker on `127.0.0.1:$DB_PORT` and migrates |
 | `make demo-data` | resets the demo database, builds network, scenario, synthetic evidence, runs the engine |
 | `make eval` | precision/recall per discrepancy kind on injected changes (3 seeds), trust AUC, learned vs default reliability |
-| `make e2e` | Playwright run of the demo path (p5; TODO verify on H1's machine) |
+| `make e2e` | Playwright run of the demo path (p5). On H1's machine 2026-11-14: 9 passed, 5 failed (specs assert mock values; p5 updating) |
 
 Health check: `curl -s http://127.0.0.1:3001/api/health` returns `{"status":"ok","db":...,"data_mode":...,"llm_mode":"replay"}`.
 
