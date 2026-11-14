@@ -1,6 +1,8 @@
 """FastAPI app: /api/* routers (auto-discovered) + the built frontend (frontend/dist) on $PORT."""
 
+import logging
 import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -12,7 +14,26 @@ from gridtrust.api import discover_routers
 REPO = Path(__file__).resolve().parents[2]
 DIST = REPO / "frontend" / "dist"
 
-app = FastAPI(title="GridTrust", version="0.1.0")
+log = logging.getLogger("gridtrust")
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    """Build the trust engine once at startup so every route (zones, network, assets) sees real trust
+    from the first request. No database or no engine yet: keep the fake provider and say so."""
+    try:
+        from gridtrust.engine.service import get_state  # p2
+
+        get_state()
+        log.info("trust engine ready")
+    except Exception as exc:  # noqa: BLE001 - startup must not die without a database
+        log.warning(
+            "trust engine not built at startup (%s: %s); using the fake provider", type(exc).__name__, exc
+        )
+    yield
+
+
+app = FastAPI(title="GridTrust", version="0.1.0", lifespan=lifespan)
 
 
 def _db_status() -> str:
