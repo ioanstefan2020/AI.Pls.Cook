@@ -312,3 +312,22 @@ export interface KPIResponse {
   by_kind: Record<string, number>;
   pct_verified_365d: number;
 }
+
+export interface N1FaultItem {
+  edge_id: string;
+  zones_lost: string[];
+  zones_restorable: string[];
+  zones_unserved: string[];
+  clients_lost: number;
+}
+
+export interface N1ReportResponse {
+  substations: string[];
+  supplied_pts: string[];
+  unsupplied_pts: string[];
+  ties: string[];
+  faults: N1FaultItem[];
+  summary: string;
+  names: Record<string, string>;
+}
+

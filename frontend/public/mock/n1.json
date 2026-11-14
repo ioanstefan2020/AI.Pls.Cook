@@ -1,0 +1,28 @@
+{
+  "substations": ["N-SUB-0001"],
+  "supplied_pts": ["N-PT-0012", "N-PT-0013", "N-PT-0014"],
+  "unsupplied_pts": [],
+  "ties": ["E-TIE-01"],
+  "faults": [
+    {
+      "edge_id": "E-MV-0001",
+      "zones_lost": ["Z-N-PT-0012"],
+      "zones_restorable": ["Z-N-PT-0012"],
+      "zones_unserved": [],
+      "clients_lost": 0
+    },
+    {
+      "edge_id": "E-MV-0002",
+      "zones_lost": ["Z-N-PT-0013"],
+      "zones_restorable": [],
+      "zones_unserved": ["Z-N-PT-0013"],
+      "clients_lost": 28
+    }
+  ],
+  "summary": "1 of 2 MV faults restorable",
+  "names": {
+    "N-PT-0012": "PT 1234 Str. Florilor",
+    "N-PT-0013": "PT 1235 Bd. Lacului",
+    "N-PT-0014": "PT 1236 Intr. Teiului"
+  }
+}

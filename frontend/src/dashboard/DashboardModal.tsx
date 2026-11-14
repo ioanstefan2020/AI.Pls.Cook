@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { getKPIs, getSources } from "../api/client";
-import type { KPIResponse, Source } from "../api/types";
+import type { KPIResponse, Source, N1ReportResponse } from "../api/types";
 
 interface DashboardModalProps {
   isOpen: boolean;
@@ -51,12 +51,42 @@ const DEFAULT_EVAL_DATA: EvalReport = {
   },
 };
 
+const DEFAULT_N1_DATA: N1ReportResponse = {
+  substations: ["N-SUB-01"],
+  supplied_pts: ["N-PT-0001", "N-PT-0012", "N-PTA-0005"],
+  unsupplied_pts: [],
+  ties: [],
+  faults: [
+    {
+      edge_id: "E-MV-0001",
+      zones_lost: ["Z-N-PT-0001", "Z-N-PT-0012"],
+      zones_restorable: [],
+      zones_unserved: ["Z-N-PT-0001", "Z-N-PT-0012"],
+      clients_lost: 65,
+    },
+    {
+      edge_id: "E-MV-0002",
+      zones_lost: ["Z-N-PT-0012"],
+      zones_restorable: [],
+      zones_unserved: ["Z-N-PT-0012"],
+      clients_lost: 23,
+    },
+  ],
+  summary: "radial: no MV fault has an alternate path in the GIS",
+  names: {
+    "N-PT-0001": "PT 0001",
+    "N-PT-0012": "PT 1234",
+    "N-PTA-0005": "PTA 0005",
+  },
+};
+
 export const DashboardModal: React.FC<DashboardModalProps> = ({ isOpen, onClose }) => {
   const [kpis, setKpis] = useState<KPIResponse | null>(null);
   const [sources, setSources] = useState<Source[]>([]);
   const [changeFeed, setChangeFeed] = useState<ChangeFeedItem[]>([]);
   const [snapshots, setSnapshots] = useState<SnapshotItem[]>([]);
   const [evalData, setEvalData] = useState<EvalReport>(DEFAULT_EVAL_DATA);
+  const [n1Data, setN1Data] = useState<N1ReportResponse>(DEFAULT_N1_DATA);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -68,7 +98,7 @@ export const DashboardModal: React.FC<DashboardModalProps> = ({ isOpen, onClose 
   async function loadDashboardData() {
     setLoading(true);
     try {
-      const [kpiRes, sourcesRes, changesRes, evalRes] = await Promise.all([
+      const [kpiRes, sourcesRes, changesRes, evalRes, n1Res] = await Promise.all([
         getKPIs(),
         getSources(),
         fetch("/mock/changes.json").then((r) => r.json()).catch(() => ({ feed: [], snapshots: [] })),
@@ -79,6 +109,13 @@ export const DashboardModal: React.FC<DashboardModalProps> = ({ isOpen, onClose 
               .then((r2) => r2.json())
               .catch(() => DEFAULT_EVAL_DATA)
           ),
+        fetch("/api/n1")
+          .then((r) => (r.ok ? r.json() : fetch("/mock/n1.json").then((r2) => r2.json())))
+          .catch(() =>
+            fetch("/mock/n1.json")
+              .then((r2) => r2.json())
+              .catch(() => DEFAULT_N1_DATA)
+          ),
       ]);
       setKpis(kpiRes);
       setSources(sourcesRes.items);
@@ -88,6 +125,11 @@ export const DashboardModal: React.FC<DashboardModalProps> = ({ isOpen, onClose 
         setEvalData(evalRes);
       } else {
         setEvalData(DEFAULT_EVAL_DATA);
+      }
+      if (n1Res && Array.isArray(n1Res.faults) && typeof n1Res.summary === "string") {
+        setN1Data(n1Res);
+      } else {
+        setN1Data(DEFAULT_N1_DATA);
       }
     } catch (err) {
       console.error("Failed to load dashboard data", err);
@@ -440,6 +482,45 @@ export const DashboardModal: React.FC<DashboardModalProps> = ({ isOpen, onClose 
                         <span>
                           Recall: <strong className="text-emerald-300">{(metrics.recall * 100).toFixed(0)}%</strong>
                         </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 6. N-1 RESILIENCE REPORT */}
+              <div className="p-5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-4">
+                <div className="flex flex-wrap justify-between items-center gap-2">
+                  <div>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                      6. Analiză Reziliență N-1 (Defecte MT &amp; Alimentare Alternativă)
+                    </h3>
+                    <span className="text-[11px] text-slate-400">
+                      {n1Data.summary}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="space-y-2 text-xs">
+                  {n1Data.faults.map((f) => (
+                    <div
+                      key={f.edge_id}
+                      className="p-3 rounded-lg bg-slate-900 border border-slate-800 flex flex-wrap justify-between items-center gap-2 font-mono text-[11px]"
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="font-bold text-indigo-300">{f.edge_id}</span>
+                        <span className="text-slate-400">
+                          Zone pierdute: <strong className="text-amber-300">{f.zones_lost.join(", ") || "0"}</strong>
+                        </span>
+                        <span className="text-slate-400">
+                          Restaurabile: <strong className="text-emerald-300">{f.zones_restorable.join(", ") || "0"}</strong>
+                        </span>
+                        <span className="text-slate-400">
+                          Nealimentate: <strong className="text-red-400">{f.zones_unserved.join(", ") || "0"}</strong>
+                        </span>
+                      </div>
+                      <div className="text-slate-300">
+                        Clienți afectați: <strong className="text-red-400">{f.clients_lost}</strong>
                       </div>
                     </div>
                   ))}

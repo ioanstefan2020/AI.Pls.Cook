@@ -3,7 +3,7 @@
     {
       "id": "field_crew",
       "kind": "field_report",
-      "label": "Field crew report (on site, photo)",
+      "label": "Ground field inspections (on site, photo)",
       "synthetic": true,
       "prior": 0.90,
       "alpha": 9.0,
@@ -48,7 +48,7 @@
     {
       "id": "smart_meter",
       "kind": "meter_registry",
-      "label": "Smart-meter registry (meter to PT)",
+      "label": "Smart meters AMR/AMI (meter to PT)",
       "synthetic": true,
       "prior": 0.80,
       "alpha": 8.0,
