@@ -22,7 +22,7 @@ def asset_position(model: NetworkModel, asset_id: str) -> LonLat | None:
     """Node position, or the metric midpoint of an edge geometry; None for an unknown id."""
     a = model.get(asset_id)
     if a is None:
-        return None
+        return _other_position(model, asset_id)
     coords = a.geom["coordinates"]
     if not isinstance(a, Edge):
         return float(coords[0]), float(coords[1])
@@ -30,6 +30,19 @@ def asset_position(model: NetworkModel, asset_id: str) -> LonLat | None:
     mid = LineString(list(zip(xs, ys, strict=True))).interpolate(0.5, normalized=True)
     lon, lat = _TO_DEG.transform(mid.x, mid.y)
     return lon, lat
+
+
+def _other_position(model: NetworkModel, asset_id: str) -> LonLat | None:
+    """Clients and detected assets (DA-*) are clickable too (CONTRACTS 5)."""
+    for c in model.clients():
+        if c.code == asset_id and c.geom:
+            return float(c.geom["coordinates"][0]), float(c.geom["coordinates"][1])
+    from gridtrust.api.imagery.store import load_detected_assets
+
+    for da in load_detected_assets():
+        if da.get("id") == asset_id and da.get("geom"):
+            return float(da["geom"]["coordinates"][0]), float(da["geom"]["coordinates"][1])
+    return None
 
 
 def default_start(model: NetworkModel, asset_id: str, pos: LonLat) -> LonLat:
