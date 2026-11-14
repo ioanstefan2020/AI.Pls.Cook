@@ -2401,14 +2401,18 @@
         "legacy"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/scenarios/test_legacy_maker.py",
+        "probe": "Generates legacy GIS map with documented moved, missing, ghost, and attribute differences against detected Mapillary features",
+        "verified_at": "2026-11-14T22:27:30+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.5,
+        "commit": "ec3cbe5",
+        "output_sha": "58cb24cc9a"
       },
       "history": [
         {
@@ -2416,6 +2420,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T22:27:30+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/scenarios/test_legacy_maker.py"
         }
       ]
     },

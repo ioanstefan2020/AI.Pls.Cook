@@ -7,7 +7,8 @@ from gridtrust.scenarios.legacy_maker import build_legacy_scenario
 
 
 def test_build_legacy_scenario_from_fixtures(tmp_path):
-    observed_file = Path("data/fixtures/real_demo/mapillary/features.geojson")
+    repo_root = Path(__file__).resolve().parents[3]
+    observed_file = repo_root / "data" / "fixtures" / "real_demo" / "mapillary" / "features.geojson"
     assert observed_file.exists(), f"{observed_file} must exist"
 
     out_dir = tmp_path / "real_demo"
@@ -41,9 +42,10 @@ def test_build_legacy_scenario_from_fixtures(tmp_path):
 
 
 def test_committed_real_demo_legacy_fixtures():
-    legacy_file = Path("data/fixtures/real_demo/legacy.geojson")
-    gt_file = Path("data/fixtures/real_demo/ground_truth.json")
-    attrib_file = Path("data/fixtures/real_demo/ATTRIBUTION.md")
+    repo_root = Path(__file__).resolve().parents[3]
+    legacy_file = repo_root / "data" / "fixtures" / "real_demo" / "legacy.geojson"
+    gt_file = repo_root / "data" / "fixtures" / "real_demo" / "ground_truth.json"
+    attrib_file = repo_root / "data" / "fixtures" / "real_demo" / "ATTRIBUTION.md"
 
     assert legacy_file.exists()
     assert gt_file.exists()

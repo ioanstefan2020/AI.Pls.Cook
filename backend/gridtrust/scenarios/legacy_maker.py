@@ -34,7 +34,15 @@ def build_legacy_scenario(
     out_dir: Path | str = "data/fixtures/real_demo",
 ) -> dict[str, Any]:
     obs_path = Path(observed_features_path)
+    if not obs_path.is_absolute() and not obs_path.exists():
+        repo_root = Path(__file__).resolve().parents[3]
+        if (repo_root / obs_path).exists():
+            obs_path = repo_root / obs_path
+
     out = Path(out_dir)
+    if not out.is_absolute() and not out.exists():
+        repo_root = Path(__file__).resolve().parents[3]
+        out = repo_root / out
     out.mkdir(parents=True, exist_ok=True)
 
     if not obs_path.exists():

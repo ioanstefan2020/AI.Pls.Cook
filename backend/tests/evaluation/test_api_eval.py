@@ -34,9 +34,11 @@ def test_get_api_eval():
 
 
 def test_get_api_eval_with_real_data():
+    from pathlib import Path
     from gridtrust.evaluation.metrics import run_real_evaluation
 
-    run_real_evaluation(output_dir="data/lake/eval")
+    repo = Path(__file__).resolve().parents[3]
+    run_real_evaluation(output_dir=repo / "data" / "lake" / "eval")
 
     client = TestClient(app)
     resp = client.get("/api/eval")

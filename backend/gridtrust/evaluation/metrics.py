@@ -267,7 +267,15 @@ def run_real_evaluation(
     to_3844 = Transformer.from_crs("EPSG:4326", "EPSG:3844", always_xy=True)
 
     demo_dir = Path(real_demo_dir)
+    if not demo_dir.is_absolute() and not demo_dir.exists():
+        repo_root = Path(__file__).resolve().parents[3]
+        if (repo_root / demo_dir).exists():
+            demo_dir = repo_root / demo_dir
+
     out = Path(output_dir)
+    if not out.is_absolute() and not out.exists():
+        repo_root = Path(__file__).resolve().parents[3]
+        out = repo_root / out
     out.mkdir(parents=True, exist_ok=True)
 
     legacy_path = demo_dir / "legacy.geojson"
