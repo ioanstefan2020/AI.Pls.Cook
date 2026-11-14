@@ -9,7 +9,7 @@ Maths: docs/ref/MASTER-PLAN.md section 8 as amended by 8.1. Every number comes f
     T    = sum(claim_weights[c] * T_c)                      claims without evidence use the prior
 
 Choices where the spec leaves room (also listed in the T-22 report):
-- Which observations count: status active or accepted, matched to an asset (Match.asset_id) with y != 0,
+- Which observations count: status active or accepted, matched to an asset (Match.asset_id),
   from a known source. Refuted observations never count (fusion, coverage, explanation).
 - Accepted observations count as y = +1 whatever the Match says (the working model adopted them).
 - Claim "absent" is evidence on the claim "exists"; its sign comes from the Match.
@@ -17,9 +17,8 @@ Choices where the spec leaves room (also listed in the T-22 report):
   (first one wins a tie). The others stay in the explanation with effect 0.
 - Coverage (asset): distinct lineage ids of counting observations observed within coverage_window_days.
   A weight-0 observation (source at r <= 0.5) still counts for coverage: somebody looked.
-- Red-by-claim rule: the contradicting observation must have weight > 0 (a source that cannot move trust
-  cannot turn an asset red either).
-- `verified` re-bases EVERY claim of the asset (the interface is keyed by asset, not by claim):
+- Red-by-claim rule counts contradictions even when their weight is zero.
+- `verified` is keyed by (asset_id, claim) and re-bases only the affected claim:
   p0 = prior_base + (prior_verified - prior_base) * exp(-days_since_decision / prior_decay_days).
 - last_verified: the `verified` timestamp when present, else the newest observed_at among the counting
   observations (matches the CONTRACTS.md example), else None.
@@ -39,7 +38,7 @@ from __future__ import annotations
 import math
 from collections.abc import Iterable
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from typing import Any, Protocol
 
 from gridtrust.contracts.evidence import AssetTrust, ExplanationLine, Observation, Source, TrustConfig
@@ -94,18 +93,18 @@ def _sigmoid(x: float) -> float:
     return e / (1.0 + e)
 
 
-def _parse_ts(value: str, now: datetime) -> datetime:
+def _parse_ts(value: str) -> datetime:
+    """Naive timestamps are UTC; explicit offsets retain their instant."""
     ts = datetime.fromisoformat(value)
-    if ts.tzinfo is None and now.tzinfo is not None:
-        ts = ts.replace(tzinfo=now.tzinfo)
-    return ts
+    return ts.replace(tzinfo=UTC) if ts.tzinfo is None else ts
 
 
 def _age_days(value: str, now: datetime) -> float:
     """Days from `value` to `now`, never negative. A date without a time counts whole calendar days."""
     if len(value.strip()) <= 10:
         return float(max((now.date() - date.fromisoformat(value.strip())).days, 0))
-    return max((now - _parse_ts(value, now)).total_seconds() / 86400.0, 0.0)
+    now = now.replace(tzinfo=UTC) if now.tzinfo is None else now
+    return max((now - _parse_ts(value)).total_seconds() / 86400.0, 0.0)
 
 
 def _prior_at(age_days: float, cfg: TrustConfig) -> float:
@@ -179,7 +178,7 @@ class TrustEngine:
         sources: dict[str, Source],
         cfg: TrustConfig,
         now: datetime,
-        verified: dict[str, str] | None = None,
+        verified: dict[tuple[str, str], str] | None = None,
     ) -> None:
         self.network = network
         self.sources = sources
@@ -189,7 +188,7 @@ class TrustEngine:
         self._obs = {o.id: o for o in observations if o.id is not None}
         self._matches: dict[str, list[MatchLike]] = {}
         for m in matches:
-            if m.asset_id is not None and m.y != 0:
+            if m.asset_id is not None:
                 self._matches.setdefault(m.asset_id, []).append(m)
         self._cache: dict[str, _AssetState] = {}
 
@@ -212,40 +211,54 @@ class TrustEngine:
                     source=source,
                     lineage=obs.lineage_id or m.obs_id,
                     claim=claim,
-                    y=1 if obs.status == "accepted" else (1 if m.y > 0 else -1),
+                    y=1 if obs.status == "accepted" else m.y,
                     w=evidence_weight(obs, source, self.now, self.cfg),
                     in_window=_age_days(obs.observed_at, self.now) <= self.cfg.coverage_window_days,
                 )
             )
+        best = self._lineage_winners(entries)
+        for e in entries:
+            winner = best.get((e.claim, e.lineage))
+            e.kept = winner is e
+            e.kept_obs_id = winner.obs.id if winner else None
+        return entries
+
+    @staticmethod
+    def _lineage_winners(entries: list[_Entry], skip: _Entry | None = None) -> dict[tuple[str, str], _Entry]:
         best: dict[tuple[str, str], _Entry] = {}
         for e in entries:
+            if e is skip or e.y == 0:
+                continue
             cur = best.get((e.claim, e.lineage))
             if cur is None or abs(e.w) > abs(cur.w):
                 best[(e.claim, e.lineage)] = e
-        for e in entries:
-            winner = best[(e.claim, e.lineage)]
-            e.kept = winner is e
-            e.kept_obs_id = winner.obs.id
-        return entries
+        return best
 
-    def _prior(self, asset_id: str, asset: Any) -> tuple[float, ExplanationLine, str | None]:
-        ts = self.verified.get(asset_id)
-        if ts:
-            # prior_verified at the decision time, decaying towards prior_base like the GIS prior
-            decay = math.exp(-_age_days(ts, self.now) / self.cfg.prior_decay_days)
-            p0 = self.cfg.prior_base + (self.cfg.prior_verified - self.cfg.prior_base) * decay
-            return (
-                p0,
-                ExplanationLine(source_id="gis", text=f"Verified by a review decision on {ts[:10]}"),
-                ts,
-            )
+    def _prior(self, asset_id: str, asset: Any) -> tuple[dict[str, float], list[ExplanationLine], str | None]:
         p0, unknown = gis_prior(asset.gis_last_update, self.now, self.cfg)
         text = "GIS edit date unknown" if unknown else f"GIS record last edited {asset.gis_last_update[:10]}"
-        return p0, ExplanationLine(source_id="gis", text=text), None
+        priors = dict.fromkeys(self.cfg.claim_weights, p0)
+        lines = [ExplanationLine(source_id="gis", text=text)]
+        timestamps = []
+        for claim in priors:
+            ts = self.verified.get((asset_id, claim))
+            if ts:
+                decay = math.exp(-_age_days(ts, self.now) / self.cfg.prior_decay_days)
+                priors[claim] = self.cfg.prior_base + (self.cfg.prior_verified - self.cfg.prior_base) * decay
+                lines.append(
+                    ExplanationLine(
+                        source_id="gis", text=f"Verified {claim} by a review decision on {ts[:10]}"
+                    )
+                )
+                timestamps.append(ts)
+        return priors, lines, max(timestamps, key=_parse_ts, default=None)
 
-    def _claim_scores(self, p0: float, entries: list[_Entry], skip: _Entry | None = None) -> dict[str, float]:
+    def _claim_scores(
+        self, priors: dict[str, float], entries: list[_Entry], skip: _Entry | None = None
+    ) -> dict[str, float]:
+        winners = self._lineage_winners(entries, skip).values()
         return {
-            c: 100.0 * fuse(p0, [e.y * e.w for e in entries if e.kept and e.claim == c and e is not skip])
+            c: 100.0 * fuse(priors[c], [e.y * e.w for e in winners if e.claim == c])
             for c in self.cfg.claim_weights
         }
 
@@ -261,7 +274,9 @@ class TrustEngine:
         text = f"{noun}{ref} {'supports' if e.y > 0 else 'contradicts'} {what}"
         if e.obs.status == "accepted":
             text += " (accepted by a review decision)"
-        if not e.kept:
+        if e.y == 0:
+            text = f"{noun}{ref} is undecidable about {what}"
+        elif not e.kept:
             text += f" (same lineage as {e.kept_obs_id}, counted once)"
         elif e.w <= 0:
             text += " (no weight: source reliability at or below 50%)"
@@ -277,14 +292,13 @@ class TrustEngine:
             return None
         cfg = self.cfg
         entries = self._entries(asset_id)
-        p0, prior_line, verified_ts = self._prior(asset_id, asset)
+        p0, prior_lines, verified_ts = self._prior(asset_id, asset)
         claims = self._claim_scores(p0, entries)
         score = self._score(claims)
         lineages = frozenset(e.lineage for e in entries if e.in_window)
 
         red_by_claim = any(
-            round(claims[c], 1) <= cfg.band_red_max
-            and any(e.kept and e.claim == c and e.y < 0 and e.w > 0 for e in entries)
+            round(claims[c], 1) <= cfg.band_red_max and any(e.claim == c and e.y < 0 for e in entries)
             for c in ("exists", "connectivity")
             if c in claims
         )
@@ -300,9 +314,7 @@ class TrustEngine:
             for e in entries
         ]
         lines.sort(key=lambda ln: (-abs(ln.effect_points), ln.obs_id or ""))
-        last_verified = verified_ts or max(
-            (e.obs.observed_at for e in entries), key=lambda s: _parse_ts(s, self.now), default=None
-        )
+        last_verified = verified_ts or max((e.obs.observed_at for e in entries), key=_parse_ts, default=None)
         state = _AssetState(
             trust=AssetTrust(
                 asset_id=asset_id,
@@ -310,7 +322,7 @@ class TrustEngine:
                 band=band,
                 coverage=len(lineages),
                 last_verified=last_verified,
-                explanation=[*lines, prior_line],
+                explanation=[*lines, *prior_lines],
             ),
             claims=claims,
             lineages=lineages,

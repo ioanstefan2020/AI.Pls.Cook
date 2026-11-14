@@ -1,5 +1,7 @@
 """R-011: evidence lake with bronze, silver, gold layers in PostgreSQL+PostGIS; observations stored."""
 
+from unittest.mock import MagicMock
+
 import psycopg
 import pytest
 
@@ -129,3 +131,80 @@ def test_R011_reset_refuses_the_server_database():
         db.reset("gridtrust")
     with pytest.raises(ValueError):
         db.database_url("x; drop")
+
+
+@pytest.mark.parametrize("name", ["", None, "production", "gridtrust_test_server"])
+def test_R011_reset_rejects_unsafe_targets_before_connect(name, monkeypatch):
+    monkeypatch.setenv("DATABASE_URL", "postgresql://localhost/gridtrust_test_server")
+
+    def forbidden_connect(*args, **kwargs):
+        pytest.fail("unsafe reset attempted a connection")
+
+    monkeypatch.setattr(db, "connect", forbidden_connect)
+    with pytest.raises(ValueError):
+        db.reset(name)
+
+
+def test_R011_generated_ids_avoid_existing_and_later_explicit_ids(testdb):
+    add_observations([obs(id="OBS-1")])
+    result = add_observations([obs(), obs(id="OBS-2")])
+    assert result["ids"] == ["OBS-3", "OBS-2"]
+    assert {o.id for o in get_observations()} == {"OBS-1", "OBS-2", "OBS-3"}
+
+
+@pytest.mark.parametrize("source", ["../../../config", "unknown_source"])
+def test_R011_bronze_rejects_unknown_source_before_writing(testdb, tmp_path, monkeypatch, source):
+    from gridtrust.lake import store
+
+    monkeypatch.setattr(store, "REPO", tmp_path)
+    monkeypatch.setattr(store, "BRONZE", tmp_path / "data" / "lake" / "bronze")
+    with pytest.raises(UnknownSourceError):
+        save_bronze(source, b"must not be written", "upload.txt")
+    assert list(tmp_path.rglob("*")) == []
+
+
+def test_R011_bronze_rejects_resolved_path_escape(testdb, tmp_path, monkeypatch):
+    from gridtrust.lake import store
+
+    bronze = tmp_path / "bronze"
+    bronze.mkdir()
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (bronze / "work_order").symlink_to(outside, target_is_directory=True)
+    monkeypatch.setattr(store, "BRONZE", bronze)
+    monkeypatch.setattr(store, "REPO", tmp_path)
+    with pytest.raises(ValueError, match="bronze"):
+        save_bronze("work_order", b"must not escape", "upload.txt")
+    assert list(outside.iterdir()) == []
+
+
+def test_R017_decision_log_refuses_truncate(testdb):
+    with pytest.raises(psycopg.errors.RaiseException, match="append-only"), db.connect() as conn:
+        conn.execute("truncate gold.decisions")
+
+
+def test_R011_reset_rejects_database_query_override(monkeypatch):
+    monkeypatch.setenv("DATABASE_URL", "postgresql://localhost/gridtrust?dbname=gridtrust")
+
+    def forbidden_connect(*args, **kwargs):
+        pytest.fail("reset attempted to connect to query-overridden server")
+
+    monkeypatch.setattr(db, "connect", forbidden_connect)
+    with pytest.raises(ValueError):
+        db.reset("gridtrust_test_fix")
+
+
+@pytest.mark.parametrize("registered", [False, True])
+def test_R011_bronze_checks_source_and_containment_before_io(tmp_path, monkeypatch, registered):
+    from gridtrust.lake import store
+
+    connection = MagicMock()
+    connection.__enter__.return_value = connection
+    connection.execute.return_value.fetchone.return_value = {"id": "../escape"} if registered else None
+    monkeypatch.setattr(store, "connect", lambda database: connection)
+    monkeypatch.setattr(store, "REPO", tmp_path)
+    monkeypatch.setattr(store, "BRONZE", tmp_path / "bronze")
+    expected = ValueError if registered else UnknownSourceError
+    with pytest.raises(expected):
+        save_bronze("../escape", b"untrusted upload", "upload.txt")
+    assert list(tmp_path.rglob("*")) == []

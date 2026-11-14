@@ -1,4 +1,4 @@
-"""Engine routes under /api (owner p2). T-20: POST /observations, GET /sources."""
+"""Engine routes under /api (owner p2): observations, sources, discrepancies and decisions."""
 
 from __future__ import annotations
 
@@ -6,9 +6,12 @@ import json
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Request
-from pydantic import ValidationError
+from pydantic import BaseModel, Field, ValidationError
 
-from gridtrust.contracts.evidence import Observation
+from gridtrust.contracts.evidence import Discrepancy, Method, Observation, Outcome, Role
+from gridtrust.db import connect
+from gridtrust.engine.review import AlreadyDecidedError, batch_decide, decide
+from gridtrust.engine.service import get_state
 from gridtrust.lake import UnknownSourceError, add_observations, save_bronze, source_stats
 
 router = APIRouter(tags=["engine"])
@@ -22,7 +25,8 @@ MAGIC = {"image/jpeg": b"\xff\xd8\xff", "image/png": b"\x89PNG\r\n\x1a\n"}
 def _parse(items: list[dict[str, Any]]) -> list[Observation]:
     try:
         return [
-            Observation(**{k: v for k, v in it.items() if k not in ("id", "ingested_at")}) for it in items
+            Observation(**{k: v for k, v in it.items() if k not in ("id", "ingested_at", "status")})
+            for it in items
         ]
     except ValidationError as e:
         raise HTTPException(422, e.errors(include_url=False, include_context=False)) from e
@@ -45,7 +49,7 @@ async def post_observations(request: Request) -> dict[str, Any]:
     if ctype.startswith("multipart/form-data"):
         form = await request.form()
         upload, meta = form.get("file"), form.get("observation")
-        if upload is None or meta is None or isinstance(upload, str):
+        if upload is None or not isinstance(meta, str) or isinstance(upload, str):
             raise HTTPException(422, "multipart needs 'file' and 'observation'")
         if upload.content_type not in PHOTO_TYPES:
             raise HTTPException(415, "photo must be image/jpeg or image/png")
@@ -58,6 +62,8 @@ async def post_observations(request: Request) -> dict[str, Any]:
             body = json.loads(meta)
         except json.JSONDecodeError as e:
             raise HTTPException(422, "observation is not valid JSON") from e
+        if not isinstance(body, dict):
+            raise HTTPException(422, "observation must be a JSON object")
         obs = _parse([body])
         uri = save_bronze(
             obs[0].source_id,
@@ -87,3 +93,117 @@ async def post_observations(request: Request) -> dict[str, Any]:
 @router.get("/sources")
 def get_sources_route() -> dict[str, Any]:
     return {"items": source_stats()}
+
+
+class DecisionBody(BaseModel):
+    outcome: Outcome
+    method: Method = "desk"
+    actor: str = Field(min_length=1)
+    role: Role
+    note: str = ""
+
+
+class BatchDecisionBody(DecisionBody):
+    ids: list[str] = Field(min_length=1)
+
+
+def _discrepancy_title(d: Discrepancy, asset_kind: str, diff: dict[str, Any]) -> str:
+    label = asset_kind.replace("_", " ")
+    target = d.asset_id or ""
+    if d.kind == "moved":
+        off = diff.get("max_offset_m")
+        return f"{label} {target} moved ({off} m)" if off is not None else f"{label} {target} moved"
+    if d.kind == "missing_in_gis":
+        return f"Missing {label} in GIS"
+    if d.kind == "ghost_in_gis":
+        return f"{label} {target} absent on site"
+    if d.kind == "attribute_mismatch":
+        attr = diff.get("attribute") or "attribute"
+        return f"{label} {target} {attr} mismatch"
+    if d.kind == "connectivity_mismatch":
+        return f"{label} {target} connectivity mismatch"
+    if d.kind == "stale":
+        return f"{label} {target} stale GIS record"
+    return f"{d.kind} {target}".strip()
+
+
+@router.get("/discrepancies")
+def get_discrepancies_route(
+    zone: str | None = None,
+    status: str | None = None,
+    lane: str | None = None,
+    kind: str | None = None,
+) -> dict[str, Any]:
+    state = get_state()
+    where, args = [], []
+    if zone:
+        where.append("zone_id = %s")
+        args.append(zone)
+    if status:
+        where.append("status = %s")
+        args.append(status)
+    if lane:
+        where.append("lane = %s")
+        args.append(lane)
+    if kind:
+        where.append("kind = %s")
+        args.append(kind)
+    else:
+        where.append("kind != 'stale'")
+
+    sql = (
+        "select id, kind, asset_id, zone_id, proposed_change, supporting, contradicting, "
+        "confidence, lane, status, impact_clients from gold.discrepancies"
+        + (" where " + " and ".join(where) if where else "")
+        + " order by confidence desc, id asc"
+    )
+    with connect() as conn:
+        rows = conn.execute(sql, args).fetchall()
+
+    items: list[dict[str, Any]] = []
+    for r in rows:
+        d = Discrepancy(**r)
+        asset = state.network.get(d.asset_id) if d.asset_id else None
+        diff = (d.proposed_change or {}).get("properties", {}).get("diff", {})
+        asset_kind = asset.kind if asset is not None else (diff.get("add") or "asset")
+        item = d.model_dump()
+        item["asset_kind"] = asset_kind
+        item["title"] = _discrepancy_title(d, asset_kind, diff)
+        items.append(item)
+    return {"items": items, "total": len(items)}
+
+
+@router.post("/discrepancies/batch-decision")
+def post_batch_decision_route(body: BatchDecisionBody) -> dict[str, Any]:
+    try:
+        return batch_decide(body.ids, body.outcome, body.method, body.actor, body.role, body.note)
+    except PermissionError as e:
+        raise HTTPException(403, str(e)) from e
+    except KeyError as e:
+        raise HTTPException(404, f"unknown discrepancy {e.args[0]}") from e
+    except AlreadyDecidedError as e:
+        raise HTTPException(409, str(e)) from e
+    except ValueError as e:
+        raise HTTPException(422, str(e)) from e
+
+
+@router.post("/discrepancies/{discrepancy_id}/decision")
+def post_decision_route(discrepancy_id: str, body: DecisionBody) -> dict[str, Any]:
+    try:
+        return decide(discrepancy_id, body.outcome, body.method, body.actor, body.role, body.note)
+    except PermissionError as e:
+        raise HTTPException(403, str(e)) from e
+    except KeyError as e:
+        raise HTTPException(404, f"unknown discrepancy {discrepancy_id}") from e
+    except AlreadyDecidedError as e:
+        raise HTTPException(409, str(e)) from e
+    except ValueError as e:
+        raise HTTPException(422, str(e)) from e
+
+
+# T-25 (/kpis, /changes) and T-15 (/export/changeset) live in their own modules.
+from gridtrust.api.engine import export as _export  # noqa: E402
+from gridtrust.api.engine import kpis_routes as _kpis_routes  # noqa: E402
+
+router.include_router(_kpis_routes.router)
+router.include_router(_export.router)

@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
 
@@ -304,14 +304,17 @@ def test_R014_pin7_demo_2019_cable_work_order_and_atr_contradict_position():
 def test_R014_pin7_after_approve_position_trust_rises_above_80():
     # approve now: p0 := 0.90 (logit 2.1972), observations accepted -> y = +1 even if the match says -1
     # L = 2.1972 + 1.0689 + 0.5252 = 3.7913 -> T_position = 97.8
-    e = engine("2019-03-11", demo_pairs("accepted"), verified={"N-1": NOW.isoformat()})
+    e = engine("2019-03-11", demo_pairs("accepted"), verified={("N-1", "position"): NOW.isoformat()})
     w = math.log(3) * math.exp(-20 / 730) + logit(0.65) * math.exp(-60 / 365)
     assert e.claim_trust("N-1", "position") == pytest.approx(100 * sigmoid(logit(0.9) + w))
     assert e.claim_trust("N-1", "position") > 80
     t = e.trust_for(["N-1"])["N-1"]
-    # T = 0.8 * 90 + 0.2 * 97.79 = 91.6
-    assert t.score == pytest.approx(91.6, abs=0.05)
-    assert t.band == "green"
+    # Only position is verified; the other claims retain the 2019 GIS prior.
+    prior = 100 * gis_prior("2019-03-11", NOW, CFG)[0]
+    for claim in ("exists", "connectivity", "attribute"):
+        assert e.claim_trust("N-1", claim) == pytest.approx(prior)
+    assert t.score == pytest.approx(62.0, abs=0.05)
+    assert t.band == "amber"
     assert t.last_verified == NOW.isoformat()
     assert all(ln.effect_points >= 0 for ln in t.explanation)
 
@@ -319,7 +322,7 @@ def test_R014_pin7_after_approve_position_trust_rises_above_80():
 def test_R014_verified_prior_ages_from_the_decision_time():
     # verified 1095 days ago: p0 = 0.5 + (0.9 - 0.5) * exp(-1) = 0.6472, not the 2019 GIS date
     ts = (NOW - timedelta(days=1095)).isoformat()
-    e = engine("2010-01-01", [], verified={"N-1": ts})
+    e = engine("2010-01-01", [], verified={("N-1", "exists"): ts})
     assert e.claim_trust("N-1", "exists") == pytest.approx(100 * (0.5 + 0.4 * math.exp(-1)))
     t = e.trust_for(["N-1"])["N-1"]
     assert t.last_verified == ts
@@ -348,7 +351,10 @@ def test_R014_undecidable_and_unmatched_matches_do_not_affect_trust():
     o1, o2 = obs("O1", "field_crew", "exists"), obs("O2", "field_crew", "exists")
     matches = [FakeMatch("O1", "N-1", "exists", 0), FakeMatch("O2", None, "exists", -1)]
     e = TrustEngine(OneAssetNetwork("2019-03-11"), [o1, o2], matches, SOURCES, CFG, NOW)
-    assert e.trust_for(["N-1"])["N-1"] == engine("2019-03-11", []).trust_for(["N-1"])["N-1"]
+    trust = e.trust_for(["N-1"])["N-1"]
+    assert trust.score == engine("2019-03-11", []).trust_for(["N-1"])["N-1"].score
+    assert trust.coverage == 1
+    assert trust.band == "amber"
 
 
 def test_R014_asset_score_is_the_claim_weighted_sum():
@@ -390,3 +396,67 @@ def test_R014_engine_is_a_trust_provider_and_skips_unknown_assets():
     e = engine(TODAY, [])
     assert isinstance(e, TrustProvider)
     assert list(e.trust_for(["N-1", "nope"])) == ["N-1"]
+
+
+def test_R014_zero_weight_contradiction_still_sets_red_boundary():
+    e = engine("1900-01-01", [(obs("ZERO", "citizen", "exists"), -1)])
+    trust = e.trust_for(["N-1"])["N-1"]
+    assert round(e.claim_trust("N-1", "exists"), 1) == 50.0
+    assert trust.coverage == 1
+    assert trust.band == "red"
+
+
+def test_R014_naive_now_is_utc_for_aware_observation():
+    o = obs("TZ", "pif", "exists", days_ago=1)
+    naive_now = NOW.astimezone(UTC).replace(tzinfo=None)
+    assert evidence_weight(o, SOURCES["pif"], naive_now, CFG) == pytest.approx(
+        evidence_weight(o, SOURCES["pif"], NOW, CFG)
+    )
+
+
+def test_R014_leave_one_out_reselects_lineage_winner():
+    atr = obs("ATR", "atr", "position", lineage="same")
+    pif = obs("PIF", "pif", "position", lineage="same")
+    both = engine(TODAY, [(atr, -1), (pif, -1)])
+    without = engine(TODAY, [(atr, -1)])
+    lines = {line.obs_id: line for line in both.trust_for(["N-1"])["N-1"].explanation}
+    effect = CFG.claim_weights["position"] * (
+        both.claim_trust("N-1", "position") - without.claim_trust("N-1", "position")
+    )
+    assert lines["PIF"].effect_points == pytest.approx(round(effect, 1))
+    assert lines["ATR"].effect_points == 0
+
+
+def test_R014_undecidable_same_lineage_does_not_suppress_signed_evidence():
+    undecided = obs("UNKNOWN", "field_crew", "exists", lineage="same")
+    signed = obs("SIGNED", "atr", "exists", lineage="same")
+    both = engine(TODAY, [(undecided, 0), (signed, -1)])
+    assert both.claim_trust("N-1", "exists") == engine(TODAY, [(signed, -1)]).claim_trust("N-1", "exists")
+    trust = both.trust_for(["N-1"])["N-1"]
+    assert trust.coverage == 1
+    assert next(line for line in trust.explanation if line.obs_id == "UNKNOWN").effect_points == 0
+
+
+def test_R014_verification_dates_are_independent_per_claim():
+    older = (NOW - timedelta(days=1095)).isoformat()
+    e = engine(
+        "2010-01-01",
+        [],
+        verified={
+            ("N-1", "exists"): older,
+            ("N-1", "position"): NOW.isoformat(),
+        },
+    )
+    assert e.claim_trust("N-1", "exists") == pytest.approx(100 * (0.5 + 0.4 * math.exp(-1)))
+    assert e.claim_trust("N-1", "position") == pytest.approx(90)
+    assert e.claim_trust("N-1", "connectivity") == pytest.approx(100 * gis_prior("2010-01-01", NOW, CFG)[0])
+    assert e.trust_for(["N-1"])["N-1"].last_verified == NOW.isoformat()
+
+
+def test_R014_naive_observation_is_utc_with_aware_now():
+    aware = obs("TZ", "pif", "exists", days_ago=1)
+    timestamp = datetime.fromisoformat(aware.observed_at).astimezone(UTC).replace(tzinfo=None)
+    naive = aware.model_copy(update={"observed_at": timestamp.isoformat()})
+    assert evidence_weight(naive, SOURCES["pif"], NOW, CFG) == pytest.approx(
+        evidence_weight(aware, SOURCES["pif"], NOW, CFG)
+    )

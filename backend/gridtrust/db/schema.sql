@@ -85,7 +85,7 @@ create table if not exists gold.decisions (
     hash           text not null unique
 );
 
--- Audit log is append-only: the database itself refuses UPDATE and DELETE (cyber by design).
+-- Audit log is append-only: the database refuses UPDATE, DELETE and TRUNCATE.
 create or replace function gold.forbid_change() returns trigger language plpgsql as $$
 begin
     raise exception 'gold.decisions is append-only';
@@ -93,6 +93,9 @@ end $$;
 drop trigger if exists decisions_append_only on gold.decisions;
 create trigger decisions_append_only before update or delete on gold.decisions
     for each row execute function gold.forbid_change();
+drop trigger if exists decisions_no_truncate on gold.decisions;
+create trigger decisions_no_truncate before truncate on gold.decisions
+    for each statement execute function gold.forbid_change();
 
 create table if not exists gold.trust_snapshots (
     id            bigserial primary key,

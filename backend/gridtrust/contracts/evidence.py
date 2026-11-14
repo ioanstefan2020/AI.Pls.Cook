@@ -9,12 +9,15 @@ from __future__ import annotations
 import hashlib
 import json
 from collections.abc import Iterable
+from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Literal, Protocol, runtime_checkable
 
 import yaml
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
+from shapely import from_geojson
+from shapely.errors import GEOSException
 
 Claim = Literal["exists", "absent", "position", "attribute", "connectivity"]
 ObservationStatus = Literal["active", "accepted", "refuted"]
@@ -85,6 +88,38 @@ class Observation(BaseModel):
     position_sigma_m: float | None = Field(default=None, gt=0)  # overrides the source's value
     status: ObservationStatus = "active"
     raw_ref: RawRef
+
+    @field_validator("observed_at", "ingested_at")
+    @classmethod
+    def _valid_timestamp(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        timestamp = datetime.fromisoformat(value)
+        # Normalize ISO variants (e.g. week dates) into the format PostgreSQL accepts.
+        return timestamp.date().isoformat() if len(value) <= 10 else timestamp.isoformat()
+
+    @field_validator("geom")
+    @classmethod
+    def _valid_geometry(cls, value: dict[str, Any] | None) -> dict[str, Any] | None:
+        if value is None:
+            return None
+        if not isinstance(value.get("type"), str) or value["type"] not in {
+            "Point",
+            "MultiPoint",
+            "LineString",
+            "MultiLineString",
+            "Polygon",
+            "MultiPolygon",
+            "GeometryCollection",
+        }:
+            raise ValueError("geom must be a GeoJSON geometry")
+        try:
+            geometry = from_geojson(json.dumps(value, allow_nan=False))
+        except (GEOSException, TypeError, ValueError) as exc:
+            raise ValueError("geom must be a valid GeoJSON geometry") from exc
+        if geometry.is_empty or not geometry.is_valid:
+            raise ValueError("geom must be a nonempty valid GeoJSON geometry")
+        return value
 
 
 class Discrepancy(BaseModel):

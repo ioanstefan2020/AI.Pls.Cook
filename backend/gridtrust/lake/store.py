@@ -53,6 +53,7 @@ def add_observations(observations: Iterable[Observation], database: str | None =
     Returns {"ids": [...], "rescored_assets": n} as POST /api/observations does."""
     obs = list(observations)
     ids: list[str] = []
+    supplied_ids = {o.id for o in obs if o.id}
     with connect(database) as conn:
         known = {r["id"] for r in conn.execute("select id from silver.sources").fetchall()}
         unknown = sorted({o.source_id for o in obs} - known)
@@ -60,19 +61,28 @@ def add_observations(observations: Iterable[Observation], database: str | None =
             raise UnknownSourceError(f"unknown source_id {unknown}: add it to config/sources.yaml")
         with conn.cursor() as cur:
             for o in obs:
-                if o.id:
-                    obs_id = o.id
-                else:
-                    n = cur.execute("select nextval('silver.observation_seq') as n").fetchone()["n"]
-                    obs_id = f"OBS-{n}"
-                cur.execute(
-                    """insert into silver.observations (id, source_id, lineage_id, observed_at,
-                           target_asset_id, geom, claim, value, extractor_confidence, position_sigma_m,
-                           status, raw_ref)
-                       values (%s,%s,%s,%s,%s, ST_SetSRID(ST_GeomFromGeoJSON(%s), 4326),
-                               %s,%s,%s,%s,%s,%s)""",
-                    _row(o, obs_id),
-                )
+                while True:
+                    if o.id:
+                        obs_id = o.id
+                    else:
+                        n = cur.execute("select nextval('silver.observation_seq') as n").fetchone()["n"]
+                        obs_id = f"OBS-{n}"
+                        if obs_id in supplied_ids:
+                            continue
+                    # Retry generated IDs atomically; caller-supplied duplicates remain errors.
+                    conflict = "" if o.id else " on conflict (id) do nothing"
+                    inserted = cur.execute(
+                        """insert into silver.observations (id, source_id, lineage_id, observed_at,
+                               target_asset_id, geom, claim, value, extractor_confidence, position_sigma_m,
+                               status, raw_ref)
+                           values (%s,%s,%s,%s,%s, ST_SetSRID(ST_GeomFromGeoJSON(%s), 4326),
+                                   %s,%s,%s,%s,%s,%s)"""
+                        + conflict
+                        + " returning id",
+                        _row(o, obs_id),
+                    ).fetchone()
+                    if inserted:
+                        break
                 ids.append(obs_id)
             cur.execute(
                 "insert into gold.events (type, text) values ('observation', %s)",
@@ -145,10 +155,15 @@ def save_bronze(
 ) -> str:
     """Keep a received file as is under data/lake/bronze/<source>/<sha12>-<name>.
     Returns its repo-relative uri.     Same content twice = same file and row (idempotent)."""
+    with connect(database) as conn:
+        if not conn.execute("select id from silver.sources where id = %s", (source_id,)).fetchone():
+            raise UnknownSourceError(f"unknown source_id {source_id!r}: add it to config/sources.yaml")
     raw = data.read_bytes() if isinstance(data, Path) else data
     digest = hashlib.sha256(raw).hexdigest()
     safe = "".join(c if c.isalnum() or c in "._-" else "_" for c in Path(name).name)[:80] or "file"
-    dest = BRONZE / source_id / f"{digest[:12]}-{safe}"
+    dest = (BRONZE / source_id / f"{digest[:12]}-{safe}").resolve()
+    if not dest.is_relative_to(BRONZE.resolve()):
+        raise ValueError("file path escapes bronze directory")
     dest.parent.mkdir(parents=True, exist_ok=True)
     if not dest.exists():
         if isinstance(data, Path):

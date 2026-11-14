@@ -19,6 +19,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 import psycopg
 from psycopg import sql
+from psycopg.conninfo import conninfo_to_dict
 from psycopg.rows import dict_row
 
 DEFAULT_URL = "postgresql://gridtrust:gridtrust@127.0.0.1:54001/gridtrust"
@@ -72,13 +73,33 @@ def migrate(database: str | None = None) -> None:
     seed_sources(database=name)
 
 
-def reset(database: str) -> None:
-    """Drop all GridTrust data in a NON-server database (tests, eval). Refuses 'gridtrust'."""
-    if database == "gridtrust":
-        raise ValueError("refusing to reset the server database")
+def _drop_and_migrate(database: str | None = None) -> None:
+    name = database or conninfo_to_dict(database_url()).get("dbname") or "gridtrust"
+    _ensure_database(name)
     with connect(database) as conn:
         conn.execute(
             "drop schema if exists gold cascade; drop schema if exists silver cascade; "
             "drop schema if exists bronze cascade"
         )
     migrate(database)
+
+
+def reset(database: str) -> None:
+    """Drop GridTrust data only in an explicitly named test/evaluation database."""
+    server = conninfo_to_dict(database_url()).get("dbname", "gridtrust")
+    if (
+        not database
+        or not re.fullmatch(r"gridtrust_(?:test|eval)(?:_[a-z0-9_]+)?", database)
+        or database == server
+        or conninfo_to_dict(database_url(database)).get("dbname") != database
+    ):
+        raise ValueError("refusing to reset a server or non-test/evaluation database")
+    _drop_and_migrate(database)
+
+
+def reset_demo() -> None:
+    """Drop schemas bronze/silver/gold of the server database (DATABASE_URL) and migrate again.
+
+    Only ``make demo-data`` should call this.
+    """
+    _drop_and_migrate(None)

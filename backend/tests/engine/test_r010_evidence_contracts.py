@@ -204,3 +204,49 @@ def test_R010_source_adapter_protocol_is_checkable():
 
 def test_R010_fixture_documents_exist_for_the_contract_example():
     assert (Path(__file__).resolve().parents[3] / OBS["raw_ref"]["uri"]).exists()
+
+
+@pytest.mark.parametrize("field", ["observed_at", "ingested_at"])
+@pytest.mark.parametrize("value", ["not-a-date", "", "2026-02-30T12:00:00Z"])
+def test_R010_observation_rejects_invalid_timestamps(field, value):
+    with pytest.raises(ValidationError):
+        Observation(**{**OBS, field: value})
+
+
+@pytest.mark.parametrize(
+    "geom",
+    [
+        {"type": "invalid"},
+        {"type": []},
+        {"type": "Point"},
+        {"type": "Point", "coordinates": [26]},
+        {"type": "Point", "coordinates": [float("nan"), 44]},
+        {"type": "LineString", "coordinates": [[26, 44]]},
+        {"type": "Feature", "geometry": {"type": "Point", "coordinates": [26, 44]}},
+    ],
+)
+def test_R010_observation_rejects_invalid_geometry(geom):
+    with pytest.raises(ValidationError):
+        Observation(**{**OBS, "geom": geom})
+
+
+def test_R010_observation_preserves_date_only_and_optional_geometry():
+    observation = Observation(**{**OBS, "observed_at": "2026-11-14", "ingested_at": None, "geom": None})
+    assert observation.observed_at == "2026-11-14"
+    assert observation.ingested_at is None and observation.geom is None
+
+
+@pytest.mark.parametrize("update", [{"observed_at": "not-a-date"}, {"geom": {"type": "invalid"}}])
+def test_R010_api_returns_422_for_invalid_observation_before_persistence(update):
+    from fastapi import HTTPException
+
+    from gridtrust.api.engine import _parse
+
+    with pytest.raises(HTTPException) as exc:
+        _parse([{**OBS, **update}])
+    assert exc.value.status_code == 422
+
+
+def test_R010_observation_normalizes_iso_week_dates_for_sql():
+    observation = Observation(**{**OBS, "observed_at": "2026-W46-6T12:00:00Z"})
+    assert observation.observed_at == "2026-11-14T12:00:00+00:00"
