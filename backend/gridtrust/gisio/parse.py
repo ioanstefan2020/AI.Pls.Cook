@@ -151,10 +151,12 @@ def parse_upload(filename: str, data: bytes, saved_path: Path) -> tuple[dict, li
     """Raises ValueError (and json/xml/zip errors) on a file that cannot be read."""
     if filename.lower().endswith(".geojson"):
         doc = json.loads(data)
-        if doc.get("type") == "Feature":
+        if isinstance(doc, dict) and doc.get("type") == "Feature":
             doc = {"features": [doc]}
-        if not isinstance(doc.get("features"), list):
+        if not isinstance(doc, dict) or not isinstance(doc.get("features"), list):
             raise ValueError("GeoJSON must be a FeatureCollection or a Feature")
+        if not doc["features"] or not all(isinstance(f, dict) for f in doc["features"]):
+            raise ValueError("GeoJSON needs at least one feature, and every feature must be an object")
         items = [(f.get("geometry"), dict(f.get("properties") or {}), None) for f in doc["features"]]
         return build_generic(items)
     placemarks = read_kml(saved_path)  # same reader as ingest_kml (all .kml files of a KMZ, doc.kml first)
