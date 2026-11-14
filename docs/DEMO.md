@@ -39,3 +39,12 @@ Fallback if something breaks: switch `DATA_MODE=fixture` (mini town), `LLM_MODE=
   - /api/discrepancies is 404 (T-23): the review queue shows mock data.
   - The real PPC KMZ is not on H1's machine: ingest is proven only on a synthetic KMZ of the same shape (R-003, R-004 FAKE-ONLY).
   - `make demo-data` runs network -> scenario -> evidence -> Postgres; the engine step waits for gridtrust.engine.run_all; reruns skip the lake step until gridtrust.db.reset_demo() exists.
+- Wave 2 (I-3, 2026-11-14 19:05, browser + API on `make demo-data && make demo`, real engine):
+  - Works: engine built at server start (real zone trust from request 1); review queue on /api/discrepancies (49 open);
+    approve D-0043 -> asset 47.9 red -> 61.3 amber, work_order reliability 0.750 -> 0.762, 36 assets re-scored,
+    hash-chained decision; dashboard KPIs, zone bands, source reliability with "synthetic" labels on real /api data.
+  - Blocks the script (asked p4): all zones amber ~55 (needs one red, one green); no open discrepancy for the scripted
+    E-0451 / WO-2291; Mapillary has 0 observations, so step 4 (batch-reject false poles) has nothing to reject.
+  - UI (asked p3): change feed reads mock/changes.json not /api/changes; missing_in_gis detail shows mock route text;
+    stale (110) dominates the by-kind bar (asked p2 whether intended).
+  - /api/eval 404 (asked p4): eval card shows mock numbers.
