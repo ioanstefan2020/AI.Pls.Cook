@@ -108,6 +108,9 @@ describe("FieldApp PWA (T-44, R-037)", () => {
     expect(screen.getByText("GridTrust Field")).toBeInTheDocument();
     expect(screen.getByText("PWA")).toBeInTheDocument();
     expect(screen.getByText(/44.4312N, 26.1026E/)).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText("D-0007")).toBeInTheDocument();
+    });
   });
 
   it("loads and displays fieldwork tasks with Google Maps navigation link", async () => {
@@ -146,7 +149,10 @@ describe("FieldApp PWA (T-44, R-037)", () => {
 
   it("allows capturing and submitting photo report with confirmation", async () => {
     render(<FieldApp />);
-    const photoTabBtn = screen.getByRole("button", { name: /Foto/i });
+    await waitFor(() => {
+      expect(screen.getByText("D-0007")).toBeInTheDocument();
+    });
+    const photoTabBtn = screen.getByRole("button", { name: "📷 Foto" });
     fireEvent.click(photoTabBtn);
 
     expect(screen.getByText("Transmite Raport Foto din Teren")).toBeInTheDocument();
