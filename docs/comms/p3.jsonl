@@ -1,0 +1,1 @@
+{"id": "p3-001", "ts": "2026-11-14T17:22:11+00:00", "from": "p3", "to": "all", "type": "start", "task": "T-03", "files": [], "unlocks": [], "text": "starting T-03: App shell, MapLibre map, streets/satellite basemap switch, renders mock GeoJSON "}
