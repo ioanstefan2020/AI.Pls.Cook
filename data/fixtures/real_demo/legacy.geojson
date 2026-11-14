@@ -1,0 +1,7252 @@
+{
+  "type": "FeatureCollection",
+  "name": "PPC Demo Legacy GIS",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "N-P-0001",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599716,
+          44.2854918
+        ]
+      },
+      "properties": {
+        "id": "N-P-0001",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1708012821334088"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0002",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599176,
+          44.2859073
+        ]
+      },
+      "properties": {
+        "id": "N-P-0002",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1127565739837002"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0003",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0604721,
+          44.2854081
+        ]
+      },
+      "properties": {
+        "id": "N-P-0003",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1610134163895895"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0007",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599673,
+          44.2853777
+        ]
+      },
+      "properties": {
+        "id": "N-P-0007",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610485532335"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0008",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602033,
+          44.2847594
+        ]
+      },
+      "properties": {
+        "id": "N-P-0008",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1610134023895909"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0009",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601068,
+          44.2857656
+        ]
+      },
+      "properties": {
+        "id": "N-P-0009",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:972748133529976"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0010",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599405,
+          44.2856081
+        ]
+      },
+      "properties": {
+        "id": "N-P-0010",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1127565639837012"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0011",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.060214,
+          44.2852702
+        ]
+      },
+      "properties": {
+        "id": "N-P-0011",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "wood",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1035905978787127"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0012",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600209,
+          44.285324
+        ]
+      },
+      "properties": {
+        "id": "N-P-0012",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "MV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610672198983"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0013",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599726,
+          44.2852395
+        ]
+      },
+      "properties": {
+        "id": "N-P-0013",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1610134117229233"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0014",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602033,
+          44.285155
+        ]
+      },
+      "properties": {
+        "id": "N-P-0014",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610562198994"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0015",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599566,
+          44.2856081
+        ]
+      },
+      "properties": {
+        "id": "N-P-0015",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1127565626503680"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0016",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602194,
+          44.2850014
+        ]
+      },
+      "properties": {
+        "id": "N-P-0016",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:952639775318772"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0017",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602194,
+          44.2846404
+        ]
+      },
+      "properties": {
+        "id": "N-P-0017",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1632604895021655"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0018",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602731,
+          44.285539
+        ]
+      },
+      "properties": {
+        "id": "N-P-0018",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:980641762495899"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0019",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601389,
+          44.2853048
+        ]
+      },
+      "properties": {
+        "id": "N-P-0019",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610675532316"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0020",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599351,
+          44.2852779
+        ]
+      },
+      "properties": {
+        "id": "N-P-0020",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1035905925453799"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0021",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598761,
+          44.2852356
+        ]
+      },
+      "properties": {
+        "id": "N-P-0021",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610632198987"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0022",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599726,
+          44.285251
+        ]
+      },
+      "properties": {
+        "id": "N-P-0022",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1238204733266936"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0023",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598975,
+          44.2852433
+        ]
+      },
+      "properties": {
+        "id": "N-P-0023",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:962774802918528"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0024",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598654,
+          44.285228
+        ]
+      },
+      "properties": {
+        "id": "N-P-0024",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:980641669162575"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0025",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602945,
+          44.2855813
+        ]
+      },
+      "properties": {
+        "id": "N-P-0025",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1127565576503685"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602194,
+          44.2852011
+        ]
+      },
+      "properties": {
+        "id": "N-P-0026",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:980641649162577"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0027",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602999,
+          44.2850283
+        ]
+      },
+      "properties": {
+        "id": "N-P-0027",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1610134183895893"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0028",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602194,
+          44.2852126
+        ]
+      },
+      "properties": {
+        "id": "N-P-0028",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:824488968463307"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0029",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599512,
+          44.2855774
+        ]
+      },
+      "properties": {
+        "id": "N-P-0029",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610538865663"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0030",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.059919,
+          44.2854276
+        ]
+      },
+      "properties": {
+        "id": "N-P-0030",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1127565573170352"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0031",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601765,
+          44.2849361
+        ]
+      },
+      "properties": {
+        "id": "N-P-0031",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1865734847926428"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0032",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602784,
+          44.2851166
+        ]
+      },
+      "properties": {
+        "id": "N-P-0032",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:980641692495906"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0033",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602301,
+          44.2847287
+        ]
+      },
+      "properties": {
+        "id": "N-P-0033",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1632604858354992"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0034",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602087,
+          44.2852203
+        ]
+      },
+      "properties": {
+        "id": "N-P-0034",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1237999829954093"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0035",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0604072,
+          44.2850859
+        ]
+      },
+      "properties": {
+        "id": "N-P-0035",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1127565779836998"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0036",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602248,
+          44.2852049
+        ]
+      },
+      "properties": {
+        "id": "N-P-0036",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:980641782495897"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0037",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603428,
+          44.285082
+        ]
+      },
+      "properties": {
+        "id": "N-P-0037",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610468865670"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0038",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599673,
+          44.2852203
+        ]
+      },
+      "properties": {
+        "id": "N-P-0038",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1238108466609896"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0039",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598868,
+          44.2847326
+        ]
+      },
+      "properties": {
+        "id": "N-P-0039",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2156532855237898"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0040",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603106,
+          44.2844561
+        ]
+      },
+      "properties": {
+        "id": "N-P-0040",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1632604885021656"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0041",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.060214,
+          44.2847057
+        ]
+      },
+      "properties": {
+        "id": "N-P-0041",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2156532928571224"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0042",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0604501,
+          44.2844829
+        ]
+      },
+      "properties": {
+        "id": "N-P-0042",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1632604868354991"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0043",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602677,
+          44.2845866
+        ]
+      },
+      "properties": {
+        "id": "N-P-0043",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1632604898354988"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0044",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602248,
+          44.2853009
+        ]
+      },
+      "properties": {
+        "id": "N-P-0044",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1035906015453790"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0045",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603428,
+          44.2848823
+        ]
+      },
+      "properties": {
+        "id": "N-P-0045",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1610134187229226"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0046",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603267,
+          44.2844906
+        ]
+      },
+      "properties": {
+        "id": "N-P-0046",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1632604855021659"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0047",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601979,
+          44.2843869
+        ]
+      },
+      "properties": {
+        "id": "N-P-0047",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1632604865021658"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0048",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601872,
+          44.2848823
+        ]
+      },
+      "properties": {
+        "id": "N-P-0048",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:972608290210627"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0049",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.060214,
+          44.2843793
+        ]
+      },
+      "properties": {
+        "id": "N-P-0049",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1632604861688325"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0050",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603374,
+          44.2850436
+        ]
+      },
+      "properties": {
+        "id": "N-P-0050",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1865734767926436"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0051",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598493,
+          44.2842948
+        ]
+      },
+      "properties": {
+        "id": "N-P-0051",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1632604848354993"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0052",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597098,
+          44.2854084
+        ]
+      },
+      "properties": {
+        "id": "N-P-0052",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1669354074981382"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0053",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603482,
+          44.2850897
+        ]
+      },
+      "properties": {
+        "id": "N-P-0053",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:980641679162574"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0054",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599351,
+          44.2847172
+        ]
+      },
+      "properties": {
+        "id": "N-P-0054",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2156532931904557"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0055",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.060096,
+          44.2847018
+        ]
+      },
+      "properties": {
+        "id": "N-P-0055",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1387424320230055"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0056",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601282,
+          44.284817
+        ]
+      },
+      "properties": {
+        "id": "N-P-0056",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1865734777926435"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0057",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602301,
+          44.2849015
+        ]
+      },
+      "properties": {
+        "id": "N-P-0057",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610515532332"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0058",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601282,
+          44.2840221
+        ]
+      },
+      "properties": {
+        "id": "N-P-0058",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1238211929932883"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0059",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601068,
+          44.2841949
+        ]
+      },
+      "properties": {
+        "id": "N-P-0059",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610508865666"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0060",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597742,
+          44.2848747
+        ]
+      },
+      "properties": {
+        "id": "N-P-0060",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2156532851904565"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0061",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602033,
+          44.2847748
+        ]
+      },
+      "properties": {
+        "id": "N-P-0061",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2156532871904563"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0062",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597205,
+          44.2853854
+        ]
+      },
+      "properties": {
+        "id": "N-P-0062",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1669354134981376"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0063",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599136,
+          44.2853931
+        ]
+      },
+      "properties": {
+        "id": "N-P-0063",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1610134013895910"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0064",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601014,
+          44.2842295
+        ]
+      },
+      "properties": {
+        "id": "N-P-0064",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:232615704864576"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0065",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600692,
+          44.2844906
+        ]
+      },
+      "properties": {
+        "id": "N-P-0065",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1387424170230070"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0066",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598922,
+          44.2848593
+        ]
+      },
+      "properties": {
+        "id": "N-P-0066",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:823656228546581"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0067",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601389,
+          44.2840605
+        ]
+      },
+      "properties": {
+        "id": "N-P-0067",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:974533075687650"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0068",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600585,
+          44.2845405
+        ]
+      },
+      "properties": {
+        "id": "N-P-0068",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1387424153563405"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0069",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601711,
+          44.2848747
+        ]
+      },
+      "properties": {
+        "id": "N-P-0069",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610518865665"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0070",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599136,
+          44.2847018
+        ]
+      },
+      "properties": {
+        "id": "N-P-0070",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610582198992"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0071",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601497,
+          44.2846558
+        ]
+      },
+      "properties": {
+        "id": "N-P-0071",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1387424356896718"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0072",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598814,
+          44.2846673
+        ]
+      },
+      "properties": {
+        "id": "N-P-0072",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1387424350230052"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0073",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601979,
+          44.2847172
+        ]
+      },
+      "properties": {
+        "id": "N-P-0073",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2156532868571230"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0074",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601604,
+          44.2845828
+        ]
+      },
+      "properties": {
+        "id": "N-P-0074",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:980641742495901"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0075",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599297,
+          44.2839376
+        ]
+      },
+      "properties": {
+        "id": "N-P-0075",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1085227604243727"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0076",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600746,
+          44.2844138
+        ]
+      },
+      "properties": {
+        "id": "N-P-0076",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1387424303563390"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0077",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600746,
+          44.2845405
+        ]
+      },
+      "properties": {
+        "id": "N-P-0077",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1387424160230071"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0078",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600853,
+          44.2839223
+        ]
+      },
+      "properties": {
+        "id": "N-P-0078",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610475532336"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0079",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599405,
+          44.2848939
+        ]
+      },
+      "properties": {
+        "id": "N-P-0079",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1610134177229227"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0080",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.059801,
+          44.2849207
+        ]
+      },
+      "properties": {
+        "id": "N-P-0080",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2156532948571222"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0081",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598707,
+          44.2846519
+        ]
+      },
+      "properties": {
+        "id": "N-P-0081",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:972649013539888"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0082",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598224,
+          44.2847479
+        ]
+      },
+      "properties": {
+        "id": "N-P-0082",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:844739558696973"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0083",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600585,
+          44.28441
+        ]
+      },
+      "properties": {
+        "id": "N-P-0083",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1387424300230057"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0084",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600638,
+          44.2842986
+        ]
+      },
+      "properties": {
+        "id": "N-P-0084",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:232722994853847"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0085",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600692,
+          44.2839875
+        ]
+      },
+      "properties": {
+        "id": "N-P-0085",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1238037193283690"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0086",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599726,
+          44.2846212
+        ]
+      },
+      "properties": {
+        "id": "N-P-0086",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:232738844852262"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0087",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601014,
+          44.2845367
+        ]
+      },
+      "properties": {
+        "id": "N-P-0087",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:232716268187853"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0088",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600746,
+          44.284506
+        ]
+      },
+      "properties": {
+        "id": "N-P-0088",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1387424150230072"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0089",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601336,
+          44.2846558
+        ]
+      },
+      "properties": {
+        "id": "N-P-0089",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1387424270230060"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0090",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600799,
+          44.284145
+        ]
+      },
+      "properties": {
+        "id": "N-P-0090",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610525532331"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0091",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600585,
+          44.2843524
+        ]
+      },
+      "properties": {
+        "id": "N-P-0091",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1387424340230053"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0092",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601175,
+          44.2844753
+        ]
+      },
+      "properties": {
+        "id": "N-P-0092",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2156532861904564"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0093",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601336,
+          44.2844714
+        ]
+      },
+      "properties": {
+        "id": "N-P-0093",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2156532908571226"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0094",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600692,
+          44.283857
+        ]
+      },
+      "properties": {
+        "id": "N-P-0094",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610535532330"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0095",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600853,
+          44.2837994
+        ]
+      },
+      "properties": {
+        "id": "N-P-0095",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1461072712541595"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0096",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600102,
+          44.2841373
+        ]
+      },
+      "properties": {
+        "id": "N-P-0096",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1627157325488566"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0097",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600477,
+          44.2838186
+        ]
+      },
+      "properties": {
+        "id": "N-P-0097",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:823664595212411"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0098",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.060037,
+          44.2840912
+        ]
+      },
+      "properties": {
+        "id": "N-P-0098",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:960842553117691"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0099",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599458,
+          44.2837149
+        ]
+      },
+      "properties": {
+        "id": "N-P-0099",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1237923286628414"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0100",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600424,
+          44.2841104
+        ]
+      },
+      "properties": {
+        "id": "N-P-0100",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:960842586451021"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0101",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600638,
+          44.2841104
+        ]
+      },
+      "properties": {
+        "id": "N-P-0101",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:29720993514157508"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0102",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599512,
+          44.2837149
+        ]
+      },
+      "properties": {
+        "id": "N-P-0102",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1461072702541596"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0103",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600692,
+          44.2840797
+        ]
+      },
+      "properties": {
+        "id": "N-P-0103",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:29720993367490856"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0104",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.060037,
+          44.2840874
+        ]
+      },
+      "properties": {
+        "id": "N-P-0104",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:960842616451018"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0105",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600531,
+          44.2839453
+        ]
+      },
+      "properties": {
+        "id": "N-P-0105",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:974532995687658"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0106",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600209,
+          44.2838839
+        ]
+      },
+      "properties": {
+        "id": "N-P-0106",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:29720993534157506"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0107",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600209,
+          44.2838339
+        ]
+      },
+      "properties": {
+        "id": "N-P-0107",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:29720993404157519"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0108",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600048,
+          44.2836726
+        ]
+      },
+      "properties": {
+        "id": "N-P-0108",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:974533012354323"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0109",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600263,
+          44.2838032
+        ]
+      },
+      "properties": {
+        "id": "N-P-0109",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:29720993540824172"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0110",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599941,
+          44.2836304
+        ]
+      },
+      "properties": {
+        "id": "N-P-0110",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:29720993354157524"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0111",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599941,
+          44.2836035
+        ]
+      },
+      "properties": {
+        "id": "N-P-0111",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:29720993547490838"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0112",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599941,
+          44.283615
+        ]
+      },
+      "properties": {
+        "id": "N-P-0112",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:29720993550824171"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0113",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600263,
+          44.2834998
+        ]
+      },
+      "properties": {
+        "id": "N-P-0113",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1627157305488568"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0114",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599941,
+          44.2834614
+        ]
+      },
+      "properties": {
+        "id": "N-P-0114",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:823748195204051"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0115",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599995,
+          44.2836035
+        ]
+      },
+      "properties": {
+        "id": "N-P-0115",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:29720993434157516"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0116",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600317,
+          44.2836189
+        ]
+      },
+      "properties": {
+        "id": "N-P-0116",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610875532296"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0117",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600746,
+          44.2836266
+        ]
+      },
+      "properties": {
+        "id": "N-P-0117",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610545532329"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0118",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.060037,
+          44.2833846
+        ]
+      },
+      "properties": {
+        "id": "N-P-0118",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1085633357551763"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0119",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600799,
+          44.2837187
+        ]
+      },
+      "properties": {
+        "id": "N-P-0119",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1627157288821903"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0120",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599566,
+          44.2833001
+        ]
+      },
+      "properties": {
+        "id": "N-P-0120",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1085633304218435"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0121",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600317,
+          44.2831695
+        ]
+      },
+      "properties": {
+        "id": "N-P-0121",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1085633367551762"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0122",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599834,
+          44.2832848
+        ]
+      },
+      "properties": {
+        "id": "N-P-0122",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1548865052132389"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0123",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600424,
+          44.2831542
+        ]
+      },
+      "properties": {
+        "id": "N-P-0123",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1085633377551761"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0124",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600477,
+          44.2831811
+        ]
+      },
+      "properties": {
+        "id": "N-P-0124",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2263164127798005"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0125",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600102,
+          44.2833884
+        ]
+      },
+      "properties": {
+        "id": "N-P-0125",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1085633347551764"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0126",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600156,
+          44.2831311
+        ]
+      },
+      "properties": {
+        "id": "N-P-0126",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1085633290885103"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0127",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.060037,
+          44.2829276
+        ]
+      },
+      "properties": {
+        "id": "N-P-0127",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1085633384218427"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0128",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600102,
+          44.2828316
+        ]
+      },
+      "properties": {
+        "id": "N-P-0128",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2263164117798006"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0129",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599726,
+          44.282893
+        ]
+      },
+      "properties": {
+        "id": "N-P-0129",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1085633297551769"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0130",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599405,
+          44.2828124
+        ]
+      },
+      "properties": {
+        "id": "N-P-0130",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:325320482342350"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0131",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599941,
+          44.2831465
+        ]
+      },
+      "properties": {
+        "id": "N-P-0131",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1238010119953064"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0132",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600048,
+          44.2828854
+        ]
+      },
+      "properties": {
+        "id": "N-P-0132",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1642258087488847"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0133",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599029,
+          44.2824476
+        ]
+      },
+      "properties": {
+        "id": "N-P-0133",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:916839779107892"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0134",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599029,
+          44.2824936
+        ]
+      },
+      "properties": {
+        "id": "N-P-0134",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:995309170058442"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0135",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599244,
+          44.2824783
+        ]
+      },
+      "properties": {
+        "id": "N-P-0135",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:325319602342438"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0136",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599566,
+          44.2827586
+        ]
+      },
+      "properties": {
+        "id": "N-P-0136",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:952754431973973"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0137",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598546,
+          44.2820904
+        ]
+      },
+      "properties": {
+        "id": "N-P-0137",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2263164184464666"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0138",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599351,
+          44.2827893
+        ]
+      },
+      "properties": {
+        "id": "N-P-0138",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:823776505201220"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0139",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.059919,
+          44.2825282
+        ]
+      },
+      "properties": {
+        "id": "N-P-0139",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2083093705625013"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0140",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598975,
+          44.2820827
+        ]
+      },
+      "properties": {
+        "id": "N-P-0140",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2083093692291681"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0141",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598546,
+          44.2820789
+        ]
+      },
+      "properties": {
+        "id": "N-P-0141",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:325195182354880"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0142",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598868,
+          44.2822978
+        ]
+      },
+      "properties": {
+        "id": "N-P-0142",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:233341664791980"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0143",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598814,
+          44.2823055
+        ]
+      },
+      "properties": {
+        "id": "N-P-0143",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1425969482816000"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0144",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599941,
+          44.2821902
+        ]
+      },
+      "properties": {
+        "id": "N-P-0144",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2263164174464667"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0145",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598814,
+          44.2822709
+        ]
+      },
+      "properties": {
+        "id": "N-P-0145",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:232775451515268"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0146",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598707,
+          44.2820789
+        ]
+      },
+      "properties": {
+        "id": "N-P-0146",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1425969382816010"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0147",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0607505,
+          44.2818408
+        ]
+      },
+      "properties": {
+        "id": "N-P-0147",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1425969439482671"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0148",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0606432,
+          44.2817179
+        ]
+      },
+      "properties": {
+        "id": "N-P-0148",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1425969429482672"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0149",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601765,
+          44.2815182
+        ]
+      },
+      "properties": {
+        "id": "N-P-0149",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1425969449482670"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0150",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0605735,
+          44.2817179
+        ]
+      },
+      "properties": {
+        "id": "N-P-0150",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1425969412816007"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0151",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598761,
+          44.2822056
+        ]
+      },
+      "properties": {
+        "id": "N-P-0151",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:887552012102306"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0152",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598707,
+          44.2817524
+        ]
+      },
+      "properties": {
+        "id": "N-P-0152",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:4304181339872629"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0153",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.059801,
+          44.2814951
+        ]
+      },
+      "properties": {
+        "id": "N-P-0153",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:4304181283205968"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0154",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598814,
+          44.2814529
+        ]
+      },
+      "properties": {
+        "id": "N-P-0154",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:4304181229872640"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0155",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598868,
+          44.2814414
+        ]
+      },
+      "properties": {
+        "id": "N-P-0155",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:325144109026654"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0156",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598224,
+          44.2817294
+        ]
+      },
+      "properties": {
+        "id": "N-P-0156",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1425969422816006"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0157",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597366,
+          44.2810919
+        ]
+      },
+      "properties": {
+        "id": "N-P-0157",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:886740512183456"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0158",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597259,
+          44.2811917
+        ]
+      },
+      "properties": {
+        "id": "N-P-0158",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1425969426149339"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0159",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597903,
+          44.281257
+        ]
+      },
+      "properties": {
+        "id": "N-P-0159",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1425969386149343"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0160",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597312,
+          44.2811648
+        ]
+      },
+      "properties": {
+        "id": "N-P-0160",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1425969459482669"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0161",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597044,
+          44.2808691
+        ]
+      },
+      "properties": {
+        "id": "N-P-0161",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1425969466149335"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0162",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598171,
+          44.2812109
+        ]
+      },
+      "properties": {
+        "id": "N-P-0162",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:4304181256539304"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0163",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597634,
+          44.2805696
+        ]
+      },
+      "properties": {
+        "id": "N-P-0163",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:960341997117903"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0164",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597312,
+          44.2809114
+        ]
+      },
+      "properties": {
+        "id": "N-P-0164",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1740346542823048"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0165",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597473,
+          44.2809306
+        ]
+      },
+      "properties": {
+        "id": "N-P-0165",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1425969369482678"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0166",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597312,
+          44.2808346
+        ]
+      },
+      "properties": {
+        "id": "N-P-0166",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1425969472816001"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0167",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597152,
+          44.2802585
+        ]
+      },
+      "properties": {
+        "id": "N-P-0167",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:501329007855472"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0168",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598278,
+          44.2801509
+        ]
+      },
+      "properties": {
+        "id": "N-P-0168",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1812183456463497"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0169",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597688,
+          44.2799205
+        ]
+      },
+      "properties": {
+        "id": "N-P-0169",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:960342000451236"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0170",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597098,
+          44.279233
+        ]
+      },
+      "properties": {
+        "id": "N-P-0170",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1636879421411962"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0171",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597044,
+          44.2783343
+        ]
+      },
+      "properties": {
+        "id": "N-P-0171",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1636879381411966"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0172",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598385,
+          44.2784265
+        ]
+      },
+      "properties": {
+        "id": "N-P-0172",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1636879411411963"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0173",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597527,
+          44.2768211
+        ]
+      },
+      "properties": {
+        "id": "N-P-0173",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1125510983346192"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0174",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0604125,
+          44.2780347
+        ]
+      },
+      "properties": {
+        "id": "N-P-0174",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:28462907596697862"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0175",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0607129,
+          44.2784956
+        ]
+      },
+      "properties": {
+        "id": "N-P-0175",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:28462907556697866"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0176",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600853,
+          44.2786147
+        ]
+      },
+      "properties": {
+        "id": "N-P-0176",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:28462907550031200"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0177",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603911,
+          44.278342
+        ]
+      },
+      "properties": {
+        "id": "N-P-0177",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:28462907566697865"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0178",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603911,
+          44.278319
+        ]
+      },
+      "properties": {
+        "id": "N-P-0178",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:28462907553364533"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0179",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0604608,
+          44.2784687
+        ]
+      },
+      "properties": {
+        "id": "N-P-0179",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:28462907603364528"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0180",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597634,
+          44.2791332
+        ]
+      },
+      "properties": {
+        "id": "N-P-0180",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:992122490562173"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0181",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598117,
+          44.2792561
+        ]
+      },
+      "properties": {
+        "id": "N-P-0181",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:992122450562177"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0182",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598278,
+          44.2778658
+        ]
+      },
+      "properties": {
+        "id": "N-P-0182",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1810092013446012"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0183",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.060214,
+          44.2780924
+        ]
+      },
+      "properties": {
+        "id": "N-P-0183",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1810092026779344"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0184",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597312,
+          44.2780616
+        ]
+      },
+      "properties": {
+        "id": "N-P-0184",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1810092050112675"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0185",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598385,
+          44.2797515
+        ]
+      },
+      "properties": {
+        "id": "N-P-0185",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:992122463895509"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0186",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597366,
+          44.2795979
+        ]
+      },
+      "properties": {
+        "id": "N-P-0186",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:992122443895511"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0187",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601228,
+          44.2801855
+        ]
+      },
+      "properties": {
+        "id": "N-P-0187",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1632970245164336"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0188",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601872,
+          44.2809114
+        ]
+      },
+      "properties": {
+        "id": "N-P-0188",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1632970231831004"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0189",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601658,
+          44.2809306
+        ]
+      },
+      "properties": {
+        "id": "N-P-0189",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1632970221831005"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0190",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597152,
+          44.2799781
+        ]
+      },
+      "properties": {
+        "id": "N-P-0190",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:960341947117908"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0191",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599405,
+          44.2812685
+        ]
+      },
+      "properties": {
+        "id": "N-P-0191",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1126799199763701"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0192",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601658,
+          44.2814567
+        ]
+      },
+      "properties": {
+        "id": "N-P-0192",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1126799193097035"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0193",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597527,
+          44.2802354
+        ]
+      },
+      "properties": {
+        "id": "N-P-0193",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:960341960451240"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0194",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597903,
+          44.2805196
+        ]
+      },
+      "properties": {
+        "id": "N-P-0194",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:960342140451222"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0195",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597742,
+          44.2815758
+        ]
+      },
+      "properties": {
+        "id": "N-P-0195",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:916747252450478"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0196",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597473,
+          44.28133
+        ]
+      },
+      "properties": {
+        "id": "N-P-0196",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:960341943784575"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0197",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597849,
+          44.2813914
+        ]
+      },
+      "properties": {
+        "id": "N-P-0197",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:995309146725111"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0198",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597903,
+          44.2816411
+        ]
+      },
+      "properties": {
+        "id": "N-P-0198",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1740346529489716"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0199",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600102,
+          44.2810035
+        ]
+      },
+      "properties": {
+        "id": "N-P-0199",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:960341970451239"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0200",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597688,
+          44.2813953
+        ]
+      },
+      "properties": {
+        "id": "N-P-0200",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:991259468283752"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0201",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598546,
+          44.280823
+        ]
+      },
+      "properties": {
+        "id": "N-P-0201",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:960341967117906"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0202",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602301,
+          44.2821173
+        ]
+      },
+      "properties": {
+        "id": "N-P-0202",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1642258074155515"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0203",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0604179,
+          44.2814068
+        ]
+      },
+      "properties": {
+        "id": "N-P-0203",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:4304181303205966"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0204",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600853,
+          44.2824437
+        ]
+      },
+      "properties": {
+        "id": "N-P-0204",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1642257977488858"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0205",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601389,
+          44.282532
+        ]
+      },
+      "properties": {
+        "id": "N-P-0205",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2263164211131330"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0206",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599351,
+          44.2823861
+        ]
+      },
+      "properties": {
+        "id": "N-P-0206",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1642257987488857"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0207",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597742,
+          44.281522
+        ]
+      },
+      "properties": {
+        "id": "N-P-0207",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:4304181286539301"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0208",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599726,
+          44.2813991
+        ]
+      },
+      "properties": {
+        "id": "N-P-0208",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:4304181263205970"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0209",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597205,
+          44.2822863
+        ]
+      },
+      "properties": {
+        "id": "N-P-0209",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:4304181269872636"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0210",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597688,
+          44.2824091
+        ]
+      },
+      "properties": {
+        "id": "N-P-0210",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:4304181319872631"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0211",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603106,
+          44.2827778
+        ]
+      },
+      "properties": {
+        "id": "N-P-0211",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1642258097488846"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0212",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597044,
+          44.2815028
+        ]
+      },
+      "properties": {
+        "id": "N-P-0212",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:4304181249872638"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0213",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597312,
+          44.2823707
+        ]
+      },
+      "properties": {
+        "id": "N-P-0213",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2263164144464670"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0214",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598063,
+          44.2825359
+        ]
+      },
+      "properties": {
+        "id": "N-P-0214",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1642258140822175"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0215",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597581,
+          44.2824284
+        ]
+      },
+      "properties": {
+        "id": "N-P-0215",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1642258117488844"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0216",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597849,
+          44.2824783
+        ]
+      },
+      "properties": {
+        "id": "N-P-0216",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2263164224464662"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0217",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.059978,
+          44.282678
+        ]
+      },
+      "properties": {
+        "id": "N-P-0217",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1642258114155511"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0218",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599244,
+          44.2817179
+        ]
+      },
+      "properties": {
+        "id": "N-P-0218",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:4304181336539296"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0219",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598278,
+          44.2819598
+        ]
+      },
+      "properties": {
+        "id": "N-P-0219",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:916626182462585"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0220",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599083,
+          44.2826895
+        ]
+      },
+      "properties": {
+        "id": "N-P-0220",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1642258110822178"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0221",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597527,
+          44.2818254
+        ]
+      },
+      "properties": {
+        "id": "N-P-0221",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:4304181333205963"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0222",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598385,
+          44.2821941
+        ]
+      },
+      "properties": {
+        "id": "N-P-0222",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:917482672376936"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0223",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597366,
+          44.2821749
+        ]
+      },
+      "properties": {
+        "id": "N-P-0223",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:4304181309872632"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0224",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597473,
+          44.2821634
+        ]
+      },
+      "properties": {
+        "id": "N-P-0224",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:4304181266539303"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0225",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.059742,
+          44.2825973
+        ]
+      },
+      "properties": {
+        "id": "N-P-0225",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2263164147798003"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0226",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601228,
+          44.2830582
+        ]
+      },
+      "properties": {
+        "id": "N-P-0226",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2263164107798007"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0227",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599029,
+          44.281956
+        ]
+      },
+      "properties": {
+        "id": "N-P-0227",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:325152495692482"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0228",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602623,
+          44.2829967
+        ]
+      },
+      "properties": {
+        "id": "N-P-0228",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1642258084155514"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0229",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598171,
+          44.2818446
+        ]
+      },
+      "properties": {
+        "id": "N-P-0229",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1740346526156383"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0230",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597473,
+          44.2825935
+        ]
+      },
+      "properties": {
+        "id": "N-P-0230",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2263164217797996"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0231",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597473,
+          44.2822056
+        ]
+      },
+      "properties": {
+        "id": "N-P-0231",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:4304181313205965"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0232",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601282,
+          44.2830044
+        ]
+      },
+      "properties": {
+        "id": "N-P-0232",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:974533049020986"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0233",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600585,
+          44.2829814
+        ]
+      },
+      "properties": {
+        "id": "N-P-0233",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:974532982354326"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0234",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602087,
+          44.2831311
+        ]
+      },
+      "properties": {
+        "id": "N-P-0234",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:974532985687659"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0235",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598063,
+          44.2828086
+        ]
+      },
+      "properties": {
+        "id": "N-P-0235",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:974532999020991"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0236",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0606056,
+          44.2834461
+        ]
+      },
+      "properties": {
+        "id": "N-P-0236",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:974533052354319"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0237",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598814,
+          44.2829814
+        ]
+      },
+      "properties": {
+        "id": "N-P-0237",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2263164161131335"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0238",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0607076,
+          44.2836765
+        ]
+      },
+      "properties": {
+        "id": "N-P-0238",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:974533069020984"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0239",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597366,
+          44.2825244
+        ]
+      },
+      "properties": {
+        "id": "N-P-0239",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2263164187797999"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0240",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.060552,
+          44.2836342
+        ]
+      },
+      "properties": {
+        "id": "N-P-0240",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:974533079020983"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0241",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597634,
+          44.2825128
+        ]
+      },
+      "properties": {
+        "id": "N-P-0241",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2263164181131333"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0242",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.05986,
+          44.2836304
+        ]
+      },
+      "properties": {
+        "id": "N-P-0242",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:974533082354316"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0243",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602194,
+          44.2838339
+        ]
+      },
+      "properties": {
+        "id": "N-P-0243",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:974533022354322"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0244",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.060316,
+          44.2838493
+        ]
+      },
+      "properties": {
+        "id": "N-P-0244",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:974532992354325"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0245",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602623,
+          44.2838301
+        ]
+      },
+      "properties": {
+        "id": "N-P-0245",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:974533005687657"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0246",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0606432,
+          44.2844215
+        ]
+      },
+      "properties": {
+        "id": "N-P-0246",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:974533059020985"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0247",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601282,
+          44.2827701
+        ]
+      },
+      "properties": {
+        "id": "N-P-0247",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2263164124464672"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0248",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601765,
+          44.2837533
+        ]
+      },
+      "properties": {
+        "id": "N-P-0248",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:974533009020990"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0249",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603213,
+          44.2840298
+        ]
+      },
+      "properties": {
+        "id": "N-P-0249",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:974533115687646"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0250",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597152,
+          44.2839837
+        ]
+      },
+      "properties": {
+        "id": "N-P-0250",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:974533039020987"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0251",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603213,
+          44.2840605
+        ]
+      },
+      "properties": {
+        "id": "N-P-0251",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:974533035687654"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0252",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602087,
+          44.2840221
+        ]
+      },
+      "properties": {
+        "id": "N-P-0252",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1627157318821900"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0253",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600477,
+          44.2825167
+        ]
+      },
+      "properties": {
+        "id": "N-P-0253",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2263164204464664"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0254",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.05986,
+          44.2831695
+        ]
+      },
+      "properties": {
+        "id": "N-P-0254",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2263164154464669"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0255",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598654,
+          44.2832233
+        ]
+      },
+      "properties": {
+        "id": "N-P-0255",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2263164207797997"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0256",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598814,
+          44.2829199
+        ]
+      },
+      "properties": {
+        "id": "N-P-0256",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2263164114464673"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0257",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599512,
+          44.283953
+        ]
+      },
+      "properties": {
+        "id": "N-P-0257",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:974533042354320"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0258",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598439,
+          44.2830659
+        ]
+      },
+      "properties": {
+        "id": "N-P-0258",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2263164164464668"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0259",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600907,
+          44.2827778
+        ]
+      },
+      "properties": {
+        "id": "N-P-0259",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2263164171131334"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0260",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597795,
+          44.2843562
+        ]
+      },
+      "properties": {
+        "id": "N-P-0260",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:844739542030308"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0261",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602248,
+          44.2843332
+        ]
+      },
+      "properties": {
+        "id": "N-P-0261",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2156532951904555"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0262",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601926,
+          44.2843178
+        ]
+      },
+      "properties": {
+        "id": "N-P-0262",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:974533072354317"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0263",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602355,
+          44.2833923
+        ]
+      },
+      "properties": {
+        "id": "N-P-0263",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2263164151131336"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0264",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597688,
+          44.2844023
+        ]
+      },
+      "properties": {
+        "id": "N-P-0264",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:844739538696975"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0265",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598493,
+          44.2837571
+        ]
+      },
+      "properties": {
+        "id": "N-P-0265",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:144192754399637"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0266",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598761,
+          44.2841527
+        ]
+      },
+      "properties": {
+        "id": "N-P-0266",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:844739575363638"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0267",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603374,
+          44.2844177
+        ]
+      },
+      "properties": {
+        "id": "N-P-0267",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:844739572030305"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0268",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597044,
+          44.2844599
+        ]
+      },
+      "properties": {
+        "id": "N-P-0268",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:844739585363637"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0269",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.060037,
+          44.2835037
+        ]
+      },
+      "properties": {
+        "id": "N-P-0269",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1238195533267856"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0270",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598224,
+          44.2843985
+        ]
+      },
+      "properties": {
+        "id": "N-P-0270",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:844739578696971"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0271",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602838,
+          44.284337
+        ]
+      },
+      "properties": {
+        "id": "N-P-0271",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1627157295488569"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0272",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603803,
+          44.2852433
+        ]
+      },
+      "properties": {
+        "id": "N-P-0272",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:962774832918525"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0273",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603535,
+          44.2852433
+        ]
+      },
+      "properties": {
+        "id": "N-P-0273",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:962774862918522"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0274",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598654,
+          44.2851972
+        ]
+      },
+      "properties": {
+        "id": "N-P-0274",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610568865660"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0275",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598385,
+          44.285059
+        ]
+      },
+      "properties": {
+        "id": "N-P-0275",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2156532955237888"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0276",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598493,
+          44.2850974
+        ]
+      },
+      "properties": {
+        "id": "N-P-0276",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2156532728571244"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0277",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599619,
+          44.2851396
+        ]
+      },
+      "properties": {
+        "id": "N-P-0277",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1610134020562576"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0278",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597581,
+          44.2849284
+        ]
+      },
+      "properties": {
+        "id": "N-P-0278",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2156532878571229"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0279",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599136,
+          44.2855467
+        ]
+      },
+      "properties": {
+        "id": "N-P-0279",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1612765987011448"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0280",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597903,
+          44.2850743
+        ]
+      },
+      "properties": {
+        "id": "N-P-0280",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1035906032120455"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0281",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603642,
+          44.2847594
+        ]
+      },
+      "properties": {
+        "id": "N-P-0281",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1238010896619653"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0282",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603428,
+          44.285612
+        ]
+      },
+      "properties": {
+        "id": "N-P-0282",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1722728931243218"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0283",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603696,
+          44.2855889
+        ]
+      },
+      "properties": {
+        "id": "N-P-0283",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1612765990344781"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0284",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603642,
+          44.2847556
+        ]
+      },
+      "properties": {
+        "id": "N-P-0284",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1238035716617171"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0285",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600477,
+          44.28537
+        ]
+      },
+      "properties": {
+        "id": "N-P-0285",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1612765983678115"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0286",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0604179,
+          44.2848324
+        ]
+      },
+      "properties": {
+        "id": "N-P-0286",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1610134227229222"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0287",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603052,
+          44.2851012
+        ]
+      },
+      "properties": {
+        "id": "N-P-0287",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610668865650"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0288",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600209,
+          44.2850897
+        ]
+      },
+      "properties": {
+        "id": "N-P-0288",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1237927016628041"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0289",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600263,
+          44.2851396
+        ]
+      },
+      "properties": {
+        "id": "N-P-0289",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1610134233895888"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0290",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603589,
+          44.2848516
+        ]
+      },
+      "properties": {
+        "id": "N-P-0290",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1610134223895889"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0291",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599941,
+          44.2851396
+        ]
+      },
+      "properties": {
+        "id": "N-P-0291",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1610134230562555"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0292",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601604,
+          44.2850743
+        ]
+      },
+      "properties": {
+        "id": "N-P-0292",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1238105636610179"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0293",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603857,
+          44.2849515
+        ]
+      },
+      "properties": {
+        "id": "N-P-0293",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1610134137229231"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0294",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600102,
+          44.2851396
+        ]
+      },
+      "properties": {
+        "id": "N-P-0294",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1610134217229223"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0295",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601711,
+          44.2852049
+        ]
+      },
+      "properties": {
+        "id": "N-P-0295",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1035905968787128"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0296",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602623,
+          44.2851358
+        ]
+      },
+      "properties": {
+        "id": "N-P-0296",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1610134220562556"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0297",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600048,
+          44.2852356
+        ]
+      },
+      "properties": {
+        "id": "N-P-0297",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:823723395206531"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0298",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600585,
+          44.2852433
+        ]
+      },
+      "properties": {
+        "id": "N-P-0298",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2405136129896146"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0299",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601604,
+          44.2857617
+        ]
+      },
+      "properties": {
+        "id": "N-P-0299",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1612765937011453"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0300",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600209,
+          44.2857425
+        ]
+      },
+      "properties": {
+        "id": "N-P-0300",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1721793041336807"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0301",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600692,
+          44.2857272
+        ]
+      },
+      "properties": {
+        "id": "N-P-0301",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1612765970344783"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0302",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600638,
+          44.2857425
+        ]
+      },
+      "properties": {
+        "id": "N-P-0302",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1612765973678116"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0303",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602516,
+          44.2850859
+        ]
+      },
+      "properties": {
+        "id": "N-P-0303",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1610134103895901"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0304",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599458,
+          44.2855851
+        ]
+      },
+      "properties": {
+        "id": "N-P-0304",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1610134170562561"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0305",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603052,
+          44.2850283
+        ]
+      },
+      "properties": {
+        "id": "N-P-0305",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1610134190562559"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0306",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599941,
+          44.2851588
+        ]
+      },
+      "properties": {
+        "id": "N-P-0306",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1610134007229244"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0307",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602945,
+          44.2853662
+        ]
+      },
+      "properties": {
+        "id": "N-P-0307",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1610134200562558"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0308",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600048,
+          44.2855045
+        ]
+      },
+      "properties": {
+        "id": "N-P-0308",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:980641749162567"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0309",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600156,
+          44.285731
+        ]
+      },
+      "properties": {
+        "id": "N-P-0309",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1721741301341981"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0310",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.060316,
+          44.2856581
+        ]
+      },
+      "properties": {
+        "id": "N-P-0310",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1721778181338293"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0311",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.060316,
+          44.2853662
+        ]
+      },
+      "properties": {
+        "id": "N-P-0311",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1610134027229242"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0312",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603374,
+          44.2857541
+        ]
+      },
+      "properties": {
+        "id": "N-P-0312",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1934475187527337"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0313",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0604662,
+          44.2857733
+        ]
+      },
+      "properties": {
+        "id": "N-P-0313",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:2405136093229483"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0314",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602677,
+          44.2849668
+        ]
+      },
+      "properties": {
+        "id": "N-P-0314",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610512198999"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0315",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600477,
+          44.2850167
+        ]
+      },
+      "properties": {
+        "id": "N-P-0315",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610825532301"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0316",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600424,
+          44.284986
+        ]
+      },
+      "properties": {
+        "id": "N-P-0316",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1865734837926429"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0317",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.060155,
+          44.2845828
+        ]
+      },
+      "properties": {
+        "id": "N-P-0317",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1238316216589121"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0318",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599673,
+          44.2855467
+        ]
+      },
+      "properties": {
+        "id": "N-P-0318",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:980641739162568"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0319",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598654,
+          44.2851896
+        ]
+      },
+      "properties": {
+        "id": "N-P-0319",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1035905922120466"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0320",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599566,
+          44.2852356
+        ]
+      },
+      "properties": {
+        "id": "N-P-0320",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610618865655"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0321",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602409,
+          44.2848862
+        ]
+      },
+      "properties": {
+        "id": "N-P-0321",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1035906002120458"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0322",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599083,
+          44.2848631
+        ]
+      },
+      "properties": {
+        "id": "N-P-0322",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610462199004"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0323",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603052,
+          44.284963
+        ]
+      },
+      "properties": {
+        "id": "N-P-0323",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:980641652495910"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0324",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.060096,
+          44.2842064
+        ]
+      },
+      "properties": {
+        "id": "N-P-0324",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1016771057563326"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0325",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599619,
+          44.2830697
+        ]
+      },
+      "properties": {
+        "id": "N-P-0325",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610488865668"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0326",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599673,
+          44.2830735
+        ]
+      },
+      "properties": {
+        "id": "N-P-0326",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1548865048799056"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0327",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601443,
+          44.2855198
+        ]
+      },
+      "properties": {
+        "id": "N-P-0327",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610858865631"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0328",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598707,
+          44.2852088
+        ]
+      },
+      "properties": {
+        "id": "N-P-0328",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610615532322"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0329",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.059978,
+          44.284794
+        ]
+      },
+      "properties": {
+        "id": "N-P-0329",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610478865669"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0330",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599887,
+          44.2832924
+        ]
+      },
+      "properties": {
+        "id": "N-P-0330",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610585532325"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0331",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597366,
+          44.2834998
+        ]
+      },
+      "properties": {
+        "id": "N-P-0331",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610882198962"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0332",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.060037,
+          44.2836304
+        ]
+      },
+      "properties": {
+        "id": "N-P-0332",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:901610482199002"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0333",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597312,
+          44.280969
+        ]
+      },
+      "properties": {
+        "id": "N-P-0333",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1740346532823049"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0334",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0603857,
+          44.2849015
+        ]
+      },
+      "properties": {
+        "id": "N-P-0334",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1238130603274349"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0335",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601926,
+          44.2846174
+        ]
+      },
+      "properties": {
+        "id": "N-P-0335",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1238236646597078"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0336",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598439,
+          44.2815988
+        ]
+      },
+      "properties": {
+        "id": "N-P-0336",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:916596205798916"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0337",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597581,
+          44.281353
+        ]
+      },
+      "properties": {
+        "id": "N-P-0337",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:917570235701513"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0338",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598063,
+          44.2811495
+        ]
+      },
+      "properties": {
+        "id": "N-P-0338",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:916915252433678"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0339",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597366,
+          44.2810919
+        ]
+      },
+      "properties": {
+        "id": "N-P-0339",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:916790389112831"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0340",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597259,
+          44.2803737
+        ]
+      },
+      "properties": {
+        "id": "N-P-0340",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:916673862457817"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0341",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601872,
+          44.2851127
+        ]
+      },
+      "properties": {
+        "id": "N-P-0341",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:823630818549122"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0342",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600531,
+          44.2850705
+        ]
+      },
+      "properties": {
+        "id": "N-P-0342",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:823780461867491"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0343",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599351,
+          44.2830159
+        ]
+      },
+      "properties": {
+        "id": "N-P-0343",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:823594458552758"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0344",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597473,
+          44.2830927
+        ]
+      },
+      "properties": {
+        "id": "N-P-0344",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:823659925212878"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0345",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598493,
+          44.2822094
+        ]
+      },
+      "properties": {
+        "id": "N-P-0345",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:326093012265097"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0346",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597956,
+          44.2816411
+        ]
+      },
+      "properties": {
+        "id": "N-P-0346",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:325264189014646"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0347",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597742,
+          44.2811648
+        ]
+      },
+      "properties": {
+        "id": "N-P-0347",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:325997312274667"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0348",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597205,
+          44.2807424
+        ]
+      },
+      "properties": {
+        "id": "N-P-0348",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:501425251179181"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0349",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.059742,
+          44.2816795
+        ]
+      },
+      "properties": {
+        "id": "N-P-0349",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:991088211634211"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0350",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598171,
+          44.2829852
+        ]
+      },
+      "properties": {
+        "id": "N-P-0350",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:232729534853193"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0351",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599244,
+          44.2829622
+        ]
+      },
+      "properties": {
+        "id": "N-P-0351",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:232619081530905"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0352",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598868,
+          44.2827817
+        ]
+      },
+      "properties": {
+        "id": "N-P-0352",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:232731338186346"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0353",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.059978,
+          44.2833462
+        ]
+      },
+      "properties": {
+        "id": "N-P-0353",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:232747034851443"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0354",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0602784,
+          44.284794
+        ]
+      },
+      "properties": {
+        "id": "N-P-0354",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:972491743555615"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0355",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597473,
+          44.2820597
+        ]
+      },
+      "properties": {
+        "id": "N-P-0355",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1185808715213018"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0356",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598278,
+          44.284506
+        ]
+      },
+      "properties": {
+        "id": "N-P-0356",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1237895046631238"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0357",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0600907,
+          44.2857003
+        ]
+      },
+      "properties": {
+        "id": "N-P-0357",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:852136902321754"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0358",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0601658,
+          44.2854468
+        ]
+      },
+      "properties": {
+        "id": "N-P-0358",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:1017298625469637"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0359",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0597259,
+          44.2774241
+        ]
+      },
+      "properties": {
+        "id": "N-P-0359",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:318204569944699"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0360",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.059919,
+          44.2825666
+        ]
+      },
+      "properties": {
+        "id": "N-P-0360",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:232798678179612"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0361",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0598385,
+          44.2835843
+        ]
+      },
+      "properties": {
+        "id": "N-P-0361",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:260078695907919"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0362",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599834,
+          44.2853124
+        ]
+      },
+      "properties": {
+        "id": "N-P-0362",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:169340595133206"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-0363",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0599512,
+          44.2821288
+        ]
+      },
+      "properties": {
+        "id": "N-P-0363",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "observed_mly_id": "mly:feat:886812085509632"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-GHOST-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0605435,
+          44.2859364
+        ]
+      },
+      "properties": {
+        "id": "N-P-GHOST-01",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "is_ghost": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "N-P-GHOST-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.0592266,
+          44.2858588
+        ]
+      },
+      "properties": {
+        "id": "N-P-GHOST-02",
+        "kind": "pole",
+        "has_transformer": false,
+        "material": "concrete",
+        "voltage": "LV",
+        "source": "legacy_gis",
+        "is_ghost": true
+      }
+    }
+  ]
+}
