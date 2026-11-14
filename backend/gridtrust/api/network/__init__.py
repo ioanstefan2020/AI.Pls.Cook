@@ -101,7 +101,7 @@ def asset(asset_id: str) -> dict[str, Any]:
             "asset": client.model_dump(),
             "asset_type": "client",
             "techspec": None,
-            "trust": t.model_dump() if t else None,
+            "trust": t.model_dump() if t else _no_trust(asset_id),
             "observations": ev["observations"],
             "decisions": ev["decisions"],
             "discrepancies": ev["discrepancies"],
@@ -115,11 +115,23 @@ def asset(asset_id: str) -> dict[str, Any]:
         "asset": a.model_dump(),
         "asset_type": "edge" if is_edge else "node",
         "techspec": spec.model_dump() if spec else None,
-        "trust": t.model_dump() if t else None,
+        "trust": t.model_dump() if t else _no_trust(asset_id),
         "observations": ev["observations"],
         "decisions": ev["decisions"],
         "discrepancies": ev["discrepancies"],
         **_imagery(asset_id, a.geom),
+    }
+
+
+def _no_trust(asset_id: str, coverage: int = 0) -> dict[str, Any]:
+    """Grey placeholder (contract: trust is never null): no GIS evidence scored for this item yet."""
+    return {
+        "asset_id": asset_id,
+        "score": 50.0,
+        "band": "grey",
+        "coverage": coverage,
+        "last_verified": None,
+        "explanation": [],
     }
 
 
@@ -135,7 +147,7 @@ def _detected_asset(asset_id: str) -> dict[str, Any]:
         "asset": da,
         "asset_type": "detected",
         "techspec": None,
-        "trust": None,
+        "trust": _no_trust(asset_id, int(da.get("n_images") or 0)),
         "observations": ev["observations"],
         "decisions": ev["decisions"],
         "discrepancies": ev["discrepancies"],

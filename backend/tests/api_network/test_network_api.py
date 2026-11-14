@@ -130,6 +130,7 @@ def test_detected_asset_panel_and_route(client, tmp_path, monkeypatch):
     r = client.get("/api/assets/DA-T1")
     assert r.status_code == 200 and r.json()["asset_type"] == "detected"
     assert r.json()["asset"]["kind"] == "pole"
+    assert r.json()["trust"]["band"] == "grey"
     rt = client.get("/api/route/DA-T1")
     assert rt.status_code == 200 and rt.json()["router"] == "straight_line"
     assert client.get("/api/assets/DA-NOPE").status_code == 404
