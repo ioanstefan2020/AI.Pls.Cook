@@ -1,0 +1,46 @@
+# Scenario factory configuration (T-40, R-029)
+# Seeds, mutation counts, noise knobs, and hidden true reliabilities for evaluation
+
+default_seed: 42
+
+seeds:
+  - 42
+  - 101
+  - 2024
+
+mutations:
+  # Expected discrepancy mapping:
+  # move -> moved
+  # insert_pole -> missing_in_gis
+  # new_prosumer_branch -> missing_in_gis
+  # removed_asset -> ghost_in_gis
+  # client_moved_pt -> connectivity_mismatch
+  # lea_to_les -> attribute_mismatch
+  # attribute_change -> attribute_mismatch
+  counts_per_seed:
+    move: 2
+    insert_pole: 1
+    lea_to_les: 1
+    new_prosumer_branch: 1
+    removed_asset: 1
+    client_moved_pt: 1
+    attribute_change: 1
+
+noise_knobs:
+  move:
+    min_offset_m: 5.0
+    max_offset_m: 30.0
+  p_detect: 0.85
+  p_false_positive: 0.05
+  position_sigma_m: 2.0
+  delay_days: 14
+
+# Hidden true reliabilities: generator uses these, while engine only sees priors from sources.yaml
+hidden_true_reliabilities:
+  work_order: 0.78
+  atr: 0.68
+  pif: 0.88
+  smart_meter: 0.82
+  field_photo: 0.92
+  mapillary: 0.45
+  osm: 0.40
