@@ -162,13 +162,16 @@ def find_detected_asset(
             return da
     if lon is None or lat is None:
         return None
-    best, best_d = None, radius_m
+    # Nearest within radius, preferring assets with a photo we can serve (bare map features show nothing).
+    best, best_key = None, None
+    have = images()
     for da in das:
         c = (da.get("geom") or {}).get("coordinates")
         if c:
             d = _dist_m(lon, lat, c[0], c[1])
-            if d <= best_d:
-                best, best_d = da, d
+            key = (not any(i in have for i in da.get("images") or []), d)
+            if d <= radius_m and (best_key is None or key < best_key):
+                best, best_key = da, key
     return best
 
 
