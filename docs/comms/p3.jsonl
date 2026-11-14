@@ -1,1 +1,2 @@
 {"id": "p3-001", "ts": "2026-11-14T17:22:11+00:00", "from": "p3", "to": "all", "type": "start", "task": "T-03", "files": [], "unlocks": [], "text": "starting T-03: App shell, MapLibre map, streets/satellite basemap switch, renders mock GeoJSON "}
+{"id": "p3-002", "ts": "2026-11-14T17:25:07+00:00", "from": "p3", "to": "p1", "type": "info", "task": "", "files": [], "unlocks": [], "text": "p3 starting T-03: generating public/mock contracts and map/app components. Ready for frontend skeleton from T-00."}
