@@ -71,6 +71,9 @@ e2e: frontend/node_modules
 eval: backend/.venv db
 	$(UV) python -m gridtrust.evaluation
 
+eval-real: backend/.venv
+	$(UV) python -m gridtrust.evaluation --real
+
 coverage: backend/.venv ## T-50: Mapillary images + pole/street-light features in the demo area and 2 neighbours
 	$(UV) python -m gridtrust.gisio.coverage
 

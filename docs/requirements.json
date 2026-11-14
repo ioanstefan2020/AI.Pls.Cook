@@ -2312,14 +2312,18 @@
         "bbox"
       ],
       "umbrella": false,
-      "status": "in-progress",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/imagery_api/test_imagery_api.py",
+        "probe": "GET /api/imagery/{id}, /api/detections, and /api/assets {id} imagery[] + street_view serve real detection photos and heading",
+        "verified_at": "2026-11-14T22:33:18+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 1.1,
+        "commit": "e2d0b4f",
+        "output_sha": "a273d7fd77"
       },
       "history": [
         {
@@ -2333,6 +2337,12 @@
           "status": "in-progress",
           "by": "agent",
           "note": "T-55 pre-build: imagery/detections endpoints + imagery_for_asset helpers done (backend/gridtrust/api/imagery); /api/assets wiring pending in api/network"
+        },
+        {
+          "ts": "2026-11-14T22:33:18+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/imagery_api/test_imagery_api.py"
         }
       ]
     },
@@ -2500,14 +2510,18 @@
         "hand_checked"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/evaluation/test_metrics.py tests/evaluation/test_api_eval.py",
+        "probe": "make eval-real computes discrepancy P/R against ground truth, detector precision on hand-checked sample, and PPC grid poles confirmed",
+        "verified_at": "2026-11-14T22:32:34+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 1.2,
+        "commit": "abc8576",
+        "output_sha": "7f46697dae"
       },
       "history": [
         {
@@ -2515,6 +2529,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T22:32:34+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/evaluation/test_metrics.py tests/evaluation/test_api_eval.py"
         }
       ]
     }
