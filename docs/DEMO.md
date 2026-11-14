@@ -18,17 +18,20 @@ Fallback: fixture town (data/fixtures/mini) + LLM_MODE=replay + recorded video (
 | Mon 10:30 | DEMO PREP (deadline - 90 min) | clean-clone `make demo-data && make demo`, rehearse twice, record fallback video |
 | Mon 12:00 | deadline | |
 
-## Demo script, second by second (draft I-1; every step `TODO verify` until I-3 runs it on `make demo`)
-Presenter: H1 drives the laptop; H3 holds the phone for step 5. Browser at `http://127.0.0.1:3001`, zoomed to the demo locality.
+## Demo script, second by second (I-3: measured on `make demo-data && make demo`, 2026-11-14 19:28)
+Presenter: H1 drives the laptop; H3 holds the phone for step 5. Browser at `http://127.0.0.1:3001`. Run `make demo-data` right before the demo (it resets the state; decisions from a rehearsal are wiped).
 
 | t (s) | screen | who does what | the sentence |
 |---|---|---|---|
-| 0-8 | Dashboard | H1 points at the zone map and the KPI row | "Every transformer zone gets a trust score. Grey hatch means nobody has looked at it in a year." |
-| 8-20 | Map, red zone → red cable → side panel | H1 clicks the red zone, then the red cable | "Why red? The work order says the cable was moved around the roundabout; the connection file agrees; the GIS still has the 2019 route." (Only say "meters report 14 clients vs GIS 11" if T-24 ships.) |
-| 20-32 | Review queue, ghost diff | H1 opens the discrepancy; GIS solid, proposed dashed; clicks Approve | "The AI only proposes. A reviewer approves, the decision goes into a hash-chained log, trust for this zone goes up and work orders gain reliability." |
-| 32-42 | Review queue, Mapillary filter | H1 selects several Mapillary "new pole" items, Reject | "These detections were wrong. Reject, and Mapillary's reliability drops, so its next claims weigh less." |
+| 0-8 | Dashboard | H1 points at zone bands + KPIs | "Every transformer zone gets a trust score. PT 1236 was surveyed last week: green (90). PT 1234 is our weakest zone (54)." |
+| 8-20 | Map: zone Z-N-PT-0012 -> cable E-0451 -> panel | H1 clicks the zone, then the red cable | "Why red (47)? Work order WO-2291 says the cable was moved 14 m around the roundabout; the connection file PRJ-1044 agrees; the GIS still has the 2019 route." |
+| 20-32 | Review queue: D-0046 (moved, 79%), ghost diff | H1 opens it; GIS solid, proposed dashed; Approve | "The AI only proposes. A reviewer approves, the decision is hash-chained, the cable goes to 62 and work orders gain reliability (0.750 -> 0.762)." |
+| 32-42 | Review queue, Source = mapillary | H1 selects D-0028, D-0029, D-0030, Reject | "These pole detections were wrong. Reject, and Mapillary's reliability drops from 0.60 to 0.52, so its next claims weigh less." |
 | 42-52 | Phone, `/field` | H3 taps a house | "In the field: which transformer feeds this house, how far, and if trust is low, which post to check first. A photo becomes evidence." |
-| 52-60 | Terminal or dashboard eval card | H1 shows `make eval` output | "On injected changes with known truth we measure precision and recall per change type. Evidence here is synthetic, and labelled so." |
+| 52-60 | Dashboard eval card or terminal `make eval` | H1 | "On injected changes with known truth: precision 81-100%, recall 80-100% per change type, n=10-11 each, three seeds. Evidence is synthetic, and labelled so." |
+
+Discrepancy ids (D-00xx) come from a fresh `make demo-data` with seed 42; re-check them after any engine or scenario change (filter by asset E-0451 / source mapillary if they shift).
+Do not say "meters report 14 clients vs GIS 11" unless T-24 meter output shows it for that zone.
 
 Fallback if something breaks: switch `DATA_MODE=fixture` (mini town), `LLM_MODE=replay` is always on, recorded video (I-4).
 
