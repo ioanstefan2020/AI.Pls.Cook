@@ -42,6 +42,10 @@ Do not say "meters report 14 clients vs GIS 11" unless T-24 meter output shows i
 | port 3001 or 54001 busy | `PORT=3002 make demo-data && PORT=3002 make demo` (DB moves to 54002 with it) | yes (ran on 3096-3098) |
 | real KMZ missing on the demo laptop | nothing to do: DATA_MODE falls back to the fixture town (the scripted cases live there) | yes |
 | a rehearsal left decisions in the DB | `make demo-data` again (resets the demo database) | yes |
+| round 2: no Mapillary token / Mapillary down | `make demo-real` runs from the cached bundle in data/fixtures/real_demo/ (T-54) | TODO (T-54, V-5) |
+| round 2: no Google Maps key | Street View tab falls back to the "Open Street View" button (`street_view_mode: link`, verified in /api/config on 2026-11-14) | config: yes; UI: TODO (T-62) |
+| round 2: OSRM down | route falls back to a straight line, `router: straight_line` (T-53) | TODO (T-53) |
+| round 2 demo not ready | demo round 1: `git switch --detach round1-final && make demo-data && make demo` (43/44 requirements verified; script above) | TODO rehearse |
 | everything is broken | play the recorded video (record at demo prep, Mon 10:30: the 60-s path on `make demo`) | TODO record |
 
 
