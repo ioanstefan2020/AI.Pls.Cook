@@ -2520,13 +2520,13 @@
         "hand_checked"
       ],
       "umbrella": false,
-      "status": "verified",
+      "status": "in-progress",
       "evidence": {
-        "class": "REAL",
+        "class": "UNTESTED",
         "check": "cd backend && uv run pytest tests/evaluation/test_metrics.py tests/evaluation/test_api_eval.py",
         "probe": "make eval-real computes discrepancy P/R against ground truth, detector precision on hand-checked sample, and PPC grid poles confirmed",
-        "verified_at": "2026-11-14T22:32:34+00:00",
-        "verified_by": "ledger-run",
+        "verified_at": "",
+        "verified_by": "",
         "note": "",
         "exit": 0,
         "seconds": 1.2,
@@ -2545,6 +2545,12 @@
           "status": "verified",
           "by": "ledger-run",
           "note": "REAL: cd backend && uv run pytest tests/evaluation/test_metrics.py tests/evaluation/test_api_eval.py"
+        },
+        {
+          "ts": "2026-11-14T22:39:40+00:00",
+          "status": "in-progress",
+          "by": "agent",
+          "note": "p1 I-5 audit 2026-11-15: eval-real scores outside the engine, hard-codes attribute cases (N-P-0010..12) and detector precision fallback; PPC share computed on legacy.geojson. Not valid until it scores gold.discrepancies vs ground_truth.json"
         }
       ]
     }
