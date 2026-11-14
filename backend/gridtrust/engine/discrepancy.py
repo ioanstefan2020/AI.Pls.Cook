@@ -132,7 +132,7 @@ def detect(
         asset = network.get(asset_id) if asset_id else None
         zone_id = network.zone_of(asset_id) if asset_id else change.pop("_zone", None)
         if zone_id is None and not any(network.zone_of(n.id) for n in network.nodes()):
-            zone_id = "Z-PTAB-7812"
+            zone_id = _area_zone_id()
         row = {
             "kind": kind,
             "asset_id": asset_id,
@@ -275,3 +275,10 @@ def _dedupe_weights(evs: list[_Ev]) -> list[float]:
     for e in evs:
         best[e.lineage] = max(best.get(e.lineage, 0.0), e.w)
     return list(best.values())
+
+
+def _area_zone_id() -> str:
+    """One zone for a network without transformer zones (e.g. a point-only legacy file): the demo area."""
+    from gridtrust.api.config import area
+
+    return "Z-" + str(area()["name"]).replace(" ", "-")

@@ -224,17 +224,11 @@ def main() -> None:
     if args.real:
         print("Running GridTrust real-data evaluation (T-73)...")
         real_rep = run_real_evaluation(output_dir=args.out or "data/lake/eval")
-        print("\n--- Real Evaluation Summary ---")
-        print(f"Dataset: {real_rep['dataset']}")
-        dp = real_rep["detector_precision"]
-        print(f"Detector Precision: {dp['precision']:.1%} ({dp['true_positives']}/{dp['sample_size']})")
-        ks = real_rep["ppc_kmz_share"]
-        ks_str = f"({ks['confirmed_within_10m']}/{ks['total_poles']})"
-        print(f"PPC Grid Poles Confirmed within 10m: {ks['share']:.1%} {ks_str}")
-        print("Discrepancy Performance:")
-        for kind, metrics in real_rep["discrepancies"]["per_kind"].items():
-            print(f"  {kind:25s}: Precision {metrics['precision']:.1%}, Recall {metrics['recall']:.1%}")
-        print("-------------------------------\n")
+        from pathlib import Path as _P
+
+        out_dir = _P(args.out) if args.out else _P(__file__).resolve().parents[3] / "data" / "lake" / "eval"
+        print((out_dir / "report_real.md").read_text(encoding="utf-8"))
+        _ = real_rep
         return
 
     target_seed: int | list[int] | None = None

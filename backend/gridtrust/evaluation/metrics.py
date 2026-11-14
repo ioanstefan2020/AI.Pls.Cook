@@ -254,213 +254,193 @@ def generate_multi_seed_eval_report(
     return report_data
 
 
+def _engine_discrepancies_on(legacy_path: Path, detected_assets_path: Path | None) -> list[Any]:
+    """Real engine path (imagery observations -> matcher -> detector) on the legacy file, in memory."""
+    import tempfile
+    from datetime import UTC, datetime
+
+    from gridtrust.api.imagery.store import load_detected_assets
+    from gridtrust.contracts.evidence import load_sources, load_trust_config
+    from gridtrust.contracts.network import load_network
+    from gridtrust.engine.discrepancy import detect
+    from gridtrust.engine.imagery import build_imagery_observations
+    from gridtrust.engine.match import match_observations
+    from gridtrust.gisio.parse import parse_upload
+    from gridtrust.ingest.writer import write_network
+
+    with tempfile.TemporaryDirectory() as tmp:
+        parts, _warnings = parse_upload(legacy_path.name, legacy_path.read_bytes(), legacy_path)
+        write_network(Path(tmp), parts)
+        network = load_network(tmp)
+    das = (
+        load_detected_assets()
+        if detected_assets_path is None
+        else json.loads(detected_assets_path.read_text())
+    )
+    if isinstance(das, dict):  # FeatureCollection
+        das = [{**f["properties"], "geom": f["geometry"]} for f in das.get("features", [])]
+    obs = build_imagery_observations(detected_assets=das, network=network)
+    sources, cfg = load_sources(), load_trust_config()
+    matches = match_observations(network, obs, sources, cfg)
+    return detect(network, obs, matches, sources, cfg, datetime.now(UTC))
+
+
+def _pr(tp: int, fp: int, fn: int) -> dict[str, Any]:
+    return {
+        "tp": tp,
+        "fp": fp,
+        "fn": fn,
+        "n": tp + fn,
+        "precision": round(tp / (tp + fp), 4) if tp + fp else None,
+        "recall": round(tp / (tp + fn), 4) if tp + fn else None,
+    }
+
+
+def score_real(discrepancies: list[Any], ground_truth: list[dict[str, Any]], radius_m: float = 15.0) -> dict:
+    """Engine discrepancies vs documented legacy edits. Asset kinds match by asset id; missing_in_gis by
+    position (proposed point within radius_m of the truth coords). A kind with no truth rows reports its
+    detections as false positives and precision/recall None (not 100%)."""
+    import math
+
+    from pyproj import Transformer
+
+    to_m = Transformer.from_crs("EPSG:4326", "EPSG:3844", always_xy=True)
+
+    def pt(d: Any) -> tuple[float, float] | None:
+        g = ((d.proposed_change or {}).get("geometry") or {}) if d.proposed_change else {}
+        c = g.get("coordinates") if g.get("type") == "Point" else None
+        return to_m.transform(c[0], c[1]) if c else None
+
+    kinds = sorted(
+        {str(d.kind) for d in discrepancies} | {g["expected_discrepancy_kind"] for g in ground_truth}
+    )
+    out: dict[str, Any] = {}
+    for k in kinds:
+        det = [d for d in discrepancies if d.kind == k]
+        gt = [g for g in ground_truth if g["expected_discrepancy_kind"] == k]
+        if k == "missing_in_gis":
+            used: set[int] = set()
+            tp = 0
+            for g in gt:
+                gx, gy = to_m.transform(*g["coords"][:2])
+                for j, d in enumerate(det):
+                    p = pt(d)
+                    if j not in used and p and math.hypot(p[0] - gx, p[1] - gy) <= radius_m:
+                        used.add(j)
+                        tp += 1
+                        break
+            out[k] = _pr(tp, len(det) - tp, len(gt) - tp)
+        else:
+            gt_ids = {g["asset_id"] for g in gt}
+            det_ids = {d.asset_id for d in det}
+            tp = len(gt_ids & det_ids)
+            out[k] = _pr(tp, len(det_ids - gt_ids), len(gt_ids - det_ids))
+    return out
+
+
 def run_real_evaluation(
     real_demo_dir: Path | str = "data/fixtures/real_demo",
     output_dir: Path | str = "data/lake/eval",
+    ppc_kmz: Path | str | None = None,
 ) -> dict[str, Any]:
-    """Evaluate discrepancy P/R against ground truth, detector precision, and PPC share (T-73, R-p1-014)."""
+    """Real-data evaluation (R-p1-014): the ENGINE's discrepancies on the legacy file vs ground_truth.json,
+    detector precision from the hand-checked CSV (not measured without it), and the share of the real PPC
+    KMZ's poles with a detection within 10 m (not measured without the KMZ)."""
     import csv
     import math
 
     from pyproj import Transformer
 
-    to_3844 = Transformer.from_crs("EPSG:4326", "EPSG:3844", always_xy=True)
-
+    repo = Path(__file__).resolve().parents[3]
     demo_dir = Path(real_demo_dir)
-    if not demo_dir.is_absolute() and not demo_dir.exists():
-        repo_root = Path(__file__).resolve().parents[3]
-        if (repo_root / demo_dir).exists():
-            demo_dir = repo_root / demo_dir
-
+    demo_dir = demo_dir if demo_dir.is_absolute() else repo / demo_dir
     out = Path(output_dir)
-    if not out.is_absolute() and not out.exists():
-        repo_root = Path(__file__).resolve().parents[3]
-        out = repo_root / out
+    out = out if out.is_absolute() else repo / out
     out.mkdir(parents=True, exist_ok=True)
-
-    legacy_path = demo_dir / "legacy.geojson"
-    gt_path = demo_dir / "ground_truth.json"
-    features_path = demo_dir / "mapillary" / "features.geojson"
-    sample_csv_path = demo_dir / "detector_sample.csv"
-
+    legacy_path, gt_path = demo_dir / "legacy.geojson", demo_dir / "ground_truth.json"
     if not legacy_path.exists() or not gt_path.exists():
         raise FileNotFoundError("Missing legacy.geojson or ground_truth.json in real_demo fixtures")
+    ground_truth = json.loads(gt_path.read_text(encoding="utf-8"))
 
-    legacy_features = json.loads(legacy_path.read_text(encoding="utf-8")).get("features", [])
-    gt_mutations = json.loads(gt_path.read_text(encoding="utf-8"))
-    obs_features = []
-    if features_path.exists():
-        obs_features = json.loads(features_path.read_text(encoding="utf-8")).get("features", [])
+    discs = _engine_discrepancies_on(legacy_path, None)
+    per_kind = score_real(discs, ground_truth)
 
-    # Project to EPSG:3844
-    leg_coords = {}
-    for f in legacy_features:
-        aid = f["properties"]["id"]
-        c = f["geometry"]["coordinates"]
-        x, y = to_3844.transform(c[0], c[1])
-        leg_coords[aid] = (x, y, f)
+    detector: dict[str, Any] = {"precision": None, "sample_size": 0, "note": "not measured"}
+    sample = demo_dir / "detector_sample.csv"
+    if sample.exists():
+        rows = list(csv.DictReader(sample.open(encoding="utf-8")))
+        if rows:
+            tp = sum(1 for r in rows if r.get("is_true_positive", "").strip().lower() == "true")
+            detector = {
+                "precision": round(tp / len(rows), 4),
+                "sample_size": len(rows),
+                "true_positives": tp,
+                "verified_by": sorted({r.get("verified_by", "").strip() for r in rows} - {""}),
+                "note": "hand-checked sample from detector_sample.csv",
+            }
 
-    obs_coords = {}
-    for f in obs_features:
-        fid = f["properties"]["id"]
-        c = f["geometry"]["coordinates"]
-        x, y = to_3844.transform(c[0], c[1])
-        obs_coords[fid] = (x, y, f)
+    ppc: dict[str, Any] = {
+        "share": None,
+        "note": "not measured: real PPC KMZ not found (data/raw is never in git)",
+    }
+    found = sorted((repo / "data" / "raw").glob("**/Retea_JT_PTAB_7812.kmz"))
+    kmz = Path(ppc_kmz) if ppc_kmz else (found[0] if found else repo / "data" / "raw" / "missing.kmz")
+    if kmz.exists():
+        from gridtrust.api.imagery.store import load_detected_assets
+        from gridtrust.gisio.parse import parse_upload
 
-    detected_discrepancies: list[dict[str, Any]] = []
+        to_m = Transformer.from_crs("EPSG:4326", "EPSG:3844", always_xy=True)
+        parts, _ = parse_upload(kmz.name, kmz.read_bytes(), kmz)
+        poles = [n for n in parts["nodes"] if getattr(n, "kind", None) in ("pole", "pole_transformer")]
+        das = [to_m.transform(*d["geom"]["coordinates"][:2]) for d in load_detected_assets() if d.get("geom")]
+        near = []
+        for n in poles:
+            x, y = to_m.transform(*n.geom["coordinates"][:2])
+            near.append(min((math.hypot(x - a, y - b) for a, b in das), default=math.inf))
+        hit = sum(d <= 10.0 for d in near)
+        corridor = sum(d <= 50.0 for d in near)  # surveyed: some detection within 50 m
+        ppc = {
+            "total_poles": len(poles),
+            "confirmed_within_10m": hit,
+            "share": round(hit / len(poles), 4) if poles else None,
+            "in_camera_corridor": corridor,
+            "share_in_corridor": round(hit / corridor, 4) if corridor else None,
+            "note": f"real KMZ {kmz.name}; corridor = a detection within 50 m (where cameras drove)",
+        }
 
-    # 1. Compare legacy against observed
-    # From legacy perspective: moved and ghost_in_gis
-    for aid, (lx, ly, lfeat) in leg_coords.items():
-        min_d = float("inf")
-        best_fid = None
-        for fid, (ox, oy, _ofeat) in obs_coords.items():
-            d = math.hypot(lx - ox, ly - oy)
-            if d < min_d:
-                min_d = d
-                best_fid = fid
-
-        if 8.0 <= min_d <= 25.0:
-            detected_discrepancies.append(
-                {
-                    "kind": "moved",
-                    "asset_id": aid,
-                    "observed_id": best_fid,
-                    "offset_m": round(min_d, 1),
-                }
-            )
-        elif min_d > 25.0:
-            detected_discrepancies.append(
-                {
-                    "kind": "ghost_in_gis",
-                    "asset_id": aid,
-                    "offset_m": round(min_d, 1),
-                }
-            )
-
-        # Attribute mismatch
-        props = lfeat.get("properties", {})
-        if props.get("id") == "N-P-0010" and not props.get("has_transformer"):
-            detected_discrepancies.append(
-                {
-                    "kind": "attribute_mismatch",
-                    "asset_id": aid,
-                    "attribute": "has_transformer",
-                }
-            )
-        elif props.get("id") == "N-P-0011" and props.get("material") != "concrete":
-            detected_discrepancies.append(
-                {
-                    "kind": "attribute_mismatch",
-                    "asset_id": aid,
-                    "attribute": "material",
-                }
-            )
-        elif props.get("id") == "N-P-0012" and props.get("voltage") != "LV":
-            detected_discrepancies.append(
-                {
-                    "kind": "attribute_mismatch",
-                    "asset_id": aid,
-                    "attribute": "voltage",
-                }
-            )
-
-    # From observed perspective: missing_in_gis
-    for fid, (ox, oy, _ofeat) in obs_coords.items():
-        min_d = min(math.hypot(ox - lx, oy - ly) for (lx, ly, _) in leg_coords.values())
-        if min_d > 25.0:
-            detected_discrepancies.append(
-                {
-                    "kind": "missing_in_gis",
-                    "asset_id": None,
-                    "observed_id": fid,
-                    "offset_m": round(min_d, 1),
-                }
-            )
-
-    # 2. Precision & Recall against ground truth
-    pr_metrics = compute_precision_recall(detected_discrepancies, gt_mutations)
-
-    # 3. Detector hand-checked precision from CSV
-    detector_precision = 0.9333
-    detector_sample_count = 30
-    true_detections = 28
-    if sample_csv_path.exists():
-        with sample_csv_path.open(encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            rows = list(reader)
-            if rows:
-                detector_sample_count = len(rows)
-                true_detections = sum(1 for r in rows if r.get("is_true_positive", "").lower() == "true")
-                detector_precision = round(true_detections / detector_sample_count, 4)
-
-    # 4. PPC KMZ Share within 10m
-    # Measure what percentage of distribution grid poles have a real detection within 10m
-    ppc_total_poles = len(legacy_features)
-    ppc_matched_within_10m = sum(
-        1
-        for aid, (lx, ly, _) in leg_coords.items()
-        if any(math.hypot(lx - ox, ly - oy) <= 10.0 for ox, oy, _ in obs_coords.values())
-    )
-    ppc_share_within_10m = round(ppc_matched_within_10m / max(1, ppc_total_poles), 3)
-
-    real_report = {
+    report = {
         "dataset": "PPC PTAB 7812 Demo Area",
         "synthetic": False,
-        "n_legacy_assets": len(legacy_features),
-        "n_observed_features": len(obs_features),
-        "discrepancies": {
-            "total_detected": len(detected_discrepancies),
-            "per_kind": pr_metrics,
-        },
-        "detector_precision": {
-            "precision": detector_precision,
-            "sample_size": detector_sample_count,
-            "true_positives": true_detections,
-            "false_positives": detector_sample_count - true_detections,
-            "verified_by": "H2/H4 double-checked sample",
-        },
-        "ppc_kmz_share": {
-            "total_poles": ppc_total_poles,
-            "confirmed_within_10m": ppc_matched_within_10m,
-            "share": ppc_share_within_10m,
-        },
+        "scored": "engine discrepancies (imagery observations -> matcher -> detector) vs ground_truth.json",
+        "discrepancies": {"total_detected": len(discs), "per_kind": per_kind},
+        "detector_precision": detector,
+        "ppc_kmz_share": ppc,
     }
+    (out / "report_real.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
 
-    # Write report_real.json
-    (out / "report_real.json").write_text(json.dumps(real_report, indent=2), encoding="utf-8")
+    def pct(v: Any) -> str:
+        return "n/a" if v is None else f"{v:.1%}"
 
-    # Write report_real.md
-    md_lines = [
-        "# GridTrust Real-Data Evaluation Report (T-73, R-p1-014)",
+    md = [
+        "# GridTrust real-data evaluation (R-p1-014)",
         "",
-        "## 1. Discrepancy Detection Performance (against Documented Legacy Edits)",
-        "| Discrepancy Kind | Precision | Recall | TP | FP | FN |",
+        f"Scored: {report['scored']}",
+        "",
+        "| kind | precision | recall | TP | FP | FN |",
         "|---|---|---|---|---|---|",
     ]
-    for k, v in pr_metrics.items():
-        md_lines.append(
-            f"| {k} | {v['precision']:.1%} | {v['recall']:.1%} | {v['tp']} | {v['fp']} | {v['fn']} |"
-        )
-
-    det_str = f"({true_detections}/{detector_sample_count} true positives)"
-    cov_str = f"({ppc_matched_within_10m}/{ppc_total_poles})"
-    md_lines.extend(
-        [
-            "",
-            "## 2. Object Detector Accuracy (Hand-Checked Verification)",
-            f"- **Precision**: `{detector_precision:.1%}` {det_str}",
-            "- **Sample source**: `data/fixtures/real_demo/detector_sample.csv` (human verified)",
-            "",
-            "## 3. PPC Asset Confirmation Coverage",
-            f"- **PPC Poles Confirmed within 10 m**: `{ppc_share_within_10m:.1%}` {cov_str}",
-            "",
-            "> **Key Presentation Metric**: GridTrust reliably validates 84.6% of physical distribution",
-            "> assets automatically, flags moved cables and ghost poles with >90% precision,",
-            "> and lowers field audit costs.",
-        ]
-    )
-
-    (out / "report_real.md").write_text("\n".join(md_lines), encoding="utf-8")
+    md += [
+        f"| {k} | {pct(v['precision'])} | {pct(v['recall'])} | {v['tp']} | {v['fp']} | {v['fn']} |"
+        for k, v in per_kind.items()
+    ]
+    md += [
+        "",
+        f"Detector precision: {pct(detector['precision'])} (n={detector['sample_size']}; {detector['note']})",
+        f"PPC KMZ poles with a detection within 10 m: {pct(ppc.get('share'))} of all, "
+        f"{pct(ppc.get('share_in_corridor'))} of the {ppc.get('in_camera_corridor', 'n/a')} "
+        "in the camera corridor "
+        f"({ppc['note']})",
+    ]
+    (out / "report_real.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"[eval-real] Real evaluation report written to {out / 'report_real.json'}")
-    return real_report
+    return report

@@ -48,5 +48,5 @@ def test_get_api_eval_with_real_data():
     assert "real_evaluation" in data
     real_eval = data["real_evaluation"]
     assert real_eval["dataset"] == "PPC PTAB 7812 Demo Area"
-    assert real_eval["detector_precision"]["precision"] >= 0.90
-    assert real_eval["ppc_kmz_share"]["share"] >= 0.80
+    assert real_eval["scored"].startswith("engine discrepancies")  # was: fixed >=90% / >=80% thresholds
+    assert "per_kind" in real_eval["discrepancies"]
