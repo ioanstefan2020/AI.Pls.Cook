@@ -41,7 +41,7 @@ Strengths: all CS students; Python and React readable by all; nobody is a GIS sp
 GitHub accounts (all 4). Claude Code subscriptions (H1, H2). Codex/ChatGPT (H1). Antigravity/agy (all 4). To create: GEMINI_API_KEY (free Google AI Studio key, one per person, because limits are per project), MAPILLARY_TOKEN (free, optional, NICE). No Google Maps API key (deep links only). No paid LLM API keys. No hardware.
 
 ## 9. Existing code, templates or starter repo to build on, and the GitHub repo URL (empty private repo, everyone has write access):
-No existing code. PPC simplified GIS sample is in hand: goes to data/raw/ppc_sample/ (gitignored, shared via team drive, never committed). Research and mentor notes in docs/ref/. Repo: git@github.com:DavidStan33/gridtrust.git (https://github.com/DavidStan33/gridtrust), private; teammates get write access.
+No existing code. PPC simplified GIS sample is in hand: goes to data/raw/ppc_sample/ (gitignored, shared via team drive, never committed). Research and mentor notes in docs/ref/. Repo: git@github.com:ioanstefan2020/AI.Pls.Cook.git (https://github.com/ioanstefan2020/AI.Pls.Cook); all 4 have write access.
 
 ## 10. What is cut first if time runs short, and what is the fallback demo (video, mock data)?
 Cut order: explanations/dark mode → N-1 view → photo vision → Mapillary/OSM → verify buttons → field-check planner → /field PWA → LLM parser → meters/outage analytics → evaluation harness. Never cut: ingest, graph/zones, evidence lake, engine, trust, map, review loop, reliability learning, scenario factory, dashboard. Fallback demo: the "mini town" fixture instead of the real sample, LLM_MODE=replay (no API key), and a recorded video of the demo path made during demo prep.
