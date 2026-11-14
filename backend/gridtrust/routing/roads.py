@@ -52,7 +52,10 @@ def _fetch(bbox: tuple[float, float, float, float]) -> list[Road]:
     with routing.http_client(TIMEOUT_S) as c:
         r = c.post(overpass_url(), data={"data": query})
         r.raise_for_status()
-        elements = r.json().get("elements", [])
+        body = r.json()
+        elements = body.get("elements", [])
+    if not elements and "error" in str(body.get("remark", "")).lower():
+        raise RuntimeError(f"Overpass remark: {body['remark']}")  # partial/failed answer: never cache it
     out: list[Road] = []
     for el in elements:
         geom = el.get("geometry") or []
