@@ -12,7 +12,7 @@ const KIND_LABELS: Record<string, string> = {
   pole: "Stâlp electric",
   distribution_box: "Cutie electrică",
   branch_box: "Cutie electrică",
-  service_point: "Punct consum (Casă)",
+  service_point: "Punct consum",
 };
 
 interface AssetDetailPanelProps {
@@ -36,28 +36,28 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
 
   const statusLabel =
     trust.band === "green"
-      ? "Date Sigure"
+      ? "Date sigure"
       : trust.band === "amber"
-      ? "Necesită atenție"
+      ? "De verificat"
       : trust.band === "red"
       ? "Nepotrivire pe teren"
       : "Fără date recente";
 
   const bandBgColor =
     trust.band === "green"
-      ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+      ? "bg-[#EAF7EE] text-[#1D8348]"
       : trust.band === "amber"
-      ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
+      ? "bg-[#FEF5E7] text-[#B45309]"
       : trust.band === "red"
-      ? "bg-red-500/20 text-red-300 border-red-500/40"
-      : "bg-slate-700 text-slate-300 border-slate-600";
+      ? "bg-[#FDEDEC] text-[#C0392B]"
+      : "bg-[#F5F5F7] text-[#6E6E73]";
 
   const bandBarColor =
     trust.band === "green"
-      ? "bg-emerald-500"
+      ? "bg-[#1D8348]"
       : trust.band === "amber"
-      ? "bg-amber-500"
-      : "bg-red-500";
+      ? "bg-[#B45309]"
+      : "bg-[#C0392B]";
 
   const assetCoords: [number, number] =
     asset.geom && asset.geom.type === "Point"
@@ -73,21 +73,21 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
       : undefined;
 
   return (
-    <aside className="w-84 md:w-96 bg-slate-900/95 backdrop-blur-md border-l border-slate-700/80 p-5 overflow-y-auto flex flex-col justify-between shadow-2xl z-20 text-slate-100">
+    <aside className="w-full md:w-96 bg-white rounded-[28px] border border-[#E5E5EA] p-6 shadow-[0_12px_40px_rgba(0,0,0,0.06)] text-[#1D1D1F] overflow-y-auto flex flex-col justify-between z-20">
       <div className="space-y-5">
         {/* 1. HEADER */}
-        <div className="flex items-start justify-between pb-3 border-b border-slate-800">
+        <div className="flex items-start justify-between pb-3 border-b border-[#E5E5EA]">
           <div>
-            <span className="text-xs font-medium text-indigo-400">
+            <span className="text-xs font-medium text-[#6E6E73]">
               {friendlyKind}
             </span>
-            <h2 className="text-lg font-bold text-white mt-0.5 leading-snug">
+            <h2 className="text-xl font-semibold tracking-tight text-[#1D1D1F] mt-0.5 leading-snug">
               {(asset as any).name || (asset as any).code || asset.id}
             </h2>
           </div>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 text-xl leading-none"
+            className="text-[#86868B] hover:text-[#1D1D1F] p-1.5 rounded-full hover:bg-[#F5F5F7] text-lg leading-none transition-colors"
             title="Închide"
           >
             &times;
@@ -95,37 +95,37 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
         </div>
 
         {/* 2. STARE SIGURANȚĂ DATE (TRUST) */}
-        <div className="p-4 bg-slate-950/80 rounded-xl border border-slate-800 space-y-3">
+        <div className="p-4 bg-[#F5F5F7] rounded-2xl space-y-3">
           <div className="flex justify-between items-center gap-2">
-            <span className="text-xs font-medium text-slate-300">
-              Stare Siguranță Date
+            <span className="text-xs font-medium text-[#6E6E73]">
+              Stare date
             </span>
             <span
-              className={`text-xs px-2.5 py-0.5 rounded-full font-semibold border ${bandBgColor}`}
+              className={`text-xs px-3 py-1 rounded-full font-medium ${bandBgColor}`}
             >
               {statusLabel}
             </span>
           </div>
-          <div className="space-y-1">
-            <div className="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+          <div className="space-y-1.5">
+            <div className="w-full bg-[#E5E5EA] rounded-full h-2 overflow-hidden">
               <div
-                className={`h-full transition-all duration-500 ${bandBarColor}`}
+                className={`h-full rounded-full transition-all duration-500 ${bandBarColor}`}
                 style={{ width: `${trust.score ?? 0}%` }}
               />
             </div>
-            <div className="text-right text-xs font-semibold text-slate-300">
+            <div className="text-right text-xs font-medium text-[#6E6E73]">
               {trust.score ?? 0}%
             </div>
           </div>
         </div>
 
-        {/* 3. CE AM GĂSIT (MOTIVUL PE SCURT) */}
+        {/* 3. DE CE? (MOTIVUL PE SCURT) */}
         {((trust.explanation && trust.explanation.length > 0) || firstSnippet) && (
           <div className="space-y-2">
-            <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-              Ce am găsit
+            <h4 className="text-xs font-medium text-[#6E6E73]">
+              De ce?
             </h4>
-            <div className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2 text-xs text-slate-200">
+            <div className="p-4 rounded-2xl bg-[#F5F5F7] space-y-2 text-xs text-[#1D1D1F]">
               {trust.explanation &&
                 trust.explanation.map((item, idx) => (
                   <div key={idx} className="leading-relaxed">
@@ -133,7 +133,7 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
                   </div>
                 ))}
               {firstSnippet && (
-                <div className="pt-2 border-t border-slate-800/80 italic text-slate-300">
+                <div className="pt-2 border-t border-[#E5E5EA] italic text-[#6E6E73]">
                   &ldquo;{firstSnippet}&rdquo;
                 </div>
               )}
@@ -142,39 +142,33 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
         )}
 
         {/* 4. DETALII DE BAZĂ */}
-        <div className="space-y-2">
-          <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-            Detalii de bază
-          </h4>
-          <div className="bg-slate-950/80 rounded-xl border border-slate-800 p-3.5 text-xs space-y-2 text-slate-200">
-            <div className="flex justify-between">
-              <span className="text-slate-400">Zona:</span>
-              <span className="font-medium">{asset.zone_id || "Nespecificată"}</span>
+        <div className="bg-[#F5F5F7] rounded-2xl p-4 text-xs space-y-2.5 text-[#1D1D1F]">
+          <div className="flex justify-between">
+            <span className="text-[#6E6E73]">Zonă</span>
+            <span className="font-medium">{asset.zone_id || "Nespecificată"}</span>
+          </div>
+          {edgeLength !== undefined && (
+            <div className="flex justify-between border-t border-[#E5E5EA] pt-2.5">
+              <span className="text-[#6E6E73]">Lungime</span>
+              <span className="font-medium">{edgeLength} m</span>
             </div>
-            {edgeLength !== undefined && (
-              <div className="flex justify-between border-t border-slate-800/60 pt-2">
-                <span className="text-slate-400">Lungime:</span>
-                <span className="font-medium">{edgeLength} m</span>
-              </div>
-            )}
-            <div className="flex justify-between border-t border-slate-800/60 pt-2">
-              <span className="text-slate-400">Ultima actualizare:</span>
-              <span className="font-medium">
-                {asset.gis_last_update || "Necunoscută"}
-              </span>
-            </div>
+          )}
+          <div className="flex justify-between border-t border-[#E5E5EA] pt-2.5">
+            <span className="text-[#6E6E73]">Actualizat</span>
+            <span className="font-medium">
+              {asset.gis_last_update || "Necunoscută"}
+            </span>
           </div>
         </div>
 
         {/* 5. ACȚIUNI RAPIDE */}
-        <div className="space-y-2.5 pt-1">
+        <div className="space-y-3 pt-1">
           {onRequestTrace && (
             <button
               onClick={() => onRequestTrace(asset.id)}
-              className="w-full py-2 px-3 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 border border-cyan-500/40 text-cyan-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
+              className="w-full py-2.5 px-4 rounded-full bg-[#F5F5F7] hover:bg-[#EBEBED] border border-[#E5E5EA] text-[#1D1D1F] text-xs font-medium flex items-center justify-center transition-colors"
             >
-              <span>⚡</span>
-              <span>Arată traseul până la transformator</span>
+              Arată traseul până la transformator
             </button>
           )}
 

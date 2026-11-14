@@ -44,7 +44,7 @@ const QUICK_SEARCH_ITEMS: Array<{ label: string; item: SearchResultItem }> = [
     },
   },
   {
-    label: "Post Trafo PT 1234",
+    label: "Transformator PT 1234",
     item: {
       id: "N-PT-0012",
       kind: "transformer_post",
@@ -52,12 +52,83 @@ const QUICK_SEARCH_ITEMS: Array<{ label: string; item: SearchResultItem }> = [
       geom: { type: "Point", coordinates: [26.1021, 44.4305] },
     },
   },
+  {
+    label: "Branșament C-000123",
+    item: {
+      id: "C-000123",
+      kind: "client",
+      label: "Branșament C-000123 (Str. Florilor 14)",
+      geom: { type: "Point", coordinates: [26.1028, 44.4309] },
+    },
+  },
 ];
+
+const GridTrustLogo: React.FC<{ size?: "sm" | "lg" }> = ({ size = "sm" }) => {
+  const isLg = size === "lg";
+  return (
+    <div
+      className={`${
+        isLg
+          ? "w-16 h-16 rounded-[18px] shadow-[0_10px_28px_rgba(0,0,0,0.14)]"
+          : "w-8 h-8 rounded-[10px] shadow-sm"
+      } bg-[#1D1D1F] flex items-center justify-center shrink-0 border border-white/10`}
+    >
+      <svg
+        className={isLg ? "w-8 h-8 text-white" : "w-4 h-4 text-white"}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <circle cx="6" cy="6" r="2.2" fill="currentColor" />
+        <circle cx="18" cy="6" r="2.2" fill="currentColor" />
+        <circle cx="12" cy="18" r="2.2" fill="#0071E3" stroke="white" strokeWidth="1.5" />
+        <path d="M8 6h8" />
+        <path d="M7.2 7.8L10.8 16" />
+        <path d="M16.8 7.8L13.2 16" />
+      </svg>
+    </div>
+  );
+};
 
 function distSq(a: [number, number], b: [number, number]): number {
   const dx = a[0] - b[0];
   const dy = a[1] - b[1];
   return dx * dx + dy * dy;
+}
+
+function createSearchedZonePerimeter(center: [number, number]): ZonesResponse["features"][number] {
+  const [lon, lat] = center;
+  const rx = 0.0014;
+  const ry = 0.001;
+  const steps = 16;
+  const ring: [number, number][] = [];
+  for (let i = 0; i <= steps; i++) {
+    const angle = (i / steps) * Math.PI * 2;
+    ring.push([
+      Number((lon + Math.cos(angle) * rx).toFixed(6)),
+      Number((lat + Math.sin(angle) * ry).toFixed(6)),
+    ]);
+  }
+  return {
+    type: "Feature",
+    geometry: {
+      type: "Polygon",
+      coordinates: [ring],
+    },
+    properties: {
+      id: "Z-SEARCH-PERIMETER",
+      name: "Perimetru căutat",
+      n_assets: 5,
+      n_clients: 5,
+      trust: 88,
+      coverage: 0.9,
+      band: "green",
+      weakest_asset_id: null,
+    },
+  };
 }
 
 function filterNetworkForLightMap(
@@ -100,6 +171,11 @@ function filterNetworkForLightMap(
     })
     .slice(0, 1);
 
+  const activeZoneFeatures = [
+    ...sortedZones,
+    createSearchedZonePerimeter(center),
+  ];
+
   return {
     filteredNet: {
       nodes: { type: "FeatureCollection", features: sortedNodes },
@@ -108,7 +184,7 @@ function filterNetworkForLightMap(
     },
     filteredZones: {
       type: "FeatureCollection",
-      features: sortedZones,
+      features: activeZoneFeatures,
     },
   };
 }
@@ -293,6 +369,13 @@ export const App: React.FC = () => {
     setIsFieldRoute(false);
   };
 
+  const handleResetToSearch = () => {
+    setHasSearched(false);
+    setSelectedAssetId(null);
+    setSelectedAssetDetail(null);
+    setActiveTrace(null);
+  };
+
   if (isFieldRoute) {
     return (
       <div className="relative h-screen w-screen overflow-hidden">
@@ -300,7 +383,7 @@ export const App: React.FC = () => {
         <a
           href="/"
           onClick={handleNavigateToDesk}
-          className="fixed bottom-16 right-4 z-50 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900/90 hover:bg-slate-800 text-indigo-300 border border-indigo-500/40 shadow-lg backdrop-blur"
+          className="fixed bottom-16 right-4 z-50 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/90 hover:bg-white text-[#1D1D1F] border border-[#E5E5EA] shadow-md backdrop-blur-xl"
           title="Înapoi la harta GIS"
         >
           Înapoi
@@ -328,67 +411,80 @@ export const App: React.FC = () => {
   ].slice(0, 5);
 
   return (
-    <div className="min-h-screen w-full bg-slate-950 text-slate-100 flex flex-col font-sans">
-      {/* MINIMAL TOP BAR */}
-      <header className="h-14 border-b border-slate-900 px-4 md:px-8 flex items-center justify-between max-w-5xl w-full mx-auto">
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-          <h1 className="font-semibold text-base tracking-tight text-slate-100">
-            GridTrust
-          </h1>
-        </div>
+    <div className="min-h-screen w-full bg-[#F5F5F7] text-[#1D1D1F] flex flex-col">
+      {/* SLEEK TRANSLUCENT TOP BAR */}
+      <header className="sticky top-0 z-30 h-16 bg-white/80 backdrop-blur-xl border-b border-[#E5E5EA]">
+        <div className="h-full px-4 md:px-8 flex items-center justify-between max-w-6xl w-full mx-auto">
+          <button
+            type="button"
+            onClick={handleResetToSearch}
+            className="flex items-center gap-2.5 text-left group focus:outline-none"
+            title="Înapoi la ecranul inițial"
+          >
+            <GridTrustLogo size="sm" />
+            <span className="font-semibold text-base tracking-tight text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors">
+              GridTrust
+            </span>
+          </button>
 
-        {hasSearched && (
-          <div className="flex-1 max-w-sm mx-4">
-            <SearchBar onSelectResult={handleSelectSearchResult} />
+          {hasSearched && (
+            <div className="hidden md:block flex-1 max-w-md mx-6">
+              <SearchBar onSelectResult={handleSelectSearchResult} />
+            </div>
+          )}
+
+          <div className="flex items-center gap-2.5">
+            <button
+              onClick={() => setIsDashboardOpen(true)}
+              className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] border border-[#D2D2D7] transition-all"
+            >
+              Rezumat
+            </button>
+
+            <button
+              onClick={() => setIsReviewQueueOpen(true)}
+              className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#1D1D1F] hover:bg-[#333336] text-white flex items-center gap-1.5 transition-all"
+            >
+              <span>Propuneri</span>
+              {openDiscrepanciesCount > 0 && (
+                <span className="bg-white/20 text-white text-[10px] px-1.5 py-0.5 rounded-full">
+                  {openDiscrepanciesCount}
+                </span>
+              )}
+            </button>
           </div>
-        )}
-
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setIsDashboardOpen(true)}
-            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 transition-colors"
-          >
-            Rezumat
-          </button>
-
-          <button
-            onClick={() => setIsReviewQueueOpen(true)}
-            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1.5 transition-colors"
-          >
-            <span>Propuneri</span>
-            {openDiscrepanciesCount > 0 && (
-              <span className="bg-indigo-800 text-indigo-100 text-[10px] px-1.5 py-0.5 rounded-full">
-                {openDiscrepanciesCount}
-              </span>
-            )}
-          </button>
         </div>
       </header>
 
       {/* MAIN CONTENT */}
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 md:px-8 py-6 flex flex-col items-center justify-center">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 md:px-8 py-8 flex flex-col items-center justify-center">
         {!hasSearched ? (
-          /* SEARCH-FIRST EMPTY STATE CARD */
-          <div className="w-full max-w-lg bg-slate-900/70 border border-slate-800/90 rounded-2xl p-6 md:p-8 text-center shadow-lg flex flex-col items-center gap-4">
-            <h2 className="text-lg md:text-xl font-semibold text-slate-100">
-              Caută o stradă pentru a deschide harta
-            </h2>
-            <p className="text-xs md:text-sm text-slate-400 max-w-md">
-              Harta încarcă doar zona căutată (maxim 5 segmente) pentru viteză maximă.
-            </p>
+          /* INITIAL SEARCH HERO STATE */
+          <div className="w-full max-w-xl bg-white border border-[#E5E5EA] rounded-[28px] p-8 md:p-12 text-center shadow-[0_20px_50px_rgba(0,0,0,0.04)] flex flex-col items-center gap-5">
+            <GridTrustLogo size="lg" />
 
-            <div className="w-full flex justify-center mt-1">
+            <div className="space-y-2">
+              <h1 className="text-3xl md:text-4xl font-semibold tracking-tight text-[#1D1D1F]">
+                GridTrust
+              </h1>
+              <p className="text-sm md:text-base text-[#6E6E73] max-w-md mx-auto">
+                Explorare inteligentă a rețelei electrice pe străzi.
+              </p>
+            </div>
+
+            <div className="w-full flex justify-center mt-2">
               <SearchBar onSelectResult={handleSelectSearchResult} />
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
-              <span className="text-xs text-slate-400">Exemple rapide:</span>
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-3">
+              <span className="text-xs font-medium text-[#86868B] mr-1">
+                Căutări frecvente:
+              </span>
               {QUICK_SEARCH_ITEMS.map((q) => (
                 <button
                   key={q.label}
                   onClick={() => handleSelectSearchResult(q.item)}
-                  className="px-3 py-1 rounded-full text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700/80 transition-colors"
+                  className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#F5F5F7] hover:bg-[#E8E8ED] text-[#1D1D1F] border border-[#E5E5EA] transition-all"
                 >
                   {q.label}
                 </button>
@@ -396,80 +492,116 @@ export const App: React.FC = () => {
             </div>
           </div>
         ) : (
-          /* COMPACT MAP + CLICK-TO-VIEW DETAILS */
+          /* LARGER FRAMED MAP + CLICK-TO-VIEW DETAILS */
           <div className="w-full flex flex-col lg:flex-row items-start justify-center gap-6">
-            <div className="w-full max-w-xl mx-auto lg:mx-0 flex flex-col gap-3">
-              <div className="flex items-center justify-between text-xs text-slate-400 px-1">
-                <span>
-                  Zona afișată: <strong className="text-slate-200">{searchedLabel}</strong>{" "}
-                  ({networkData?.edges.features.length ?? 0}/5 segmente)
-                </span>
-                <span>Apasă pe un element pentru detalii</span>
-              </div>
-
-              {/* SMALL COMPACT MAP CONTAINER */}
-              <div className="w-full max-w-xl h-[320px] md:h-[360px] rounded-2xl border border-slate-800 shadow-lg overflow-hidden relative bg-slate-900">
-                {loadingMap ? (
-                  <div className="w-full h-full flex items-center justify-center text-xs text-slate-400">
-                    Se încarcă zona...
-                  </div>
-                ) : (
-                  <MapLibreMap
-                    basemap={basemap}
-                    networkData={networkData}
-                    zonesData={zonesData}
-                    layerVisibility={DEFAULT_LAYER_VISIBILITY}
-                    heatmapEnabled={false}
-                    ghostDiffFeature={ghostDiffFeature}
-                    activeTrace={activeTrace}
-                    onSelectAsset={handleSelectAsset}
-                    selectedAssetId={selectedAssetId}
-                    center={mapCenter}
-                    zoom={mapZoom}
-                  />
-                )}
-
-                {/* TINY STREETS / SATELLITE TOGGLE */}
+            <div className="w-full max-w-4xl mx-auto lg:mx-0 flex flex-col gap-3.5 flex-1">
+              {/* TOP BAR ABOVE MAP: BACK BUTTON + OBVIOUS SEARCHED ZONE INDICATOR */}
+              <div className="flex flex-wrap items-center justify-between gap-3 px-1">
                 <button
-                  onClick={() =>
-                    setBasemap((prev) => (prev === "streets" ? "satellite" : "streets"))
-                  }
-                  className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700/80 shadow"
+                  type="button"
+                  onClick={handleResetToSearch}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white hover:bg-[#E8E8ED]/70 text-[#1D1D1F] border border-[#D2D2D7] shadow-xs transition-all"
                 >
-                  {basemap === "streets" ? "Satelit" : "Străzi"}
+                  <svg
+                    className="w-3.5 h-3.5 text-[#1D1D1F]"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M19 12H5" />
+                    <path d="M12 19l-7-7 7-7" />
+                  </svg>
+                  <span>Înapoi la căutare</span>
                 </button>
 
-                {activeTrace && (
-                  <TracePanel
-                    trace={activeTrace}
-                    onClose={() => setActiveTrace(null)}
-                    onSelectCandidatePt={handleSelectAsset}
-                  />
-                )}
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#0071E3]/30 shadow-xs text-xs">
+                  <span className="w-2 h-2 rounded-full bg-[#0071E3] animate-pulse" />
+                  <span className="text-[#6E6E73]">Zona selectată:</span>
+                  <strong className="font-semibold text-[#1D1D1F]">{searchedLabel}</strong>
+                  <span className="text-[#86868B] hidden sm:inline">
+                    • Perimetru activ ({networkData?.edges.features.length ?? 0}/5 artere)
+                  </span>
+                </div>
+              </div>
+
+              {/* LARGER APPLE-FRAMED MAP CARD WITH OBVIOUS ZONE BORDER */}
+              <div className="w-full max-w-4xl h-[460px] md:h-[520px] rounded-[28px] bg-white p-2 shadow-[0_20px_50px_rgba(0,0,0,0.06)] border-2 border-[#0071E3]/35 relative">
+                <div className="w-full h-full rounded-[20px] overflow-hidden relative bg-[#F5F5F7]">
+                  {loadingMap ? (
+                    <div className="w-full h-full flex items-center justify-center text-xs font-medium text-[#6E6E73]">
+                      Se încarcă perimetrul selectat...
+                    </div>
+                  ) : (
+                    <MapLibreMap
+                      basemap={basemap}
+                      networkData={networkData}
+                      zonesData={zonesData}
+                      layerVisibility={DEFAULT_LAYER_VISIBILITY}
+                      heatmapEnabled={true}
+                      ghostDiffFeature={ghostDiffFeature}
+                      activeTrace={activeTrace}
+                      onSelectAsset={handleSelectAsset}
+                      selectedAssetId={selectedAssetId}
+                      center={mapCenter}
+                      zoom={mapZoom}
+                    />
+                  )}
+
+                  {/* FLOATING ZONE BADGE INSIDE MAP TOP-LEFT */}
+                  <div className="absolute top-3 left-3 z-10 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-[#0071E3]/30 shadow-sm flex items-center gap-2 pointer-events-none">
+                    <span className="w-2 h-2 rounded-full bg-[#0071E3]" />
+                    <span className="text-[11px] font-medium text-[#1D1D1F]">
+                      Perimetru demarcat: {searchedLabel}
+                    </span>
+                  </div>
+
+                  {/* STREETS / SATELLITE TOGGLE */}
+                  <button
+                    onClick={() =>
+                      setBasemap((prev) => (prev === "streets" ? "satellite" : "streets"))
+                    }
+                    className="absolute top-3 right-3 z-10 px-3 py-1.5 rounded-full text-xs font-medium bg-white/90 hover:bg-white text-[#1D1D1F] border border-[#D2D2D7] shadow-sm backdrop-blur-md transition-colors"
+                  >
+                    {basemap === "streets" ? "Satelit" : "Străzi"}
+                  </button>
+
+                  {activeTrace && (
+                    <TracePanel
+                      trace={activeTrace}
+                      onClose={() => setActiveTrace(null)}
+                      onSelectCandidatePt={handleSelectAsset}
+                    />
+                  )}
+                </div>
               </div>
 
               {/* COMPACT ELEMENT PILLS (<= 5 ELEMENTS) */}
               {visibleElements.length > 0 && (
-                <div className="flex flex-wrap items-center gap-2 pt-1">
-                  <span className="text-xs text-slate-400">Elemente pe hartă:</span>
+                <div className="flex flex-wrap items-center gap-2 pt-1 px-1">
+                  <span className="text-xs font-medium text-[#6E6E73] mr-1">
+                    Elemente în acest perimetru:
+                  </span>
                   {visibleElements.map((el) => {
                     const isSelected = selectedAssetId === el.id;
                     const dotColor =
                       el.band === "green"
-                        ? "bg-emerald-500"
+                        ? "bg-[#28CD41]"
                         : el.band === "amber"
-                        ? "bg-amber-500"
+                        ? "bg-[#F59E0B]"
                         : el.band === "red"
-                        ? "bg-rose-500"
-                        : "bg-slate-500";
+                        ? "bg-[#FF3B30]"
+                        : "bg-[#86868B]";
                     return (
                       <button
                         key={el.id}
                         onClick={() => handleSelectAsset(el.id)}
-                        className={`px-2.5 py-1 rounded-lg text-xs flex items-center gap-1.5 border transition-colors ${
+                        className={`px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 border transition-all ${
                           isSelected
-                            ? "bg-indigo-600/20 border-indigo-500 text-white"
-                            : "bg-slate-900 hover:bg-slate-800 border-slate-800 text-slate-300"
+                            ? "bg-[#1D1D1F] border-[#1D1D1F] text-white shadow-xs"
+                            : "bg-white hover:bg-[#E8E8ED]/60 border-[#E5E5EA] text-[#1D1D1F]"
                         }`}
                       >
                         <span className={`w-2 h-2 rounded-full ${dotColor}`} />
@@ -483,7 +615,7 @@ export const App: React.FC = () => {
 
             {/* TOPOLOGY ELEMENT DETAILS APPEAR ONLY AFTER CLICKING */}
             {selectedAssetDetail ? (
-              <div className="w-full max-w-md mx-auto lg:mx-0 rounded-2xl overflow-hidden border border-slate-800 shadow-lg">
+              <div className="w-full lg:w-[360px] shrink-0 mx-auto lg:mx-0 rounded-[24px] overflow-hidden border border-[#E5E5EA] bg-white shadow-[0_16px_40px_rgba(0,0,0,0.06)]">
                 <AssetDetailPanel
                   detail={selectedAssetDetail}
                   onClose={() => {
@@ -495,8 +627,11 @@ export const App: React.FC = () => {
                 />
               </div>
             ) : (
-              <div className="w-full max-w-xs mx-auto lg:mx-0 bg-slate-900/40 border border-slate-800/70 rounded-2xl p-5 text-xs text-slate-400">
-                Apasă pe un element de pe hartă sau din lista de sub hartă pentru a vedea starea și detaliile lui.
+              <div className="w-full lg:w-[280px] shrink-0 mx-auto lg:mx-0 bg-white border border-[#E5E5EA] rounded-[24px] p-6 text-xs text-[#6E6E73] shadow-[0_10px_30px_rgba(0,0,0,0.03)] leading-relaxed">
+                <p className="font-semibold text-[#1D1D1F] text-sm mb-1.5">
+                  Inspecție element
+                </p>
+                Apasă pe un element din perimetrul marcat pe hartă sau din lista de sub hartă pentru a deschide fișa tehnică și nivelul de încredere.
               </div>
             )}
           </div>

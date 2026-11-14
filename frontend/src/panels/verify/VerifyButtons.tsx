@@ -63,14 +63,13 @@ export const VerifyButtons: React.FC<VerifyButtonsProps> = ({
   };
 
   return (
-    <div className="p-3 bg-slate-950/80 rounded-xl border border-slate-800 space-y-2.5 text-xs text-slate-200">
+    <div className="p-4 bg-[#F5F5F7] rounded-2xl border border-[#E5E5EA] space-y-3 text-xs text-[#1D1D1F]">
       <div className="flex items-center justify-between">
-        <span className="font-semibold text-slate-300 flex items-center gap-1.5">
-          <span>🔍</span>
-          <span>Verificare Vizuală (Street View &amp; Satelit)</span>
+        <span className="font-medium text-[#6E6E73]">
+          Verificare vizuală
         </span>
-        <span className="text-[10px] font-mono text-slate-400">
-          [{lat.toFixed(4)}, {lon.toFixed(4)}]
+        <span className="text-[11px] text-[#86868B]">
+          {lat.toFixed(4)}, {lon.toFixed(4)}
         </span>
       </div>
 
@@ -79,35 +78,32 @@ export const VerifyButtons: React.FC<VerifyButtonsProps> = ({
           href={streetViewUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="py-1.5 px-2 rounded-lg bg-slate-850 hover:bg-slate-800 border border-slate-700 text-slate-200 flex items-center justify-center gap-1.5 transition-colors text-[11px]"
+          className="py-2 px-3 rounded-full bg-white hover:bg-[#EBEBED] border border-[#E5E5EA] text-[#1D1D1F] font-medium flex items-center justify-center transition-colors text-xs"
         >
-          <span>🚗</span>
-          <span>Street View</span>
+          Street View
         </a>
 
         <a
           href={satelliteUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="py-1.5 px-2 rounded-lg bg-slate-850 hover:bg-slate-800 border border-slate-700 text-slate-200 flex items-center justify-center gap-1.5 transition-colors text-[11px]"
+          className="py-2 px-3 rounded-full bg-white hover:bg-[#EBEBED] border border-[#E5E5EA] text-[#1D1D1F] font-medium flex items-center justify-center transition-colors text-xs"
         >
-          <span>🛰️</span>
-          <span>Satelit Google</span>
+          Satelit
         </a>
       </div>
 
       {recordedSuccess ? (
-        <div className="p-2 rounded bg-emerald-950/60 border border-emerald-500/50 text-emerald-300 text-[11px] flex items-center justify-between">
-          <span>✓ Verificare confirmată și adăugată la dosarul activului!</span>
+        <div className="py-2 px-3 rounded-full bg-[#EAF7EE] text-[#1D8348] text-xs font-medium text-center">
+          Verificare confirmată
         </div>
       ) : (
         <button
           disabled={isRecording}
           onClick={handleRecordImageryCheck}
-          className="w-full py-1.5 px-3 rounded-lg bg-indigo-600/30 hover:bg-indigo-600/40 border border-indigo-500/50 text-indigo-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-sm"
+          className="w-full py-2.5 px-4 rounded-full bg-[#1D1D1F] hover:bg-[#333336] text-white text-xs font-medium flex items-center justify-center transition-colors"
         >
-          <span>📸</span>
-          <span>Înregistrează Verificare în Imagini (+Încredere)</span>
+          Confirmă vizual
         </button>
       )}
     </div>

@@ -48,6 +48,7 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
 }) => {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreInstance | null>(null);
+  const centerMarkerRef = useRef<maplibregl.Marker | null>(null);
 
   // Initialize Map
   useEffect(() => {
@@ -74,6 +75,20 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
 
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
 
+    // Apple Maps-style searched zone anchor marker at center
+    const markerEl = document.createElement("div");
+    markerEl.style.pointerEvents = "none";
+    markerEl.innerHTML = `
+      <div style="position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:36px;">
+        <span style="position:absolute;width:34px;height:34px;border-radius:9999px;background:rgba(0,113,227,0.18);border:1.5px solid rgba(0,113,227,0.45);"></span>
+        <span style="position:relative;width:12px;height:12px;border-radius:9999px;background:#0071E3;border:2.5px solid #FFFFFF;box-shadow:0 2px 6px rgba(0,113,227,0.45);"></span>
+      </div>
+    `;
+    const centerMarker = new maplibregl.Marker({ element: markerEl, anchor: "center" })
+      .setLngLat(center)
+      .addTo(map);
+    centerMarkerRef.current = centerMarker;
+
     map.on("load", () => {
       // Register custom programmatic icons
       try {
@@ -94,7 +109,7 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
 
       if (networkData && zonesData) {
         setupMapLayers(map, networkData, zonesData, layerVisibility);
-        setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.6 });
+        setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.14 });
         setupGhostDiffLayer(map);
         setupTraceLayer(map);
         if (ghostDiffFeature) {
@@ -191,7 +206,7 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
 
       if (networkData && zonesData) {
         setupMapLayers(map, networkData, zonesData, layerVisibility);
-        setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.6 });
+        setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.14 });
         setupGhostDiffLayer(map);
         setupTraceLayer(map);
         if (ghostDiffFeature) {
@@ -211,7 +226,7 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
 
     if (networkData && zonesData) {
       setupMapLayers(map, networkData, zonesData, layerVisibility);
-      setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.6 });
+      setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.14 });
     }
   }, [networkData, zonesData]);
 
@@ -258,6 +273,9 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
     ];
     map.setMaxBounds(bounds);
     map.jumpTo({ center, zoom });
+    if (centerMarkerRef.current) {
+      centerMarkerRef.current.setLngLat(center);
+    }
   }, [center, zoom]);
 
   return (

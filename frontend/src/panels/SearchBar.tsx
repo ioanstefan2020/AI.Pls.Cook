@@ -122,15 +122,32 @@ export const SearchBar: React.FC<SearchBarProps> = ({
   };
 
   return (
-    <div ref={containerRef} className="relative w-full max-w-md text-slate-100">
-      <form onSubmit={handleSubmit} className="relative flex items-center">
+    <div ref={containerRef} className="relative w-full max-w-xl text-[#1D1D1F]">
+      <form
+        onSubmit={handleSubmit}
+        className="relative flex items-center bg-white text-[#1D1D1F] border border-[#D2D2D7] rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] focus-within:border-[#0071E3] focus-within:ring-4 focus-within:ring-[#0071E3]/15 transition-all"
+      >
+        <span className="pl-4 pr-2 text-[#86868B] flex items-center pointer-events-none">
+          <svg
+            className="w-4 h-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </span>
         <input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => results.length > 0 && setIsOpen(true)}
           placeholder={placeholder}
-          className="w-full bg-slate-900 border border-slate-700/80 text-sm rounded-xl pl-3.5 pr-16 py-2 focus:outline-none focus:border-indigo-500 text-slate-100 placeholder-slate-400"
+          className="w-full bg-transparent text-sm py-3 pr-24 focus:outline-none text-[#1D1D1F] placeholder-[#86868B]"
         />
         {query && (
           <button
@@ -140,7 +157,7 @@ export const SearchBar: React.FC<SearchBarProps> = ({
               setResults([]);
               setIsOpen(false);
             }}
-            className="absolute right-12 text-slate-400 hover:text-white text-sm px-1"
+            className="absolute right-20 w-5 h-5 rounded-full bg-[#E5E5EA] hover:bg-[#D2D2D7] text-[#6E6E73] flex items-center justify-center text-xs transition-colors"
             aria-label="Șterge căutarea"
           >
             &times;
@@ -148,21 +165,22 @@ export const SearchBar: React.FC<SearchBarProps> = ({
         )}
         <button
           type="submit"
-          className="absolute right-1.5 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium transition-colors"
+          className="absolute right-2 px-3.5 py-1.5 rounded-xl bg-[#1D1D1F] hover:bg-[#333336] text-white text-xs font-medium transition-colors flex items-center gap-1"
         >
-          Caută
+          <span>Caută</span>
+          <span className="text-[#86868B] text-[10px]">↵</span>
         </button>
       </form>
 
       {/* DROPDOWN RESULTS */}
       {isOpen && (
-        <div className="absolute top-11 left-0 right-0 bg-slate-900 border border-slate-800 rounded-xl shadow-xl overflow-hidden z-50 max-h-60 overflow-y-auto">
+        <div className="absolute top-14 left-0 right-0 bg-white/95 backdrop-blur-xl border border-[#E5E5EA] rounded-2xl shadow-[0_16px_40px_rgba(0,0,0,0.08)] overflow-hidden z-50 max-h-64 overflow-y-auto">
           {isLoading ? (
-            <div className="p-3 text-center text-xs text-slate-400">Se caută...</div>
+            <div className="p-4 text-center text-xs text-[#6E6E73]">Se caută...</div>
           ) : results.length === 0 ? (
             <div
               onClick={() => handleSubmit()}
-              className="p-3 text-center text-xs text-slate-300 hover:bg-slate-800 cursor-pointer"
+              className="p-4 text-center text-xs text-[#1D1D1F] hover:bg-[#F5F5F7] cursor-pointer transition-colors"
             >
               Apasă Enter pentru a deschide zona „{query}”
             </div>
@@ -175,10 +193,10 @@ export const SearchBar: React.FC<SearchBarProps> = ({
                   setIsOpen(false);
                   setQuery(item.label);
                 }}
-                className="px-3.5 py-2.5 hover:bg-slate-800/90 cursor-pointer border-b border-slate-800/60 last:border-none flex items-center justify-between text-xs"
+                className="px-4 py-3 hover:bg-[#F5F5F7] cursor-pointer border-b border-[#E5E5EA]/70 last:border-none flex items-center justify-between text-xs transition-colors"
               >
-                <span className="font-medium text-slate-200 truncate pr-2">{item.label}</span>
-                <span className="text-[11px] px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 shrink-0">
+                <span className="font-medium text-[#1D1D1F] truncate pr-2">{item.label}</span>
+                <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#F5F5F7] border border-[#E5E5EA] text-[#6E6E73] shrink-0">
                   {getFriendlyKind(item.kind)}
                 </span>
               </div>
