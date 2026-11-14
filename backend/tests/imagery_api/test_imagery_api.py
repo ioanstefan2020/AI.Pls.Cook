@@ -106,6 +106,8 @@ def bronze(tmp_path, monkeypatch):
     ]
     # 10 more images for the max-8 check
     imgs += [_img(f"mly:{n}", 26.0650, 44.2800, f"thumbs/mly:{n}.jpg") for n in range(10, 20)]
+    for n in range(11, 20):  # mly:10 keeps no thumbnail (404 case)
+        (src / "thumbs" / f"mly:{n}.jpg").write_bytes(JPEG)
     _jsonl(src / "images.jsonl", imgs)
     dets = [_det("mly:1", 0, 0.9), _det("mly:1", 1, 0.3, "street_light"), _det("mly:2", 0, 0.5)]
     dets += [_det(f"mly:{n}", 0, n / 100) for n in range(10, 20)]
@@ -182,7 +184,8 @@ def test_detections_feature_collection_and_bbox(bronze, client):
 
 def test_imagery_for_asset_best_first_with_street_view(bronze):
     out = imagery_for_asset("DA-0001")
-    assert [r["image_id"] for r in out["imagery"]] == ["mly:1", "mly:2"]
+    # mly:2's thumbnail is outside the bronze root (traversal case): not servable, so not listed
+    assert [r["image_id"] for r in out["imagery"]] == ["mly:1"]
     first = out["imagery"][0]
     assert set(first) == {
         "image_id",
@@ -204,7 +207,8 @@ def test_imagery_for_asset_best_first_with_street_view(bronze):
 def test_imagery_for_asset_max_8_sorted(bronze):
     out = imagery_for_asset("DA-0002")
     scores = [r["score"] for r in out["imagery"]]
-    assert len(scores) == 8 and scores == sorted(scores, reverse=True) and scores[0] == 0.5
+    # mly:2 (score 0.5) has no servable thumbnail, so the best listed photo is mly:19 (0.19)
+    assert len(scores) == 8 and scores == sorted(scores, reverse=True) and scores[0] == 0.19
 
 
 def test_imagery_for_gis_asset_by_position_and_none(bronze):
@@ -226,7 +230,7 @@ def test_gis_asset_prefers_nearby_detected_asset_with_photos(monkeypatch):
 
     bare = {"id": "DA-bare", "geom": {"type": "Point", "coordinates": [26.06001, 44.28]}, "images": []}
     seen = {"id": "DA-seen", "geom": {"type": "Point", "coordinates": [26.06010, 44.28]}, "images": ["mly:1"]}
-    monkeypatch.setattr(store, "images", lambda: {"mly:1": {}})
+    monkeypatch.setattr(store, "servable_images", lambda: {"mly:1": {}})
     monkeypatch.setattr(store, "load_detected_assets", lambda: [bare, seen])
     assert store.find_detected_asset("N-X", 26.06, 44.28)["id"] == "DA-seen"
     far = {**seen, "geom": {"type": "Point", "coordinates": [26.0700, 44.28]}}

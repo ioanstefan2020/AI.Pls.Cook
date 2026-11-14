@@ -65,6 +65,11 @@ def images() -> dict[str, dict]:
     return out
 
 
+def servable_images() -> dict[str, dict]:
+    """Images whose thumbnail file exists (the offline bundle lists more images than it ships)."""
+    return {k: r for k, r in images().items() if thumb_file(r) is not None}
+
+
 def detections_2d() -> dict[str, dict]:
     """detection id -> Detection2D from every <source>/detections_2d*.jsonl (Mapillary and detector)."""
     out: dict[str, dict] = {}
@@ -164,7 +169,7 @@ def find_detected_asset(
         return None
     # Nearest within radius, preferring assets with a photo we can serve (bare map features show nothing).
     best, best_key = None, None
-    have = images()
+    have = servable_images()
     for da in das:
         c = (da.get("geom") or {}).get("coordinates")
         if c:
@@ -187,7 +192,7 @@ def imagery_for_asset(
     da = find_detected_asset(asset, lon, lat, radius_m)
     if da is None:
         return {"imagery": [], "street_view": None}
-    imgs, dets = images(), detections_2d()
+    imgs, dets = servable_images(), detections_2d()
     best_det: dict[str, dict] = {}
     for det_id in da.get("detections") or []:
         det = dets.get(det_id)
