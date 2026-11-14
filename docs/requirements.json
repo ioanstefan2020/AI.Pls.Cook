@@ -999,14 +999,18 @@
         "ground_truth"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/scenarios/test_mutations.py",
+        "probe": "Scenario factory applies seeded mutations of 7 kinds and writes ground_truth.json and truth network",
+        "verified_at": "2026-11-14T17:58:10+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.4,
+        "commit": "49ddabc",
+        "output_sha": "7e7282b78b"
       },
       "history": [
         {
@@ -1014,6 +1018,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T17:58:10+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/scenarios/test_mutations.py"
         }
       ]
     },
