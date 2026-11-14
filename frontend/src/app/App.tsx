@@ -4,6 +4,7 @@ import { BasemapMode } from "../map/styles";
 import { LegendLayerControl } from "../map/LegendLayerControl";
 import { SearchBar } from "../panels/SearchBar";
 import { AssetDetailPanel } from "../panels/AssetDetailPanel";
+import { HeatmapToggle } from "../map/heatmap/HeatmapToggle";
 import {
   LayerVisibilityState,
   DEFAULT_LAYER_VISIBILITY,
@@ -18,6 +19,7 @@ import type {
 
 export const App: React.FC = () => {
   const [basemap, setBasemap] = useState<BasemapMode>("streets");
+  const [heatmapEnabled, setHeatmapEnabled] = useState(true);
   const [layerVisibility, setLayerVisibility] = useState<LayerVisibilityState>(
     DEFAULT_LAYER_VISIBILITY
   );
@@ -94,8 +96,10 @@ export const App: React.FC = () => {
         {/* SEARCH BAR COMPONENT */}
         <SearchBar onSelectResult={handleSelectSearchResult} />
 
-        {/* BASEMAP SELECTOR */}
-        <div className="flex items-center space-x-3">
+        {/* CONTROLS: HEATMAP TOGGLE & BASEMAP SELECTOR */}
+        <div className="flex items-center space-x-2.5">
+          <HeatmapToggle enabled={heatmapEnabled} onToggle={setHeatmapEnabled} />
+
           <div className="flex bg-slate-950/80 p-0.5 rounded-lg border border-slate-700 text-xs">
             <button
               onClick={() => setBasemap("streets")}
@@ -145,6 +149,7 @@ export const App: React.FC = () => {
               networkData={networkData}
               zonesData={zonesData}
               layerVisibility={layerVisibility}
+              heatmapEnabled={heatmapEnabled}
               onSelectAsset={handleSelectAsset}
               selectedAssetId={selectedAssetId}
               center={mapCenter}

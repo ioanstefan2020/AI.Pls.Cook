@@ -9,6 +9,7 @@ import {
   DEFAULT_LAYER_VISIBILITY,
 } from "./layers";
 import { registerAllMapIcons } from "./icons";
+import { setupZoneHeatmapLayer, toggleZoneHeatmap } from "./heatmap/ZoneHeatmap";
 import type { NetworkResponse, ZonesResponse } from "../api/types";
 
 interface MapLibreMapProps {
@@ -16,6 +17,7 @@ interface MapLibreMapProps {
   networkData: NetworkResponse | null;
   zonesData: ZonesResponse | null;
   layerVisibility?: LayerVisibilityState;
+  heatmapEnabled?: boolean;
   onSelectAsset?: (id: string, type: "node" | "edge" | "client" | "zone") => void;
   selectedAssetId?: string | null;
   center?: [number, number];
@@ -27,6 +29,7 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
   networkData,
   zonesData,
   layerVisibility = DEFAULT_LAYER_VISIBILITY,
+  heatmapEnabled = true,
   onSelectAsset,
   selectedAssetId,
   center = [26.1025, 44.4308], // Bucharest coordinates near sample area
@@ -68,6 +71,7 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
 
       if (networkData && zonesData) {
         setupMapLayers(map, networkData, zonesData, layerVisibility);
+        setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.6 });
       }
     });
 
@@ -83,6 +87,8 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
       "gt-edges-drop",
       "gt-clients-dot",
       "gt-zones-fill",
+      "gt-zones-heatmap-fill",
+      "gt-zones-hatch-layer",
     ];
 
     map.on("click", (e) => {
@@ -148,6 +154,7 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
 
       if (networkData && zonesData) {
         setupMapLayers(map, networkData, zonesData, layerVisibility);
+        setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.6 });
       }
     });
   }, [basemap]);
@@ -159,6 +166,7 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
 
     if (networkData && zonesData) {
       setupMapLayers(map, networkData, zonesData, layerVisibility);
+      setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.6 });
     }
   }, [networkData, zonesData]);
 
@@ -169,6 +177,14 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
 
     updateLayerVisibility(map, layerVisibility);
   }, [layerVisibility]);
+
+  // Update Heatmap toggle
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !map.isStyleLoaded()) return;
+
+    toggleZoneHeatmap(map, heatmapEnabled);
+  }, [heatmapEnabled]);
 
   return (
     <div className="relative w-full h-full min-h-[500px]">
