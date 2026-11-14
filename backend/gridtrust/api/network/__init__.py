@@ -94,7 +94,7 @@ def asset(asset_id: str) -> dict[str, Any]:
     if a is None:
         client = next((c for c in m.clients() if c.code == asset_id), None)
         if client is None:
-            raise HTTPException(404, f"unknown asset {asset_id}")
+            return _detected_asset(asset_id)
         ev = evidence_for(asset_id)
         t = get_trust_provider().trust_for([asset_id]).get(asset_id)
         return {
@@ -120,6 +120,26 @@ def asset(asset_id: str) -> dict[str, Any]:
         "decisions": ev["decisions"],
         "discrepancies": ev["discrepancies"],
         **_imagery(asset_id, a.geom),
+    }
+
+
+def _detected_asset(asset_id: str) -> dict[str, Any]:
+    """A detected asset (DA-*) clicked on the map: its fields, photos and Street View; 404 if unknown."""
+    from gridtrust.api.imagery.store import imagery_for_asset, load_detected_assets
+
+    da = next((d for d in load_detected_assets() if d.get("id") == asset_id), None)
+    if da is None:
+        raise HTTPException(404, f"unknown asset {asset_id}")
+    ev = evidence_for(asset_id)
+    return {
+        "asset": da,
+        "asset_type": "detected",
+        "techspec": None,
+        "trust": None,
+        "observations": ev["observations"],
+        "decisions": ev["decisions"],
+        "discrepancies": ev["discrepancies"],
+        **imagery_for_asset(da),
     }
 
 

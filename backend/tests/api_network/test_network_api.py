@@ -110,3 +110,26 @@ def test_review_fixes_client_asset_and_bbox(client):
         ]
     ]
     assert e.id in ids or len(e.geom["coordinates"]) > 2
+
+
+def test_detected_asset_panel_and_route(client, tmp_path, monkeypatch):
+    """R-p1-009/R-p1-008: a clicked detected asset (DA-*) opens a panel and can be routed to."""
+    import json
+
+    da = {
+        "id": "DA-T1",
+        "kind": "pole",
+        "geom": {"type": "Point", "coordinates": [26.06, 44.28]},
+        "images": [],
+    }
+    p = tmp_path / "da.json"
+    p.write_text(json.dumps([da]))
+    monkeypatch.setenv("DETECTED_ASSETS_PATH", str(p))
+    monkeypatch.setenv("ROUTING_OFFLINE", "1")
+    monkeypatch.setenv("ROUTING_CACHE_DIR", str(tmp_path / "rc"))
+    r = client.get("/api/assets/DA-T1")
+    assert r.status_code == 200 and r.json()["asset_type"] == "detected"
+    assert r.json()["asset"]["kind"] == "pole"
+    rt = client.get("/api/route/DA-T1")
+    assert rt.status_code == 200 and rt.json()["router"] == "straight_line"
+    assert client.get("/api/assets/DA-NOPE").status_code == 404
