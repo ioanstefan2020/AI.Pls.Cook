@@ -2562,18 +2562,18 @@
         "hand_checked"
       ],
       "umbrella": false,
-      "status": "in-progress",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "cd backend && uv run pytest tests/evaluation/test_metrics.py tests/evaluation/test_api_eval.py",
-        "probe": "make eval-real computes discrepancy P/R against ground truth, detector precision on hand-checked sample, and PPC grid poles confirmed",
-        "verified_at": "",
-        "verified_by": "",
+        "class": "REAL",
+        "check": "cd backend && TEST_DB=gridtrust_test_p1 uv run pytest -o addopts='' -q -p no:warnings tests/evaluation/test_metrics.py tests/engine/test_imagery_reconcile_honest.py",
+        "probe": "make eval-real 2026-11-15 scores the engine's own discrepancies on legacy.geojson vs ground_truth.json: moved P100% R66.7%, missing P100% R66.7%, ghost R0% (no camera within 25 m), attribute R0% (not observable from detections); PPC KMZ 9.5% of all poles, 84.6% of 13 in the camera corridor",
+        "verified_at": "2026-11-14T23:11:59+00:00",
+        "verified_by": "ledger-run",
         "note": "",
         "exit": 0,
-        "seconds": 1.2,
-        "commit": "abc8576",
-        "output_sha": "7f46697dae"
+        "seconds": 1.0,
+        "commit": "769834a",
+        "output_sha": "f6bae94f44"
       },
       "history": [
         {
@@ -2593,6 +2593,12 @@
           "status": "in-progress",
           "by": "agent",
           "note": "p1 I-5 audit 2026-11-15: eval-real scores outside the engine, hard-codes attribute cases (N-P-0010..12) and detector precision fallback; PPC share computed on legacy.geojson. Not valid until it scores gold.discrepancies vs ground_truth.json"
+        },
+        {
+          "ts": "2026-11-14T23:11:59+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && TEST_DB=gridtrust_test_p1 uv run pytest -o addopts='' -q -p no:warnings tests/evaluation/test_metrics.py tests/engine/test_imagery_reconcile_honest.py"
         }
       ]
     }
