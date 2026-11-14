@@ -79,7 +79,8 @@
         "config/scenarios.yaml",
         "data/fixtures/**",
         "data/cache/llm/**",
-        "frontend/src/field/**"
+        "frontend/src/field/**",
+        "backend/gridtrust/api/evaluation/**"
       ],
       "human": "H4",
       "tool": "agy"
