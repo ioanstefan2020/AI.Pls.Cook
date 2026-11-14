@@ -448,3 +448,123 @@ def save_detected_assets(
         logger.debug("Database persistence for detected assets skipped: %s", e)
 
     return target_path
+
+
+def generate_triangulation_report(assets: list[DetectedAsset], out_path: str | Path | None = None) -> str:
+    """Generate markdown report summarizing triangulated detected assets."""
+    by_method: dict[str, int] = {}
+    by_kind: dict[str, int] = {}
+    with_tx = sum(1 for a in assets if a.has_transformer)
+    sigmas = [a.sigma_m for a in assets if a.method == "triangulated"]
+    avg_sigma = round(sum(sigmas) / len(sigmas), 2) if sigmas else 0.0
+
+    for a in assets:
+        by_method[a.method] = by_method.get(a.method, 0) + 1
+        by_kind[a.kind] = by_kind.get(a.kind, 0) + 1
+
+    lines = [
+        "# Triangulation & Detection Real-Area Report (T-81)",
+        "",
+        f"- **Total Detected Assets**: {len(assets)}",
+        f"- **Assets with Transformers**: {with_tx}",
+        f"- **Average Triangulation Uncertainty (sigma)**: {avg_sigma} m",
+        "",
+        "## Breakdown by Method",
+        "",
+        "| Method | Count | Description |",
+        "|---|---|---|",
+        f"| triangulated | {by_method.get('triangulated', 0)} | 2+ ray intersection across images |",
+        f"| single_view | {by_method.get('single_view', 0)} | Single view along bearing |",
+        f"| mapillary_feature | {by_method.get('mapillary_feature', 0)} | Mapillary vector feature |",
+        "",
+        "## Breakdown by Asset Kind",
+        "",
+        "| Kind | Count |",
+        "|---|---|",
+    ]
+    for k, cnt in sorted(by_kind.items()):
+        lines.append(f"| {k} | {cnt} |")
+
+    content = "\n".join(lines) + "\n"
+    if out_path:
+        p = Path(out_path)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(content)
+    return content
+
+
+def main() -> None:
+    """CLI runner: python -m gridtrust.detection.triangulate."""
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Triangulate detections into DetectedAssets (T-81)")
+    parser.add_argument(
+        "--images",
+        default="data/fixtures/real_demo/mapillary/images.jsonl",
+        help="Path to images.jsonl",
+    )
+    parser.add_argument(
+        "--detections",
+        default="data/fixtures/real_demo/mapillary/detections_2d.jsonl",
+        help="Path to detections_2d.jsonl",
+    )
+    parser.add_argument(
+        "--features",
+        default="data/fixtures/real_demo/mapillary/features.geojson",
+        help="Path to Mapillary features.geojson",
+    )
+    parser.add_argument(
+        "--out",
+        default="data/lake/gold/detected_assets.geojson",
+        help="Path to output detected_assets.geojson",
+    )
+    parser.add_argument(
+        "--report",
+        default="docs/research/triangulation-report.md",
+        help="Path to output markdown report",
+    )
+    args = parser.parse_args()
+
+    img_p = Path(args.images)
+    if not img_p.is_absolute():
+        img_p = REPO / img_p
+    det_p = Path(args.detections)
+    if not det_p.is_absolute():
+        det_p = REPO / det_p
+    feat_p = Path(args.features)
+    if not feat_p.is_absolute():
+        feat_p = REPO / feat_p
+
+    images = []
+    if img_p.exists():
+        with open(img_p, encoding="utf-8") as f:
+            images = [ImageRecord(**json.loads(line)) for line in f if line.strip()]
+
+    detections = []
+    if det_p.exists():
+        with open(det_p, encoding="utf-8") as f:
+            detections = [Detection2D(**json.loads(line)) for line in f if line.strip()]
+
+    features = []
+    if feat_p.exists():
+        with open(feat_p, encoding="utf-8") as f:
+            features = json.load(f).get("features", [])
+
+    print(f"Triangulating {len(detections)} dets from {len(images)} imgs ({len(features)} map features)...")
+    assets = triangulate_detections(detections, images, map_features=features)
+    out_p = Path(args.out)
+    if not out_p.is_absolute():
+        out_p = REPO / out_p
+    save_detected_assets(assets, out_path=out_p)
+
+    rep_p = Path(args.report)
+    if not rep_p.is_absolute():
+        rep_p = REPO / rep_p
+    rep_text = generate_triangulation_report(assets, out_path=rep_p)
+    print(f"Generated {len(assets)} DetectedAssets saved to {out_p}")
+    print(f"Report written to {rep_p}:\n{rep_text}")
+
+
+if __name__ == "__main__":
+    main()

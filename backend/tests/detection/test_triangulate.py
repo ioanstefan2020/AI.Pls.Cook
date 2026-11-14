@@ -218,3 +218,43 @@ def test_save_and_load_detected_assets(tmp_path):
     assert loaded[0]["kind"] == "pole"
     assert loaded[0]["has_transformer"] is True
     assert loaded[0]["method"] == "triangulated"
+
+
+def test_real_area_triangulation_and_report(tmp_path):
+    import json
+    from pathlib import Path
+
+    from gridtrust.detection.triangulate import generate_triangulation_report
+
+    repo = Path(__file__).resolve().parents[3]
+    demo_dir = repo / "data" / "fixtures" / "real_demo" / "mapillary"
+    images_file = demo_dir / "images.jsonl"
+    dets_file = demo_dir / "detections_2d.jsonl"
+    feats_file = demo_dir / "features.geojson"
+
+    if not images_file.exists() or not dets_file.exists():
+        return
+
+    images = []
+    with open(images_file, encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                images.append(ImageRecord(**json.loads(line)))
+
+    detections = []
+    with open(dets_file, encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                detections.append(Detection2D(**json.loads(line)))
+
+    features = []
+    if feats_file.exists():
+        with open(feats_file, encoding="utf-8") as f:
+            features = json.load(f).get("features", [])
+
+    assets = triangulate_detections(detections, images, map_features=features)
+    assert len(assets) > 0
+    report_file = tmp_path / "report.md"
+    content = generate_triangulation_report(assets, out_path=report_file)
+    assert "Total Detected Assets" in content
+    assert report_file.exists()

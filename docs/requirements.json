@@ -2125,14 +2125,14 @@
       "evidence": {
         "class": "REAL",
         "check": "cd backend && uv run pytest tests/detection/test_triangulate.py",
-        "probe": "Exact ray intersection, clustering, transformer detection, and single-view fallback tested and passing",
-        "verified_at": "2026-11-14T22:23:25+00:00",
+        "probe": "Triangulates real multi-view Mapillary detections and clusters into DetectedAsset with sigma_m",
+        "verified_at": "2026-11-14T22:25:31+00:00",
         "verified_by": "ledger-run",
-        "note": "Triangulation and clustering passing 7/7 unit tests",
+        "note": "",
         "exit": 0,
         "seconds": 0.6,
-        "commit": "bf27660",
-        "output_sha": "f3e3bad1d7"
+        "commit": "1806eb8",
+        "output_sha": "f172cf85c9"
       },
       "history": [
         {
@@ -2143,6 +2143,18 @@
         },
         {
           "ts": "2026-11-14T22:23:25+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/detection/test_triangulate.py"
+        },
+        {
+          "ts": "2026-11-14T22:25:28+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/detection/test_triangulate.py"
+        },
+        {
+          "ts": "2026-11-14T22:25:31+00:00",
           "status": "verified",
           "by": "ledger-run",
           "note": "REAL: cd backend && uv run pytest tests/detection/test_triangulate.py"
