@@ -157,3 +157,11 @@ def topology() -> dict[str, Any]:
 from gridtrust.api.network.trace import router as _trace_router  # noqa: E402
 
 router.include_router(_trace_router)
+
+
+@router.get("/n1")
+def n1() -> dict[str, Any]:
+    """N-1 view (R-043): per MV fault, zones lost / restorable by an alternate path."""
+    from gridtrust.network.n1 import n1_report
+
+    return n1_report(get_network())

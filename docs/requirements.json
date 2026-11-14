@@ -1587,14 +1587,18 @@
         "backfeed"
       ],
       "umbrella": false,
-      "status": "planned",
+      "status": "verified",
       "evidence": {
-        "class": "UNTESTED",
-        "check": "",
-        "probe": "",
-        "verified_at": "",
-        "verified_by": "",
-        "note": ""
+        "class": "REAL",
+        "check": "cd backend && uv run pytest tests/network/test_n1.py",
+        "probe": "N-1 on the fixture town (radial MV) and on a copy with an LV tie between two zones: lost vs restorable zones computed from the graph",
+        "verified_at": "2026-11-14T18:17:53+00:00",
+        "verified_by": "ledger-run",
+        "note": "",
+        "exit": 0,
+        "seconds": 0.4,
+        "commit": "41fed37",
+        "output_sha": "82be09a27f"
       },
       "history": [
         {
@@ -1602,6 +1606,12 @@
           "status": "planned",
           "by": "agent",
           "note": "added"
+        },
+        {
+          "ts": "2026-11-14T18:17:53+00:00",
+          "status": "verified",
+          "by": "ledger-run",
+          "note": "REAL: cd backend && uv run pytest tests/network/test_n1.py"
         }
       ]
     },
