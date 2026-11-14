@@ -34,19 +34,22 @@ Discrepancy ids shift between modes (overlay with the real KMZ: E-0451 = D-0040,
 Optional 10 s if time allows: search "PTAB" -> the real PPC sample (PTAB 7812, 269 nodes, 4 feeders) ingested from PPC's KMZ, its zone `Z-N-S-PT-0001` with synthetic evidence.
 Do not say "meters report 14 clients vs GIS 11" unless T-24 meter output shows it for that zone.
 
-## Round 2 demo script (I-5, 2026-11-15; checked in a headless browser on `make demo-real && make demo`, :3001, ~02:30)
-Before: `make demo-real && make demo` (add `ROUTING_OFFLINE=1` on stage after `make roads` has filled the cache).
+## Round 2 demo script (I-6 rehearsal, p1, 2026-11-15 ~01:20, headless browser on `make demo-real && make demo`, :3001; ~30 s of clicks, no errors)
+Before: `make demo-real && make demo`; click "Mergi acolo" once on any pole to warm the route cache (first call can take ~7 s while Overpass is down). `make demo-real` resets decisions.
 
-| t (s) | screen | what | the sentence | status |
-|---|---|---|---|---|
-| 0-10 | map of PTAB 7812 | legacy GIS (362 poles) + 374 detected assets (camera badge) | "Left: the GIS PPC has. Camera badges: what 35 street-level photos and Mapillary actually saw." | yes: map + 354 camera markers + legacy poles |
-| 10-30 | click a pole flagged missing/moved | panel: attributes, trust, explanation; Detection tab = Mapillary photo with box; Street View tab at the same spot | "Three photos, a pole 11 m east of where the GIS has it." | yes on DA-0001: Mapillary photo with box, 85%, 1/4, street-level, attribution (pick a detected asset, not a zone chip) |
-| 30-40 | "Go there" | route to the road access point, distance, Google Maps link | "A crew knows where to park." | yes: OSRM 705 m / 74 s + Google Maps link; ~6 s while Overpass is down (make roads not filled yet) |
-| 40-55 | review queue | approve a missing pole; reject a false detection, imagery reliability drops | "The AI proposes; a human decides." | queue works (approve/reject buttons), but all 83 items are missing_in_gis (street lights first) |
-| 55-70 | upload | drop the real PPC KMZ, activate: the comparison reruns | "Any GIS file, in seconds." | dialog works: datasets list, Activate, counts (83/0/0/0); PPC KMZ drop not yet clicked |
-| 70-80 | numbers | none until eval-real scores the engine | "" | blocked (known gaps) |
+| t (s) | screen | who clicks what | the sentence |
+|---|---|---|---|
+| 0-10 | landing, then map of PTAB 7812 | search `N-P-0001`, Enter | "This is PPC's GIS for one street area; camera badges are what 2400 street-level photos saw." |
+| 10-30 | panel N-P-0001: trust 54.5 amber, "imagery detection DA-0167 contradicts the position (-5.5 pt)", raw GIS fields | scroll the panel; Detecție AI tab on a camera chip (DA-0001) shows the Mapillary photo with the box | "The GIS has this pole 15 m from where the photos put it." |
+| 30-40 | "Mergi acolo" | click | "A crew gets the route to the nearest road point and a Google Maps link." (OSRM, ~700 m) |
+| 40-55 | Propuneri (4): 2 moved, 2 missing | open the moved item, Aprobă; open the weak missing item (field lane), Respinge | "The AI only proposes. Approve the moved pole; reject a weak detection." |
+| 55-65 | Încarcă GIS | show datasets + counts; optionally drop the real PPC KMZ | "Any KMZ/KML/GeoJSON; the comparison reruns in under a second." |
+| 65-80 | numbers (PITCH.md, round 2 table) | say counts, not percentages | "Two of three moved and two of three missing found, no false alarms; ghosts only where a camera passed." |
 
+Fallback video: `data/lake/demo/fallback-2026-11-15.webm` (gitignored, 3 MB, the run above, recorded headless by Playwright; re-record with a voice-over at demo prep if time allows).
+Rehearsals: #1 found "search opens a zone, no Go there" (fixed in App.tsx) and broken photos (fixed: only servable thumbnails listed); #2 clean except the reviewer selector in the script; #3 clean, all 7 steps, 0 console/API errors.
 
+## Fallback checklist (I-4)
 | failure | what to do | checked |
 |---|---|---|
 | no internet at the venue | `LLM_MODE=replay` is the default (no LLM call on the demo path); basemap tiles need the network: switch the basemap to "Neutru" (no tiles) | replay: yes; offline basemap: verified (V-4) |
@@ -58,7 +61,7 @@ Before: `make demo-real && make demo` (add `ROUTING_OFFLINE=1` on stage after `m
 | round 2: no Google Maps key | Street View tab falls back to the "Open Street View" button (`street_view_mode: link`, verified in /api/config on 2026-11-14) | config: yes; UI: TODO (T-62) |
 | round 2: OSRM down | route falls back to a straight line, `router: straight_line` (T-53) | TODO (T-53) |
 | round 2 demo not ready | demo round 1: `git switch --detach round1-final && make demo-data && make demo` (43/44 requirements verified; script above) | TODO rehearse |
-| everything is broken | play the recorded video (record at demo prep, Mon 10:30: the 60-s path on `make demo`) | TODO record |
+| everything is broken | play `data/lake/demo/fallback-2026-11-15.webm` (copy it to the demo laptop; it is not in git) | recorded 2026-11-15 |
 
 
 ## Known gaps (updated at each wave end)
