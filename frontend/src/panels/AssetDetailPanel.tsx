@@ -21,6 +21,9 @@ interface AssetDetailPanelProps {
   detail: AssetDetailResponse;
   onClose: () => void;
   onRequestTrace?: (assetId: string) => void;
+  onReportFault?: (assetId: string) => void;
+  onToggleFaultSelection?: (assetId: string) => void;
+  isFaulted?: boolean;
   onLocateOnMap?: (coords: [number, number]) => void;
   onRefreshDetail?: () => void;
   language?: Language;
@@ -43,6 +46,9 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
   detail,
   onClose,
   onRequestTrace,
+  onReportFault,
+  onToggleFaultSelection,
+  isFaulted,
   onRefreshDetail,
   viewerSlot,
   routeSlot,
@@ -506,8 +512,44 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
           )}
         </div>
 
-        {/* 10. ACȚIUNI RAPIDE */}
+        {/* 10. ACȚIUNI RAPIDE & DISPECERAT AVARII */}
         <div className="space-y-3">
+          {/* FAULT REPORTING & ROOT-CAUSE TRACE */}
+          {onReportFault && (
+            <div className="p-3.5 rounded-2xl bg-[#FFF5F5] border border-[#FCA5A5] space-y-2.5">
+              <div className="flex items-center justify-between text-xs font-bold text-[#991B1B]">
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
+                  Diagnostic Avarie & Dispecerat
+                </span>
+                {isFaulted && (
+                  <span className="px-2 py-0.5 rounded-full bg-[#EF4444] text-white text-[10px] font-semibold">
+                    MARCAT DEFECT
+                  </span>
+                )}
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <button
+                  onClick={() => onReportFault(asset.id)}
+                  className="w-full py-2.5 px-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white transition-colors shadow-2xs"
+                >
+                  <span>⚡</span>
+                  <span>{isFaulted ? "Reanalizează defectul & postul PT" : "Raportează defect & Găsește postul PT"}</span>
+                </button>
+
+                {onToggleFaultSelection && (
+                  <button
+                    onClick={() => onToggleFaultSelection(asset.id)}
+                    className="w-full py-2 px-3 rounded-xl bg-white hover:bg-[#F5F5F7] border border-[#E5E5EA] text-[#1D1D1F] text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    <span>{isFaulted ? "✕ Elimină din selecția multiplă" : "➕ Adaugă la selecție multiplă avarii"}</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
           {onRequestTrace && (
             <button
               onClick={() => onRequestTrace(asset.id)}

@@ -10,6 +10,7 @@ import { DashboardModal } from "../dashboard/DashboardModal";
 import { UploadComparePanel } from "../upload/UploadComparePanel";
 import { COMPARE_KINDS } from "../upload/DiffLayer";
 import { TracePanel } from "../map/trace/TracePanel";
+import { FaultDispatchPanel } from "../map/fault/FaultDispatchPanel";
 import { LegendLayerControl } from "../map/LegendLayerControl";
 import { DEFAULT_LAYER_VISIBILITY, LayerVisibilityState } from "../map/layers";
 import {
@@ -19,6 +20,7 @@ import {
   getDetections,
   getAssetDetail,
   getTrace,
+  analyzeFaults,
   getDiscrepancies,
 } from "../api/client";
 import { FieldApp } from "../field/FieldApp";
@@ -31,6 +33,7 @@ import type {
   SearchResultItem,
   ProposedChangeFeature,
   TraceResponse,
+  FaultAnalysisResult,
   RouteResponse,
   Discrepancy,
 } from "../api/types";
@@ -165,6 +168,9 @@ export const App: React.FC = () => {
   const [openDiscrepanciesCount, setOpenDiscrepanciesCount] = useState<number>(1);
   const [activeTrace, setActiveTrace] = useState<TraceResponse | null>(null);
   const [activeRoute, setActiveRoute] = useState<RouteResponse | null>(null);
+  const [faultedAssetIds, setFaultedAssetIds] = useState<string[]>([]);
+  const [faultAnalysis, setFaultAnalysis] = useState<FaultAnalysisResult | null>(null);
+  const [isFaultMultiSelect, setIsFaultMultiSelect] = useState<boolean>(false);
   const [ghostDiffFeature, setGhostDiffFeature] = useState<ProposedChangeFeature | null>(null);
   const [isUploadOpen, setIsUploadOpen] = useState(false);
   const [diffDiscrepancies, setDiffDiscrepancies] = useState<Discrepancy[]>([]);
@@ -347,6 +353,9 @@ export const App: React.FC = () => {
 
   // When a topology element or detected asset is clicked on the map or in the compact list below the map
   const handleSelectAsset = async (id: string) => {
+    if (isFaultMultiSelect) {
+      handleToggleFaultSelection(id);
+    }
     setSelectedAssetId(id);
     setLoadingDetail(true);
     try {
@@ -399,6 +408,51 @@ export const App: React.FC = () => {
     } catch (err) {
       console.error("Failed to calculate trace", err);
     }
+  };
+
+  // Fault Analysis & Electrician Dispatch handlers
+  const runFaultAnalysis = async (assetIds: string[]) => {
+    if (!assetIds.length) {
+      setFaultAnalysis(null);
+      return;
+    }
+    try {
+      const res = await analyzeFaults(assetIds);
+      setFaultAnalysis(res);
+      if (res.target_station?.coordinates) {
+        setMapCenter(res.target_station.coordinates);
+      }
+    } catch (err) {
+      console.error("Failed to analyze faults", err);
+    }
+  };
+
+  const handleReportFault = (assetId: string) => {
+    const nextIds = faultedAssetIds.includes(assetId)
+      ? faultedAssetIds
+      : [...faultedAssetIds, assetId];
+    setFaultedAssetIds(nextIds);
+    void runFaultAnalysis(nextIds);
+  };
+
+  const handleToggleFaultSelection = (assetId: string) => {
+    const nextIds = faultedAssetIds.includes(assetId)
+      ? faultedAssetIds.filter((id) => id !== assetId)
+      : [...faultedAssetIds, assetId];
+    setFaultedAssetIds(nextIds);
+    void runFaultAnalysis(nextIds);
+  };
+
+  const handleRemoveFaultAsset = (assetId: string) => {
+    const nextIds = faultedAssetIds.filter((id) => id !== assetId);
+    setFaultedAssetIds(nextIds);
+    void runFaultAnalysis(nextIds);
+  };
+
+  const handleClearAllFaults = () => {
+    setFaultedAssetIds([]);
+    setFaultAnalysis(null);
+    setIsFaultMultiSelect(false);
   };
 
   // Live recoloring after a decision is approved
@@ -751,6 +805,7 @@ export const App: React.FC = () => {
                       ghostDiffFeature={ghostDiffFeature}
                       activeTrace={activeTrace}
                       activeRoute={activeRoute}
+                      faultAnalysis={faultAnalysis}
                       diffDiscrepancies={diffDiscrepancies}
                       diffVisibleKinds={diffVisibleKinds}
                       onSelectAsset={handleSelectAsset}
@@ -785,6 +840,19 @@ export const App: React.FC = () => {
                       trace={activeTrace}
                       onClose={() => setActiveTrace(null)}
                       onSelectCandidatePt={handleSelectAsset}
+                    />
+                  )}
+
+                  {(faultedAssetIds.length > 0 || faultAnalysis !== null) && (
+                    <FaultDispatchPanel
+                      result={faultAnalysis}
+                      selectedAssetIds={faultedAssetIds}
+                      isMultiSelectMode={isFaultMultiSelect}
+                      onToggleMultiSelect={() => setIsFaultMultiSelect((prev) => !prev)}
+                      onRemoveAsset={handleRemoveFaultAsset}
+                      onClearAll={handleClearAllFaults}
+                      onClose={handleClearAllFaults}
+                      onSelectStation={handleSelectAsset}
                     />
                   )}
                 </div>
@@ -843,6 +911,9 @@ export const App: React.FC = () => {
                     setActiveRoute(null);
                   }}
                   onRequestTrace={handleRequestTrace}
+                  onReportFault={handleReportFault}
+                  onToggleFaultSelection={handleToggleFaultSelection}
+                  isFaulted={selectedAssetId ? faultedAssetIds.includes(selectedAssetId) : false}
                   activeRoute={activeRoute}
                   onRouteLoaded={(r) => {
                     setActiveRoute(r);

@@ -330,4 +330,42 @@ describe("AssetDetailPanel (R-022, R-038, R-044)", () => {
     expect(screen.getByTestId("viewer-slot")).toBeInTheDocument();
     expect(screen.getByTestId("route-slot")).toBeInTheDocument();
   });
+
+  it("handles fault reporting and multi-selection buttons", () => {
+    const onReportFault = vi.fn();
+    const onToggleFaultSelection = vi.fn();
+
+    const { rerender } = render(
+      <AssetDetailPanel
+        detail={mockDetail}
+        onClose={vi.fn()}
+        onReportFault={onReportFault}
+        onToggleFaultSelection={onToggleFaultSelection}
+        isFaulted={false}
+      />
+    );
+
+    const reportBtn = screen.getByText("Raportează defect & Găsește postul PT");
+    fireEvent.click(reportBtn);
+    expect(onReportFault).toHaveBeenCalledWith("E-0451");
+
+    const multiBtn = screen.getByText("➕ Adaugă la selecție multiplă avarii");
+    fireEvent.click(multiBtn);
+    expect(onToggleFaultSelection).toHaveBeenCalledWith("E-0451");
+
+    // When marked as faulted
+    rerender(
+      <AssetDetailPanel
+        detail={mockDetail}
+        onClose={vi.fn()}
+        onReportFault={onReportFault}
+        onToggleFaultSelection={onToggleFaultSelection}
+        isFaulted={true}
+      />
+    );
+
+    expect(screen.getByText("MARCAT DEFECT")).toBeInTheDocument();
+    expect(screen.getByText("Reanalizează defectul & postul PT")).toBeInTheDocument();
+    expect(screen.getByText("✕ Elimină din selecția multiplă")).toBeInTheDocument();
+  });
 });
