@@ -309,7 +309,10 @@ def rebuild(database: str | None = None, now: datetime | None = None) -> dict[st
         observations = get_observations(database=database)
         if os.getenv("DATA_MODE") == "real":
             observations = [
-                o for o in observations if sources.get(o.source_id) and not sources[o.source_id].synthetic
+                o
+                for o in observations
+                if sources.get(o.source_id)
+                and (not sources[o.source_id].synthetic or o.source_id == "smart_meter")
             ]
 
         matches = match_observations(network, observations, sources, cfg)

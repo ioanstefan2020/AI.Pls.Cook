@@ -15,6 +15,9 @@ interface ReviewQueueModalProps {
 
 function formatProposalSummary(d: Discrepancy): string {
   const diff = d.proposed_change?.properties?.diff;
+  if (d.source_id === "smart_meter" || diff?.add === "consumer") {
+    return "Consumator nou detectat din contoare inteligente (lipsă în GIS)";
+  }
   if (d.kind === "moved" || diff?.max_offset_m !== undefined) {
     return `Mutat pe teren (${diff?.max_offset_m ?? 14.2}m diferență)`;
   }
@@ -220,6 +223,20 @@ export const ReviewQueueModal: React.FC<ReviewQueueModalProps> = ({
                     <div className="text-sm text-[#6E6E73]">Schimbare propusă</div>
                     <div className="text-base font-medium text-[#B45309] mt-1">
                       {formatProposalSummary(selectedItem)}
+                    </div>
+                  </div>
+
+                  <div className="border-t border-[#E5E5EA] pt-4">
+                    <div className="text-sm text-[#6E6E73]">Sursă semnalare</div>
+                    <div className="text-base font-medium text-[#1D1D1F] mt-1 flex flex-wrap items-center gap-2">
+                      <span className="px-2.5 py-0.5 rounded-full bg-white border border-[#E5E5EA] font-mono text-xs text-[#1D1D1F]">
+                        {selectedItem.source_id || "sursă combinată"}
+                      </span>
+                      {selectedItem.source_id === "smart_meter" && (
+                        <span className="text-xs text-[#B45309] font-medium bg-[#FEF5E7] px-2.5 py-0.5 rounded-full border border-[#FDE68A]">
+                          Telemetrie contor inteligent • Nicio detecție video pe stradă
+                        </span>
+                      )}
                     </div>
                   </div>
 

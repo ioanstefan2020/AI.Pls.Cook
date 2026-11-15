@@ -56,8 +56,8 @@ def health() -> dict:
     return {
         "status": "ok",
         "db": _db_status(),
-        "data_mode": os.environ.get("DATA_MODE", "fixture"),
-        "llm_mode": os.environ.get("LLM_MODE", "replay"),
+        "data_mode": os.environ.get("DATA_MODE", "fixture").strip(),
+        "llm_mode": os.environ.get("LLM_MODE", "replay").strip(),
     }
 
 

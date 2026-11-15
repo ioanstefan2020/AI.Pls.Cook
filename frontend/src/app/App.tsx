@@ -291,6 +291,15 @@ export const App: React.FC = () => {
           geom: { type: "Point", coordinates: center },
         },
       });
+      chips.push({
+        label: "⚡ Contor nou N-P-0010 (smart_meter)",
+        item: {
+          id: "N-P-0010",
+          kind: "pole",
+          label: "N-P-0010 (Consumator nou din contor inteligent)",
+          geom: { type: "Point", coordinates: [26.0599405, 44.2856081] },
+        },
+      });
     }
 
     if (detectionsData?.features) {
@@ -667,9 +676,12 @@ export const App: React.FC = () => {
                   </button>
 
                   <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#0071E3]/30 shadow-xs text-sm">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#0071E3] animate-pulse" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#B45309] animate-pulse" />
                     <span className="text-[#6E6E73]">Zona:</span>
                     <strong className="font-semibold text-[#1D1D1F]">{activeAreaTitle}</strong>
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FEF5E7] text-[#B45309] border border-[#FDE68A]">
+                      De verificat (smart_meter)
+                    </span>
                   </div>
                 </div>
 
