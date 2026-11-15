@@ -42,7 +42,11 @@
         "backend/gridtrust/evaluation/**",
         "backend/tests/evaluation/**",
         "config/sources.yaml",
-        "frontend/src/app/App.tsx"
+        "frontend/src/app/App.tsx",
+        "frontend/src/panels/SearchBar.tsx",
+        "frontend/src/panels/SearchBar.test.tsx",
+        "frontend/src/imagery/ImageryViewer.tsx",
+        "frontend/src/imagery/ImageryViewer.test.tsx"
       ],
       "human": "H1",
       "tool": "claude"
