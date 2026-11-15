@@ -1,0 +1,119 @@
+{
+  "reported_assets": [
+    {
+      "id": "N-SP-0123",
+      "resolved_id": "N-SP-0123",
+      "name": "N-SP-0123",
+      "kind": "service_point",
+      "coordinates": [26.10275, 44.4311],
+      "pt_id": "N-PT-0012",
+      "path": ["N-SP-0123", "E-0901", "N-CD-0031", "E-0451", "N-PT-0012"],
+      "geom": {
+        "type": "LineString",
+        "coordinates": [
+          [26.10275, 44.4311],
+          [26.1026, 44.431],
+          [26.1025, 44.4308],
+          [26.1021, 44.4305]
+        ]
+      },
+      "length_m": 86.0
+    },
+    {
+      "id": "N-SP-0102",
+      "resolved_id": "N-SP-0102",
+      "name": "N-SP-0102",
+      "kind": "service_point",
+      "coordinates": [26.10305, 44.4313],
+      "pt_id": "N-PT-0012",
+      "path": ["N-SP-0102", "E-1027", "N-CD-0102", "E-1002", "N-CR-0101", "E-1001", "N-CD-0031", "E-0451", "N-PT-0012"],
+      "geom": {
+        "type": "LineString",
+        "coordinates": [
+          [26.10305, 44.4313],
+          [26.1028, 44.4312],
+          [26.1026, 44.431],
+          [26.1021, 44.4305]
+        ]
+      },
+      "length_m": 124.0
+    }
+  ],
+  "has_common_cause": true,
+  "common_pt_id": "N-PT-0012",
+  "common_root_asset_id": "N-CD-0031",
+  "common_root_asset_kind": "distribution_box",
+  "common_root_asset_name": "N-CD-0031",
+  "common_path": ["N-CD-0031", "E-0451", "N-PT-0012"],
+  "common_geom": {
+    "type": "LineString",
+    "coordinates": [
+      [26.1026, 44.431],
+      [26.1025, 44.4308],
+      [26.1021, 44.4305]
+    ]
+  },
+  "target_station": {
+    "id": "N-PT-0012",
+    "name": "PTAB 7812 Str. Florilor",
+    "code": "PT-7812",
+    "kind": "transformer_post",
+    "voltage": "MV/LV",
+    "coordinates": [26.1021, 44.4305],
+    "nav_url": "https://www.google.com/maps/dir/?api=1&destination=44.430500,26.102100"
+  },
+  "target_stations": [
+    {
+      "id": "N-PT-0012",
+      "name": "PTAB 7812 Str. Florilor",
+      "code": "PT-7812",
+      "kind": "transformer_post",
+      "voltage": "MV/LV",
+      "coordinates": [26.1021, 44.4305],
+      "nav_url": "https://www.google.com/maps/dir/?api=1&destination=44.430500,26.102100"
+    }
+  ],
+  "time_savings_min": 35,
+  "all_geom": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "geometry": { "type": "Point", "coordinates": [26.10275, 44.4311] },
+        "properties": { "role": "reported_fault", "id": "N-SP-0123", "kind": "service_point", "name": "N-SP-0123" }
+      },
+      {
+        "type": "Feature",
+        "geometry": { "type": "Point", "coordinates": [26.10305, 44.4313] },
+        "properties": { "role": "reported_fault", "id": "N-SP-0102", "kind": "service_point", "name": "N-SP-0102" }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [[26.1026, 44.431], [26.1025, 44.4308], [26.1021, 44.4305]]
+        },
+        "properties": { "role": "fault_shared_line", "lca_id": "N-CD-0031", "pt_id": "N-PT-0012" }
+      },
+      {
+        "type": "Feature",
+        "geometry": { "type": "Point", "coordinates": [26.1026, 44.431] },
+        "properties": { "role": "root_cause_junction", "id": "N-CD-0031", "kind": "distribution_box", "name": "N-CD-0031" }
+      },
+      {
+        "type": "Feature",
+        "geometry": { "type": "Point", "coordinates": [26.1021, 44.4305] },
+        "properties": {
+          "role": "target_station",
+          "id": "N-PT-0012",
+          "name": "PTAB 7812 Str. Florilor",
+          "nav_url": "https://www.google.com/maps/dir/?api=1&destination=44.430500,26.102100"
+        }
+      }
+    ]
+  },
+  "summary_en": "Common error detected! All 2 reported assets share an upstream line branch converging at N-CD-0031 (distribution_box) and fed by transformer station PTAB 7812 Str. Florilor.",
+  "summary_ro": "Eroare comună detectată! Toate cele 2 active raportate se află pe o ramură comună convergentă în N-CD-0031 (distribution_box) alimentată din postul de transformare PTAB 7812 Str. Florilor.",
+  "recommendation_en": "Dispatch a single electrician crew directly to station PTAB 7812 Str. Florilor to inspect the common upstream breaker/fuse. Fixing here resolves all 2 outages at once, saving ~35 minutes!",
+  "recommendation_ro": "Trimiteți un singur echipaj de intervenție direct la postul PTAB 7812 Str. Florilor pentru verificarea siguranțelor ramurii comune. Rezolvarea din această stație remediază ambele avarii simultan, economisind ~35 minute!"
+}

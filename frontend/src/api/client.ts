@@ -4,6 +4,7 @@ import type {
   AssetDetailResponse,
   SearchResponse,
   TraceResponse,
+  FaultAnalysisResult,
   Discrepancy,
   Source,
   KPIResponse,
@@ -583,6 +584,48 @@ export async function getTrace(id: string): Promise<TraceResponse> {
     `/api/trace/${encodeURIComponent(id)}`,
     "/mock/trace.json"
   );
+}
+
+export async function analyzeFaults(assetIds: string[]): Promise<FaultAnalysisResult> {
+  if (!assetIds.length) {
+    return {
+      reported_assets: [],
+      has_common_cause: false,
+      common_pt_id: null,
+      common_root_asset_id: null,
+      common_root_asset_kind: null,
+      common_root_asset_name: null,
+      common_path: [],
+      common_geom: null,
+      target_station: null,
+      target_stations: [],
+      time_savings_min: 0,
+      all_geom: { type: "FeatureCollection", features: [] },
+      summary_en: "No assets selected for fault analysis.",
+      summary_ro: "Niciun activ selectat pentru analiza avariei.",
+      recommendation_en: "Select at least one asset on the map or in the list.",
+      recommendation_ro: "Selectați cel puțin un activ pe hartă sau din listă.",
+    };
+  }
+
+  try {
+    const res = await fetch("/api/trace/fault", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ assets: assetIds }),
+    });
+    if (res.ok && (res.headers.get("content-type") || "").includes("application/json")) {
+      return (await res.json()) as FaultAnalysisResult;
+    }
+  } catch (err) {
+    // API not yet reachable, fallback to mock
+  }
+
+  const mockRes = await fetch("/mock/fault_analysis.json");
+  if (!mockRes.ok) {
+    throw new Error("Failed to load fault analysis from API or mock");
+  }
+  return (await mockRes.json()) as FaultAnalysisResult;
 }
 
 export async function getDiscrepancies(filter?: {

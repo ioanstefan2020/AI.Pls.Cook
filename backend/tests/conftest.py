@@ -11,8 +11,9 @@ from gridtrust.lake import set_on_ingest
 
 
 @pytest.fixture(autouse=True)
-def _isolate_global_state():
+def _isolate_global_state(monkeypatch):
     """Restore TrustProvider, reset engine service cache, and clear lake ingest hook after each test."""
+    monkeypatch.delenv("DATA_MODE", raising=False)
     prev_provider = get_trust_provider()
     yield
     set_trust_provider(prev_provider)

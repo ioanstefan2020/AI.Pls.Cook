@@ -14,11 +14,13 @@ import { setupGhostDiffLayer, updateGhostDiffFeature } from "../review/GhostDiff
 import { setupTraceLayer, updateTracePath } from "./trace/TraceLayer";
 import { setupRouteLayer, updateRouteLayer } from "./route/RouteLayer";
 import { setupDiffLayer, updateDiffLayer, COMPARE_KINDS } from "../upload/DiffLayer";
+import { setupFaultLayer, updateFaultLayer, fitFaultBounds } from "./fault/FaultLayer";
 import type {
   NetworkResponse,
   ZonesResponse,
   ProposedChangeFeature,
   TraceResponse,
+  FaultAnalysisResult,
   DetectionsResponse,
   RouteResponse,
   Discrepancy,
@@ -36,6 +38,7 @@ interface MapLibreMapProps {
   ghostDiffFeature?: ProposedChangeFeature | null;
   activeTrace?: TraceResponse | null;
   activeRoute?: RouteResponse | null;
+  faultAnalysis?: FaultAnalysisResult | null;
   diffDiscrepancies?: Discrepancy[];
   diffVisibleKinds?: string[];
   onSelectAsset?: (id: string, type?: "node" | "edge" | "client" | "zone" | "detected") => void;
@@ -54,6 +57,7 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
   ghostDiffFeature = null,
   activeTrace = null,
   activeRoute = null,
+  faultAnalysis = null,
   diffDiscrepancies = NO_DIFFS,
   diffVisibleKinds = COMPARE_KINDS,
   onSelectAsset,
@@ -127,6 +131,7 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
         setupTraceLayer(map);
         setupRouteLayer(map);
         setupDiffLayer(map);
+        setupFaultLayer(map);
         updateDiffLayer(map, diffRef.current.items, diffRef.current.kinds);
         if (ghostDiffFeature) {
           updateGhostDiffFeature(map, ghostDiffFeature);
@@ -136,6 +141,10 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
         }
         if (activeRoute) {
           updateRouteLayer(map, activeRoute);
+        }
+        if (faultAnalysis) {
+          updateFaultLayer(map, faultAnalysis);
+          fitFaultBounds(map, faultAnalysis);
         }
       }
     });
@@ -252,6 +261,7 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
         setupTraceLayer(map);
         setupRouteLayer(map);
         setupDiffLayer(map);
+        setupFaultLayer(map);
         updateDiffLayer(map, diffRef.current.items, diffRef.current.kinds);
         if (ghostDiffFeature) {
           updateGhostDiffFeature(map, ghostDiffFeature);
@@ -261,6 +271,10 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
         }
         if (activeRoute) {
           updateRouteLayer(map, activeRoute);
+        }
+        if (faultAnalysis) {
+          updateFaultLayer(map, faultAnalysis);
+          fitFaultBounds(map, faultAnalysis);
         }
       }
     });
@@ -324,6 +338,17 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
 
     updateDiffLayer(map, diffDiscrepancies, diffVisibleKinds);
   }, [diffDiscrepancies, diffVisibleKinds]);
+
+  // Update Fault Isolation Layer
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !map.isStyleLoaded()) return;
+
+    updateFaultLayer(map, faultAnalysis);
+    if (faultAnalysis) {
+      fitFaultBounds(map, faultAnalysis);
+    }
+  }, [faultAnalysis]);
 
   // Update center and zoom when search location changes
   useEffect(() => {

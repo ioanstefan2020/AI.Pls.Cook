@@ -479,3 +479,52 @@ export interface N1ReportResponse {
   names: Record<string, string>;
 }
 
+export interface ReportedAssetFault {
+  id: string;
+  resolved_id: string;
+  name: string;
+  kind: string;
+  coordinates: [number, number];
+  pt_id: string | null;
+  path: string[];
+  geom: GeoLineString | null;
+  length_m: number;
+}
+
+export interface FaultTargetStation {
+  id: string;
+  name: string;
+  code?: string | null;
+  kind: string;
+  voltage?: string | null;
+  coordinates: [number, number];
+  nav_url?: string;
+}
+
+export interface FaultAnalysisResult {
+  reported_assets: ReportedAssetFault[];
+  has_common_cause: boolean;
+  common_pt_id: string | null;
+  common_root_asset_id: string | null;
+  common_root_asset_kind: string | null;
+  common_root_asset_name: string | null;
+  common_path: string[];
+  common_geom: GeoLineString | null;
+  target_station: FaultTargetStation | null;
+  target_stations: FaultTargetStation[];
+  time_savings_min: number;
+  all_geom: {
+    type: "FeatureCollection";
+    features: Array<{
+      type: "Feature";
+      geometry: GeoPoint | GeoLineString;
+      properties: Record<string, any>;
+    }>;
+  };
+  summary_en: string;
+  summary_ro: string;
+  recommendation_en: string;
+  recommendation_ro: string;
+}
+
+
