@@ -1,7 +1,7 @@
 import React from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { describe, test, expect, vi } from "vitest";
-import { SearchBar } from "./SearchBar";
+import { SearchBar, pickResult } from "./SearchBar";
 
 vi.mock("../api/client", () => ({
   searchAssets: vi.fn().mockResolvedValue({
@@ -43,5 +43,14 @@ describe("SearchBar (R-023, R-008)", () => {
         label: "LES 0.4kV PT 1234 -> CD 31",
       })
     );
+  });
+
+  test("Enter is unambiguous: exact id or a single result, otherwise the list stays open", () => {
+    const pole = (id: string) => ({ id, kind: "pole", label: id, geom: null as any });
+    const ghosts = [pole("N-P-GHOST-01"), pole("N-P-GHOST-02")];
+    expect(pickResult(ghosts, "GHOST")).toBeUndefined();
+    expect(pickResult(ghosts, "n-p-ghost-02")?.id).toBe("N-P-GHOST-02");
+    expect(pickResult([pole("N-P-0001")], "0001")?.id).toBe("N-P-0001");
+    expect(pickResult([], "x")).toBeUndefined();
   });
 });

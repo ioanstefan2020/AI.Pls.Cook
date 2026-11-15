@@ -156,4 +156,11 @@ describe("ImageryViewer (R-p1-009 / T-62)", () => {
       "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=44.28051,26.06512&heading=86.1"
     );
   });
+
+  it("shows an honest empty state (no fake detection) when the asset has no imagery", () => {
+    render(<ImageryViewer assetId="N-P-GHOST-01" imagery={[]} streetView={sampleStreetView} />);
+    expect(screen.getByTestId("imagery-empty")).toBeInTheDocument();
+    expect(screen.queryByTestId("detection-bbox-svg")).toBeNull();
+    expect(screen.queryByText(/82%/)).toBeNull();
+  });
 });

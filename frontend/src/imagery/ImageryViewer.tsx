@@ -32,7 +32,9 @@ export const ImageryViewer: React.FC<ImageryViewerProps> = ({
   streetViewMode = "link",
   mapsEmbedKey = null,
 }) => {
-  const items = imagery && imagery.length > 0 ? imagery : [DEFAULT_FALLBACK_ITEM];
+  // No photo near this asset: say so instead of showing a made-up detection.
+  const hasImagery = Boolean(imagery && imagery.length > 0);
+  const items = hasImagery ? (imagery as AssetImageryItem[]) : [DEFAULT_FALLBACK_ITEM];
   const [activeTab, setActiveTab] = useState<ViewerTab>("detection");
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [imgError, setImgError] = useState<boolean>(false);
@@ -138,8 +140,18 @@ export const ImageryViewer: React.FC<ImageryViewerProps> = ({
         </div>
       </div>
 
+      {activeTab !== "street_view" && !hasImagery && (
+        <div
+          data-testid="imagery-empty"
+          className="p-6 rounded-xl bg-white border border-[#E5E5EA] text-center text-sm text-[#6E6E73]"
+        >
+          Nicio fotografie de stradă în apropierea acestui element. Fără imagini, sistemul nu
+          poate confirma sau infirma existența lui. Încearcă tabul Street View.
+        </div>
+      )}
+
       {/* TAB 1: DETECTION */}
-      {activeTab === "detection" && (
+      {activeTab === "detection" && hasImagery && (
         <div className="space-y-3">
           {/* 16:12 (1024x768) THUMBNAIL + SVG BOUNDING BOX OVERLAY */}
           <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#1D1D1F] border border-[#E5E5EA]">
@@ -293,7 +305,7 @@ export const ImageryViewer: React.FC<ImageryViewerProps> = ({
       )}
 
       {/* TAB 2: STREET-LEVEL (MAPILLARY INTERACTIVE) */}
-      {activeTab === "street_level" && (
+      {activeTab === "street_level" && hasImagery && (
         <div className="space-y-3">
           <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#1D1D1F] border border-[#E5E5EA]">
             <div

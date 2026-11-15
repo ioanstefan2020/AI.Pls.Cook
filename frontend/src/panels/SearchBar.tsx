@@ -26,6 +26,19 @@ function getFriendlyKind(kind: string): string {
   return FRIENDLY_KIND[kind] || "Element";
 }
 
+/** Enter opens a result only when it is unambiguous: an exact id/label match, or the only result. */
+export function pickResult(
+  results: SearchResultItem[],
+  query: string
+): SearchResultItem | undefined {
+  const q = query.trim().toLowerCase();
+  const exact = results.find(
+    (r) => r.id.toLowerCase() === q || r.label.toLowerCase() === q
+  );
+  if (exact) return exact;
+  return results.length === 1 ? results[0] : undefined;
+}
+
 export const SearchBar: React.FC<SearchBarProps> = ({
   onSelectResult,
   placeholder = "Caută stradă sau cod (ex: Str. Florilor, E-0451)",
@@ -77,7 +90,12 @@ export const SearchBar: React.FC<SearchBarProps> = ({
     if (!trimmed) return;
 
     if (results.length > 0) {
-      const chosen = results[0];
+      const chosen = pickResult(results, trimmed);
+      if (!chosen) {
+        // Several matches and none is exact: let the user pick from the list.
+        setIsOpen(true);
+        return;
+      }
       onSelectResult(chosen);
       setIsOpen(false);
       setQuery(chosen.label);
@@ -87,13 +105,12 @@ export const SearchBar: React.FC<SearchBarProps> = ({
     setIsLoading(true);
     try {
       const res = await searchAssets(trimmed);
-      const qLower = trimmed.toLowerCase();
-      const matched =
-        res.results.find(
-          (r) =>
-            r.label.toLowerCase().includes(qLower) ||
-            r.id.toLowerCase().includes(qLower)
-        ) || res.results[0];
+      const matched = pickResult(res.results, trimmed);
+      if (!matched && res.results.length > 1) {
+        setResults(res.results);
+        setIsOpen(true);
+        return;
+      }
 
       if (matched) {
         onSelectResult(matched);
