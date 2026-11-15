@@ -17,6 +17,7 @@ import math
 import os
 import sys
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -156,12 +157,60 @@ def build_real(skip_db: bool = False) -> dict:
     # 3. Reset DB and ingest real observations
     if not skip_db:
         _reset_server_db()
+        from gridtrust.contracts.evidence import Observation, RawRef
         from gridtrust.engine.imagery import sync_imagery_observations
+        from gridtrust.lake import add_observations
         from gridtrust.network import store
 
         net = store.get_network()
         n_obs = sync_imagery_observations(network=net)
         _say("lake", f"stored {n_obs} real imagery observations in Postgres")
+
+        # Telemetry from smart meter detecting an unmapped active consumer on feeder line PTAB 7812
+        now_iso = datetime.now(UTC).isoformat()
+        sm_obs = [
+            Observation(
+                source_id="smart_meter",
+                lineage_id="SM-RO-7812-089",
+                observed_at=now_iso,
+                target_asset_id="N-P-0010",
+                claim="attribute",
+                value={"attribute": "smart_meter_load", "value": "4.2_kW_active_unmapped"},
+                extractor_confidence=0.95,
+                raw_ref=RawRef(
+                    uri="meters://SM-RO-7812-089",
+                    snippet=(
+                        "Smart meter SM-RO-7812-089 (POD RO0018274192) telemetry "
+                        "reports active power load (4.2 kW) on pole N-P-0010 feeder line PTAB 7812. "
+                        "No changes detected in street-level imagery; new consumer is unmapped in GIS."
+                    ),
+                ),
+            ),
+            Observation(
+                source_id="smart_meter",
+                lineage_id="SM-RO-7812-089",
+                observed_at=now_iso,
+                target_asset_id=None,
+                claim="exists",
+                geom={"type": "Point", "coordinates": [26.0599405, 44.2856081]},
+                value={
+                    "kind": "consumer",
+                    "code": "C-UNMAPPED-7812-089",
+                    "pod": "RO0018274192",
+                    "active_kw": 4.2,
+                },
+                extractor_confidence=0.92,
+                raw_ref=RawRef(
+                    uri="meters://SM-RO-7812-089",
+                    snippet=(
+                        "Smart meter SM-RO-7812-089 reports active power load on feeder line PTAB 7812, "
+                        "but consumer is missing from GIS."
+                    ),
+                ),
+            ),
+        ]
+        add_observations(sm_obs)
+        _say("lake", "stored smart meter unmapped consumer telemetry observations in Postgres")
 
     # 4. Activate dataset & run engine in real mode
     os.environ["DATA_MODE"] = "real"

@@ -98,6 +98,14 @@ export function translateExplanation(text: string, lang: Language): string {
         "Neconcordanță topologică semnalată de contorul inteligent"
       );
     }
+    if (
+      text.includes("smart_meter") ||
+      text.includes("smart_meter_load") ||
+      text.includes("Smart-meter record") ||
+      text.includes("Smart meter")
+    ) {
+      return "Telemetria contorului inteligent (SM-RO-7812-089) raportează consum activ (4.2 kW) pe linie — consumator neînregistrat în GIS (fără detecție video)";
+    }
     const detMatch = text.match(/detected in (\d+) images?, best score ([0-9.]+)/i);
     if (detMatch) {
       return `Detectat în ${detMatch[1]} imagini, scor maxim ${detMatch[2]}`;

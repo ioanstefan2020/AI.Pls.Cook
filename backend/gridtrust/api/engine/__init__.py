@@ -114,11 +114,16 @@ def _discrepancy_title(d: Discrepancy, asset_kind: str, diff: dict[str, Any]) ->
         off = diff.get("max_offset_m")
         return f"{label} {target} moved ({off} m)" if off is not None else f"{label} {target} moved"
     if d.kind == "missing_in_gis":
+        add_item = diff.get("add")
+        if add_item in ("consumer", "client"):
+            return "Consumator nou necartat în GIS (smart_meter)"
         return f"Missing {label} in GIS"
     if d.kind == "ghost_in_gis":
         return f"{label} {target} absent on site"
     if d.kind == "attribute_mismatch":
         attr = diff.get("attribute") or "attribute"
+        if attr == "smart_meter_load":
+            return f"Stâlp {target}: consumator nou semnalat de contor inteligent"
         return f"{label} {target} {attr} mismatch"
     if d.kind == "connectivity_mismatch":
         return f"{label} {target} connectivity mismatch"
