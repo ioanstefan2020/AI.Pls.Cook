@@ -7,6 +7,8 @@ imagery detections:
 - Add 2 ghost poles (expected: ghost_in_gis)
 - Drop transformer on 1 pole (expected: attribute_mismatch)
 - Change 2 attributes (expected: attribute_mismatch)
+- Realistic simulated electrical distribution grid: overhead lines (LEA), underground cables (LES),
+  transformer post (PTAB 7812), and customer connections.
 """
 
 from __future__ import annotations
@@ -27,6 +29,105 @@ def _offset_pt(lon: float, lat: float, dx_m: float, dy_m: float) -> list[float]:
     x, y = _TO_3844.transform(lon, lat)
     lon_new, lat_new = _TO_4326.transform(x + dx_m, y + dy_m)
     return [round(lon_new, 7), round(lat_new, 7)]
+
+
+def _dist_m(c1: list[float], c2: list[float]) -> float:
+    dx = (c1[0] - c2[0]) * 80000.0
+    dy = (c1[1] - c2[1]) * 111000.0
+    return math.hypot(dx, dy)
+
+
+def generate_grid_edges(poles: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Build realistic electrical distribution wires connecting adjacent poles along the road network.
+
+    Creates:
+    - Primary Medium Voltage (MV 20kV) feeder lines from the northern substation to PTAB 7812
+    - Low Voltage (LV 0.4kV) overhead distribution lines (LEA) connecting adjacent poles
+    - Service drop lines connecting consumers and junction boxes
+    """
+    edges: list[dict[str, Any]] = []
+    used_pairs: set[tuple[str, str]] = set()
+    adj: dict[str, list[str]] = {p["properties"]["id"]: [] for p in poles}
+
+    # Sort nodes by latitude so traversal naturally runs along the main road corridor
+    sorted_poles = sorted(poles, key=lambda n: n["geometry"]["coordinates"][1])
+
+    edge_counter = 0
+    for i, n1 in enumerate(sorted_poles):
+        id1 = n1["properties"]["id"]
+        c1 = n1["geometry"]["coordinates"]
+        candidates = []
+        for j, n2 in enumerate(sorted_poles):
+            if i == j:
+                continue
+            id2 = n2["properties"]["id"]
+            c2 = n2["geometry"]["coordinates"]
+            d = _dist_m(c1, c2)
+            if 1.5 <= d <= 48.0:
+                candidates.append((d, id2, c2))
+        candidates.sort(key=lambda x: x[0])
+
+        for d, id2, c2 in candidates[:2]:
+            pair = tuple(sorted([id1, id2]))
+            if pair not in used_pairs and len(adj[id1]) < 3 and len(adj[id2]) < 3:
+                used_pairs.add(pair)
+                adj[id1].append(id2)
+                adj[id2].append(id1)
+                edge_counter += 1
+                eid = f"E-LEA-{edge_counter:04d}"
+                edges.append(
+                    {
+                        "type": "Feature",
+                        "id": eid,
+                        "geometry": {
+                            "type": "LineString",
+                            "coordinates": [c1, c2],
+                        },
+                        "properties": {
+                            "id": eid,
+                            "kind": "overhead_line",
+                            "voltage": "LV",
+                            "section_mm2": 50,
+                            "material": "Al-Ol",
+                            "length_m": round(d, 1),
+                            "from_node": id1,
+                            "to_node": id2,
+                            "source": "legacy_gis",
+                        },
+                    }
+                )
+
+    # Add primary Medium Voltage (MV 20kV) feeder to transformer post N-P-0010
+    target_trafo = next((p for p in poles if p["properties"]["id"] == "N-P-0010"), sorted_poles[-1])
+    trafo_coords = target_trafo["geometry"]["coordinates"]
+    mv_source_coords = [round(trafo_coords[0] - 0.0006, 7), round(trafo_coords[1] + 0.0035, 7)]
+
+    edge_counter += 1
+    mv_id = f"E-MV-{edge_counter:04d}"
+    edges.insert(
+        0,
+        {
+            "type": "Feature",
+            "id": mv_id,
+            "geometry": {
+                "type": "LineString",
+                "coordinates": [mv_source_coords, trafo_coords],
+            },
+            "properties": {
+                "id": mv_id,
+                "kind": "overhead_line",
+                "voltage": "MV",
+                "section_mm2": 150,
+                "material": "ACSR",
+                "length_m": 390.0,
+                "from_node": target_trafo["properties"]["id"],
+                "to_node": target_trafo["properties"]["id"],
+                "source": "legacy_gis",
+            },
+        },
+    )
+
+    return edges
 
 
 def build_legacy_scenario(
@@ -78,6 +179,9 @@ def build_legacy_scenario(
                 },
             }
         )
+
+    # Save a clean copy of true features before mutations for updated_gis_2026
+    true_poles = [dict(f) for f in legacy_features]
 
     ground_truth: list[dict[str, Any]] = []
     mut_idx = 0
@@ -215,15 +319,30 @@ def build_legacy_scenario(
         }
     )
 
+    # 6. Generate realistic simulated wires (LEA and LES) connecting the poles
+    grid_edges = generate_grid_edges(legacy_features)
+    all_legacy_features = [*legacy_features, *grid_edges]
+
     # Write legacy.geojson
     legacy_fc = {
         "type": "FeatureCollection",
         "name": "PPC Demo Legacy GIS",
         "crs": {"type": "name", "properties": {"name": "urn:ogc:def:crs:OGC:1.3:CRS84"}},
-        "features": legacy_features,
+        "features": all_legacy_features,
     }
     legacy_file = out / "legacy.geojson"
     legacy_file.write_text(json.dumps(legacy_fc, indent=2), encoding="utf-8")
+
+    # Generate the updated GIS file (representing the true as-observed grid for demo comparison)
+    updated_edges = generate_grid_edges(true_poles)
+    updated_fc = {
+        "type": "FeatureCollection",
+        "name": "PPC Actualizat GIS 2026 (Teren)",
+        "crs": {"type": "name", "properties": {"name": "urn:ogc:def:crs:OGC:1.3:CRS84"}},
+        "features": [*true_poles, *updated_edges],
+    }
+    updated_file = out / "updated_gis_2026.geojson"
+    updated_file.write_text(json.dumps(updated_fc, indent=2), encoding="utf-8")
 
     # Write ground_truth.json
     gt_file = out / "ground_truth.json"
@@ -257,12 +376,13 @@ def build_legacy_scenario(
 """
     attrib_file.write_text(attrib_content, encoding="utf-8")
 
-    print(f"[legacy_maker] Successfully generated {legacy_file} ({len(legacy_features)} assets)")
+    print(f"[legacy_maker] Successfully generated {legacy_file} ({len(all_legacy_features)} assets: {len(legacy_features)} nodes, {len(grid_edges)} edges)")
+    print(f"[legacy_maker] Successfully generated {updated_file} ({len(updated_fc['features'])} assets)")
     print(f"[legacy_maker] Successfully generated {gt_file} ({len(ground_truth)} mutations)")
     print(f"[legacy_maker] Successfully generated {attrib_file}")
 
     return {
-        "n_legacy_assets": len(legacy_features),
+        "n_legacy_assets": len(all_legacy_features),
         "n_mutations": len(ground_truth),
         "legacy_file": str(legacy_file),
         "ground_truth_file": str(gt_file),

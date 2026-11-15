@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import os
 import sys
+from pathlib import Path
 from typing import Annotated, Any
 
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
@@ -15,6 +16,7 @@ from gridtrust.gisio import datasets
 router = APIRouter(tags=["gis"])
 log = logging.getLogger(__name__)
 
+REPO = Path(__file__).resolve().parents[3]
 _ITEM_KEYS = ("dataset_id", "name", "role", "n_nodes", "n_edges", "uploaded_at", "source_file")
 
 
@@ -33,6 +35,22 @@ async def upload(
 ):
     data = await file.read(datasets.MAX_BYTES + 1)
     return _call(datasets.add_dataset, file.filename or "", data, name, role)
+
+
+@router.post("/gis/demo_updated")
+def demo_updated() -> dict[str, Any]:
+    """Helper for demo: load the generated updated GIS (updated_gis_2026.geojson) and activate it."""
+    updated_file = REPO / "data" / "fixtures" / "real_demo" / "updated_gis_2026.geojson"
+    if not updated_file.exists():
+        from gridtrust.scenarios.legacy_maker import build_legacy_scenario
+
+        build_legacy_scenario()
+    data = updated_file.read_bytes()
+    ds_res = _call(
+        datasets.add_dataset, "updated_gis_2026.geojson", data, "PPC PTAB 7812 Actualizat 2026", "observed"
+    )
+    act_res = _call(datasets.activate, ds_res["dataset_id"])
+    return {**ds_res, **act_res}
 
 
 @router.get("/gis/datasets")

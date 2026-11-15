@@ -104,39 +104,8 @@ function filterNetworkForLightMap(
   center: [number, number],
   areaName?: string
 ): { filteredNet: NetworkResponse; filteredZones: ZonesResponse } {
-  const sortedEdges = [...net.edges.features]
-    .sort((a, b) => {
-      const aMin = Math.min(...a.geometry.coordinates.map((c) => distSq(c, center)));
-      const bMin = Math.min(...b.geometry.coordinates.map((c) => distSq(c, center)));
-      return aMin - bMin;
-    })
-    .slice(0, 8);
-
-  const edgeNodeIds = new Set<string>();
-  sortedEdges.forEach((e) => {
-    if (e.properties.from_node) edgeNodeIds.add(e.properties.from_node);
-    if (e.properties.to_node) edgeNodeIds.add(e.properties.to_node);
-  });
-
-  const sortedNodes = [...net.nodes.features]
-    .sort((a, b) => {
-      const aConnected = edgeNodeIds.has(a.properties.id) ? 0 : 1;
-      const bConnected = edgeNodeIds.has(b.properties.id) ? 0 : 1;
-      if (aConnected !== bConnected) return aConnected - bConnected;
-      return distSq(a.geometry.coordinates, center) - distSq(b.geometry.coordinates, center);
-    })
-    .slice(0, 12);
-
-  const sortedClients = [...net.clients.features]
-    .sort((a, b) => distSq(a.geometry.coordinates, center) - distSq(b.geometry.coordinates, center))
-    .slice(0, 6);
-
   return {
-    filteredNet: {
-      nodes: { type: "FeatureCollection", features: sortedNodes },
-      edges: { type: "FeatureCollection", features: sortedEdges },
-      clients: { type: "FeatureCollection", features: sortedClients },
-    },
+    filteredNet: net,
     filteredZones: {
       type: "FeatureCollection",
       features: [
@@ -155,7 +124,7 @@ export const App: React.FC = () => {
       window.location.hash === "#field"
     );
   });
-  const [basemap, setBasemap] = useState<BasemapMode>("streets");
+  const [basemap, setBasemap] = useState<BasemapMode>("dark");
   const [layerVisibility, setLayerVisibility] = useState<LayerVisibilityState>(
     DEFAULT_LAYER_VISIBILITY
   );
@@ -172,7 +141,7 @@ export const App: React.FC = () => {
   const [reviewKindFilter, setReviewKindFilter] = useState<string[] | undefined>(undefined);
 
   const [appConfig, setAppConfig] = useState<AppConfigResponse | null>(null);
-  const [hasSearched, setHasSearched] = useState<boolean>(false);
+  const [hasSearched, setHasSearched] = useState<boolean>(true);
   const [searchedLabel, setSearchedLabel] = useState<string>("");
   const [loadingMap, setLoadingMap] = useState<boolean>(false);
   const [loadingDetail, setLoadingDetail] = useState<boolean>(false);
@@ -182,8 +151,8 @@ export const App: React.FC = () => {
   const [detectionsData, setDetectionsData] = useState<DetectionsResponse | null>(null);
   const [selectedAssetId, setSelectedAssetId] = useState<string | null>(null);
   const [selectedAssetDetail, setSelectedAssetDetail] = useState<AssetDetailResponse | null>(null);
-  const [mapCenter, setMapCenter] = useState<[number, number]>([26.06455, 44.28055]);
-  const [mapZoom, setMapZoom] = useState<number>(16);
+  const [mapCenter, setMapCenter] = useState<[number, number]>([26.0605, 44.2850]);
+  const [mapZoom, setMapZoom] = useState<number>(14.5);
 
   // Sync /field route with browser popstate/hashchange
   useEffect(() => {
@@ -218,7 +187,8 @@ export const App: React.FC = () => {
         const cfg = await getConfig();
         setAppConfig(cfg);
         const areaCenter = bboxToCenter(cfg.area.bbox);
-        setMapCenter(areaCenter);
+        setMapCenter([26.0605, 44.2835]);
+        setMapZoom(15.5);
         setSearchedLabel(cfg.area.name);
 
         const bboxStr = cfg.area.bbox.join(",");
@@ -588,9 +558,10 @@ export const App: React.FC = () => {
 
             <button
               onClick={() => setIsDashboardOpen(true)}
-              className="px-4 py-2 rounded-full text-sm font-medium bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] border border-[#D2D2D7] transition-all"
+              className="px-4 py-2 rounded-full text-sm font-medium bg-white hover:bg-[#F5F5F7] text-[#1D1D1F] border border-[#D2D2D7] transition-all flex items-center gap-2"
             >
-              Rezumat
+              <span>Rezumat &amp; Încredere</span>
+              <span className="w-2 h-2 rounded-full bg-[#10b981] animate-pulse"></span>
             </button>
 
             <button
@@ -770,15 +741,42 @@ export const App: React.FC = () => {
                     </div>
                   )}
 
-                  {/* STREETS / SATELLITE TOGGLE */}
-                  <button
-                    onClick={() =>
-                      setBasemap((prev) => (prev === "streets" ? "satellite" : "streets"))
-                    }
-                    className="absolute top-3.5 right-3.5 z-10 px-4 py-2 rounded-full text-sm font-medium bg-white/90 hover:bg-white text-[#1D1D1F] border border-[#D2D2D7] shadow-sm backdrop-blur-md transition-colors"
-                  >
-                    {basemap === "streets" ? "Satelit" : "Străzi"}
-                  </button>
+                  {/* BASEMAP SELECTOR */}
+                  <div className="absolute top-3.5 right-3.5 z-10 inline-flex rounded-full bg-white/90 backdrop-blur-md border border-[#D2D2D7] p-1 shadow-sm text-xs font-semibold">
+                    <button
+                      type="button"
+                      onClick={() => setBasemap("dark")}
+                      className={`px-3 py-1.5 rounded-full transition-all ${
+                        basemap === "dark"
+                          ? "bg-[#1D1D1F] text-white shadow-xs"
+                          : "text-[#6E6E73] hover:text-[#1D1D1F]"
+                      }`}
+                    >
+                      🌌 Dark GIS
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setBasemap("satellite")}
+                      className={`px-3 py-1.5 rounded-full transition-all ${
+                        basemap === "satellite"
+                          ? "bg-[#1D1D1F] text-white shadow-xs"
+                          : "text-[#6E6E73] hover:text-[#1D1D1F]"
+                      }`}
+                    >
+                      🛰️ Satelit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setBasemap("streets")}
+                      className={`px-3 py-1.5 rounded-full transition-all ${
+                        basemap === "streets"
+                          ? "bg-[#1D1D1F] text-white shadow-xs"
+                          : "text-[#6E6E73] hover:text-[#1D1D1F]"
+                      }`}
+                    >
+                      🗺️ Străzi
+                    </button>
+                  </div>
 
                   {activeTrace && (
                     <TracePanel

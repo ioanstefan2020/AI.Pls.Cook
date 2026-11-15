@@ -1,6 +1,6 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
 import type { NetworkResponse, ZonesResponse, DetectionsResponse } from "../api/types";
-import { VOLTAGE_COLORS, TRUST_COLORS } from "./styles";
+import { VOLTAGE_COLORS, DARK_VOLTAGE_COLORS, TRUST_COLORS } from "./styles";
 
 export interface LayerVisibilityState {
   gisAssets: boolean;
@@ -123,12 +123,12 @@ export function setupMapLayers(
           "match",
           ["get", "voltage"],
           "HV",
-          VOLTAGE_COLORS.HV,
+          DARK_VOLTAGE_COLORS.HV,
           "MV",
-          VOLTAGE_COLORS.MV,
+          DARK_VOLTAGE_COLORS.MV,
           "LV",
-          VOLTAGE_COLORS.LV,
-          "#64748b",
+          DARK_VOLTAGE_COLORS.LV,
+          "#10b981",
         ],
         "line-width": [
           "interpolate",
@@ -164,12 +164,12 @@ export function setupMapLayers(
           "match",
           ["get", "voltage"],
           "HV",
-          VOLTAGE_COLORS.HV,
+          DARK_VOLTAGE_COLORS.HV,
           "MV",
-          VOLTAGE_COLORS.MV,
+          DARK_VOLTAGE_COLORS.MV,
           "LV",
-          VOLTAGE_COLORS.LV,
-          "#64748b",
+          DARK_VOLTAGE_COLORS.LV,
+          "#10b981",
         ],
         "line-dasharray": [2, 2],
         "line-width": [
@@ -356,15 +356,15 @@ export function setupMapLayers(
           ["linear"],
           ["coalesce", ["get", "sigma_m"], 2.5],
           1.0,
-          10,
+          3,
           3.0,
-          16,
+          5,
           6.0,
-          24,
+          8,
         ],
-        "circle-color": "rgba(0, 113, 227, 0.14)",
-        "circle-stroke-color": "rgba(0, 113, 227, 0.45)",
-        "circle-stroke-width": 1.5,
+        "circle-color": "rgba(0, 113, 227, 0.10)",
+        "circle-stroke-color": "rgba(0, 113, 227, 0.35)",
+        "circle-stroke-width": 1.0,
       },
     });
 

@@ -1,9 +1,12 @@
 import type { StyleSpecification } from "maplibre-gl";
 import type { TrustBand } from "../api/types";
 
-export type BasemapMode = "streets" | "satellite" | "blank";
+export type BasemapMode = "dark" | "streets" | "satellite" | "blank";
 
-export function scoreToBand(score?: number | null, coverage?: number | null): TrustBand {
+export function scoreToBand(
+  score?: number | null,
+  coverage?: number | null,
+): TrustBand {
   if (score == null || (coverage != null && coverage <= 0)) return "grey";
   if (score >= 80) return "green";
   if (score > 50) return "amber";
@@ -11,6 +14,33 @@ export function scoreToBand(score?: number | null, coverage?: number | null): Tr
 }
 
 export const BASEMAP_STYLES: Record<BasemapMode, StyleSpecification> = {
+  dark: {
+    version: 8,
+    sources: {
+      osm_dark: {
+        type: "raster",
+        tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+        tileSize: 256,
+        attribution:
+          "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
+      },
+    },
+    layers: [
+      {
+        id: "osm-dark-tiles",
+        type: "raster",
+        source: "osm_dark",
+        minzoom: 0,
+        maxzoom: 19,
+        paint: {
+          "raster-saturation": -0.85,
+          "raster-contrast": 0.45,
+          "raster-brightness-max": 0.28,
+          "raster-brightness-min": 0.04,
+        },
+      },
+    ],
+  },
   streets: {
     version: 8,
     sources: {
@@ -18,7 +48,8 @@ export const BASEMAP_STYLES: Record<BasemapMode, StyleSpecification> = {
         type: "raster",
         tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
         tileSize: 256,
-        attribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       },
     },
     layers: [
@@ -40,7 +71,8 @@ export const BASEMAP_STYLES: Record<BasemapMode, StyleSpecification> = {
           "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
         ],
         tileSize: 256,
-        attribution: "Esri, Vantor, Earthstar Geographics, and the GIS User Community",
+        attribution:
+          "Esri, Vantor, Earthstar Geographics, and the GIS User Community",
       },
     },
     layers: [
@@ -81,6 +113,12 @@ export const VOLTAGE_COLORS = {
   LV: "#3b82f6", // Blue
 };
 
+export const DARK_VOLTAGE_COLORS = {
+  HV: "#a855f7", // Vivid Purple
+  MV: "#f97316", // Electric Orange (Medium Voltage, 20kV) - matches GIS Cloud style
+  LV: "#10b981", // Vibrant Emerald Green (Low Voltage, 0.4kV) - matches GIS Cloud style
+};
+
 // Generates a 16x16 power-of-two canvas image for diagonal grey hatch pattern
 export function createHatchPatternImage(): ImageData {
   const size = 16;
@@ -98,16 +136,6 @@ export function createHatchPatternImage(): ImageData {
   ctx.beginPath();
   ctx.moveTo(0, size);
   ctx.lineTo(size, 0);
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.moveTo(-size / 2, size / 2);
-  ctx.lineTo(size / 2, -size / 2);
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.moveTo(size / 2, size * 1.5);
-  ctx.lineTo(size * 1.5, size / 2);
   ctx.stroke();
 
   return ctx.getImageData(0, 0, size, size);

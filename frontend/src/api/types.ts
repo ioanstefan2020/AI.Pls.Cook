@@ -304,6 +304,40 @@ export interface AssetImageryItem {
   compass_deg: number;
   attribution: string;
   link?: string | null;
+  capture_date?: string;
+  url?: string;
+  thumbnail_url?: string;
+  mapillary_url?: string;
+  provider?: string;
+  wire_detections?: WireDetection[];
+  all_detections?: ObjectDetectionItem[];
+  street_view?: StreetViewTarget;
+}
+
+
+export interface WireDetection {
+  id: string;
+  label: string;
+  score: number;
+  color: string;
+  voltage?: "HV" | "MV" | "LV";
+  points: [number, number][];
+}
+
+export interface ObjectDetectionItem {
+  id: string;
+  label: string;
+  score: number;
+  color?: string;
+  bbox_px: [number, number, number, number];
+  is_target?: boolean;
+}
+
+export interface SourceReliabilityItem {
+  alpha: number;
+  beta: number;
+  reliability: number;
+  label: string;
 }
 
 export interface StreetViewTarget {
@@ -312,6 +346,9 @@ export interface StreetViewTarget {
   heading: number;
   pitch?: number;
   fov?: number;
+  direct_url?: string;
+  google_url?: string;
+  asset_url?: string;
 }
 
 export type DetectedAssetKind = "pole" | "street_light" | "distribution_box";
@@ -418,6 +455,7 @@ export interface GisDatasetItem {
   n_edges: number;
   uploaded_at: string;
   source_file: string;
+  warnings?: string[];
 }
 
 export interface GisDatasetsResponse {
@@ -459,6 +497,7 @@ export interface KPIResponse {
   open_discrepancies: number;
   by_kind: Record<string, number>;
   pct_verified_365d: number;
+  source_reliability?: Record<string, SourceReliabilityItem>;
 }
 
 export interface N1FaultItem {

@@ -4,6 +4,7 @@ import {
   getDiscrepancies,
   getGisDatasets,
   uploadGisDataset,
+  loadDemoUpdatedGis,
 } from "../api/client";
 import type {
   Discrepancy,
@@ -54,11 +55,14 @@ export const UploadComparePanel: React.FC<UploadComparePanelProps> = ({
   const [fileError, setFileError] = useState<string | null>(null);
   const [role, setRole] = useState<Role>("legacy");
   const [uploading, setUploading] = useState(false);
-  const [uploadResult, setUploadResult] = useState<GisUploadResponse | null>(null);
+  const [uploadResult, setUploadResult] = useState<GisUploadResponse | null>(
+    null,
+  );
   const [datasets, setDatasets] = useState<GisDatasetItem[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [activating, setActivating] = useState<string | null>(null);
-  const [activateResult, setActivateResult] = useState<GisActivateResponse | null>(null);
+  const [activateResult, setActivateResult] =
+    useState<GisActivateResponse | null>(null);
   const [diffs, setDiffs] = useState<Discrepancy[]>([]);
   const [dragOver, setDragOver] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -69,7 +73,8 @@ export const UploadComparePanel: React.FC<UploadComparePanelProps> = ({
     try {
       const res = await getDiscrepancies();
       const items = res.items.filter(
-        (d) => (COMPARE_KINDS as string[]).includes(d.kind) && d.status === "open"
+        (d) =>
+          (COMPARE_KINDS as string[]).includes(d.kind) && d.status === "open",
       );
       setDiffs(items);
       onDiscRef.current(items);
@@ -102,27 +107,52 @@ export const UploadComparePanel: React.FC<UploadComparePanelProps> = ({
   const handleUpload = async () => {
     if (!file) return;
     setUploading(true);
+    setFileError(null);
     try {
-      const res = await uploadGisDataset(file, undefined, role);
+      const res = await uploadGisDataset(
+        file,
+        file.name.replace(/\.[^.]+$/, ""),
+        role,
+      );
       setUploadResult(res);
-      setDatasets((prev) =>
-        prev.some((d) => d.dataset_id === res.dataset_id)
-          ? prev
+      setFile(null);
+      const list = await getGisDatasets();
+      setDatasets(
+        list?.items?.length
+          ? list.items
           : [
-              ...prev,
+              ...datasets,
               {
                 dataset_id: res.dataset_id,
                 name: res.name,
                 role,
                 n_nodes: res.n_nodes,
                 n_edges: res.n_edges,
+                warnings: res.warnings,
                 uploaded_at: new Date().toISOString(),
                 source_file: file.name,
               },
-            ]
+            ],
       );
     } catch (err) {
       setFileError("Încărcarea a eșuat.");
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleLoadDemoUpdated = async () => {
+    setUploading(true);
+    setFileError(null);
+    try {
+      const res = await loadDemoUpdatedGis();
+      setActiveId(res.active);
+      setActivateResult(res);
+      await loadDiscrepancies();
+      const updatedDatasets = await getGisDatasets();
+      setDatasets(updatedDatasets.items);
+    } catch (err) {
+      setFileError("Încărcarea setului actualizat a eșuat.");
     } finally {
       setUploading(false);
     }
@@ -149,7 +179,9 @@ export const UploadComparePanel: React.FC<UploadComparePanelProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/25 backdrop-blur-md p-4 font-sans text-[#1D1D1F]">
       <div className="bg-white border border-[#E5E5EA] rounded-[28px] w-full max-w-3xl max-h-[88vh] flex flex-col shadow-[0_20px_50px_rgba(0,0,0,0.08)] overflow-hidden">
         <div className="px-7 py-5 border-b border-[#E5E5EA] flex items-center justify-between">
-          <h2 className="text-2xl font-semibold tracking-tight">Încarcă &amp; compară</h2>
+          <h2 className="text-2xl font-semibold tracking-tight">
+            Încarcă &amp; compară
+          </h2>
           <button
             onClick={onClose}
             aria-label="Închide"
@@ -160,7 +192,34 @@ export const UploadComparePanel: React.FC<UploadComparePanelProps> = ({
         </div>
 
         <div className="flex-1 overflow-y-auto p-7 space-y-6">
-          {/* UPLOAD */}
+          {/* DEMO 1-CLICK UPDATED GIS LOADER */}
+          <div className="p-5 rounded-2xl bg-gradient-to-r from-[#0071E3]/10 via-[#10b981]/10 to-[#f97316]/10 border border-[#0071E3]/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-base font-bold text-[#1D1D1F]">
+                  GIS Generat Actualizat (Teren 2026)
+                </span>
+                <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#28CD41]/15 text-[#1D8348]">
+                  Gata de demo
+                </span>
+              </div>
+              <p className="text-xs text-[#6E6E73] mt-1 leading-relaxed">
+                Încarcă reprezentarea actualizată pe baza imaginilor din teren
+                (stâlpii relocați la poziția fizică reală, elementele lipsă
+                adăugate, fantomele eliminate).
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleLoadDemoUpdated}
+              disabled={uploading}
+              className="px-5 py-2.5 rounded-full bg-[#0071E3] hover:bg-[#0077ED] disabled:opacity-50 text-white text-xs font-semibold whitespace-nowrap shadow-md transition-all hover:scale-105 shrink-0"
+            >
+              ⚡ Încarcă &amp; Compară Acum
+            </button>
+          </div>
+
+          {/* UPLOAD MANUAL */}
           <section className="space-y-3">
             <div
               onClick={() => inputRef.current?.click()}
@@ -175,13 +234,17 @@ export const UploadComparePanel: React.FC<UploadComparePanelProps> = ({
                 pickFile(e.dataTransfer.files?.[0]);
               }}
               className={`cursor-pointer rounded-[24px] border-2 border-dashed p-8 text-center transition-colors ${
-                dragOver ? "border-[#0071E3] bg-[#0071E3]/5" : "border-[#D2D2D7] bg-[#F5F5F7]"
+                dragOver
+                  ? "border-[#0071E3] bg-[#0071E3]/5"
+                  : "border-[#D2D2D7] bg-[#F5F5F7]"
               }`}
             >
               <div className="text-base font-medium">
                 {file ? file.name : "Trage fișierul aici sau alege"}
               </div>
-              <div className="text-sm text-[#6E6E73] mt-1">.kmz · .kml · .geojson · max 50 MB</div>
+              <div className="text-sm text-[#6E6E73] mt-1">
+                .kmz · .kml · .geojson · max 50 MB
+              </div>
               <input
                 ref={inputRef}
                 data-testid="gis-file-input"
@@ -218,8 +281,8 @@ export const UploadComparePanel: React.FC<UploadComparePanelProps> = ({
             {uploadResult && (
               <div className="p-4 rounded-2xl bg-[#EAF7EE] text-sm text-[#1D8348] space-y-1">
                 <div className="font-medium">{`${uploadResult.n_nodes} noduri · ${uploadResult.n_edges} tronsoane`}</div>
-                {uploadResult.warnings.map((w) => (
-                  <div key={w} className="text-[#B45309]">
+                {uploadResult.warnings.map((w, i) => (
+                  <div key={i} className="text-xs text-[#6E6E73]">
                     {w}
                   </div>
                 ))}
@@ -227,33 +290,49 @@ export const UploadComparePanel: React.FC<UploadComparePanelProps> = ({
             )}
           </section>
 
-          {/* DATASETS */}
-          <section className="space-y-2">
-            <h3 className="text-sm font-medium text-[#6E6E73]">Seturi GIS</h3>
-            <div className="rounded-[24px] border border-[#E5E5EA] divide-y divide-[#E5E5EA]">
-              {datasets.map((ds) => (
-                <div key={ds.dataset_id} className="px-5 py-3.5 flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="text-base font-medium truncate">{ds.name}</div>
-                    <div className="text-xs text-[#6E6E73]">
-                      {ds.role} · {ds.n_nodes} noduri · {ds.n_edges} tronsoane
+          {/* DATASETS LIST */}
+          <section className="space-y-3">
+            <h3 className="text-sm font-medium text-[#6E6E73]">
+              Seturi de date disponibile
+            </h3>
+            <div className="space-y-2">
+              {datasets.map((d) => {
+                const isActive = d.dataset_id === activeId;
+                return (
+                  <div
+                    key={d.dataset_id}
+                    className="p-4 rounded-2xl bg-[#F5F5F7] flex items-center justify-between gap-3 text-sm"
+                  >
+                    <div>
+                      <div className="font-semibold flex items-center gap-2">
+                        <span>{d.name}</span>
+                        {isActive && (
+                          <span className="text-xs px-2 py-0.5 rounded-full bg-[#28CD41] text-white">
+                            Activ
+                          </span>
+                        )}
+                        <span className="text-xs px-2 py-0.5 rounded-full bg-white text-[#6E6E73] border border-[#E5E5EA]">
+                          {d.role}
+                        </span>
+                      </div>
+                      <div className="text-xs text-[#6E6E73] mt-0.5">
+                        {`${d.n_nodes} noduri · ${d.n_edges} tronsoane · ${d.dataset_id}`}
+                      </div>
                     </div>
+                    {!isActive && (
+                      <button
+                        disabled={activating === d.dataset_id}
+                        onClick={() => handleActivate(d.dataset_id)}
+                        className="px-4 py-1.5 rounded-full bg-white hover:bg-[#E5E5EA] border border-[#E5E5EA] text-xs font-medium transition-colors"
+                      >
+                        {activating === d.dataset_id
+                          ? "Activează..."
+                          : "Activează"}
+                      </button>
+                    )}
                   </div>
-                  {ds.dataset_id === activeId ? (
-                    <span className="px-3 py-1 rounded-full text-xs font-medium bg-[#EAF7EE] text-[#1D8348]">
-                      Activ
-                    </span>
-                  ) : (
-                    <button
-                      disabled={activating !== null}
-                      onClick={() => handleActivate(ds.dataset_id)}
-                      className="px-4 py-1.5 rounded-full bg-[#F5F5F7] hover:bg-[#EBEBED] text-sm font-medium transition-colors"
-                    >
-                      Activează
-                    </button>
-                  )}
-                </div>
-              ))}
+                );
+              })}
             </div>
             {activateResult && (
               <div className="p-3 rounded-2xl bg-[#F5F5F7] text-sm">
@@ -262,35 +341,45 @@ export const UploadComparePanel: React.FC<UploadComparePanelProps> = ({
             )}
           </section>
 
-          {/* DIFF SUMMARY */}
+          {/* DIFF CATEGORIES & TOGGLES */}
           <section className="space-y-3">
-            <h3 className="text-sm font-medium text-[#6E6E73]">GIS vs detecții</h3>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-medium text-[#6E6E73]">
+                Diferențe găsite ({diffs.length})
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {counts.map(({ kind, n }) => {
-                const on = visibleKinds.includes(kind);
+                const isVis = visibleKinds.includes(kind);
+                const color = DIFF_KIND_COLORS[kind];
                 return (
                   <button
                     key={kind}
                     data-testid={`diff-chip-${kind}`}
-                    aria-pressed={on}
+                    aria-pressed={isVis}
                     onClick={() => onToggleKind(kind)}
-                    className={`rounded-[20px] border p-3.5 text-left transition-all ${
-                      on ? "bg-white border-[#D2D2D7]" : "bg-[#F5F5F7] border-transparent opacity-50"
+                    className={`p-3 rounded-2xl border text-left transition-all ${
+                      isVis
+                        ? "bg-white border-[#1D1D1F] shadow-xs"
+                        : "bg-[#F5F5F7] border-[#E5E5EA] opacity-60"
                     }`}
                   >
-                    <div className="flex items-center gap-2 text-sm">
+                    <div className="flex items-center justify-between">
                       <span
                         className="w-2.5 h-2.5 rounded-full"
-                        style={{ background: DIFF_KIND_COLORS[kind] }}
+                        style={{ backgroundColor: color }}
                       />
-                      {DIFF_KIND_LABELS[kind]}
+                      <span
+                        data-testid={`diff-count-${kind}`}
+                        className="text-base font-semibold"
+                        style={{ color }}
+                      >
+                        {n}
+                      </span>
                     </div>
-                    <div
-                      data-testid={`diff-count-${kind}`}
-                      className="text-2xl font-semibold mt-1"
-                      style={{ color: DIFF_KIND_COLORS[kind] }}
-                    >
-                      {n}
+                    <div className="text-xs font-medium mt-1 text-[#1D1D1F]">
+                      {DIFF_KIND_LABELS[kind]}
                     </div>
                   </button>
                 );

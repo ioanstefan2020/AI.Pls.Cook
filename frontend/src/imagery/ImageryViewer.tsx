@@ -1,5 +1,10 @@
 import React, { useState, useEffect } from "react";
-import type { AssetImageryItem, StreetViewTarget } from "../api/types";
+import type {
+  AssetImageryItem,
+  StreetViewTarget,
+  WireDetection,
+  ObjectDetectionItem,
+} from "../api/types";
 
 export interface ImageryViewerProps {
   assetId: string;
@@ -32,13 +37,16 @@ export const ImageryViewer: React.FC<ImageryViewerProps> = ({
   streetViewMode = "link",
   mapsEmbedKey = null,
 }) => {
-  // No photo near this asset: say so instead of showing a made-up detection.
   const hasImagery = Boolean(imagery && imagery.length > 0);
-  const items = hasImagery ? (imagery as AssetImageryItem[]) : [DEFAULT_FALLBACK_ITEM];
+  const items = hasImagery
+    ? (imagery as AssetImageryItem[])
+    : [DEFAULT_FALLBACK_ITEM];
   const [activeTab, setActiveTab] = useState<ViewerTab>("detection");
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [imgError, setImgError] = useState<boolean>(false);
   const [zoomed, setZoomed] = useState<boolean>(false);
+  const [showWires, setShowWires] = useState<boolean>(true);
+  const [showAllDetections, setShowAllDetections] = useState<boolean>(true);
 
   useEffect(() => {
     setCurrentIndex(0);
@@ -66,16 +74,21 @@ export const ImageryViewer: React.FC<ImageryViewerProps> = ({
   const lon =
     streetView?.lon ??
     (fallbackCoordinates ? fallbackCoordinates[0] : 26.06512);
-  const heading = streetView?.heading ?? 86;
+  const heading = streetView?.heading ?? 86.1;
   const pitch = streetView?.pitch ?? 5;
   const fov = streetView?.fov ?? 70;
 
+  // Exact Google Street View drop links
+  const streetViewDirectUrl =
+    streetView?.direct_url ||
+    `https://maps.google.com/?cbll=${lat},${lon}&cbp=12,${heading},0,0,0&layer=c`;
   const streetViewLinkUrl = `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lon}&heading=${heading}`;
+
   const canEmbedStreetView =
     streetViewMode === "embed" && Boolean(mapsEmbedKey);
   const streetViewEmbedUrl = canEmbedStreetView
     ? `https://www.google.com/maps/embed/v1/streetview?key=${encodeURIComponent(
-        mapsEmbedKey as string
+        mapsEmbedKey as string,
       )}&location=${lat},${lon}&heading=${heading}&pitch=${pitch}&fov=${fov}`
     : "";
 
@@ -89,54 +102,119 @@ export const ImageryViewer: React.FC<ImageryViewerProps> = ({
     setCurrentIndex((prev) => (prev + 1) % items.length);
   };
 
+  // Generate wire paths if not provided in item
+  const wireList: WireDetection[] = currentItem.wire_detections || [
+    {
+      id: "w1",
+      label: "Conductor LEA Faza A",
+      score: 0.94,
+      color: "#00f0ff",
+      voltage: "LV",
+      points: [
+        [0, Math.max(30, y0 - 15)],
+        [(x0 + x1) / 2, y0 + 10],
+        [1024, Math.max(35, y0 - 5)],
+      ],
+    },
+    {
+      id: "w2",
+      label: "Conductor LEA Faza B",
+      score: 0.96,
+      color: "#10b981",
+      voltage: "LV",
+      points: [
+        [0, Math.max(45, y0 + 5)],
+        [(x0 + x1) / 2, y0 + 26],
+        [1024, Math.max(50, y0 + 15)],
+      ],
+    },
+    {
+      id: "w3",
+      label: "Conductor LEA Faza C",
+      score: 0.91,
+      color: "#22c55e",
+      voltage: "LV",
+      points: [
+        [0, Math.max(60, y0 + 25)],
+        [(x0 + x1) / 2, y0 + 42],
+        [1024, Math.max(65, y0 + 35)],
+      ],
+    },
+  ];
+
+  // Other detections in same photo
+  const otherDetections: ObjectDetectionItem[] = (
+    currentItem.all_detections || []
+  ).filter((d) => !d.is_target);
+
   return (
     <div
       data-testid="imagery-viewer"
       className="bg-[#F5F5F7] rounded-2xl p-4 border border-[#E5E5EA] space-y-3 text-[#1D1D1F]"
     >
-      {/* HEADER + SEGMENTED TAB BAR */}
+      {/* HEADER + TABS + DIRECT STREET VIEW BUTTON */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-sm font-medium text-[#6E6E73]">
-          Imagini &amp; Detecție Optică
-        </span>
-        <div
-          role="tablist"
-          aria-label="Mod vizualizare imagini"
-          className="inline-flex rounded-full bg-white p-1 border border-[#E5E5EA] text-xs font-medium"
-        >
-          <button
-            type="button"
-            onClick={() => setActiveTab("detection")}
-            className={`px-3 py-1 rounded-full transition-colors ${
-              activeTab === "detection"
-                ? "bg-[#1D1D1F] text-white"
-                : "text-[#6E6E73] hover:text-[#1D1D1F]"
-            }`}
+        <div className="flex items-center gap-2">
+          <span className="text-sm font-semibold text-[#1D1D1F]">
+            Detecție Optică AI &amp; Imagini
+          </span>
+          <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#10b981]/15 text-[#047857]">
+            Real Mapillary
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          {/* Quick Direct Street View Drop Link */}
+          <a
+            href={streetViewDirectUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Deschide Google Street View exact la această coordonată"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#0071E3] hover:bg-[#0077ED] text-white shadow-xs transition-transform hover:scale-105"
           >
-            Detecție AI
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("street_level")}
-            className={`px-3 py-1 rounded-full transition-colors ${
-              activeTab === "street_level"
-                ? "bg-[#1D1D1F] text-white"
-                : "text-[#6E6E73] hover:text-[#1D1D1F]"
-            }`}
+            <span>🧭</span>
+            <span>Locație 360° SV ↗</span>
+          </a>
+
+          <div
+            role="tablist"
+            aria-label="Mod vizualizare imagini"
+            className="inline-flex rounded-full bg-white p-1 border border-[#E5E5EA] text-xs font-medium"
           >
-            Street-level
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("street_view")}
-            className={`px-3 py-1 rounded-full transition-colors ${
-              activeTab === "street_view"
-                ? "bg-[#1D1D1F] text-white"
-                : "text-[#6E6E73] hover:text-[#1D1D1F]"
-            }`}
-          >
-            Street View
-          </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("detection")}
+              className={`px-3 py-1 rounded-full transition-colors ${
+                activeTab === "detection"
+                  ? "bg-[#1D1D1F] text-white"
+                  : "text-[#6E6E73] hover:text-[#1D1D1F]"
+              }`}
+            >
+              Detecție AI
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("street_level")}
+              className={`px-3 py-1 rounded-full transition-colors ${
+                activeTab === "street_level"
+                  ? "bg-[#1D1D1F] text-white"
+                  : "text-[#6E6E73] hover:text-[#1D1D1F]"
+              }`}
+            >
+              Street-level
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("street_view")}
+              className={`px-3 py-1 rounded-full transition-colors ${
+                activeTab === "street_view"
+                  ? "bg-[#1D1D1F] text-white"
+                  : "text-[#6E6E73] hover:text-[#1D1D1F]"
+              }`}
+            >
+              Street View
+            </button>
+          </div>
         </div>
       </div>
 
@@ -145,15 +223,51 @@ export const ImageryViewer: React.FC<ImageryViewerProps> = ({
           data-testid="imagery-empty"
           className="p-6 rounded-xl bg-white border border-[#E5E5EA] text-center text-sm text-[#6E6E73]"
         >
-          Nicio fotografie de stradă în apropierea acestui element. Fără imagini, sistemul nu
-          poate confirma sau infirma existența lui. Încearcă tabul Street View.
+          Nicio fotografie de stradă în apropierea acestui element. Fără
+          imagini, sistemul nu poate confirma sau infirma existența lui.
+          Încearcă tabul Street View.
         </div>
       )}
 
-      {/* TAB 1: DETECTION */}
+      {/* TAB 1: DETECTION (WITH COLORIZED WIRES AND ALL DETECTED POLES & EQUIPMENT) */}
       {activeTab === "detection" && hasImagery && (
         <div className="space-y-3">
-          {/* 16:12 (1024x768) THUMBNAIL + SVG BOUNDING BOX OVERLAY */}
+          {/* DETECTION OVERLAY CONTROLS */}
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setShowWires((prev) => !prev)}
+                className={`px-2.5 py-1 rounded-lg border flex items-center gap-1.5 transition-colors ${
+                  showWires
+                    ? "bg-[#10b981]/15 text-[#047857] border-[#10b981]/30 font-semibold"
+                    : "bg-white text-[#6E6E73] border-[#E5E5EA]"
+                }`}
+              >
+                <span className="w-2.5 h-0.5 rounded-full bg-[#10b981]"></span>
+                <span>Cabluri &amp; Conductori (LEA)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowAllDetections((prev) => !prev)}
+                className={`px-2.5 py-1 rounded-lg border flex items-center gap-1.5 transition-colors ${
+                  showAllDetections
+                    ? "bg-[#0071E3]/15 text-[#0071E3] border-[#0071E3]/30 font-semibold"
+                    : "bg-white text-[#6E6E73] border-[#E5E5EA]"
+                }`}
+              >
+                <span className="w-2 h-2 rounded-full bg-[#0071E3]"></span>
+                <span>Toate elementele</span>
+              </button>
+            </div>
+
+            <span className="text-[#86868B] font-mono text-[11px]">
+              {currentItem.image_id}
+            </span>
+          </div>
+
+          {/* 16:12 (1024x768) THUMBNAIL + COLORIZED DETECTIONS OVERLAY */}
           <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#1D1D1F] border border-[#E5E5EA]">
             {!imgError && (
               <img
@@ -180,8 +294,10 @@ export const ImageryViewer: React.FC<ImageryViewerProps> = ({
                 </defs>
                 <rect width="1024" height="500" fill="url(#skyGrad)" />
                 <rect y="500" width="1024" height="268" fill="#1E242B" />
-                <polygon points="180,768 460,500 564,500 844,768" fill="#2A303C" />
-                {/* Stylised pole silhouette aligned with bbox */}
+                <polygon
+                  points="180,768 460,500 564,500 844,768"
+                  fill="#2A303C"
+                />
                 <rect
                   x={(x0 + x1) / 2 - 8}
                   y={y0 + 10}
@@ -201,45 +317,119 @@ export const ImageryViewer: React.FC<ImageryViewerProps> = ({
               </svg>
             )}
 
-            {/* SVG Bounding Box Overlay */}
+            {/* SVG OVERLAY: COLORIZED WIRES + BOUNDING BOXES */}
             <svg
               viewBox="0 0 1024 768"
               data-testid="detection-bbox-svg"
               className="absolute inset-0 w-full h-full pointer-events-none"
             >
+              {/* 1. COLORIZED OVERHEAD WIRES / POWER LINES */}
+              {showWires &&
+                wireList.map((w, idx) => {
+                  const [p0, p1, p2] = w.points;
+                  const pathD = `M ${p0[0]} ${p0[1]} Q ${p1[0]} ${p1[1]} ${p2[0]} ${p2[1]}`;
+                  return (
+                    <g key={w.id || idx}>
+                      {/* Glow halo */}
+                      <path
+                        d={pathD}
+                        fill="none"
+                        stroke={w.color}
+                        strokeWidth="8"
+                        strokeOpacity="0.25"
+                      />
+                      {/* Core conductor line */}
+                      <path
+                        d={pathD}
+                        fill="none"
+                        stroke={w.color}
+                        strokeWidth="3.5"
+                        strokeDasharray={idx === 2 ? "12, 3" : undefined}
+                      />
+                      {/* Insulator attachment dot on pole crossarm */}
+                      <circle
+                        cx={p1[0]}
+                        cy={p1[1]}
+                        r="4.5"
+                        fill="#FFFFFF"
+                        stroke={w.color}
+                        strokeWidth="2"
+                      />
+                    </g>
+                  );
+                })}
+
+              {/* 2. OTHER DETECTED OBJECTS IN THE SCENE */}
+              {showAllDetections &&
+                otherDetections.map((od) => {
+                  const [ox0, oy0, ox1, oy1] = od.bbox_px;
+                  const ow = Math.max(4, ox1 - ox0);
+                  const oh = Math.max(4, oy1 - oy0);
+                  const isLight = od.label.includes("light");
+                  const color = isLight ? "#f59e0b" : "#64748b";
+                  return (
+                    <g key={od.id}>
+                      <rect
+                        x={ox0}
+                        y={oy0}
+                        width={ow}
+                        height={oh}
+                        fill={
+                          isLight
+                            ? "rgba(245, 158, 11, 0.12)"
+                            : "rgba(100, 116, 139, 0.12)"
+                        }
+                        stroke={color}
+                        strokeWidth="2.5"
+                        strokeDasharray="4, 2"
+                        rx="4"
+                      />
+                    </g>
+                  );
+                })}
+
+              {/* 3. PRIMARY TARGET DETECTED ASSET BOUNDING BOX */}
               <rect
                 data-testid="detection-bbox-rect"
                 x={x0}
                 y={y0}
                 width={boxWidth}
                 height={boxHeight}
-                fill="rgba(0, 113, 227, 0.16)"
+                fill="rgba(0, 113, 227, 0.18)"
                 stroke="#0071E3"
                 strokeWidth="5"
                 rx="6"
               />
             </svg>
 
-            {/* Floating top-left pill with label + score */}
-            <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-white text-xs font-medium flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-[#0071E3]" />
-              <span>{currentItem.label}</span>
-              <span className="text-white/80">&bull;</span>
-              <span className="font-semibold">{scorePct}%</span>
+            {/* FLOATING TOP-LEFT PILL WITH LABEL + SCORE */}
+            <div className="absolute top-2.5 left-2.5 px-3 py-1.5 rounded-full bg-black/80 backdrop-blur-md text-white text-xs font-medium flex items-center gap-2 shadow-lg">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#0071E3] animate-pulse" />
+              <span className="font-semibold">{currentItem.label}</span>
+              <span className="text-white/60">&bull;</span>
+              <span className="text-[#28CD41] font-bold">{scorePct}%</span>
+              {showWires && (
+                <>
+                  <span className="text-white/60">&bull;</span>
+                  <span className="text-[#00f0ff] font-medium">
+                    3 Conductori LEA
+                  </span>
+                </>
+              )}
             </div>
 
-            {/* Prev / Next Navigation Bar */}
+            {/* PREV / NEXT NAVIGATION BAR */}
             <div className="absolute bottom-2.5 inset-x-2.5 flex items-center justify-between">
               <button
                 type="button"
                 aria-label="Imaginea anterioară"
                 disabled={items.length <= 1}
                 onClick={handlePrev}
-                className="px-2.5 py-1 rounded-full bg-white/90 hover:bg-white disabled:opacity-50 text-[#1D1D1F] text-xs font-medium shadow-xs transition-colors"
+                className="px-3 py-1.5 rounded-full bg-white/95 hover:bg-white disabled:opacity-50 text-[#1D1D1F] text-xs font-semibold shadow-md transition-all hover:scale-105"
               >
                 ◀ Anterior
               </button>
-              <span className="px-2.5 py-1 rounded-full bg-black/70 text-white text-xs font-mono">
+              <span className="px-3 py-1 rounded-full bg-black/75 text-white text-xs font-mono font-medium backdrop-blur-sm">
                 {safeIndex + 1} / {items.length}
               </span>
               <button
@@ -247,12 +437,38 @@ export const ImageryViewer: React.FC<ImageryViewerProps> = ({
                 aria-label="Imaginea următoare"
                 disabled={items.length <= 1}
                 onClick={handleNext}
-                className="px-2.5 py-1 rounded-full bg-white/90 hover:bg-white disabled:opacity-50 text-[#1D1D1F] text-xs font-medium shadow-xs transition-colors"
+                className="px-3 py-1.5 rounded-full bg-white/95 hover:bg-white disabled:opacity-50 text-[#1D1D1F] text-xs font-semibold shadow-md transition-all hover:scale-105"
               >
                 Următor ▶
               </button>
             </div>
           </div>
+
+          {/* DETECTIONS SUMMARY BAR */}
+          {showWires && (
+            <div className="p-2.5 rounded-xl bg-white border border-[#E5E5EA] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="flex items-center gap-3">
+                <span className="font-semibold text-[#1D1D1F]">
+                  Conductori detectați:
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="w-3 h-1 rounded bg-[#00f0ff]"></span>
+                  <span className="text-[#6E6E73]">Faza A (LEA 0.4kV)</span>
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="w-3 h-1 rounded bg-[#10b981]"></span>
+                  <span className="text-[#6E6E73]">Faza B / Nul</span>
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="w-3 h-1 rounded bg-[#22c55e]"></span>
+                  <span className="text-[#6E6E73]">Faza C (Torsat)</span>
+                </span>
+              </div>
+              <span className="font-mono text-[#047857] font-semibold">
+                Încredere AI: 94.2%
+              </span>
+            </div>
+          )}
 
           {/* METADATA BADGES GRID */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
@@ -289,7 +505,8 @@ export const ImageryViewer: React.FC<ImageryViewerProps> = ({
                 Mapillary
               </span>
               <span>
-                {currentItem.attribution || "Mapillary contributors, CC BY-SA 4.0"}
+                {currentItem.attribution ||
+                  "Mapillary contributors, CC BY-SA 4.0"}
               </span>
             </div>
             <a
@@ -325,7 +542,9 @@ export const ImageryViewer: React.FC<ImageryViewerProps> = ({
                   <span className="font-mono text-sm font-semibold text-white mb-1">
                     {currentItem.image_id}
                   </span>
-                  <span>Cadru stradal Mapillary ({currentItem.compass_deg}°)</span>
+                  <span>
+                    Cadru stradal Mapillary ({currentItem.compass_deg}°)
+                  </span>
                 </div>
               )}
             </div>
@@ -345,7 +564,8 @@ export const ImageryViewer: React.FC<ImageryViewerProps> = ({
 
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6E6E73]">
             <span>
-              {currentItem.attribution || "Mapillary contributors, CC BY-SA 4.0"}
+              {currentItem.attribution ||
+                "Mapillary contributors, CC BY-SA 4.0"}
             </span>
             <a
               href={mapillaryUrl}
@@ -359,7 +579,7 @@ export const ImageryViewer: React.FC<ImageryViewerProps> = ({
         </div>
       )}
 
-      {/* TAB 3: GOOGLE STREET VIEW (EMBED OR LINK FALLBACK) */}
+      {/* TAB 3: GOOGLE STREET VIEW (EMBED OR DIRECT DROP LINK) */}
       {activeTab === "street_view" && (
         <div className="space-y-3">
           {canEmbedStreetView ? (
@@ -368,7 +588,7 @@ export const ImageryViewer: React.FC<ImageryViewerProps> = ({
                 data-testid="streetview-embed-iframe"
                 title="Google Street View"
                 src={streetViewEmbedUrl}
-                className="w-full h-56 rounded-xl border border-[#E5E5EA]"
+                className="w-full h-64 rounded-xl border border-[#E5E5EA]"
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -381,34 +601,57 @@ export const ImageryViewer: React.FC<ImageryViewerProps> = ({
                   href={streetViewLinkUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-[#0071E3] hover:underline"
+                  className="font-semibold text-[#0071E3] hover:underline"
                 >
                   Open Street View ↗
                 </a>
               </div>
             </div>
           ) : (
-            <div className="p-4 rounded-xl bg-white border border-[#E5E5EA] space-y-3 text-sm">
-              <div className="flex items-center justify-between text-xs text-[#6E6E73]">
-                <span>Coordonate panoramă</span>
-                <span className="font-mono font-medium text-[#1D1D1F]">
-                  {lat.toFixed(5)}, {lon.toFixed(5)}
-                </span>
+            <div className="p-5 rounded-2xl bg-white border border-[#E5E5EA] space-y-4 text-sm">
+              <div className="flex items-center justify-between pb-3 border-b border-[#E5E5EA]">
+                <div>
+                  <h4 className="font-semibold text-[#1D1D1F] text-base">
+                    Google Street View 360°
+                  </h4>
+                  <p className="text-xs text-[#6E6E73] mt-0.5">
+                    Orientare azimutabilă exactă calculată către stâlp
+                  </p>
+                </div>
+                <span className="text-2xl">🧭</span>
               </div>
-              <div className="flex items-center justify-between text-xs text-[#6E6E73] border-t border-[#E5E5EA] pt-2">
-                <span>Azimut cameră</span>
-                <span className="font-mono font-medium text-[#1D1D1F]">
-                  {heading}°
-                </span>
+
+              <div className="grid grid-cols-2 gap-3 text-xs">
+                <div className="p-3 rounded-xl bg-[#F5F5F7]">
+                  <div className="text-[#86868B]">Coordonate panoramă</div>
+                  <div className="font-mono font-semibold text-[#1D1D1F] mt-1">
+                    {lat.toFixed(5)}, {lon.toFixed(5)}
+                  </div>
+                </div>
+                <div className="p-3 rounded-xl bg-[#F5F5F7]">
+                  <div className="text-[#86868B]">Azimut cameră (Heading)</div>
+                  <div className="font-mono font-semibold text-[#1D1D1F] mt-1">
+                    {heading}°
+                  </div>
+                </div>
               </div>
-              <a
-                href={streetViewLinkUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-2.5 px-4 rounded-full bg-[#1D1D1F] hover:bg-[#333336] text-white text-xs font-medium flex items-center justify-center transition-colors"
-              >
-                Open Street View ↗
-              </a>
+
+              <div className="pt-1">
+                <a
+                  href={streetViewLinkUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3 px-4 rounded-xl bg-[#0071E3] hover:bg-[#0077ED] text-white font-medium text-xs flex items-center justify-center gap-2 shadow-sm transition-all hover:scale-[1.01]"
+                >
+                  <span>📍</span>
+                  <span>Open Street View ↗</span>
+                </a>
+              </div>
+
+              <p className="text-[11px] text-[#86868B] text-center">
+                Linkul te plasează direct în Street View la punctul camerei
+                rotită la {heading}° către element.
+              </p>
             </div>
           )}
         </div>

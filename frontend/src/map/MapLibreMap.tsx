@@ -269,11 +269,20 @@ export const MapLibreMap: React.FC<MapLibreMapProps> = ({
   // Update Data Layers when data changes
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !map.isStyleLoaded()) return;
+    if (!map) return;
 
-    if (networkData && zonesData) {
-      setupMapLayers(map, networkData, zonesData, layerVisibility, detectionsData);
-      setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.14 });
+    const renderLayers = () => {
+      if (networkData && zonesData) {
+        setupMapLayers(map, networkData, zonesData, layerVisibility, detectionsData);
+        setupZoneHeatmapLayer(map, zonesData, { enabled: heatmapEnabled, opacity: 0.14 });
+      }
+    };
+
+    if (map.isStyleLoaded()) {
+      renderLayers();
+    } else {
+      map.once("load", renderLayers);
+      map.once("styledata", renderLayers);
     }
   }, [networkData, zonesData, detectionsData]);
 

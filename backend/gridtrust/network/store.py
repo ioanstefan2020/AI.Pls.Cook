@@ -1,11 +1,14 @@
 """The one NetworkModel the API serves, plus a hook for evidence lookups by asset.
 
-Folder: $NETWORK_DIR if set, else data/lake/gold/network (written by `python -m gridtrust.ingest`)
-when it has nodes.geojson, else the fixture town data/fixtures/mini.
+Folder: $NETWORK_DIR if set, else (in real data mode) the active dataset in
+data/lake/datasets/registry.json, else data/lake/gold/network (written by `python -m gridtrust.ingest`),
+
+else the fixture town data/fixtures/mini.
 """
 
 from __future__ import annotations
 
+import json
 import os
 from collections.abc import Callable
 from functools import lru_cache
@@ -23,6 +26,18 @@ def network_dir() -> Path:
     env = os.environ.get("NETWORK_DIR")
     if env:
         return Path(env) if Path(env).is_absolute() else REPO / env
+    if os.environ.get("DATA_MODE", "").strip().lower() == "real":
+        reg_file = REPO / "data" / "lake" / "datasets" / "registry.json"
+        if reg_file.is_file():
+            try:
+                reg = json.loads(reg_file.read_text(encoding="utf-8"))
+                act = reg.get("active")
+                if act:
+                    net_dir = REPO / "data" / "lake" / "datasets" / act / "network"
+                    if (net_dir / "nodes.geojson").exists():
+                        return net_dir
+            except Exception:
+                pass
     if (GOLD / "nodes.geojson").exists():
         return GOLD
     return FIXTURE

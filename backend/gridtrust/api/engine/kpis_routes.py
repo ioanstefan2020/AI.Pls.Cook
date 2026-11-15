@@ -8,11 +8,37 @@ router = APIRouter()
 
 
 @router.get("/kpis")
-def get_kpis() -> dict:
+def get_kpis(sources: bool = Query(default=False)) -> dict:
     from gridtrust.engine.service import get_state
 
     state = get_state()
-    return kpis.kpis(state.network, state.provider, state.now)
+    res = kpis.kpis(state.network, state.provider, state.now)
+    if sources:
+        try:
+            from gridtrust.db import connect
+
+            with connect() as conn:
+                rows = conn.execute(
+                    "select id, alpha, beta, alpha/(alpha+beta) as mean from silver.sources order by mean desc"
+                ).fetchall()
+            res["source_reliability"] = [dict(r) for r in rows]
+        except Exception:
+            res["source_reliability"] = []
+    return res
+
+
+@router.get("/sources")
+def get_sources() -> dict:
+    try:
+        from gridtrust.db import connect
+
+        with connect() as conn:
+            rows = conn.execute(
+                "select id, alpha, beta, alpha/(alpha+beta) as mean from silver.sources order by mean desc"
+            ).fetchall()
+        return {"items": [dict(r) for r in rows]}
+    except Exception:
+        return {"items": []}
 
 
 @router.get("/changes")

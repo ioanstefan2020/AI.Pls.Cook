@@ -195,6 +195,20 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
           </div>
         </div>
 
+        {/* 9. OPTIONAL SLOTS FOR VIEWER (T-62) AND ROUTE (T-63) */}
+        <div>
+          {viewerSlot ?? (
+            <ImageryViewer
+              assetId={asset.id}
+              imagery={detail.imagery}
+              streetView={detail.street_view}
+              fallbackCoordinates={assetCoords}
+              streetViewMode={streetViewMode}
+              mapsEmbedKey={mapsEmbedKey}
+            />
+          )}
+        </div>
+
         {/* 3. DE CE? (MOTIVUL PE SCURT + PROVENIENȚĂ) */}
         {trust.explanation && trust.explanation.length > 0 && (
           <div className="space-y-2">
@@ -483,19 +497,7 @@ export const AssetDetailPanel: React.FC<AssetDetailPanelProps> = ({
           </div>
         )}
 
-        {/* 9. OPTIONAL SLOTS FOR VIEWER (T-62) AND ROUTE (T-63) */}
-        <div>
-          {viewerSlot ?? (
-            <ImageryViewer
-              assetId={asset.id}
-              imagery={detail.imagery}
-              streetView={detail.street_view}
-              fallbackCoordinates={assetCoords}
-              streetViewMode={streetViewMode}
-              mapsEmbedKey={mapsEmbedKey}
-            />
-          )}
-        </div>
+
         <div>
           {routeSlot ?? (
             <RouteControl

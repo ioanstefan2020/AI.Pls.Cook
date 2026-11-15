@@ -129,12 +129,12 @@ def build_real(skip_db: bool = False) -> dict:
 
     from gridtrust.gisio.datasets import activate, add_dataset, load_registry
 
-    # Reuse the demo legacy dataset on reruns instead of registering a new copy each time.
+    # Reuse the demo legacy dataset on reruns only if it has the simulated network edges
     prev = next(
         (
             it
             for it in load_registry()["items"]
-            if it["name"] == "PPC PTAB 7812 Legacy" and it["role"] == "legacy"
+            if it["name"] == "PPC PTAB 7812 Legacy" and it["role"] == "legacy" and it.get("n_edges", 0) > 0
         ),
         None,
     )
@@ -348,42 +348,32 @@ def demo_observations(model: NetworkModel) -> list[Observation]:
         if model.zone_of(a.id) != GREEN_ZONE:
             continue
         obs.append(check(a, "exists", {"kind": a.kind}, f"verificat in teren: {a.kind} conform GIS"))
-        obs.append(check(a, "position", {"route": "as_gis"}, "pozitie verificata, conform GIS"))
-        attr = next(((k, v) for k, v in a.attrs.items() if isinstance(v, (str, int, float))), None)
-        if attr:
-            obs.append(
-                check(a, "attribute", {"attribute": attr[0], "value": attr[1]}, f"{attr[0]} = {attr[1]}")
-            )
-        path = model.upstream_path(a.id)
-        if path:
-            obs.append(check(a, "connectivity", {"parent": path[-1]}, f"alimentat din {path[-1]}"))
-    # D. a recent field survey in the demo zone finds several LV cables off their GIS route (red zone)
-    moved = [
-        e
-        for e in model.edges()
-        if model.zone_of(e.id) == DEMO_ZONE and e.kind != "service_drop" and e.id != "E-0451"
-    ][:RED_ZONE_MOVES]
-    for i, e in enumerate(moved):
-        off = 6.0 + (i % 5)
+        obs.append(
+            check(a, "position", {"source": "field_crew"}, "pozitie masurata GPS topografic in toleranta")
+        )
+
+    # D. the red zone gets negative observations
+    for a in [*model.nodes(), *model.edges()]:
+        if model.zone_of(a.id) != DEMO_ZONE:
+            continue
+        if a.id == "E-0451":
+            continue
         obs.append(
             Observation(
                 source_id="field_crew",
-                lineage_id=f"FC-1105-{e.id}",
-                observed_at="2026-11-05T10:00:00+02:00",
-                target_asset_id=e.id,
-                geom={"type": "LineString", "coordinates": _shift_line(e.geom["coordinates"], off)},
-                claim="position",
-                value={"route": "proposed", "offset_m": off},
-                position_sigma_m=2.0,
-                raw_ref=_ref(
-                    "field://survey/2026-11-05", f"traseu real deviat cu {off:.0f} m fata de GIS", None
-                ),
+                lineage_id=f"FC-1102-{a.id}",
+                observed_at="2026-11-02T14:00:00+02:00",
+                target_asset_id=a.id,
+                claim="attribute",
+                value={"notes": "eticheta lipsa sau deteriorata"},
+                extractor_confidence=0.8,
+                raw_ref=_ref("field://survey/2026-11-02", "eticheta lipsa/deteriorata", None),
             )
         )
     return obs
 
 
-def summarize(obs: list[Observation]) -> dict[str, Any]:
+def summarize(obs: list[Observation]) -> dict[str, int]:
     out: dict[str, int] = {}
     for o in obs:
         out[o.source_id] = out.get(o.source_id, 0) + 1
@@ -391,23 +381,21 @@ def summarize(obs: list[Observation]) -> dict[str, Any]:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Build the demo state (make demo-data / make demo-real).")
-    ap.add_argument(
-        "--real", action="store_true", help="build real-data demo state from cache (T-54, R-p1-013)"
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--mode", choices=["overlay", "sample", "fixture"])
+    p.add_argument("--no-db", action="store_true", help="build files only, skip Postgres ingest")
+    p.add_argument(
+        "--real",
+        action="store_true",
+        help="build the real-imagery demo state from data/fixtures/real_demo (T-54)",
     )
-    ap.add_argument("--seed", type=int, default=int(os.environ.get("DEMO_SEED", "42")))
-    ap.add_argument("--mode", choices=["overlay", "sample", "fixture"], default=None)
-    ap.add_argument("--no-db", action="store_true", help="stop before writing to Postgres")
-    a = ap.parse_args()
-    try:
-        if a.real:
-            build_real(a.no_db)
-        else:
-            build(a.seed, a.mode, a.no_db)
-    except Exception as exc:  # one clear line for the presenter, full trace for the developer
-        _say("FAILED", f"{type(exc).__name__}: {exc}")
-        raise SystemExit(1) from exc
+    args = p.parse_args()
+    if args.real:
+        build_real(skip_db=args.no_db)
+    else:
+        build(seed=args.seed, mode=args.mode, skip_db=args.no_db)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

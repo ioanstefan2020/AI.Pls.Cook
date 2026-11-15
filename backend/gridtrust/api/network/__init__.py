@@ -151,7 +151,7 @@ def _detected_asset(asset_id: str) -> dict[str, Any]:
         "observations": ev["observations"],
         "decisions": ev["decisions"],
         "discrepancies": ev["discrepancies"],
-        **imagery_for_asset(da),
+        **imagery_for_asset(da, include_detections=True),
     }
 
 
@@ -164,7 +164,7 @@ def _imagery(asset_id: str, geom: dict | None) -> dict[str, Any]:
 
         pt = shape(geom).interpolate(0.5, normalized=True) if geom and geom.get("type") != "Point" else None
         lon, lat = (pt.x, pt.y) if pt is not None else (geom["coordinates"][:2] if geom else (None, None))
-        return imagery_for_asset(asset_id, lon=lon, lat=lat)
+        return imagery_for_asset(asset_id, lon=lon, lat=lat, include_detections=True)
     except Exception:  # noqa: BLE001 - imagery must never break the asset panel
         log.warning("imagery lookup failed for %s", asset_id, exc_info=True)
         return {"imagery": [], "street_view": None}
